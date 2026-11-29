@@ -1,0 +1,45 @@
+# Holiday Trip Companion Glossary
+
+Ubiquitous domain language for the 2026–2027 Wang–Tseng–Chen family holiday trip companion covering Las Vegas, Zion National Park, Page (AZ), the Bay Area, and Sonoma Wine Country.
+
+## Trip Structure & Schedule
+
+**Leg**:
+A contiguous geographic and lodging phase of the holiday journey (such as the Wynn Couples Pre-Trip, Zion National Park Stay, or Sonoma NYE Stay) spanning one or more consecutive days.
+_Avoid_: Stage, chapter, trip segment, phase
+
+**DayPlan**:
+The complete schedule, lodging context, active traveler groups, and operational callouts for a single calendar date of the trip.
+_Avoid_: Daily view, day card, date bucket
+
+**TimelineItem**:
+A single time-ordered scheduled event within a `DayPlan` — such as a flight segment, hotel check-in, confirmed meal, ticketed show/tour, shuttle leg, or transit window — scoped to one or more `TravelerGroup` slices.
+_Avoid_: Activity row, calendar event, slot, itinerary row
+
+**TravelerGroup**:
+A named subset of the seven family travelers (plus pet context where applicable) used to filter schedules for split-group windows — including the full party, the Bay Area couple (`Dec 19–21` & `Dec 26 Antelope Canyon`), the five-person `Dec 26 Zion` shuttle group, or a specific household.
+_Avoid_: Role, persona, user profile, team
+
+## Venues, Curated Guides & Readiness
+
+**Place**:
+A verified physical venue, trailhead, shuttle stop, transit station, winery, hotel, or restaurant with bilingual names, address, Google Maps navigation link, indoor/smoke-free or stroller/senior access notes, and verified seasonal operating status.
+_Avoid_: Location, POI, pin, venue stub
+
+**GuideEntry**:
+A curated dining, sightseeing, winery, spa, or credit-redemption recommendation from the companion guides — linked to a `Place` — that helps the family choose walk-in meals, backup options, or daytime outings without cluttering confirmed `TimelineItem` schedules.
+_Avoid_: Backup row, tip card, directory listing
+
+**ActionAlert**:
+An open pre-trip or in-trip decision, cancellation cutoff, waiver requirement, booking conflict, venue closure warning, or collaborative question that requires family attention before a specific deadline.
+_Avoid_: Todo item, notification, banner warning, bug
+
+## Security & Upstream Sync
+
+**BookingVault**:
+The PIN-protected collection of sensitive reservation records — confirmation numbers, airline eTickets, room rates and fee breakdowns, partner-rate badge requirements, waiver links, and private email references — unlocked only by authorized family members.
+_Avoid_: Secret store, password manager, admin panel, private tab
+
+**SyncState**:
+The recorded upstream snapshot metadata of the read-only Master Google Doc — capturing its revision identifier, last-modified timestamp, unresolved comment anchors, and last verification date — used to detect itinerary edits during daily sync checks.
+_Avoid_: Cache file, lockfile, webhook state

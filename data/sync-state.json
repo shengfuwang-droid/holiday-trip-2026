@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "docId": "sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2",
+  "title": "Holiday Itinerary: Las Vegas & Zion National Park",
+  "headRevisionId": "221",
+  "docsApiRevisionId": "AHj4eMRYKwsg7n7uskv1ASq61lHWyq2o93C0jaStoeh6wZG5xiXtoAcDUhH9w8cvXWLuPNK51uc-Pa-6Pf7Gy9xBJNArAH4TuM-TjHKKqg",
+  "modifiedTime": "2026-11-28T20:07:46.577Z",
+  "headContentRevisionModifiedTime": "2026-11-28T19:53:49.390Z",
+  "tabs": [
+    {
+      "tabId": "t.0",
+      "index": 0,
+      "title": "Itinerary: Las Vegas, Zion & Sonoma",
+      "headingTitle": "Holiday Itinerary: Las Vegas, Zion National Park & Sonoma",
+      "contentSha256": "ec8b4529a549f7919bd98e91ad96fbaa2d1fa9d4427ea5d91dbc5d5138017415"
+    },
+    {
+      "tabId": "t.il0qhttz33gs",
+      "index": 1,
+      "title": "Dining & Activity Guides",
+      "headingTitle": "Dining, Sightseeing & Activity Guides: Las Vegas, Zion & Sonoma",
+      "contentSha256": "f03a0455428aacdf71a1b29cdc717cb4b278997099abef6afc3ab01842dfd38b"
+    }
+  ],
+  "unresolvedComments": [
+    {
+      "id": "doco.kJ4K7BKtuXFsDvENuWTLNA",
+      "anchorId": "kix.qhebhdh2xe4n",
+      "tabId": "t.il0qhttz33gs",
+      "quotedText": "Zion Canyon Hot Springs",
+      "author": "Shengfu Wang",
+      "createdTime": "2026-11-28T20:07:46.488Z",
+      "resolved": false,
+      "repliesCount": 0
+    }
+  ],
+  "companionDocs": [
+    {
+      "docId": "sha256:15e15c8b6fdc7598161b419abfe3dcabcdfa077636a3bc2ef2cc5adfa0b8ad87",
+      "title": "拉斯維加斯 Park MGM 至 Aria 鼎泰豐無煙路線指南",
+      "headRevisionId": "1",
+      "modifiedTime": "2026-06-11T01:23:35.992Z",
+      "shared": false
+    }
+  ],
+  "syncActiveUntil": "2027-01-03T23:59:59-08:00",
+  "lastCheckedAt": "2026-11-29T18:12:02.462Z",
+  "contentSha256": "67195442da2c4ed5015c30065890141bf236c73127b58eeab338fa1aa18cc01f"
+}

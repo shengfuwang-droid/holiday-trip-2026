@@ -1,0 +1,41 @@
+{
+  "id": "./",
+  "name": "Holiday Trip: Vegas · Zion · Sonoma · 家庭旅遊隨身指南",
+  "short_name": "Holiday Trip",
+  "description": "Offline-ready bilingual (EN / 繁體中文) family travel companion for Las Vegas, Zion National Park, Page AZ, Bay Area & Sonoma Wine Country · 支援錫安峽谷與佩吉可離線使用的一鍵導航與飯店行程指南",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["travel", "navigation", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

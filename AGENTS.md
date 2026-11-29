@@ -1,0 +1,31 @@
+# AGENTS.md — `holiday-trip-app`
+
+Mobile-first, offline-ready bilingual (`en` / `zh-TW`) PWA travel companion for the Dec 19, 2026 – Jan 2, 2027 family holiday trip (Las Vegas, Zion National Park, Page AZ, Bay Area, and Sonoma), hosted on GitHub Pages.
+
+## Hard Guardrails
+
+1. **Read-Only Upstream Google Docs**: Never run `gdocs mutate` or `gdrive mutate` on the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) or the Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`). Use `readonly` subcommands only.
+2. **Zero Plaintext Secrets, Doc IDs, or Personal Emails in `dist/` & Git**: Confirmation codes, eTickets, hotel rates/fees, partner-badge notes, raw Google Drive Doc IDs / URLs, personal family email addresses, and private webmail or cloud-note URLs live only in gitignored local secret inputs (`.env` and `data/vault.secrets.local.json`) and ship exclusively inside the `PBKDF2` + `AES-256-GCM` encrypted `BookingVault`.
+3. **100% Google Maps Coverage**: Every `Place` must carry a verified HTTPS Google Maps URL (`npm run validate` enforces this; never emit Apple Maps URLs).
+4. **Vanilla CSS & Taiwan Mandarin (`zh-TW`)**: Follow all visual, senior/family ergonomic, TypeScript, and `zh-TW` terminology rules in `CODING_STANDARDS.md`.
+
+## Context Pointers
+
+- **`CODING_STANDARDS.md`**: Read before writing or reviewing TypeScript, CSS, `BookingVault` crypto, dataset schemas, or `zh-TW` copy.
+- **`GLOSSARY.md`**: Read before naming types, components, CLI flags, or test cases.
+- **`wiki/index.md`**: Read before making product, venue, security, or sync decisions; update relevant dated pages (`YYYY-MM-DD` + `holiday-trip-app@<sha>`) whenever durable facts or upstream Doc revisions land.
+- **`.scratch/holiday-app/spec.md` & `.scratch/holiday-app/issues/`**: Read when implementing or reviewing tracer-bullet vertical slices (`01` through `04`).
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked as local markdown files under `.scratch/<feature-slug>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Tickets use the five canonical triage roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) plus `in-progress` and `done` in `Status:` lines. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context domain layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.

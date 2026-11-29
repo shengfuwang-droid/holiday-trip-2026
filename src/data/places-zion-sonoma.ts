@@ -1,0 +1,1570 @@
+import type { Place } from '../types/index.ts';
+
+const SUB_SFO = { en: 'San Francisco, CA', 'zh-TW': '加州舊金山' } as const;
+const SUB_TPA = { en: 'Tampa, FL', 'zh-TW': '佛州坦帕' } as const;
+const SUB_TPE = { en: 'Dayuan, Taoyuan, Taiwan', 'zh-TW': '臺灣桃園大園區' } as const;
+const SUB_PAGE = { en: 'Page, AZ (Navajo Nation)', 'zh-TW': '亞利桑那州佩吉市（納瓦荷保留區）' } as const;
+const SUB_SPRINGDALE = { en: 'Springdale, UT', 'zh-TW': '猶他州史普林代爾' } as const;
+const SUB_ZION_NP = { en: 'Zion National Park, UT', 'zh-TW': '猶他州錫安國家公園' } as const;
+const SUB_ROCKVILLE = { en: 'Rockville, UT', 'zh-TW': '猶他州洛克維爾' } as const;
+const SUB_ZION_EAST = { en: 'Zion National Park (East Side), UT', 'zh-TW': '錫安國家公園東側景觀公路' } as const;
+const SUB_LAVERKIN = { en: 'La Verkin, UT', 'zh-TW': '猶他州拉弗金' } as const;
+const SUB_ST_GEORGE = { en: 'St. George, UT', 'zh-TW': '猶他州聖喬治' } as const;
+const SUB_SONOMA = { en: 'Sonoma, CA', 'zh-TW': '加州索諾瑪' } as const;
+const SUB_SANTA_ROSA = { en: 'Santa Rosa, CA', 'zh-TW': '加州聖羅莎' } as const;
+const SUB_GLEN_ELLEN = { en: 'Glen Ellen, CA', 'zh-TW': '加州格倫艾倫' } as const;
+const SUB_CARNEROS = { en: 'Sonoma / Carneros, CA', 'zh-TW': '索諾瑪／卡內羅斯酒鄉' } as const;
+const SUB_KENWOOD = { en: 'Kenwood, CA', 'zh-TW': '加州肯伍德' } as const;
+
+export const placesZionSonoma: readonly Place[] = [
+  {
+    id: 'sfo-airport',
+    name: {
+      en: 'San Francisco International Airport (SFO)',
+      'zh-TW': '舊金山國際機場 (SFO)',
+    },
+    category: 'transit',
+    region: 'airports',
+    subArea: SUB_SFO,
+    address: 'San Francisco International Airport, San Francisco, CA 94128',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=San+Francisco+International+Airport%2C+San+Francisco%2C+CA+94128',
+    accessAndStrollerNote: {
+      en: 'Harvey Milk Terminal 1 serves Alaska Airlines (AS 718 Dec 19, AS 613 Dec 28); Terminal 3 / Terminal 2 serves United Airlines (UA 1924 Dec 28, UA 742 Jan 2); International Terminal A serves STARLUX Airlines (JX 011 Feb 22, 2027). Step-free AirTrain connects all terminals.',
+      'zh-TW': '第 1 航廈（Harvey Milk）服務阿拉斯加航空（12/19 AS 718、12/28 AS 613）；第 3／2 航廈服務聯合航空（12/28 UA 1924、1/2 UA 742）；國際線 A 航廈服務星宇航空（2027/2/22 JX 011）。航廈間有免費無障礙 AirTrain 輕軌連通，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open 24/7. Note early ~5:00 AM Bay Area departure on Sat Jan 2 for 7:15 AM UA 742 to Tampa. Unlock BookingVault for confirmation codes and eTickets.',
+      'zh-TW': '24 小時全天候開放。請留意 1/2（週六）上午 07:15 飛往坦帕的 UA 742 班機，建議清晨 05:00 自灣區出發前往機場。訂位代號與電子機票請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://www.flysfo.com/',
+    phone: '(800) 435-9736',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'senior-friendly', 'indoor'],
+    vaultRefIds: [
+      'vault-flight-as718',
+      'vault-flight-as613',
+      'vault-flight-ua1924',
+      'vault-flight-ua742',
+      'vault-flight-jx011',
+    ],
+  },
+  {
+    id: 'tpa-airport',
+    name: {
+      en: 'Tampa International Airport (TPA)',
+      'zh-TW': '坦帕國際機場 (TPA)',
+    },
+    category: 'transit',
+    region: 'airports',
+    subArea: SUB_TPA,
+    address: '4100 George J. Bean Pkwy, Tampa, FL 33607',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Tampa+International+Airport%2C+4100+George+J.+Bean+Pkwy%2C+Tampa%2C+FL+33607',
+    accessAndStrollerNote: {
+      en: 'Main Terminal Transfer Level 3 automated people-mover shuttle to Airside C (Southwest WN #4257 on Mon Dec 21) and Airside A (United UA 742 arrival on Sat Jan 2).',
+      'zh-TW': '由主航廈 3 樓搭乘自動電車前往 C 登機廊（12/21 西南航空 WN #4257）及 A 登機廊（1/2 聯合航空 UA 742 抵達），全程無障礙，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open 24/7. Serves Mon Dec 21 departure to Las Vegas (5 travelers) and Sat Jan 2 return from SFO (4 travelers).',
+      'zh-TW': '24 小時開放。服務 12/21（週一）飛往拉斯維加斯（5 位家人）及 1/2（週六）由舊金山返程航班（4 位家人）。訂位代號請見保險箱。',
+    },
+    websiteUrl: 'https://www.tampaairport.com/',
+    phone: '(813) 870-8700',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'senior-friendly', 'indoor'],
+    vaultRefIds: ['vault-flight-wn4257', 'vault-flight-ua742'],
+  },
+  {
+    id: 'tpe-airport',
+    name: {
+      en: 'Taiwan Taoyuan International Airport (TPE)',
+      'zh-TW': '臺灣桃園國際機場 (TPE)',
+    },
+    category: 'transit',
+    region: 'airports',
+    subArea: SUB_TPE,
+    address: 'No. 9, Hangzhan S. Rd., Dayuan Dist., Taoyuan City 337041, Taiwan',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Taiwan+Taoyuan+International+Airport%2C+No.+9%2C+Hangzhan+S.+Rd.%2C+Dayuan+Dist.%2C+Taoyuan+City+337041%2C+Taiwan',
+    accessAndStrollerNote: {
+      en: 'Terminal 2 (STARLUX Airlines JX 011 from SFO arrives Wed Feb 24, 2027 at 5:15 AM local time; connected directly to Taoyuan Airport MRT Station A13).',
+      'zh-TW': '第二航廈（星宇航空 JX 011 自舊金山起飛，於臺灣時間 2027/2/24 週三清晨 05:15 抵達；直通機場捷運 A13 第二航廈站），無障礙設施完善，長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open 24/7. Destination for Likuan Chen extended return flight on STARLUX JX 011 Business Class (A350-900). Unlock BookingVault for confirmation code and eTicket.',
+      'zh-TW': '24 小時開放。媽媽（陳麗冠）於 2027/2/22 搭乘星宇航空 JX 011 商務艙（A350-900）返臺目的地。訂位代號與電子機票請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://www.taoyuan-airport.com/?lang=en',
+    phone: '+886-3-306-2000',
+    sourceTabs: ['t.0'],
+    tags: ['senior-friendly', 'indoor'],
+    vaultRefIds: ['vault-flight-jx011'],
+  },
+  {
+    id: 'antelope-canyon-x-taadidiin-tours',
+    name: {
+      en: 'Antelope Canyon X by Taadidiin Tours',
+      'zh-TW': '羚羊峽谷 X 區（Taadidiin Tours）',
+    },
+    category: 'tour',
+    region: 'page-az',
+    subArea: SUB_PAGE,
+    address: 'MP 308, AZ-98, Page, AZ 86040 (Plus Code: RM9R+XH Page, Arizona)',
+    plusCode: 'RM9R+XH Page, Arizona',
+    coordinates: { lat: 36.819938, lng: -111.308563 },
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Antelope+Canyon+X+by+Taadidiin+Tours%2C+RM9R%2BXH+Page%2C+AZ+86040',
+    appleMapsHazardWarning: {
+      en: 'NAVIGATION HAZARD: NEVER type "MP 308 Hwy 98" into Apple Maps or in-car GPS — it misroutes drivers ~9 miles away to downtown Page or Upper/Lower Antelope Canyon (MP 299). Tap Google Maps exclusively to navigate to Plus Code "RM9R+XH Page, Arizona" (36.819938, -111.308563).',
+      'zh-TW': '【重大導航警示】切勿在 Apple 地圖或車機輸入「MP 308 Hwy 98」，會被誤導至 9 英里外的佩吉市區或上下羚羊峽谷（MP 299）導致遲到作廢！請務必點擊本頁 Google 地圖導航按鈕，定位官方 Plus Code「RM9R+XH Page, Arizona」（36.819938, -111.308563）。',
+    },
+    accessAndStrollerNote: {
+      en: 'Check-in booth & gravel lot ~12 mi SE of Page off AZ-98. Restrooms at check-in only (none inside canyon); NO lockers and NO bags/purses/tripods/selfie sticks/GoPros/video allowed — lock bags and IDs in car. Canyon entry descends a 200-ft railroad-tie staircase (not stroller-accessible).',
+      'zh-TW': '報到亭與碎石停車場位於佩吉東南約 12 英里 AZ-98 公路旁。僅報到處設有洗手間（峽谷內無廁所及寄物櫃）；嚴禁攜帶任何背包、皮包、腳架、自拍棒或錄影器材，證件與隨身包請鎖於車內。入谷需走 200 英尺枕木階梯。',
+    },
+    petPolicyNote: {
+      en: 'Strictly NO pets allowed at check-in or inside the canyon.',
+      'zh-TW': '嚴禁攜帶任何寵物進入報到區與峽谷。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Confirmed Sat Dec 26 · Check-In 11:20 AM', 'zh-TW': '12/26（週六）11:20 報到截止' },
+    statusSummary: {
+      en: 'Confirmed Sat Dec 26, 2026 at 11:40 AM AZ/MST for 2 adults (Shengfu & Wanning). Check in by 11:20 AM (strict no-show at 11:35 AM). Arizona MST matches Utah Mountain Time in December (no clock change). Sign FareHarbor digital waivers before Wed Dec 23 11:40 AM MT refund cutoff (unlock BookingVault for booking number & waiver link).',
+      'zh-TW': '已確認 2026/12/26（週六）11:40 雙人徒步導覽（Shengfu 與 Wanning），須於 11:20 前完成報到（11:35 逾時視同放棄）。12 月亞利桑那州時間與猶他州山區時間相同（無時差）。請於 12/23 11:40 免費取消期限前完成數位切結書簽署（訂位代號與切結書連結請解鎖保險箱）。',
+    },
+    websiteUrl: 'https://www.antelopecanyon-x.com/',
+    phone: '(928) 660-8890',
+    sourceTabs: ['t.0'],
+    tags: ['not-stroller-friendly', 'no-pets', 'outdoor', 'reservation-required'],
+    vaultRefIds: ['vault-tour-antelope-x'],
+  },
+  {
+    id: 'red-cliffs-lodge-zion',
+    name: {
+      en: 'Red Cliffs Lodge Zion, a Tribute Portfolio Hotel',
+      'zh-TW': '錫安紅崖莊園飯店 (Red Cliffs Lodge Zion)',
+    },
+    category: 'hotel',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '792 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Red+Cliffs+Lodge+Zion%2C+a+Tribute+Portfolio+Hotel%2C+792+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: '1.3 mi south of Zion National Park South Entrance; ~3–4 min flat sidewalk walk north to Springdale Shuttle Stop 4 (Desert Pearl Inn / Canyon Ranch Motel). Paid self-parking on-site.',
+      'zh-TW': '距離錫安國家公園南口僅 1.3 英里；沿平坦人行道向北步行 3–4 分鐘即達史普林代爾免費接駁車第 4 站，嬰兒推車友善且長輩友善（附設付費停車場）。',
+    },
+    petPolicyNote: {
+      en: 'Pet-friendly room booked for the Tampa family room (nightly non-refundable pet fee included; unlock BookingVault for exact room assignment).',
+      'zh-TW': '已為坦帕家庭房型加註寵物入住許可（含不可退還寵物清潔費，房號與明細請見預訂保險箱）。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Confirmed Stay 3 (Dec 23–27)', 'zh-TW': '第三段住宿（12/23–27 聖誕 4 晚）' },
+    statusSummary: {
+      en: 'Confirmed 3 rooms for 4 nights (Wed Dec 23 – Sun Dec 27, 2026; check-in 4:00 PM MT, check-out 12:00 PM MT; free cancellation deadline Sun Dec 20 at 11:59 PM). Unlock BookingVault for confirmation numbers and rate-eligibility ID reminder.',
+      'zh-TW': '已確認 12/23（週三）至 12/27（週日）共 4 晚 3 間客房（16:00 入住、12:00 退房；免費取消期限為 12/20 週日 23:59）。訂房代號、升等券進度與入住專案證件提醒請解鎖預訂保險箱。',
+    },
+    websiteUrl:
+      'https://www.marriott.com/en-us/hotels/sguzb-red-cliffs-lodge-zion-a-tribute-portfolio-hotel/overview/',
+    phone: '(435) 627-5280',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'pet-friendly', 'indoor'],
+    vaultRefIds: ['vault-hotel-zion-1', 'vault-hotel-zion-2', 'vault-hotel-zion-3'],
+  },
+  {
+    id: 'springdale-shuttle-stop-4',
+    name: {
+      en: 'Springdale Shuttle Stop 4 (Desert Pearl Inn / Canyon Ranch Motel)',
+      'zh-TW': '史普林代爾接駁車第 4 站（Desert Pearl Inn / Canyon Ranch Motel）',
+    },
+    category: 'transit',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '707 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Springdale+Shuttle+Stop+4%2C+707+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Roadside town shuttle shelter in front of Desert Pearl Inn (~0.2 mi / 3–4 min flat walk north of Red Cliffs Lodge). Ride northbound to Stop 1 (Zion Canyon Village pedestrian gate). Fold strollers onto exterior rack.',
+      'zh-TW': '位於紅崖莊園飯店往北步行約 3–4 分鐘處（Desert Pearl Inn 門前）。搭北上免費鎮內接駁車直達第 1 站園區行人入口；嬰兒推車摺疊後可固定於車外專用架，長輩友善。',
+    },
+    petPolicyNote: {
+      en: 'NO pets allowed on Springdale or Zion Canyon shuttles (service animals only).',
+      'zh-TW': '接駁車嚴禁攜帶寵物搭乘（僅限服務犬）。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Resumes Sat Dec 26 (Free)', 'zh-TW': '12/26（週六）起恢復免費行駛' },
+    statusSummary: {
+      en: '2026–27 Holiday Shuttle Schedule: paused through Dec 25, then resumes Sat Dec 26 – Sat Jan 2 (~8:00 AM–6:00 PM every 10–15 min, free, no ticket needed). Starting point for the 5-person Dec 26 car-free shuttle day.',
+      'zh-TW': '2026–27 年末連假接駁車時刻：12/25 前停駛，【12/26（週六）至 1/2】恢復免費行駛（約 08:00–18:00，每 10–15 分鐘一班，免購票預約），為 12/26 五人免開車遊園起點站。',
+    },
+    websiteUrl: 'https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'senior-friendly', 'no-pets', 'free-admission'],
+  },
+  {
+    id: 'zion-visitor-center-shuttle-hub',
+    name: {
+      en: 'Zion Visitor Center Shuttle Hub (Stop 1)',
+      'zh-TW': '錫安遊客中心接駁車總站（第 1 站）',
+    },
+    category: 'transit',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: '1 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Zion+Canyon+Visitor+Center+Shuttle+Stop%2C+1+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Inside Zion NP South Pedestrian Entrance (walk across Virgin River bridge from Springdale Stop 1 and show America the Beautiful / park pass). Wheelchair accessible; strollers fold onto exterior bus rack.',
+      'zh-TW': '位於錫安國家公園南口行人驗票閘門內（自鎮內線第 1 站過橋出示國家公園年票入園）。全無障礙月台，嬰兒推車摺疊放車外架，長輩友善。',
+    },
+    petPolicyNote: {
+      en: 'NO pets allowed on Zion Canyon shuttles.',
+      'zh-TW': '園區接駁車禁止攜帶寵物上車。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Shuttle-Only Dec 26 – Jan 2', 'zh-TW': '12/26 起峽谷全面改搭接駁車' },
+    statusSummary: {
+      en: 'Holiday Canyon Shuttle (Sat Dec 26 – Sat Jan 2): first bus up canyon 8:00 AM (every 5–10 min), last bus up canyon 4:30 PM, strict last bus down from Stop 9 at 5:45 PM. Private vehicles may drive Scenic Drive Dec 23–25 only.',
+      'zh-TW': '12/23–25 可自行開車進入峽谷景觀公路；【12/26（週六）至 1/2】全面實施免費接駁車管制：首班上山 08:00（每 5–10 分鐘一班）、末班上山 16:30、第 9 站末班下山 17:45。',
+    },
+    websiteUrl: 'https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'senior-friendly', 'no-pets', 'free-admission'],
+  },
+  {
+    id: 'zion-lodge-shuttle-stop-5',
+    name: {
+      en: 'Zion Lodge Shuttle Stop (Stop 5)',
+      'zh-TW': '錫安山莊接駁站（第 5 站）',
+    },
+    category: 'transit',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: '1 Zion Canyon Scenic Dr, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Zion+National+Park+Lodge%2C+1+Zion+Canyon+Scenic+Dr%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Directly in front of Zion National Park Lodge lawn, Red Rock Grill, restrooms, water refill station, and the reopened pedestrian footbridge to Lower Emerald Pool.',
+      'zh-TW': '正對錫安山莊大草坪、Red Rock Grill 餐廳、洗手間、飲水補給站，以及重新開放通往下翡翠池步道的行人吊橋。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Active Sat Dec 26 – Jan 2 on Holiday Zion Canyon Line (8:00 AM–5:45 PM); reachable by private car Dec 23–25.',
+      'zh-TW': '12/23–25 可自駕停靠山莊停車場；12/26–1/2 為峽谷接駁車第 5 站（08:00–17:45），為 12/26 午間用餐與步道樞紐站。',
+    },
+    websiteUrl: 'https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'senior-friendly', 'no-pets', 'free-admission'],
+  },
+  {
+    id: 'grotto-shuttle-stop-6',
+    name: {
+      en: 'Grotto Shuttle Stop (Stop 6)',
+      'zh-TW': '石窟區接駁站（The Grotto 第 6 站）',
+    },
+    category: 'transit',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: 'The Grotto, Zion Canyon Scenic Dr, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=The+Grotto%2C+Zion+Canyon+Scenic+Dr%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Zion Canyon Line Stop 6 (~0.5 mi north of Zion Lodge; linked by flat 0.6-mi Grotto Trail) serving Grotto Picnic Area, restrooms, and water refill station.',
+      'zh-TW': '位於錫安山莊北側約 0.5 英里處（可走平坦 Grotto 步道連通），緊鄰石窟野餐區、洗手間與飲水站。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Active Sat Dec 26 – Jan 2 on Holiday Zion Canyon Line; reachable by private car Dec 23–25.',
+      'zh-TW': '12/23–25 可自駕抵達；12/26–1/2 由峽谷免費接駁車第 6 站停靠。',
+    },
+    websiteUrl: 'https://www.nps.gov/places/the-grotto-zion.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0'],
+    tags: ['senior-friendly', 'no-pets', 'free-admission'],
+  },
+  {
+    id: 'temple-of-sinawava-shuttle-stop-9',
+    name: {
+      en: 'Temple of Sinawava Shuttle Stop (Stop 9)',
+      'zh-TW': '希納瓦瓦神殿接駁終點站（第 9 站）',
+    },
+    category: 'transit',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: 'Temple of Sinawava, Zion Canyon Scenic Dr, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Temple+of+Sinawava%2C+Zion+Canyon+Scenic+Dr%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'End-of-the-line turnaround (Stop 9) ~8 mi up Zion Canyon Scenic Drive; seasonal restrooms, water refill, and step-free access onto The Riverside Walk.',
+      'zh-TW': '峽谷景觀公路最深處約 8 英里終點迴轉站（第 9 站），設有洗手間並可無階梯平路直上河濱步道（Riverside Walk），嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Last Bus Out: 5:45 PM Sharp', 'zh-TW': '末班下山接駁車：17:45 準時發車' },
+    statusSummary: {
+      en: 'CRITICAL CUTOFF on shuttle days (Dec 26 – Jan 2): the final shuttle bus departing Temple of Sinawava leaves at 5:45 PM sharp (missing it requires an 8-mile walk out in the dark). Reachable by private car Dec 23–25 (small lot fills early).',
+      'zh-TW': '【重要末班接駁車提醒】12/26–1/2 接駁車期間，由本站下山的最後一班接駁車於 17:45 準時駛離（錯過須在入夜寒風中步行 8 英里出谷）；12/23–25 可自駕前往但車位有限建議提早出發。',
+    },
+    websiteUrl: 'https://www.nps.gov/places/temple-of-sinawava.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'no-pets', 'free-admission'],
+  },
+  {
+    id: 'zion-visitor-center-junior-ranger',
+    name: {
+      en: 'Zion Canyon Visitor Center & Junior Ranger',
+      'zh-TW': '錫安峽谷遊客中心與小小巡邏員站',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: '1 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Zion+Canyon+Visitor+Center%2C+1+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: '1.3 mi north of Red Cliffs Lodge just inside South Entrance; main parking lot fills by ~9:00 AM even in winter. Step-free heated restrooms, 3D relief map, bookstore, and ranger desk.',
+      'zh-TW': '位於飯店往北 1.3 英里南口內（冬季停車場約 09:00 即滿）。設有暖氣洗手間、立體峽谷地形模型、書店與國家公園解說員服務台，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Closed Christmas Day (Dec 25)', 'zh-TW': '12/25 聖誕節當日休館' },
+    statusSummary: {
+      en: 'Winter hours 8:00 AM – 5:00 PM daily, EXCEPT typically CLOSED on Christmas Day (Fri Dec 25) — pick up free Junior Ranger booklets and complete badge swear-ins for Enyu (6) & PJ (4) on Thu Dec 24 or Sat Dec 26. (Nature Center, Human History Museum & Watchman Trail are closed for winter/repairs.)',
+      'zh-TW': '冬季每日 08:00–17:00 開放，但【12/25（週五）聖誕節當日休館】——請務必於 12/24（週四）或 12/26（週六）帶 Enyu（6 歲）與 PJ（4 歲）領取免費小小巡邏員手冊並宣誓領取木質徽章。（自然中心、人文歷史博物館及 Watchman 步道冬季封閉。）',
+    },
+    websiteUrl: 'https://www.nps.gov/zion/learn/kidsyouth/index.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'no-pets', 'indoor'],
+  },
+  {
+    id: 'riverside-walk-temple-of-sinawava',
+    name: {
+      en: 'The Riverside Walk (Temple of Sinawava)',
+      'zh-TW': '河濱步道（The Riverside Walk）',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: 'Riverside Walk Trailhead, Temple of Sinawava, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Riverside+Walk+Trailhead%2C+Temple+of+Sinawava%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Starts at Shuttle Stop 9 (Temple of Sinawava). 2.2-mi RT flat paved path along the Virgin River beneath 1,000-ft canyon walls; stroller- and senior-friendly (watch for shaded winter ice or sand patches).',
+      'zh-TW': '起點位於第 9 站希納瓦瓦神殿，來回 2.2 英里平坦柏油步道，沿維京河仰望千呎赤壁峽谷，嬰兒推車友善且長輩友善（冬季背陰處偶有薄冰或積沙請留意腳步）。',
+    },
+    petPolicyNote: {
+      en: 'NO pets allowed on The Riverside Walk.',
+      'zh-TW': '本步道禁止攜帶寵物進入。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open 24/7 year-round (drive-in access Dec 23–25; shuttle-only starting Sat Dec 26). Kids can spot mule deer and wild turkeys along shallow riverbanks.',
+      'zh-TW': '全年全天候開放（12/23–25 可自駕前往；12/26 起須搭園區接駁車）。沿途常可見野生鹿群與火雞，適合孩童在淺水岸邊觀察自然。',
+    },
+    websiteUrl: 'https://www.nps.gov/zion/planyourvisit/zion-canyon-trail-descriptions.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'no-pets', 'outdoor'],
+  },
+  {
+    id: 'lower-emerald-pool-trailhead',
+    name: {
+      en: 'Lower Emerald Pool Trailhead',
+      'zh-TW': '下翡翠池步道口（Lower Emerald Pool Trailhead）',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: 'Emerald Pools Trailhead, 1 Zion Canyon Scenic Dr, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Emerald+Pools+Trailhead%2C+Zion+Canyon+Scenic+Dr%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'BRIDGE REOPENED: The Zion Lodge Virgin River pedestrian footbridge reopened June 10, 2025 — cross directly from Shuttle Stop 5 (1.2 mi RT, 131 ft gain; no Stop 6 Kayenta detour needed). Rough concrete with up to 25.3% steep grade & narrow 30-in section — NOT stroller-friendly; watch for winter ice under the waterfall alcove.',
+      'zh-TW': '【行人橋已重新開放】錫安山莊跨越維京河的行人吊橋已於 2025/6/10 重建重新開放，可由第 5 站直接過橋右轉進入（來回 1.2 英里，免繞道第 6 站）。惟步道局部坡度達 25.3% 且最窄處僅 30 英吋，不適合推嬰兒推車；12 月瀑布岩壁下方易結薄冰請穿防滑鞋。',
+    },
+    petPolicyNote: {
+      en: 'NO pets allowed on Emerald Pools trails.',
+      'zh-TW': '翡翠池步道禁止攜帶寵物。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Stop 5 Bridge Reopened · Steep/Icy', 'zh-TW': '第 5 站行人橋已開放 · 留意結冰坡道' },
+    statusSummary: {
+      en: 'Open year-round with direct Stop 5 Zion Lodge bridge access restored. Optional midday walk after lunch at Zion Lodge on Sat Dec 26 for steady walkers.',
+      'zh-TW': '全年開放，第 5 站山莊行人橋已恢復直通，可作為 12/26 錫安山莊午餐後的體力選走步道。',
+    },
+    websiteUrl: 'https://www.nps.gov/thingstodo/hike-lower-emerald-pool-trail.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0'],
+    tags: ['not-stroller-friendly', 'no-pets', 'outdoor'],
+  },
+  {
+    id: 'parus-trail-south-entrance',
+    name: {
+      en: "Pa'rus Trail (South Entrance)",
+      'zh-TW': "帕魯斯步道（Pa'rus Trail 南入口）",
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: "Pa'rus Trailhead, 1 Zion Park Blvd, Springdale, UT 84767",
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Pa%27rus+Trail%2C+1+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Starts just north of Zion Canyon Visitor Center across the South Campground bridge (1.75 mi one-way / 3.5 mi RT to Canyon Junction). Wide, flat, sunny paved multi-use trail — 100% wheelchair- and stroller-friendly, no shuttle needed.',
+      'zh-TW': '起點緊鄰錫安遊客中心北側營地橋畔（單程 1.75 英里／來回 3.5 英里），寬敞平坦且日照充足的柏油步道，免搭接駁車即可隨時散步，嬰兒推車友善且長輩友善。',
+    },
+    petPolicyNote: {
+      en: 'ONLY trail in Zion National Park open to leashed pets!',
+      'zh-TW': '【錫安國家公園唯一寵物友善步道】可繫繩攜帶寵物同行散步！',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Sole Pet-Friendly Zion Trail', 'zh-TW': '園內唯一可帶寵物平坦步道' },
+    statusSummary: {
+      en: 'Open 24/7 year-round including Christmas Day and shuttle days, with open views of The Watchman and Virgin River bridges.',
+      'zh-TW': '全年全天候開放（聖誕節與接駁車管制日皆可步行進入），沿途飽覽 Watchman 紅岩山峰與溪流橋景。',
+    },
+    websiteUrl: 'https://www.nps.gov/thingstodo/walk-or-bike-the-parus-trail.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'pet-friendly', 'outdoor'],
+  },
+  {
+    id: 'grotto-picnic-area',
+    name: {
+      en: 'Grotto Picnic Area',
+      'zh-TW': '石窟野餐區（The Grotto Picnic Area）',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: 'The Grotto, Zion Canyon Scenic Dr, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=The+Grotto+Picnic+Area%2C+Zion+Canyon+Scenic+Dr%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'At Shuttle Stop 6 (~4.5 mi north of Visitor Center); flat meadow under red cliffs with picnic tables, restrooms, and water refill station (shaded and cooler in December than sunny Springdale Town Park).',
+      'zh-TW': '位於峽谷第 6 站紅岩峭壁下的平坦草地，設有野餐桌、洗手間與飲水機（12 月正午受峽谷岩壁遮蔭較涼，若想曬冬陽野餐更推薦史普林代爾鎮立公園）。',
+    },
+    petPolicyNote: {
+      en: 'NO pets on surrounding canyon trails or shuttles.',
+      'zh-TW': '周邊峽谷步道與接駁車均禁止攜帶寵物。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open year-round (drive-in Dec 23–25; Shuttle Stop 6 Dec 26–Jan 2).',
+      'zh-TW': '全年開放（12/23–25 可開車停靠；12/26–1/2 搭接駁車於第 6 站下車）。',
+    },
+    websiteUrl: 'https://www.nps.gov/places/the-grotto-zion.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'no-pets', 'outdoor'],
+  },
+  {
+    id: 'springdale-town-park',
+    name: {
+      en: 'Springdale Town Park',
+      'zh-TW': '史普林代爾鎮立公園（Springdale Town Park）',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '126 Lion Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Springdale+Town+Park%2C+126+Lion+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Just off Zion Park Blvd (~0.5 mi south of Red Cliffs Lodge) in sunny open valley; free parking, gazebo picnic tables, first-come charcoal BBQ grills, heated public restrooms & kids playground.',
+      'zh-TW': '位於紅崖莊園飯店南方約 0.5 英里處，開闊山谷日照溫暖，附免費停車、涼亭野餐桌、免預約炭烤爐、暖氣公廁與兒童遊戲場，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open daily year-round (no reservation required for individual tables/grills). Planned optional Christmas Eve BBQ lunch spot (Thu Dec 24, 11:30 AM–1:30 PM).',
+      'zh-TW': '全年每日免費開放。規劃為 12/24（週四）平安夜午間 11:30–13:30 戶外彈性烤肉野餐首選地點（比峽谷內石窟野餐區更溫暖向陽）。',
+    },
+    websiteUrl: 'https://www.springdale.utah.gov/facilities/facility/details/Town-Park-1',
+    phone: '(435) 772-3434',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'outdoor', 'free-admission'],
+  },
+  {
+    id: 'grafton-ghost-town',
+    name: {
+      en: 'Grafton Ghost Town',
+      'zh-TW': '格拉夫頓百年鬼鎮（Grafton Ghost Town）',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ROCKVILLE,
+    address: 'Grafton Rd, Rockville, UT 84763',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Grafton+Ghost+Town%2C+Grafton+Rd%2C+Rockville%2C+UT+84763',
+    accessAndStrollerNote: {
+      en: '7.1 mi SW (~18 min drive via UT-9 W to Rockville, across 1924 bridge + 2.5 mi graded clay/gravel road — fine for SUV when dry, avoid after heavy rain/snow). Flat historic grounds; NO restrooms on-site (use Rockville/hotel first).',
+      'zh-TW': '距飯店西南 7.1 英里（車程約 18 分鐘，最後 2.5 英里為平整碎石土路，晴天休旅車可輕鬆通行，雨雪泥濘時則不建議前往）。聚落地面平坦好走，但現場無洗手間，出發前請先於飯店如廁。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Open Free on Christmas Day', 'zh-TW': '聖誕節當日亦免費開放' },
+    statusSummary: {
+      en: 'Open free daily dawn to dusk year-round including Christmas Day (Fri Dec 25). Preserved 1859 pioneer settlement & 1886 adobe schoolhouse/church (Butch Cassidy filming site).',
+      'zh-TW': '全年每日破曉至黃昏免費開放（12/25 聖誕節亦開放）。完整保存 1859 年拓荒木屋與 1886 年土坯教堂校舍，為經典西部片取景地，適合全家 7 人幽靜漫步。',
+    },
+    websiteUrl: 'https://graftonheritage.org/',
+    phone: null,
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['senior-friendly', 'kid-friendly', 'outdoor', 'free-admission'],
+  },
+  {
+    id: 'zion-mt-carmel-highway-checkerboard-mesa',
+    name: {
+      en: 'Zion–Mt. Carmel Highway Scenic Drive / Checkerboard Mesa',
+      'zh-TW': '錫安—卡梅爾山景觀公路／棋盤山（Checkerboard Mesa）',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ZION_EAST,
+    address: 'Checkerboard Mesa Viewpoint, UT-9, Zion National Park, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Checkerboard+Mesa%2C+Zion-Mount+Carmel+Hwy%2C+Zion+National+Park%2C+UT',
+    accessAndStrollerNote: {
+      en: 'Enter South Entrance, turn east at Canyon Junction onto UT-9 switchbacks through the 1.1-mi 1930 tunnel (~30 min each way to Checkerboard Mesa paved pullout). Avis Equinox (74.9" wide) fits well under the 7\'10" tunnel limit with no escort needed. Minimal walking; skip unfenced Canyon Overlook Trail with ages 4 & 6.',
+      'zh-TW': '由南口入園於 Canyon Junction 右轉東向 UT-9 髮夾彎景觀公路，穿越 1.1 英里百年山洞直達棋盤山觀景台（單程約 30 分鐘）。Equinox 休旅車寬度符合隧道標準免申請護送；下車即賞紅岩奇景與大角羊，長輩友善（請避開無護欄懸崖之 Canyon Overlook 步道以策幼童安全）。',
+    },
+    petPolicyNote: {
+      en: 'Leashed pets may ride along in private cars and step onto paved parking pullouts (not permitted on trails).',
+      'zh-TW': '寵物可隨車同行並於鋪設柏油之觀景停車區繫繩活動（不可進入越野步道）。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Open to Cars Year-Round (incl. Dec 25)', 'zh-TW': '全年開放自駕通行（聖誕節首選）' },
+    statusSummary: {
+      en: 'Open 24/7 year-round to private vehicles even on Christmas Day and during shuttle week (barring active snowstorm plowing). Great sunny Christmas Day scenic drive.',
+      'zh-TW': '全年 24 小時開放私家車通行（即使在 12/25 聖誕節遊客中心休館或接駁車管制期間皆可自駕遊覽），為聖誕節當日溫暖向陽的絕佳兜風路線。',
+    },
+    websiteUrl: 'https://www.nps.gov/zion/planyourvisit/the-zion-mount-carmel-tunnel.htm',
+    phone: '(435) 772-3256',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['senior-friendly', 'kid-friendly', 'pet-friendly', 'outdoor'],
+  },
+  {
+    id: 'zion-canyon-hot-springs',
+    name: {
+      en: 'Zion Canyon Hot Springs',
+      'zh-TW': '錫安峽谷溫泉渡假園區（Zion Canyon Hot Springs）',
+    },
+    category: 'spa',
+    region: 'zion-utah',
+    subArea: SUB_LAVERKIN,
+    address: '202 W 300 S, La Verkin, UT 84745',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Zion+Canyon+Hot+Springs%2C+202+W+300+S%2C+La+Verkin%2C+UT+84745',
+    accessAndStrollerNote: {
+      en: '20 mi west (~25 min drive via UT-9 W) of Red Cliffs Lodge in La Verkin. Free parking, RFID lockers, towels, hot showers & Little Canyon Café. Family Access (ages 3+) features 14 mineral pools + large warm freshwater family pool; Premier side is 21+ only.',
+      'zh-TW': '距飯店向西約 25 分鐘車程（La Verkin）。提供免費停車、RFID 電子置物櫃、毛巾、熱水淋浴與輕食吧；親子區（滿 3 歲以上皆可入場，適合 4 歲與 6 歲孩童）設有 14 座天然礦物溫泉池與大型溫水家庭池，另有 21 歲以上成人專屬靜謐區。',
+    },
+    petPolicyNote: {
+      en: 'No pets allowed inside hot springs facility.',
+      'zh-TW': '溫泉園區內禁止攜帶寵物。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Family Vote · Verify Dec 24–25 Hours', 'zh-TW': '家人投票討論中 · 請確認聖誕連假時段' },
+    statusSummary: {
+      en: 'Regular hours daily 10:00 AM – 11:00 PM (call (435) 503-3575 to confirm Christmas Eve Dec 24 / Christmas Day Dec 25 session hours; passes also sold at Red Cliffs Lodge front desk). Active open Google Doc comment (doco.kJ4K7BKtuXFsDvENuWTLNA) awaiting family vote.',
+      'zh-TW': '常規每日 10:00–23:00 營業（12/24 平安夜與 12/25 聖誕節場次請先致電 (435) 503-3575 確認；紅崖莊園櫃檯亦可購票）。目前主文件有未解決討論串（doco.kJ4K7BKtuXFsDvENuWTLNA）等待家人投票決定是否前往。',
+    },
+    websiteUrl: 'https://www.zioncanyonhotsprings.com/',
+    phone: '(435) 503-3575',
+    vaultRefIds: ['vault-note-master-gdoc'],
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['senior-friendly', 'kid-friendly', 'no-pets', 'outdoor'],
+  },
+  {
+    id: 'st-george-dinosaur-discovery-site',
+    name: {
+      en: 'St. George Dinosaur Discovery Site at Johnson Farm',
+      'zh-TW': '聖喬治恐龍足跡博物館（Dinosaur Discovery Site）',
+    },
+    category: 'activity',
+    region: 'zion-utah',
+    subArea: SUB_ST_GEORGE,
+    address: '2180 E Riverside Dr, St. George, UT 84790',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=St.+George+Dinosaur+Discovery+Site+at+Johnson+Farm%2C+2180+E+Riverside+Dr%2C+St.+George%2C+UT+84790',
+    accessAndStrollerNote: {
+      en: '44 mi west (~50–55 min via UT-9 W & I-15 Exit 10) right on the Las Vegas <-> Zion corridor across from Smith\'s Marketplace. 100% indoor heated museum over real Early Jurassic fossilized footprints; stroller- and wheelchair-accessible with free parking.',
+      'zh-TW': '位於拉斯維加斯往返錫安必經的 I-15 州際公路 10 號出口旁（Smith\'s 超市對面，距錫安約 50 分鐘車程）。100% 室內暖氣博物館，直接建於侏羅紀真實恐龍腳印化石層上方，免費停車、嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Closed Dec 25 & Jan 1', 'zh-TW': '12/25 聖誕節及 1/1 元旦休館' },
+    statusSummary: {
+      en: 'Winter hours daily 10:00 AM – 5:00 PM (last entry 4:30 PM); CLOSED Christmas Day (Fri Dec 25) and New Year\'s Day (great stop on Wed Dec 23 drive up or Sun Dec 27 drive back to Vegas).',
+      'zh-TW': '冬季每日 10:00–17:00 開放（最後入場 16:30）；【12/25 聖誕節與 1/1 元旦休館】，非常適合安排於 12/23（週三）北上或 12/27（週日）返回拉斯維加斯途中順遊。',
+    },
+    websiteUrl: 'https://utahdinosaurs.org/',
+    phone: '(435) 574-3466',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'st-george-costco',
+    name: {
+      en: 'Costco Wholesale (St. George)',
+      'zh-TW': '好市多量販店（聖喬治店 Costco）',
+    },
+    category: 'grocery',
+    region: 'zion-utah',
+    subArea: SUB_ST_GEORGE,
+    address: '835 N 3050 E, St. George, UT 84790',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Costco+Wholesale%2C+835+N+3050+E%2C+St.+George%2C+UT+84790',
+    accessAndStrollerNote: {
+      en: 'Warehouse #672 right off I-15 Exit 10 / Exit 13 directly on the Las Vegas -> UT-9 Zion route (fuel station opens 6:00 AM). Flat spacious warehouse with shopping carts for kids.',
+      'zh-TW': '緊鄰 I-15 公路 10／13 號出口，正好位於拉斯維加斯前往錫安的順路動線上（附設加油站清晨 06:00 開放），採買水果、飲水與零食最方便。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 23 · Closed Dec 25', 'zh-TW': '12/23 去程營業 · 12/25 聖誕節公休' },
+    statusSummary: {
+      en: 'Verified OPEN Wed Dec 23 drive day (10:00 AM – 8:30 PM); Christmas Eve Dec 24 10:00 AM – 5:00 PM; CLOSED Christmas Day Dec 25.',
+      'zh-TW': '12/23（週三）北上移動日正常營業（10:00–20:30）；12/24 平安夜營業至 17:00；12/25 聖誕節公休。',
+    },
+    websiteUrl: 'https://www.costco.com/warehouse-locations/st-george-saint-george-ut-672.html',
+    phone: '(435) 256-0003',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'indoor'],
+  },
+  {
+    id: 'st-george-smiths-marketplace',
+    name: {
+      en: "Smith's Marketplace (St. George Dinosaur Crossing)",
+      'zh-TW': "Smith's Marketplace 大型超市（聖喬治店）",
+    },
+    category: 'grocery',
+    region: 'zion-utah',
+    subArea: SUB_ST_GEORGE,
+    address: '565 S Mall Dr, St. George, UT 84790',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Smith%27s+Marketplace%2C+565+S+Mall+Dr%2C+St.+George%2C+UT+84790',
+    accessAndStrollerNote: {
+      en: 'Full supermarket, deli, bakery, pharmacy & fuel center at Dinosaur Crossing right across from St. George Dinosaur Discovery Site (~5 min off I-15 Exit 8/10).',
+      'zh-TW': '位於聖喬治恐龍足跡博物館對面（I-15 公路 8／10 號出口約 5 分鐘），生鮮熟食、烘焙坊、藥局與加油站一應俱全，免會員卡即可採買 12/24 烤肉食材。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 23 · Closed Dec 25', 'zh-TW': '12/23 正常營業 · 12/25 聖誕節公休' },
+    statusSummary: {
+      en: 'Open daily 6:00 AM – 12:00 AM (OPEN Wed Dec 23 drive day; early close ~6:00 PM Christmas Eve Dec 24; CLOSED Christmas Day Dec 25).',
+      'zh-TW': '常規每日 06:00–00:00 營業（12/23 去程正常營業；12/24 平安夜提早約 18:00 打烊；12/25 聖誕節公休）。',
+    },
+    websiteUrl:
+      'https://www.smithsfoodanddrug.com/stores/grocery/ut/saint-george/dinosaur-crossing/706/00278',
+    phone: '(435) 705-7410',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'indoor'],
+  },
+  {
+    id: 'sol-foods-supermarket',
+    name: {
+      en: 'Sol Foods Supermarket',
+      'zh-TW': 'Sol Foods 超市（史普林代爾鎮內）',
+    },
+    category: 'grocery',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '995 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Sol+Foods+Supermarket%2C+995+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'In central Springdale ~0.4 mi south (8-min flat walk / 2-min drive) of Red Cliffs Lodge; full grocery, fresh deli sandwiches, charcoal & trail snacks.',
+      'zh-TW': '位於紅崖莊園飯店往南約 0.4 英里（步行 8 分鐘／開車 2 分鐘），提供生鮮蔬果、現做三明治熟食、木炭與登山行動糧。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Regular hours daily 7:00 AM – 11:00 PM (holiday hours may shorten on Dec 24–25; handy local stop for picnic sandwiches before canyon hikes).',
+      'zh-TW': '常規每日 07:00–23:00 營業（聖誕假期可能縮短時段，適合就近補給野餐三明治與熱食）。',
+    },
+    websiteUrl: 'https://www.solfoods.com/',
+    phone: '(435) 772-3100',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'scout-bar-and-grill',
+    name: {
+      en: 'Scout Bar and Grill',
+      'zh-TW': 'Scout Bar and Grill 餐廳（錫安紅崖莊園內）',
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '792 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Scout+Bar+and+Grill%2C+792+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Lobby level right inside Red Cliffs Lodge Zion; zero driving needed after the Las Vegas -> Springdale road trip, step-free indoor & patio seating.',
+      'zh-TW': '就位於下榻的錫安紅崖莊園飯店一樓大廳旁，從拉斯維加斯長途開車抵達後免再開車外出，無障礙平面入座，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Confirmed Wed Dec 23 · 6:00 PM', 'zh-TW': '12/23（週三）18:00 已訂位' },
+    statusSummary: {
+      en: 'Confirmed OpenTable reservation for Wed Dec 23, 2026 at 6:00 PM (7 guests; verified directly with hotel front desk). Also serves daily breakfast (7:00–11:00 AM). Unlock BookingVault for confirmation number.',
+      'zh-TW': '已確認 12/23（週三）18:00 全家 7 人晚餐（已向飯店櫃檯人員再次核實訂位）；每日 07:00–11:00 亦供應早餐。訂位代號請見預訂保險箱。',
+    },
+    websiteUrl: 'https://www.scoutzion.com/',
+    phone: '(435) 627-5280',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    vaultRefIds: ['vault-meal-scout'],
+  },
+  {
+    id: 'spotted-dog-cafe',
+    name: {
+      en: 'Spotted Dog Cafe',
+      'zh-TW': "Spotted Dog Cafe 餐廳（Flanigan's 渡假村）",
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '428 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Spotted+Dog+Cafe%2C+428+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: "At Flanigan's Resort & Spa (~0.6 mi north of Red Cliffs Lodge at Springdale Shuttle Stop 3); dedicated guest parking lot off Zion Park Blvd.",
+      'zh-TW': "位於紅崖莊園往北約 0.6 英里之 Flanigan's 渡假村內（接駁車第 3 站旁），附設專屬平面停車場，嬰兒推車友善且長輩友善。",
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Confirmed Christmas Eve · 5:30 PM', 'zh-TW': '12/24 平安夜 17:30 已訂位' },
+    statusSummary: {
+      en: 'Confirmed OpenTable reservation for Thu Dec 24, 2026 (Christmas Eve) at 5:30 PM for 7 guests. Warm contemporary American bistro in Springdale. Unlock BookingVault for reservation link.',
+      'zh-TW': '已確認 12/24（週四）平安夜 17:30 全家 7 人溫馨美式餐酒館晚餐。訂位連結與詳情請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://flanigans.com/',
+    phone: '(435) 772-3244',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    vaultRefIds: ['vault-meal-spotted-dog'],
+  },
+  {
+    id: 'red-rock-grill-zion-lodge',
+    name: {
+      en: 'Red Rock Grill (Zion National Park Lodge)',
+      'zh-TW': 'Red Rock Grill 景觀餐廳（錫安國家公園山莊）',
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: '1 Zion Canyon Scenic Dr, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Red+Rock+Grill%2C+1+Zion+Canyon+Scenic+Dr%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: '2nd floor above gift shop inside Zion National Park Lodge (elevator & stairs available; Shuttle Stop 5). Fri Dec 25: private cars allowed up Zion Canyon Scenic Drive to Lodge parking lot. Sat Dec 26+: shuttle access ONLY (dining reservation does NOT grant private car entry during shuttle days).',
+      'zh-TW': '位於錫安國家公園山莊二樓（禮品店樓上，設有電梯與樓梯，接駁車第 5 站）。12/25（週五）聖誕節當日仍可自駕開進峽谷停放山莊停車場；12/26 起全面改搭免費接駁車（餐廳訂位無法換取私家車入谷通行證）。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Sole Open Winter Zion NP Restaurant', 'zh-TW': '冬季錫安園內唯一營業餐廳 · 12/25 已訂位' },
+    statusSummary: {
+      en: 'Confirmed OpenTable Christmas Day dinner Fri Dec 25 at 6:00 PM (7 guests; 10-min grace period — call (435) 772-7760 if delayed). SOLE operating restaurant inside Zion NP in December (also serves Sat Dec 26 shuttle-day lunch since Castle Dome Café is closed for winter).',
+      'zh-TW': '已確認 12/25（週五）聖誕節 18:00 全家 7 人晚餐（保留 10 分鐘，若塞車請致電 (435) 772-7760）。【重要】因 Castle Dome Café 冬季歇業，本餐廳為 12 月錫安國家公園內唯一營業餐廳，12/26 五人搭接駁車遊園午餐亦請於此用餐。訂位代號請見保險箱。',
+    },
+    websiteUrl: 'https://www.zionlodge.com/dining-shopping/red-rock-grill/',
+    phone: '(435) 772-7760',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    vaultRefIds: ['vault-meal-red-rock-grill'],
+  },
+  {
+    id: 'castle-dome-cafe-zion-lodge',
+    name: {
+      en: 'Castle Dome Café (Zion National Park Lodge)',
+      'zh-TW': 'Castle Dome Café 季節性簡餐吧（冬季歇業）',
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_ZION_NP,
+    address: '1 Zion Canyon Scenic Dr, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Castle+Dome+Cafe%2C+1+Zion+Canyon+Scenic+Dr%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Ground-level seasonal counter-service patio snack bar adjacent to Zion National Park Lodge (Shuttle Stop 5).',
+      'zh-TW': '位於錫安山莊一樓戶外露台旁之季節性外帶簡餐吧（接駁車第 5 站）。',
+    },
+    operationalStatus: 'seasonal-closed',
+    statusBadge: { en: 'Closed for Winter Season', 'zh-TW': '冬季季節性歇業（請改至樓上 Red Rock Grill）' },
+    statusSummary: {
+      en: 'WINTER CLOSURE (verified 2026-11-28): Seasonally closed during winter months (operates spring–fall only). On Sat Dec 26, dine upstairs at Red Rock Grill inside Zion Lodge or pack picnic lunches instead.',
+      'zh-TW': '【冬季歇業提醒】（2026-11-28 查證確認）僅於春秋季營業，12 月冬季期間暫停開放。12/26（週六）五人接駁車遊園午餐請改至山莊二樓 Red Rock Grill 內用或自備野餐輕食。',
+    },
+    websiteUrl: 'https://www.zionlodge.com/dining-shopping/dining-shopping-overview/',
+    phone: '(435) 772-7700',
+    sourceTabs: ['t.0'],
+    tags: ['outdoor'],
+  },
+  {
+    id: 'oscars-cafe',
+    name: {
+      en: "Oscar's Cafe",
+      'zh-TW': "Oscar's Cafe 美墨家庭餐廳（史普林代爾）",
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '948 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Oscar%27s+Cafe%2C+948+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: '0.2 mi south (~3–4 min flat sidewalk walk) from Red Cliffs Lodge Zion; indoor dining room & covered heated canyon-view patio.',
+      'zh-TW': '由紅崖莊園飯店沿平坦人行道向南步行僅 3–4 分鐘即達，設有室內座位與暖氣遮棚峽谷景觀露台，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Planned Walk-In Sat Dec 26 · ~6 PM', 'zh-TW': '12/26（週六）18:00 團聚現場候位首選' },
+    statusSummary: {
+      en: 'Open daily 8:00 AM – 8:00 PM year-round (walk-in only; no reservations). Primary reunited 7-person dinner spot on Sat Dec 26 around 6:00 PM after Shengfu & Wanning return from Page.',
+      'zh-TW': '全年每日 08:00–20:00 營業（免訂位、採現場入座）。規劃為 12/26（週六）傍晚 18:00 左右雙人組自羚羊峽谷返抵後，全家 7 人步行團聚晚餐首選。',
+    },
+    websiteUrl: 'https://www.oscarscafe.com/',
+    phone: '(435) 772-3232',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'wild-thyme-bistro',
+    name: {
+      en: 'Wild Thyme Bistro at Trees Ranch',
+      'zh-TW': 'Wild Thyme Bistro 西南料理餐廳（史普林代爾）',
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '2501 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Wild+Thyme+Bistro+at+Trees+Ranch%2C+2501+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'South entrance of Springdale (~2.6 mi / 5-min drive south of Red Cliffs Lodge); spacious surface lot and step-free entry.',
+      'zh-TW': '位於史普林代爾南端（距飯店車程約 5 分鐘），附設寬敞平面停車場與無障礙入口，長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open daily 11:00 AM – 8:00 PM in winter with convenient online waitlist; top Sat Dec 26 dinner backup.',
+      'zh-TW': '冬季每日 11:00–20:00 營業，支援官網線上抽號碼牌候位，為 12/26（週六）晚餐優質備選餐廳。',
+    },
+    websiteUrl: 'https://wildthymespringdale.com/',
+    phone: '(435) 772-9311',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'zion-canyon-brew-pub',
+    name: {
+      en: 'Zion Canyon Brew Pub',
+      'zh-TW': '錫安峽谷精釀啤酒餐廳（Zion Canyon Brew Pub）',
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '95 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Zion+Canyon+Brew+Pub%2C+95+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Immediately outside Zion NP South Pedestrian Entrance at Springdale Shuttle Stop 1; family dining room section welcomes children of all ages.',
+      'zh-TW': '緊鄰錫安南口行人閘門外（鎮內接駁車第 1 站旁），家庭餐廳區歡迎各年齡層孩童用餐，嬰兒推車友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open daily 11:30 AM – 9:00 PM; convenient post-shuttle Sat Dec 26 dinner backup.',
+      'zh-TW': '每日 11:30–21:00 營業，下園區接駁車出站即達，為 12/26（週六）晚餐便利備選。',
+    },
+    websiteUrl: 'https://zionbrewery.com/',
+    phone: '(435) 772-0336',
+    sourceTabs: ['t.0'],
+    tags: ['stroller-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'whiptail-grill',
+    name: {
+      en: 'Whiptail Grill',
+      'zh-TW': 'Whiptail Grill 墨西哥西南餐廳（史普林代爾）',
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '445 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Whiptail+Grill%2C+445+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: "Converted vintage service station across from Flanigan's Resort (~0.6 mi north of Red Cliffs Lodge at Shuttle Stop 3).",
+      'zh-TW': "由復古加油站改建的特色餐廳，位於 Flanigan's 渡假村對面（距飯店向北約 0.6 英里，接駁車第 3 站）。",
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Closed Mon–Tue · Open Sat Dec 26', 'zh-TW': '週一二公休 · 12/26（週六）營業' },
+    statusSummary: {
+      en: 'Winter schedule: closed Mon & Tue, open Wed–Sun 12:00 PM – 8:00 PM (open Sat Dec 26; call ahead to confirm winter holiday hours).',
+      'zh-TW': '冬季每週一、二公休，週三至週日 12:00–20:00 營業（12/26 週六有營業，出發前可先致電確認連假時段）。',
+    },
+    websiteUrl: 'https://whiptailgrillzion.com/',
+    phone: '(435) 772-0283',
+    sourceTabs: ['t.0'],
+    tags: ['kid-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'camp-outpost',
+    name: {
+      en: 'Camp Outpost Co.',
+      'zh-TW': 'Camp Outpost 柴火美式餐廳（史普林代爾）',
+    },
+    category: 'dining',
+    region: 'zion-utah',
+    subArea: SUB_SPRINGDALE,
+    address: '709 Zion Park Blvd, Springdale, UT 84767',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Camp+Outpost%2C+709+Zion+Park+Blvd%2C+Springdale%2C+UT+84767',
+    accessAndStrollerNote: {
+      en: 'Adjacent to Desert Pearl Inn & Springdale Shuttle Stop 4 (~3-min flat walk north of Red Cliffs Lodge); cashless venue.',
+      'zh-TW': '緊鄰紅崖莊園北側步行 3 分鐘處（接駁車第 4 站旁），無現金支付餐廳，嬰兒推車友善。',
+    },
+    petPolicyNote: {
+      en: 'Dog-friendly outdoor patio.',
+      'zh-TW': '戶外露台座位為寵物友善空間。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open daily ~7:00 AM – 8:00 PM for breakfast, wood-fired rotisserie chicken, and burgers; close-by Sat Dec 26 backup.',
+      'zh-TW': '每日約 07:00–20:00 供應早餐、柴火烤雞與美式漢堡，距飯店步行僅 3 分鐘，為 12/26 晚餐或平日早午餐好選擇。',
+    },
+    websiteUrl: 'https://www.zion.eatatcamp.com/',
+    phone: '(435) 703-2269',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'kid-friendly', 'pet-friendly', 'walk-in-friendly'],
+  },
+  {
+    id: 'the-lodge-at-sonoma-resort',
+    name: {
+      en: 'The Lodge at Sonoma Resort, Autograph Collection',
+      'zh-TW': '索諾瑪莊園渡假飯店 (The Lodge at Sonoma Resort)',
+    },
+    category: 'hotel',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '1325 Broadway, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=The+Lodge+at+Sonoma+Resort%2C+Autograph+Collection%2C+1325+Broadway%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: "1.0 mi south of Historic Sonoma Plaza on Broadway (CA-12). Ground-floor Cottage Jr Suites with patios & fireplaces plus Lodge room; free self-parking (paid valet with EV charging); on-site Benicia's Kitchen open daily 7:00 AM – 8:00 PM.",
+      'zh-TW': "位於索諾瑪歷史廣場以南 1 英里（Broadway 大道），包含一樓庭園壁爐小木屋套房與主樓客房；提供免費自助停車（另設付費代客停車含電動車充電），館內 Benicia's Kitchen 每日 07:00–20:00 供應早餐咖啡，嬰兒推車友善且長輩友善。",
+    },
+    petPolicyNote: {
+      en: 'Confirm 2 Adults + 2 Kids guest count on the Tampa family room (currently booked as 4 Adults) and any pet registration needs.',
+      'zh-TW': '請確認坦帕家庭房型入住人數設定（2 大 2 小）及是否需加註寵物隨行。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Confirmed Stay 4 (Dec 30 – Jan 1)', 'zh-TW': '第六段跨年住宿（12/30–1/1 共 2 晚）' },
+    statusSummary: {
+      en: 'Confirmed 3 rooms for 2 New Year\'s Eve nights (Wed Dec 30, 2026 – Fri Jan 1, 2027; check-in 4:00 PM, check-out 11:00 AM; free cancellation deadline Fri Dec 25 at 11:59 PM). Unlock BookingVault for confirmation numbers and rate-eligibility ID reminder.',
+      'zh-TW': '已確認 2026/12/30（週三）至 2027/1/1（週五）跨年 2 晚共 3 間客房（16:00 入住、11:00 退房；免費取消期限為 12/25 週五 23:59）。訂房代號、房價明細與入住專案證件提醒請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://www.thelodgeatsonoma.com/',
+    phone: '(707) 935-6600',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    vaultRefIds: ['vault-hotel-sonoma-1', 'vault-hotel-sonoma-2', 'vault-hotel-sonoma-3'],
+  },
+  {
+    id: 'wit-and-wisdom-sonoma',
+    name: {
+      en: 'Wit & Wisdom',
+      'zh-TW': 'Wit & Wisdom 酒莊料理餐廳（索諾瑪莊園飯店內）',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '1325 Broadway, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Wit+%26+Wisdom%2C+1325+Broadway%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'Main building on-site right inside The Lodge at Sonoma Resort; step-free indoor hearth dining room and heated outdoor patio.',
+      'zh-TW': '位於下榻索諾瑪莊園渡假飯店主樓內，免開車外出，無階梯溫暖壁爐餐廳與暖氣露台，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Confirmed Dec 30 · Closed Jan 1', 'zh-TW': '12/30 晚餐已訂位 · 1/1 元旦公休' },
+    statusSummary: {
+      en: 'Confirmed Resy dinner Wed Dec 30 at 6:00 PM (7 guests; 15-min hold; free cancel by Tue Dec 29 at 6:00 PM; Amex Resy Credit eligible). Open Dec 30 & Dec 31 NYE, but CLOSED on New Year\'s Day (Fri Jan 1) — choose Layla at MacArthur Place or Basque Boulangerie for Jan 1 brunch.',
+      'zh-TW': '已確認 12/30（週三）18:00 全家 7 人晚餐（免費取消期限為 12/29 18:00；適用 Amex Resy 折抵）。12/30 與 12/31 跨年夜正常營業，但【2027/1/1（週五）元旦當日公休】——元旦早午餐請改選 Layla 或索諾瑪廣場 Basque Boulangerie。',
+    },
+    websiteUrl: 'https://www.witandwisdomsonoma.com/',
+    phone: '(707) 931-3405',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    vaultRefIds: ['vault-meal-wit-and-wisdom'],
+  },
+  {
+    id: 'el-dorado-kitchen',
+    name: {
+      en: 'El Dorado Kitchen',
+      'zh-TW': 'El Dorado Kitchen 加州料理餐廳（索諾瑪廣場）',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '405 1st St W, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=El+Dorado+Kitchen%2C+405+1st+St+W%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'Ground floor of El Dorado Hotel at NW corner of Historic Sonoma Plaza (4 min north of hotel); step-free entry with free street & public plaza lot parking.',
+      'zh-TW': '位於索諾瑪歷史廣場西北角一樓（距飯店車程僅 4 分鐘），平面無障礙入口，周邊享免費路邊與廣場公有停車場，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Confirmed NYE Thu Dec 31 · 5:45 PM', 'zh-TW': '12/31 跨年夜 17:45 已訂位' },
+    statusSummary: {
+      en: "Confirmed OpenTable New Year's Eve 4-Course Prix-Fixe dinner Thu Dec 31 at 5:45 PM for 7 guests (15-min hold; finishes comfortably before kids' bedtime; 48-hr free cancellation deadline Tue Dec 29 at 5:45 PM). Unlock BookingVault for confirmation code and menu pricing.",
+      'zh-TW': '已確認 12/31（週四）跨年夜 17:45 全家 7 人四道式節慶套餐（早場時段可於孩童就寢前從容用完餐；48 小時免費取消期限為 12/29 週二 17:45）。訂位代號與套餐明細請見保險箱。',
+    },
+    websiteUrl: 'https://eldoradosonoma.com/el-dorado-kitchen/',
+    phone: '(707) 996-3030',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    vaultRefIds: ['vault-meal-el-dorado-kitchen'],
+  },
+  {
+    id: 'charles-m-schulz-museum',
+    name: {
+      en: 'Charles M. Schulz Museum and Research Center',
+      'zh-TW': '查爾斯·舒茲博物館（史努比博物館）',
+    },
+    category: 'activity',
+    region: 'sonoma-ca',
+    subArea: SUB_SANTA_ROSA,
+    address: '2301 Hardies Ln, Santa Rosa, CA 95403',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Charles+M.+Schulz+Museum+and+Research+Center%2C+2301+Hardies+Ln%2C+Santa+Rosa%2C+CA+95403',
+    accessAndStrollerNote: {
+      en: "~30–35 min north of Sonoma in Santa Rosa; free surface parking right out front, elevator to 2nd floor, directly across Hardies Ln from Snoopy's Home Ice & Warm Puppy Café.",
+      'zh-TW': '距索諾瑪向北車程約 30–35 分鐘（聖羅莎），館前附免費平面停車場、室內設有電梯直達二樓，正對面即是史努比冰宮與溫暖小狗咖啡館，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'NYE Balloon Drops 12 PM & 3 PM · Closed Jan 1', 'zh-TW': '12/31 氣球雨 12:00 & 15:00 · 1/1 休館' },
+    statusSummary: {
+      en: 'Open Wed Dec 30 (11:00 AM – 5:00 PM) and special NYE Thu Dec 31 hours 10:00 AM – 4:00 PM for "Happy New Year, Charlie Brown!" featuring daytime balloon drops at 12:00 PM and 3:00 PM, Snoopy meet-and-greets & Peanuts crafts. CLOSED Tuesdays, Christmas Day, and New Year\'s Day (Fri Jan 1).',
+      'zh-TW': '12/30（週三）11:00–17:00 開放；12/31（週四）跨年特別活動「Happy New Year, Charlie Brown!」開放時間為 10:00–16:00，於中午 12:00 與下午 3:00（15:00）舉辦兩場跨年氣球瀑布派對、史努比見面會與手作體驗！【1/1（週五）元旦當日休館】。',
+    },
+    websiteUrl: 'https://schulzmuseum.org/',
+    phone: '(707) 579-4452',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'snoopys-home-ice',
+    name: {
+      en: "Snoopy's Home Ice (Redwood Empire Ice Arena)",
+      'zh-TW': "史努比冰宮（Snoopy's Home Ice）",
+    },
+    category: 'activity',
+    region: 'sonoma-ca',
+    subArea: SUB_SANTA_ROSA,
+    address: '1667 W Steele Ln, Santa Rosa, CA 95403',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Snoopy%27s+Home+Ice%2C+1667+W+Steele+Ln%2C+Santa+Rosa%2C+CA+95403',
+    accessAndStrollerNote: {
+      en: 'Storybook Swiss-chalet arena directly across from Charles M. Schulz Museum with Warm Puppy Café viewing tables and Snoopy\'s Gallery & Gift Shop next door; free parking.',
+      'zh-TW': '位於舒茲博物館正對面的童話瑞士木屋溜冰場，館內設有溫暖小狗咖啡館觀景座位，隔壁為史努比禮品館，免費平面停車，長輩可於壁爐旁喝熱可可觀賞孩童溜冰。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'NYE Public Skate 12:30–3:30 PM', 'zh-TW': '12/31 大眾溜冰場次 12:30–15:30' },
+    statusSummary: {
+      en: 'Verified Thu Dec 31 (NYE) public skating session runs 12:30 PM – 3:30 PM, fitting neatly between the 12:00 PM and 3:00 PM balloon drops across the street at the Schulz Museum.',
+      'zh-TW': '已確認 12/31（週四）跨年大眾溜冰場次為 12:30–15:30，剛好完美銜接對面舒茲博物館中午 12:00 與下午 15:00 的兩場氣球派對。',
+    },
+    websiteUrl: 'https://www.snoopyshomeice.com/',
+    phone: '(707) 546-7147',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'warm-puppy-cafe',
+    name: {
+      en: 'The Warm Puppy Café',
+      'zh-TW': '溫暖小狗咖啡館（The Warm Puppy Café）',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SANTA_ROSA,
+    address: '1667 W Steele Ln, Santa Rosa, CA 95403',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=The+Warm+Puppy+Cafe%2C+1667+W+Steele+Ln%2C+Santa+Rosa%2C+CA+95403',
+    accessAndStrollerNote: {
+      en: "Ground floor inside Snoopy's Home Ice with fireside and rink-view tables (no skate admission required to dine; Charles Schulz's reserved corner table on display).",
+      'zh-TW': '位於史努比冰宮一樓，免購溜冰門票即可進入壁爐與冰場觀景座位區（現場保留漫畫家舒茲生前專屬座位展示），嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open Wed & Thu from 10:30 AM (expect ~4:00 PM early close on NYE Dec 31); serves hot cocoa, soups, sandwiches & fries.',
+      'zh-TW': '週三與週四 10:30 起供應熱可可、濃湯、三明治與薯條（12/31 跨年夜預計配合園區約 16:00 打烊）。',
+    },
+    websiteUrl: 'https://www.snoopyshomeice.com/the-warm-puppy-caf%C3%A9',
+    phone: '(707) 546-7147',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'historic-sonoma-plaza',
+    name: {
+      en: 'Historic Sonoma Plaza',
+      'zh-TW': '索諾瑪歷史廣場（Historic Sonoma Plaza）',
+    },
+    category: 'activity',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '453 1st St E, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Sonoma+Plaza%2C+453+1st+St+E%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: '8-acre flat tree-lined town square 4 min north of hotel; free 3-hr perimeter street parking + free public lot behind Sonoma Barracks; paved stroller paths, duck pond, benches & two playgrounds.',
+      'zh-TW': '距飯店往北僅 4 分鐘車程的 8 英畝平坦綠蔭廣場，周邊享免費路邊停車及軍營後方大型免費公有停車場；設有平坦推車步道、鴨子池、長輩休息長椅與兩座兒童遊戲場，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Holiday Lights Nightly Through Jan 1', 'zh-TW': '節慶燈海每晚點燈至元旦' },
+    statusSummary: {
+      en: 'Open free 24/7; festive Plaza holiday lights glow nightly at dusk through New Year\'s Day (ideal pre-dinner stroll before 5:45 PM NYE dinner at El Dorado Kitchen).',
+      'zh-TW': '全天免費開放；廣場節慶燈飾每晚黃昏亮燈至 1/1 元旦，非常適合於 12/31 傍晚 17:45 El Dorado Kitchen 跨年晚餐前散步賞燈。',
+    },
+    websiteUrl: 'https://www.sonomavalley.com/',
+    phone: '(707) 996-1090',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'outdoor', 'free-admission'],
+  },
+  {
+    id: 'sonoma-state-historic-park',
+    name: {
+      en: 'Sonoma State Historic Park',
+      'zh-TW': '索諾瑪州立歷史公園（Sonoma State Historic Park）',
+    },
+    category: 'activity',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '36 E Spain St, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Sonoma+State+Historic+Park%2C+36+E+Spain+St%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'Historic adobe buildings along the north edge of Sonoma Plaza (Sonoma Barracks at 36 E Spain St & Toscano Hotel at 24 E Spain St) with large free public parking lot directly behind.',
+      'zh-TW': '沿索諾瑪廣場北側分布的百年土坯古蹟建築群，後方即有大型免費公有停車場，地面平坦好走，長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 30–31 · Closed Jan 1', 'zh-TW': '12/30–31 開放 · 1/1 元旦休園' },
+    statusSummary: {
+      en: 'Open 10:00 AM – 5:00 PM on Wed Dec 30 & Thu Dec 31 (same-day pass covers Barracks & Mission); CLOSED New Year\'s Day (Fri Jan 1).',
+      'zh-TW': '12/30（週三）與 12/31（週四）10:00–17:00 正常開放（當日門票通用軍營與傳道院）；【1/1（週五）元旦當日休園】。',
+    },
+    websiteUrl: 'https://www.parks.ca.gov/?page_id=479',
+    phone: '(707) 938-9560',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly'],
+  },
+  {
+    id: 'mission-san-francisco-solano',
+    name: {
+      en: 'Mission San Francisco Solano',
+      'zh-TW': '舊金山索拉諾傳道院（Mission San Francisco Solano）',
+    },
+    category: 'activity',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '114 E Spain St, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Mission+San+Francisco+Solano%2C+114+E+Spain+St%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'NE corner of Sonoma Plaza; flat step-free entry into historic 1823 adobe chapel, museum rooms, and sunny inner courtyard.',
+      'zh-TW': '位於索諾瑪廣場東北角，無階梯平面入口通往 1823 年歷史禮拜堂與向陽中庭，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 30–31 · Closed Jan 1', 'zh-TW': '12/30–31 開放 · 1/1 元旦休館' },
+    statusSummary: {
+      en: 'Northernmost California mission; open 10:00 AM – 5:00 PM on Wed Dec 30 & Thu Dec 31; CLOSED New Year\'s Day (Fri Jan 1).',
+      'zh-TW': '加州最北端歷史傳道院；12/30 與 12/31 10:00–17:00 開放，【1/1 元旦休館】。',
+    },
+    websiteUrl: 'https://www.parks.ca.gov/?page_id=479',
+    phone: '(707) 938-9560',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'basque-boulangerie-cafe',
+    name: {
+      en: 'Basque Boulangerie Café',
+      'zh-TW': 'Basque Boulangerie 巴斯克烘焙咖啡館',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '460 1st St E, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Basque+Boulangerie+Cafe%2C+460+1st+St+E%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'East side of Historic Sonoma Plaza; step-free artisan bakery counter with indoor café tables and outdoor sidewalk benches facing the Plaza.',
+      'zh-TW': '位於索諾瑪廣場東側一樓，平面無障礙烘焙咖啡館，設有室內座位與面向廣場的戶外長椅，嬰兒推車友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Casual Jan 1 Morning Coffee/Pastry Pick', 'zh-TW': '1/1 元旦早晨輕鬆烘焙咖啡選擇' },
+    statusSummary: {
+      en: 'Regular hours Mon–Thu 7:00 AM – 4:00 PM, Fri–Sun 7:00 AM – 5:00 PM. Great daytime pastry stop on Dec 30–31 and casual Fri Jan 1 morning option (confirm Jan 1 holiday hours while on the Plaza Dec 31).',
+      'zh-TW': '常規週一至週四 07:00–16:00、週五至週日 07:00–17:00 營業。適合 12/30–31 散步買巴斯克糕點與咖啡，亦為 1/1 元旦早晨輕鬆外帶首選（12/31 逛廣場時可順道確認元旦開店時間）。',
+    },
+    websiteUrl: 'https://basqueboulangerie.com/',
+    phone: '(707) 935-7687',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'sweet-scoops-homemade-ice-cream',
+    name: {
+      en: 'Sweet Scoops Homemade Ice Cream',
+      'zh-TW': 'Sweet Scoops 手工冰淇淋店',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '408 1st St E, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Sweet+Scoops+Homemade+Ice+Cream%2C+408+1st+St+E%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'NE side of Historic Sonoma Plaza, a few doors north of Basque Boulangerie; step-free storefront.',
+      'zh-TW': '位於索諾瑪廣場東北側（Basque Boulangerie 往北幾間店面），一樓平面店面，親子散步順路甜點站。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Winter schedule Wed–Mon ~11:30 AM – 6:00 PM (closed Tuesdays; open Wed Dec 30 & Thu Dec 31 — confirm early NYE close). Small-batch seasonal Sonoma ice cream.',
+      'zh-TW': '冬季週三至週一約 11:30–18:00 營業（週二公休；12/30 與 12/31 營業，跨年夜可能提早打烊）。主打索諾瑪在地小批次手作冰淇淋。',
+    },
+    websiteUrl: 'http://www.sweetscoopsicecream.com/',
+    phone: '(707) 721-1187',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+  },
+  {
+    id: 'benziger-family-winery',
+    name: {
+      en: 'Benziger Family Winery',
+      'zh-TW': 'Benziger 家族生物動力酒莊（觀光曳引車導覽）',
+    },
+    category: 'winery',
+    region: 'sonoma-ca',
+    subArea: SUB_GLEN_ELLEN,
+    address: '1883 London Ranch Rd, Glen Ellen, CA 95442',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Benziger+Family+Winery%2C+1883+London+Ranch+Rd%2C+Glen+Ellen%2C+CA+95442',
+    accessAndStrollerNote: {
+      en: '~15 min north of hotel in Glen Ellen; free parking. Book the 45-min seated Biodynamic Tractor-Tram Tour through hillside vineyards & wine caves — zero uphill walking for seniors and exciting tram ride for ages 4 & 6.',
+      'zh-TW': '距飯店向北約 15 分鐘車程，免費停車。強烈推薦預約 45 分鐘「葡萄園曳引觀光車導覽（Tractor-Tram Tour）」，全程入座輕鬆遊覽山坡莊園與酒窖，長輩免爬坡且 4 歲與 6 歲孩童超愛！',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 30–31 · Closed Jan 1', 'zh-TW': '12/30–31 開放（請先預約觀光車）· 1/1 休莊' },
+    statusSummary: {
+      en: 'Open daily 10:00 AM – 5:00 PM on Wed Dec 30 & Thu Dec 31 (confirm early NYE closing time; tram runs weather-permitting or switches to cave tour if heavy rain; CLOSED Fri Jan 1).',
+      'zh-TW': '12/30 與 12/31 10:00–17:00 開放（建議提前線上預約觀光車並留意 12/31 跨年提早閉莊時間；若遇大雨則改為室內酒窖導覽；【1/1 元旦休莊】）。',
+    },
+    websiteUrl: 'https://benziger.com/',
+    phone: '(707) 935-3000',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['senior-friendly', 'kid-friendly', 'outdoor', 'reservation-required'],
+  },
+  {
+    id: 'buena-vista-winery',
+    name: {
+      en: 'Buena Vista Winery',
+      'zh-TW': 'Buena Vista 百年歷史酒莊（1857）',
+    },
+    category: 'winery',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '18000 Old Winery Rd, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Buena+Vista+Winery%2C+18000+Old+Winery+Rd%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: '~8 min east (2.2 mi) of hotel down tree-lined Old Winery Rd; free surface parking, flat courtyard, historic 1857 stone cellars & animated Wine Tool Museum light-and-sound show.',
+      'zh-TW': '距飯店向東僅 8 分鐘車程（2.2 英里），免費平面停車、平坦莊園庭院與 1857 年古石砌酒窖，館內設有生動有趣的「百年釀酒工具聲光博物館」，嬰兒推車友善且長輩友善。',
+    },
+    petPolicyNote: {
+      en: 'Kid- and leashed-pet-friendly outdoor courtyard grounds.',
+      'zh-TW': '戶外莊園庭院為親子與繫繩寵物友善空間。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 30–31 · Confirm NYE Close', 'zh-TW': '12/30–31 開放 · 1/1 元旦休莊' },
+    statusSummary: {
+      en: 'California\'s oldest commercial winery (1857); open 10:00 AM – 5:00 PM on Wed Dec 30 & Thu Dec 31 (confirm early NYE holiday closing time; closed major holidays).',
+      'zh-TW': '加州最古老商業酒莊（創立於 1857 年）；12/30 與 12/31 10:00–17:00 開放（12/31 跨年夜可能提早打烊；1/1 元旦休莊）。',
+    },
+    websiteUrl: 'https://buenavistawinery.com/',
+    phone: '(800) 926-1266',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'pet-friendly'],
+  },
+  {
+    id: 'cline-family-cellars',
+    name: {
+      en: 'Cline Family Cellars',
+      'zh-TW': 'Cline 家族花園酒莊（卡內羅斯）',
+    },
+    category: 'winery',
+    region: 'sonoma-ca',
+    subArea: SUB_CARNEROS,
+    address: '24737 Arnold Dr, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Cline+Family+Cellars%2C+24737+Arnold+Dr%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: '~8 min south of hotel on CA-121 (directly across from sister winery Jacuzzi); flat lawns, spring-fed ponds with fish & turtles, and California Missions miniature museum.',
+      'zh-TW': '距飯店向南約 8 分鐘車程（與姊妹酒莊 Jacuzzi 隔街相望），擁有平坦大草坪、錦鯉烏龜生態池與加州傳道院精緻模型博物館，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 30–31 · Closed Jan 1', 'zh-TW': '12/30–31 開放 · 1/1 元旦休莊' },
+    statusSummary: {
+      en: 'Family-friendly Carneros estate open 11:00 AM – 5:00 PM on Wed Dec 30 & Thu Dec 31 (confirm early NYE close; CLOSED Fri Jan 1).',
+      'zh-TW': '親子友善酒莊，12/30 與 12/31 11:00–17:00 開放（留意跨年夜提早閉莊時間；【1/1 元旦休莊】）。',
+    },
+    websiteUrl: 'https://clinecellars.com/',
+    phone: '(707) 940-4044',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'outdoor'],
+  },
+  {
+    id: 'jacuzzi-family-vineyards',
+    name: {
+      en: 'Jacuzzi Family Vineyards',
+      'zh-TW': 'Jacuzzi 家族義式石莊酒莊',
+    },
+    category: 'winery',
+    region: 'sonoma-ca',
+    subArea: SUB_CARNEROS,
+    address: '24724 Arnold Dr, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Jacuzzi+Family+Vineyards%2C+24724+Arnold+Dr%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: '~8 min south of hotel directly across from Cline Family Cellars; step-free Italian stone villa courtyard & The Olive Press olive-oil tasting bar.',
+      'zh-TW': '位於 Cline 酒莊正對面（距飯店向南 8 分鐘），無階梯義式石砌莊園中庭，並附設新鮮初榨橄欖油品嚐吧，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Open Dec 30–31 · Closed Jan 1', 'zh-TW': '12/30–31 開放 · 1/1 元旦休莊' },
+    statusSummary: {
+      en: 'Open 11:00 AM – 5:00 PM on Wed Dec 30 & Thu Dec 31 (confirm early NYE close; CLOSED Fri Jan 1).',
+      'zh-TW': '12/30 與 12/31 11:00–17:00 開放（留意跨年夜提早閉莊時間；【1/1 元旦休莊】）。',
+    },
+    websiteUrl: 'https://www.jacuzziwines.com/',
+    phone: '(707) 931-7516',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly'],
+  },
+  {
+    id: 'larson-family-winery',
+    name: {
+      en: 'Larson Family Winery',
+      'zh-TW': 'Larson 家族田園酒莊',
+    },
+    category: 'winery',
+    region: 'sonoma-ca',
+    subArea: SUB_CARNEROS,
+    address: '23355 Millerick Rd, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Larson+Family+Winery%2C+23355+Millerick+Rd%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: '~10 min south of hotel; flat country ranch patio, oyster-shell bocce courts, picnic tables, farm animals & friendly winery Labradors.',
+      'zh-TW': '距飯店向南約 10 分鐘車程，平坦鄉村牧場露台設有滾球場、野餐桌、農場動物與親人的酒莊拉布拉多犬，嬰兒推車友善且長輩友善。',
+    },
+    petPolicyNote: {
+      en: 'Kid- and leashed-dog-friendly outdoor ranch grounds.',
+      'zh-TW': '戶外牧場庭園歡迎孩童與繫繩寵物同行。',
+    },
+    operationalStatus: 'holiday-schedule-warning',
+    statusBadge: { en: 'Closed Wed Dec 30 · Open Thu Dec 31', 'zh-TW': '週二三公休（12/30 休）· 12/31 開放' },
+    statusSummary: {
+      en: 'VERIFIED SCHEDULE (2026-11-28): Open Thu–Mon 11:00 AM – 5:00 PM — CLOSED Tuesdays & Wednesdays (CLOSED Wed Dec 30; OPEN Thu Dec 31 — reserve ahead for 7 guests and confirm early NYE close).',
+      'zh-TW': '【營業時間提醒】（2026-11-28 查證確認）每週四至週一 11:00–17:00 營業，【每週二、週三公休】——即 12/30（週三）休莊不開放，請安排於 12/31（週四）前往並提前預約 7 人座位。',
+    },
+    websiteUrl: 'https://larsonfamilywinery.com/',
+    phone: '(707) 938-3031',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'pet-friendly', 'outdoor', 'reservation-required'],
+  },
+  {
+    id: 'layla-at-macarthur-place',
+    name: {
+      en: 'Layla at MacArthur Place',
+      'zh-TW': 'Layla 地中海花園餐廳（MacArthur Place 飯店）',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '29 E MacArthur St, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Layla+at+MacArthur+Place%2C+29+E+MacArthur+St%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'Inside MacArthur Place Hotel & Spa just 0.6 mi / 3-min drive NE of The Lodge at Sonoma; complimentary parking, bright sunlit farmhouse room & heated garden patio.',
+      'zh-TW': '位於距下榻飯店僅 3 分鐘車程的 MacArthur Place 渡假飯店內，提供免費停車與明亮陽光農莊餐廳，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: "Top New Year's Day Brunch Pick", 'zh-TW': '1/1 元旦早午餐推薦首選' },
+    statusSummary: {
+      en: 'Open daily from 7:30 AM for breakfast/brunch (OpenTable). TOP RECOMMENDED PICK for Fri Jan 1 New Year\'s Day brunch before driving back to the Bay Area (since Wit & Wisdom is closed Jan 1).',
+      'zh-TW': '每日 07:30 起供應地中海莊園早午餐（可透過 OpenTable 預訂）。因下榻飯店內 Wit & Wisdom 於元旦公休，本餐廳為【2027/1/1（週五）元旦早午餐最推薦首選】。',
+    },
+    websiteUrl: 'https://www.macarthurplace.com/dining/layla/',
+    phone: '(707) 938-2929',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+  },
+  {
+    id: 'stella-kenwood',
+    name: {
+      en: 'Stella (Kenwood)',
+      'zh-TW': 'Stella 義式柴火餐廳（肯伍德）',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_KENWOOD,
+    address: '9049 Sonoma Hwy, Kenwood, CA 95452',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Stella%2C+9049+Sonoma+Hwy%2C+Kenwood%2C+CA+95452',
+    accessAndStrollerNote: {
+      en: '~15 min north of hotel along CA-12 in Kenwood; on-site parking lot, cozy fireplace dining room & garden patio.',
+      'zh-TW': '沿 CA-12 公路往北約 15 分鐘車程（肯伍德），附設專屬停車場與溫暖壁爐用餐區，長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Dinner nightly from 4:30 PM via SevenRooms; Sonoma Valley wood-fired meats & handmade pasta backup.',
+      'zh-TW': '每日 16:30 起供應晚餐（SevenRooms 訂位），主打柴火直烤肉品與手工義大利麵，為索諾瑪山谷優質晚餐備選。',
+    },
+    websiteUrl: 'https://www.stellakenwood.com/',
+    phone: '(707) 801-8043',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+  },
+  {
+    id: 'glen-ellen-star',
+    name: {
+      en: 'Glen Ellen Star',
+      'zh-TW': 'Glen Ellen Star 柴火加州料理餐廳',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_GLEN_ELLEN,
+    address: '13648 Arnold Dr, Glen Ellen, CA 95442',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Glen+Ellen+Star%2C+13648+Arnold+Dr%2C+Glen+Ellen%2C+CA+95442',
+    accessAndStrollerNote: {
+      en: '~15 min north of hotel in Glen Ellen; intimate 40-seat dining room & covered heated patio.',
+      'zh-TW': '位於飯店以北約 15 分鐘車程之格倫艾倫小鎮，溫馨精緻餐室與附暖爐遮棚露台。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Call for Party of 7', 'zh-TW': '7 人訂位建議致電預約' },
+    statusSummary: {
+      en: 'Dinner nightly from 5:00 PM (Resy; call (707) 343-1384 directly for party of 7). Wood-oven vegetables, pizzas & seasonal California plates.',
+      'zh-TW': '每晚 17:00 起營業（7 人聚餐建議直接致電 (707) 343-1384 安排座位），以柴窯烤時蔬、手工披薩與加州季節料理聞名。',
+    },
+    websiteUrl: 'https://www.glenellenstar.com/',
+    phone: '(707) 343-1384',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'phone-booking-7-guests', 'indoor', 'reservation-required'],
+  },
+  {
+    id: 'della-santinas-trattoria',
+    name: {
+      en: "Della Santina's Trattoria",
+      'zh-TW': "Della Santina's 托斯卡尼家庭餐廳（索諾瑪廣場）",
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '133 E Napa St, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Della+Santina%27s+Trattoria%2C+133+E+Napa+St%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'Half-block east of SE corner of Historic Sonoma Plaza; step-free classic dining room & brick courtyard patio.',
+      'zh-TW': '緊鄰索諾瑪廣場東南角半個街區，無階梯溫馨室內餐廳與紅磚庭園露台，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open daily 12:00 PM – 8:30 PM; beloved family-owned kid-friendly Tuscan rotisserie meats, gnocchi & handmade pastas.',
+      'zh-TW': '每日 12:00–20:30 營業；深受親子喜愛的家族經營托斯卡尼餐廳，招牌義式串烤肉品、馬鈴薯麵疙瘩與手工義大利麵。',
+    },
+    websiteUrl: 'https://dellasantinas.com/',
+    phone: '(707) 935-0576',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'the-girl-and-the-fig',
+    name: {
+      en: 'the girl & the fig',
+      'zh-TW': 'the girl & the fig 法式鄉村餐酒館（索諾瑪廣場）',
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '110 W Spain St, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=the+girl+%26+the+fig%2C+110+W+Spain+St%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: 'NW corner of Historic Sonoma Plaza right around the corner from El Dorado Kitchen; indoor bistro & tented heated garden patio.',
+      'zh-TW': '位於索諾瑪廣場西北角（El Dorado Kitchen 轉角處），設有法式室內餐館與恆溫帳篷花園座位，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Open Mon–Fri 11:30 AM – 9:00 PM, Sat–Sun 10:00 AM – 9:00 PM; Sonoma Plaza icon on the official holiday dining roster.',
+      'zh-TW': '週一至週五 11:30–21:00、週末 10:00–21:00 營業；索諾瑪廣場最具代表性的法式鄉村料理名店，列入當地節慶營業名單。',
+    },
+    websiteUrl: 'https://www.thegirlandthefig.com/',
+    phone: '(707) 938-3634',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'starks-steak-and-seafood',
+    name: {
+      en: "Stark's Steak & Seafood",
+      'zh-TW': "Stark's 牛排海鮮餐廳（聖羅莎鐵道廣場）",
+    },
+    category: 'dining',
+    region: 'sonoma-ca',
+    subArea: SUB_SANTA_ROSA,
+    address: '521 Adams St, Santa Rosa, CA 95401',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Stark%27s+Steak+%26+Seafood%2C+521+Adams+St%2C+Santa+Rosa%2C+CA+95401',
+    accessAndStrollerNote: {
+      en: 'In Santa Rosa Historic Railroad Square (~8 min south of Charles M. Schulz Museum); adjacent public lot, roomy leather booths.',
+      'zh-TW': '位於聖羅莎歷史鐵道廣場（自史努比博物館往南車程僅約 8 分鐘），緊鄰公有停車場，皮質卡座寬敞舒適，長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Call for >4 Guests', 'zh-TW': '超過 4 人需致電訂位' },
+    statusSummary: {
+      en: "Open Mon–Fri 11:30 AM – 9:00 PM, Sat–Sun 4:00 – 9:00 PM. Shengfu's repeat Sonoma County favorite; online SevenRooms widget caps at 4 guests — call (707) 546-5100 directly to reserve for 7.",
+      'zh-TW': '週一至週五 11:30–21:00、週末 16:00–21:00 營業。Shengfu 私房推薦的索諾瑪郡牛排海鮮名店；線上訂位上限 4 人，全家 7 人請直接致電 (707) 546-5100 預約。',
+    },
+    websiteUrl: 'https://starkssteakhouse.com/',
+    phone: '(707) 546-5100',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'senior-friendly', 'kid-friendly', 'phone-booking-7-guests', 'indoor'],
+  },
+  {
+    id: 'sonoma-traintown-railroad',
+    name: {
+      en: 'Sonoma TrainTown Railroad',
+      'zh-TW': '索諾瑪小火車樂園（冬季平日休園）',
+    },
+    category: 'activity',
+    region: 'sonoma-ca',
+    subArea: SUB_SONOMA,
+    address: '20264 Broadway, Sonoma, CA 95476',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Sonoma+TrainTown+Railroad%2C+20264+Broadway%2C+Sonoma%2C+CA+95476',
+    accessAndStrollerNote: {
+      en: '0.4 mi south of The Lodge at Sonoma Resort on Broadway (CA-12); free on-site parking lot.',
+      'zh-TW': '位於索諾瑪莊園渡假飯店往南 0.4 英里處，附設免費停車場。',
+    },
+    operationalStatus: 'seasonal-closed',
+    statusBadge: { en: 'Closed Midweek in Winter (Dec 30 – Jan 1)', 'zh-TW': '冬季僅週末開放（12/30–1/1 休園）' },
+    statusSummary: {
+      en: 'WINTER SCHEDULE CLOSURE (verified 2026-11-28): Operates Sat & Sun ONLY (10:00 AM – 4:00 PM) from Aug 17, 2026 through Jun 12, 2027 — CLOSED Wed Dec 30, Thu Dec 31 & Fri Jan 1. Visit Charles M. Schulz Museum & Snoopy\'s Home Ice instead.',
+      'zh-TW': '【冬季平日休園提醒】（2026-11-28 查證確認）秋冬春季僅於週六、週日營業，【12/30（週三）至 1/1（週五）入住期間全程休園】，親子活動請改安排查爾斯·舒茲史努比博物館與索諾瑪廣場。',
+    },
+    websiteUrl: 'https://www.traintown.com/',
+    phone: '(707) 938-3912',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['kid-friendly', 'outdoor'],
+  },
+];

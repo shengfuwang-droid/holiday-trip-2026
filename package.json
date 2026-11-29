@@ -1,0 +1,30 @@
+{
+  "name": "holiday-trip-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-ready bilingual (EN / 繁體中文 zh-TW) family holiday trip companion PWA for Las Vegas, Zion National Park, Page AZ, Bay Area, and Sonoma",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && tsx scripts/generate-sw.ts",
+    "build:preview": "npm run build && tsx scripts/build-preview.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:vault": "tsx scripts/build-vault.ts",
+    "set-pin": "tsx scripts/set-pin.ts",
+    "validate": "tsc --noEmit && tsx scripts/validate.ts",
+    "check": "npm test && npm run build && npm run build:preview && npm run validate -- --require-dist --require-preview",
+    "sync": "tsx scripts/sync-check.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare": "git config core.hooksPath scripts/hooks || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+
+echo "[pre-commit] Verifying Holiday Trip Companion dataset, Google Maps coverage, zh-TW parity & zero-secret audit..."
+npm run validate

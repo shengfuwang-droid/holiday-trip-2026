@@ -1,0 +1,63 @@
+# Coding Standards
+
+Every pull request, ticket implementation, and `code-review` pass in `holiday-trip-app` is graded against these invariants.
+
+## 1. Editorial Vanilla CSS & Visual Design
+
+- **Vanilla CSS only.** Author styles in modular `.css` files backed by CSS custom properties (`tokens.css`). Do not install or use TailwindCSS, CSS-in-JS runtimes, or utility-class frameworks.
+- **Warm editorial travel-companion aesthetic.** Design for sunlit outdoor legibility in Las Vegas, Zion Canyon, Page, and Sonoma: warm paper and sandstone neutrals, crisp high-contrast ink typography (WCAG AA ≥ 4.5:1 for body text, ≥ 7:1 for critical times/warnings), subtle tactile elevation, and semantic regional accents (terracotta, sage, warm amber).
+- **Zero AI design clichés.** Pair clean editorial structure with restraint. Never introduce:
+  - Purple-on-dark palettes or neon violet accents
+  - Colored border accents or glowing colored outlines
+  - CSS gradient text fills on headline keywords
+  - Grid-line or particle-mesh backgrounds
+  - Pulsing "biscuit pill" badges above headlines
+  - Over-nested cards (cap container nesting at 2 visible card levels)
+  - Icon-stuffed bento grids or enterprise dashboard chrome
+
+## 2. Mobile-First Ergonomics for Families & Seniors
+
+- **Mobile-first layout.** Design for `360px–430px` portrait viewports first, scaling gracefully to a centered editorial layout on tablets and desktops without horizontal overflow.
+- **Senior-friendly typography.** Maintain a minimum `16px` (`1rem`) base font size with `≥ 1.5` line-height for body copy, generous paragraph/row spacing, and `font-variant-numeric: tabular-nums` on all flight times, shuttle windows, durations, and cancellation cutoffs. Never use huge untracked display typefaces.
+- **Generous touch targets.** Every interactive element (day tabs, `TravelerGroup` filter chips, `EN` / `繁體中文` switch, Google Maps navigation buttons, `tel:` links, drawer triggers, PIN keypad buttons) must provide at least a `48px × 48px` (`3rem`) hit area with `≥ 8px` separation.
+- **Accessible interactions.** Use semantic HTML (`<main>`, `<nav>`, `<section>`, `<dialog>`, `<button>`), explicit `aria-pressed` / `aria-expanded` states, focus trapping inside modals/drawers, and `@media (prefers-reduced-motion: reduce)` fallbacks.
+
+## 3. Strict TypeScript & Deep Modules
+
+- **Compiler strictness.** Enable `"strict": true`, `"noUncheckedIndexedAccess": true`, and `"noImplicitOverride": true` in `tsconfig.json`. Zero `any` types and zero unvalidated `as` type assertions in production modules.
+- **Deep modules.** Hide cryptographic details behind a minimal `BookingVault` module (`encryptVault` / `unlockVault`), schema checks behind `validateDataset`, and bilingual lookup behind typed locale helpers. Keep UI components free of raw Web Crypto byte manipulation or ad-hoc URL string concatenation.
+
+## 4. 100% Google Maps Coverage & Safe Navigation Invariant
+
+- **Every physical venue resolves to Google Maps.** Every `Place` record — and every `TimelineItem` or `GuideEntry` referencing a physical venue — must expose a verified `https://www.google.com/maps/...` or `https://maps.google.com/...` URL.
+- **Never generate Apple Maps links.** Antelope Canyon X (`antelope-canyon-x-taadidiin-tours`) must route via its verified Google Maps query / Plus Code (`RM9R+XH Page, Arizona`, `36.819938, -111.308563`) and surface a prominent warning against typing `MP 308 Hwy 98` into Apple Maps or in-car GPS.
+- **Smoke-free & stroller/senior access notes.** Preserve indoor smoke-free wayfinding (such as Park MGM ↔ ARIA Express Tram ↔ Crystals ↔ ARIA / Cosmopolitan / Bellagio) and trail/venue accessibility notes (`floorOrAccessNote`) directly on `Place` cards.
+- **Automated validation gate.** `npm run validate` must fail with a non-zero exit code if any `Place` lacks a valid HTTPS Google Maps URL or if any `TimelineItem` / `GuideEntry` references an unknown `placeId`.
+
+## 5. Zero Plaintext Secrets in `dist/` (and Tracked Public Assets)
+
+- **Vault boundary.** Confirmation codes, airline eTicket numbers, hotel room rates/totals/pet fees, partner-rate badge notes, private webmail or cloud-note links, and UUID waiver links belong exclusively inside the encrypted `BookingVault` payload.
+- **Real authenticated encryption.** Encrypt the vault at build time using Web Crypto / Node WebCrypto `PBKDF2` (`SHA-256`, `≥ 210,000` iterations, random 16-byte salt) + `AES-256-GCM` (random 12-byte IV, 128-bit authentication tag). Never store the PIN, derived key, or plaintext secret JSON in committed files or `dist/`.
+- **Automated leak scanner.** `npm run validate` and the `vitest` security suite must scan all built files in `dist/` (HTML, JS, CSS, JSON, Service Worker cache manifests, and single-file preview exports) plus tracked public dataset files to guarantee **zero occurrences** of plaintext confirmation numbers, eTicket numbers, dollar hotel rates, raw Google Doc IDs, personal email addresses, or private webmail / cloud-note URLs.
+
+## 6. Bilingual Parity & Taiwan Mandarin (`zh-TW`) Terminology
+
+- **Complete `en` / `zh-TW` coverage.** Every user-visible label, `Leg`, `DayPlan`, `TimelineItem`, `Place`, `GuideEntry`, and `ActionAlert` must provide both English (`en`) and Traditional Chinese (`zh-TW`) text.
+- **Authentic Taiwan Mandarin (`zh-TW`).** Write natural Taiwanese phrasing and Traditional characters (`繁體中文`). Never output Simplified Chinese characters or Mainland China (`zh-CN`) vocabulary. Enforce these canonical terms across UI chrome and data:
+
+| Concept | Required `zh-TW` Term | Avoid (`zh-CN` / Non-Taiwanese) |
+| :--- | :--- | :--- |
+| Hotel | `飯店` (preserve official proper nouns like `永利酒店` only inside full brand names if needed; use `飯店` in UI/prose) | `賓館`, generic `酒店` |
+| Confirmation code | `訂位代號` (dining/flights/tours), `訂房代號` (hotels) | `確認號`, `預訂號` |
+| eTicket | `電子機票` | `客票號` |
+| Car rental | `租車` | `租賃汽車` |
+| Shuttle | `接駁車` | `班車`, `擺渡車` |
+| Google Maps action | `導航` / `Google 地圖導航` | `去這裡`, `路線規劃` |
+| Smoke-free route / resort | `無菸路線` / `全館禁菸` | `無煙通道` (use `菸` for tobacco smoke in app copy) |
+| Stroller / senior friendly | `嬰兒推車友善` / `長輩友善` | `推車友好` / `老人友好` |
+| Cancellation deadline | `免費取消期限` | `退改截止` |
+
+## 7. Strictly Read-Only Master Google Doc
+
+- **Zero mutations on upstream docs.** The Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`) are **strictly READ-ONLY**, and their raw 44-character Drive IDs, Google Doc URLs, and personal family email addresses must never appear in git-tracked files or `dist/`.
+- **CLI guardrail.** Any sync or inspection script may invoke only `gdocs readonly ...` and `gdrive readonly ...` commands. Never call `gdocs mutate ...` or `gdrive mutate ...` against the user's Google Drive documents.

@@ -1,0 +1,244 @@
+import { describe, expect, it } from 'vitest';
+import type { Place, TripDataset } from '../src/types/index.ts';
+import { validateDataset } from '../src/validation/dataset-validator.ts';
+
+function makeValidPlace(overrides?: Partial<Place>): Place {
+  return {
+    id: 'sample-hotel',
+    name: { en: 'Sample Hotel', 'zh-TW': '範例渡假飯店' },
+    category: 'hotel',
+    region: 'las-vegas',
+    subArea: { en: 'Central Strip', 'zh-TW': '賭城大道中段' },
+    address: '3772 S Las Vegas Blvd, Las Vegas, NV 89109',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Sample+Hotel+Las+Vegas',
+    smokeFreeRouteNote: {
+      en: 'Indoor smoke-free route available.',
+      'zh-TW': '全館禁菸並提供室內無菸路線，可搭配接駁車與 Google 地圖導航。',
+    },
+    accessAndStrollerNote: {
+      en: 'Step-free and stroller-friendly.',
+      'zh-TW': '無障礙平面動線，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusSummary: {
+      en: 'Verified open daily.',
+      'zh-TW': '已確認每日正常營業；租車與訂房代號、訂位代號、電子機票、免費取消期限請見保險箱。',
+    },
+    websiteUrl: 'https://example.com',
+    phone: '(702) 555-0100',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly'],
+    vaultRefIds: ['vault-sample-1'],
+    ...overrides,
+  };
+}
+
+function makeMinimalDataset(placeId = 'sample-hotel'): TripDataset {
+  return {
+    schemaVersion: '1.0.0',
+    title: { en: 'Sample Trip', 'zh-TW': '範例家庭旅遊行程' },
+    subtitle: { en: 'Bilingual Companion', 'zh-TW': '雙語隨身指南' },
+    verifiedBaselineDate: '2026-11-28',
+    coreStartDate: '2026-12-19',
+    coreEndDate: '2027-01-02',
+    extendedReturnDate: '2027-02-22',
+    travelers: [],
+    petTravelNotes: [],
+    travelerGroups: [
+      {
+        id: 'all',
+        label: { en: 'All Travelers', 'zh-TW': '全體成員' },
+        shortLabel: { en: 'All', 'zh-TW': '全部' },
+        description: { en: 'Full party', 'zh-TW': '全體同行行程' },
+        memberIds: ['shengfu'],
+      },
+    ],
+    legs: [
+      {
+        id: 'leg-1',
+        legNumber: 1,
+        title: { en: 'Leg 1', 'zh-TW': '第一段行程' },
+        dateRangeLabel: { en: 'Dec 19–21', 'zh-TW': '12月19日–21日' },
+        startDate: '2026-12-19',
+        endDate: '2026-12-21',
+        nights: 2,
+        regionLabel: { en: 'Las Vegas', 'zh-TW': '拉斯維加斯' },
+        lodgingPlaceId: placeId,
+        lodgingSummary: { en: 'Sample Hotel', 'zh-TW': '範例渡假飯店' },
+        travelerGroups: ['all'],
+        highlights: { en: 'Arrival', 'zh-TW': '抵達入住飯店' },
+      },
+    ],
+    dayPlans: [
+      {
+        id: 'day-2026-12-19',
+        dayNumber: 1,
+        masterDocRowNumber: 1,
+        date: '2026-12-19',
+        legId: 'leg-1',
+        dateLabel: { en: 'Sat, Dec 19, 2026', 'zh-TW': '2026年12月19日（週六）' },
+        shortChipLabel: { en: 'Dec 19', 'zh-TW': '12/19 (六)' },
+        regionLabel: { en: 'Las Vegas', 'zh-TW': '拉斯維加斯' },
+        timeZoneLabel: { en: 'PT (UTC-8)', 'zh-TW': '太平洋時間 PT' },
+        travelerGroups: ['all'],
+        activeTravelerIds: ['shengfu'],
+        isSplitDay: false,
+        lodgingPlaceId: placeId,
+        lodgingLabel: { en: 'Sample Hotel', 'zh-TW': '範例渡假飯店' },
+        lodgingVaultItemIds: ['vault-sample-1'],
+        callouts: [],
+        items: [
+          {
+            id: 'item-1',
+            date: '2026-12-19',
+            period: 'afternoon',
+            timeLabel: { en: '3:00 PM', 'zh-TW': '下午 3:00' },
+            startTime24h: '15:00',
+            kind: 'hotel-checkin',
+            title: { en: 'Check-In', 'zh-TW': '辦理飯店入住' },
+            summary: { en: 'Arrive at hotel.', 'zh-TW': '抵達飯店辦理入住手續。' },
+            placeId,
+            travelerGroups: ['all'],
+            participantIds: ['shengfu'],
+            bookingStatus: 'confirmed',
+            vaultItemIds: ['vault-sample-1'],
+          },
+        ],
+      },
+    ],
+    flights: [],
+    hotelStays: [],
+    rentalCar: {
+      id: 'rental-avis',
+      provider: 'Avis',
+      placeId,
+      driverId: 'shengfu',
+      vehicleLabel: { en: 'Compact SUV', 'zh-TW': '中型休旅租車' },
+      seats: 5,
+      zionTunnelWidthNote: { en: 'Fits tunnel', 'zh-TW': '符合隧道寬度限制' },
+      pickUpDate: '2026-12-19',
+      pickUpTimeLabel: { en: '10:00 AM', 'zh-TW': '上午 10:00' },
+      pickUpNote: { en: 'Airport center', 'zh-TW': '機場租車中心取車' },
+      dropOffDate: '2026-12-28',
+      dropOffTimeLabel: { en: '8:15 AM', 'zh-TW': '上午 8:15' },
+      dropOffNote: { en: 'Early return', 'zh-TW': '提早還車搭乘接駁車' },
+      requirements: [],
+      secondVehicleShortfall: {
+        required: true,
+        windowLabel: { en: 'Dec 21–28', 'zh-TW': '12月21日–28日' },
+        summary: { en: 'Need 2nd vehicle', 'zh-TW': '需安排第二輛家庭租車' },
+      },
+      vaultItemId: 'vault-sample-1',
+    },
+    dec26ZionShuttlePlan: {
+      id: 'zion-shuttle',
+      date: '2026-12-26',
+      title: { en: 'Zion Shuttle Plan', 'zh-TW': '錫安國家公園免開車接駁車計畫' },
+      travelerGroupId: 'dec26-zion',
+      participantIds: ['polin'],
+      overview: { en: 'Car-free day', 'zh-TW': '搭乘免費接駁車遊園' },
+      criticalLastBusWarning: { en: '5:45 PM last bus', 'zh-TW': '下午 5:45 末班接駁車' },
+      rules: [],
+      steps: [],
+    },
+    parkMgmAriaSmokeFreeRoute: {
+      id: 'smoke-free-route',
+      companionDocId: 'sha256:15e15c8b6fdc7598161b419abfe3dcabcdfa077636a3bc2ef2cc5adfa0b8ad87',
+      companionDocShared: false,
+      title: { en: 'Smoke-Free Route', 'zh-TW': 'Park MGM 至 ARIA 無菸路線指南' },
+      subtitle: { en: 'Indoor tram route', 'zh-TW': '全館禁菸室內轉乘動線' },
+      originPlaceId: placeId,
+      destinationPlaceIds: [placeId],
+      tramStationPlaceIds: [placeId],
+      originAdvantage: { en: '100% smoke-free', 'zh-TW': '全館禁菸' },
+      cosmopolitanMomofukuNote: { en: 'Walk via Crystals', 'zh-TW': '經 Crystals 連通道前往' },
+      routes: [],
+      arrivalTips: [],
+    },
+    diningPlan: [],
+    ticketedAttractions: [],
+    guideSections: [],
+    guideEntries: [],
+    actionAlerts: [],
+    chronologicalCutoffs: [],
+    unresolvedComments: [],
+  };
+}
+
+describe('validateDataset seam', () => {
+  it('accepts a valid minimal fixture when full-trip count checks are disabled', () => {
+    const place = makeValidPlace();
+    const dataset = makeMinimalDataset();
+    const result = validateDataset(dataset, [place], {
+      expectedPlaceCount: 1,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: false,
+    });
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
+
+  it('rejects missing Google Maps URLs, HTTP-only Maps URLs, and Apple Maps links', () => {
+    const applePlace = makeValidPlace({
+      id: 'bad-apple',
+      googleMapsUrl: 'https://maps.apple.com/?q=Antelope+Canyon',
+    });
+    const httpPlace = makeValidPlace({
+      id: 'bad-http',
+      googleMapsUrl: 'http://www.google.com/maps/search/?api=1&query=Test',
+    });
+    const dataset = makeMinimalDataset('bad-apple');
+
+    const result = validateDataset(dataset, [applePlace, httpPlace], {
+      expectedPlaceCount: 2,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: false,
+    });
+
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((e) => e.includes('Apple Maps'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('bad-http'))).toBe(true);
+  });
+
+  it('rejects broken placeId and vaultItemId references and duplicate place IDs', () => {
+    const place1 = makeValidPlace({ id: 'dup-place' });
+    const place2 = makeValidPlace({ id: 'dup-place' });
+    const dataset = makeMinimalDataset('non-existent-place');
+
+    const result = validateDataset(dataset, [place1, place2], {
+      expectedPlaceCount: 2,
+      knownVaultItemIds: new Set(['other-vault-id']),
+      enforceFullTripInvariants: false,
+    });
+
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((e) => e.includes('Duplicate place ID'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('non-existent-place'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('vault-sample-1'))).toBe(true);
+  });
+
+  it('rejects missing zh-TW copy, Simplified Chinese characters, and banned zh-CN vocabulary', () => {
+    const badPlace = makeValidPlace({
+      name: { en: 'Bad Zh', 'zh-TW': '拉斯维加斯宾馆' }, // Simplified + 宾馆
+      smokeFreeRouteNote: { en: 'Smoke-free corridor', 'zh-TW': '請走無煙通道搭乘擺渡車並查確認號' },
+      accessAndStrollerNote: { en: 'Friendly', 'zh-TW': '推車友好與老人友好' },
+      statusSummary: { en: 'Open', 'zh-TW': '   ' }, // empty zh-TW
+    });
+    const dataset = makeMinimalDataset();
+
+    const result = validateDataset(dataset, [badPlace], {
+      expectedPlaceCount: 1,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: false,
+    });
+
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((e) => e.includes('Simplified Chinese'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('無煙通道'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('擺渡車'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('確認號'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('推車友好'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('statusSummary'))).toBe(true);
+  });
+});

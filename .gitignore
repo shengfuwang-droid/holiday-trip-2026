@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-single/
+*.tsbuildinfo
+
+# Environment & local secrets (NEVER commit plaintext PINs or booking secrets)
+.env
+.env.*
+!.env.example
+data/vault.secrets.local.json
+*.plain.json
+*.secret.json
+
+# Test & coverage artifacts
+coverage/
+
+# Read-only Google Doc sync scratch snapshots (never commit raw upstream markdown exports)
+.sync-cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

@@ -1,0 +1,716 @@
+import type { Locale, LocalizedText } from '../types/index.ts';
+
+export function t(text: LocalizedText, locale: Locale): string {
+  return text[locale];
+}
+
+export const UI_LABELS = {
+  appTitle: {
+    en: 'Holiday Companion · Vegas, Zion & Sonoma',
+    'zh-TW': '年末家庭旅遊隨身指南 · 拉斯維加斯、錫安與索諾瑪',
+  },
+  appKicker: {
+    en: 'WANG · TSENG · CHEN FAMILY FIELD GUIDE',
+    'zh-TW': '王 · 曾 · 陳 三代七人同行隨身手冊',
+  },
+  languageSwitch: {
+    en: '繁體中文',
+    'zh-TW': 'EN',
+  },
+  languageSwitchAria: {
+    en: 'Switch language to Traditional Chinese (繁體中文)',
+    'zh-TW': '切換語言為英文 (Switch to English)',
+  },
+  openGoogleMaps: {
+    en: 'Google Maps',
+    'zh-TW': 'Google 地圖導航',
+  },
+  navigateShort: {
+    en: 'Directions',
+    'zh-TW': '導航',
+  },
+  callVenue: {
+    en: 'Call',
+    'zh-TW': '撥打電話',
+  },
+  officialWebsite: {
+    en: 'Website',
+    'zh-TW': '官方網站',
+  },
+  copyText: {
+    en: 'Copy',
+    'zh-TW': '複製',
+  },
+  copiedText: {
+    en: 'Copied ✓',
+    'zh-TW': '已複製 ✓',
+  },
+  copyPlusCode: {
+    en: 'Copy Plus Code',
+    'zh-TW': '複製 Plus Code',
+  },
+  hotel: {
+    en: 'Hotel',
+    'zh-TW': '飯店',
+  },
+  bookingCode: {
+    en: 'Confirmation Code',
+    'zh-TW': '訂位代號',
+  },
+  hotelConfirmationCode: {
+    en: 'Hotel Confirmation',
+    'zh-TW': '訂房代號',
+  },
+  eTicket: {
+    en: 'eTicket',
+    'zh-TW': '電子機票',
+  },
+  carRental: {
+    en: 'Car Rental',
+    'zh-TW': '租車',
+  },
+  shuttle: {
+    en: 'Shuttle',
+    'zh-TW': '接駁車',
+  },
+  smokeFreeRoute: {
+    en: 'Smoke-Free Route',
+    'zh-TW': '無菸路線',
+  },
+  smokeFreeResort: {
+    en: '100% Smoke-Free Resort',
+    'zh-TW': '全館禁菸渡假飯店',
+  },
+  strollerFriendly: {
+    en: 'Stroller-Friendly',
+    'zh-TW': '嬰兒推車友善',
+  },
+  notStrollerFriendly: {
+    en: 'No Strollers',
+    'zh-TW': '不適合推車',
+  },
+  seniorFriendly: {
+    en: 'Senior-Friendly',
+    'zh-TW': '長輩友善',
+  },
+  kidFriendly: {
+    en: 'Kid-Friendly',
+    'zh-TW': '親子友善',
+  },
+  petFriendly: {
+    en: 'Pet-Friendly',
+    'zh-TW': '寵物友善',
+  },
+  noPets: {
+    en: 'No Pets',
+    'zh-TW': '禁帶寵物',
+  },
+  biltEligible: {
+    en: 'Bilt Credit Eligible',
+    'zh-TW': '適用 Bilt 折抵禮遇',
+  },
+  biltExcluded: {
+    en: 'Excluded from Bilt Credit',
+    'zh-TW': '不適用 Bilt 折抵',
+  },
+  phoneBooking7: {
+    en: 'Call Ahead for 7 Guests',
+    'zh-TW': '7 人須致電訂位',
+  },
+  freeAdmission: {
+    en: 'Free Admission',
+    'zh-TW': '免費入場',
+  },
+  freeCancellationDeadline: {
+    en: 'Free Cancellation Deadline',
+    'zh-TW': '免費取消期限',
+  },
+  unlockBookingVault: {
+    en: 'Unlock Booking Vault',
+    'zh-TW': '解鎖預訂保險箱',
+  },
+  unlockVaultShort: {
+    en: '🔒 Unlock',
+    'zh-TW': '🔒 解鎖保險箱',
+  },
+  unlockedVaultShort: {
+    en: '🔓 Unlocked',
+    'zh-TW': '🔓 已解鎖',
+  },
+  lockBookingVault: {
+    en: 'Lock Vault',
+    'zh-TW': '鎖定保險箱',
+  },
+  actionAlerts: {
+    en: 'Action Alerts & Cutoffs',
+    'zh-TW': '待辦提醒與免費取消期限',
+  },
+  alertsShort: {
+    en: 'Alerts',
+    'zh-TW': '待辦提醒',
+  },
+  itineraryTab: {
+    en: 'Itinerary',
+    'zh-TW': '每日行程',
+  },
+  flightsAndLodgingTab: {
+    en: 'Bookings & Transit',
+    'zh-TW': '機票住宿與交通',
+  },
+  guidesTab: {
+    en: 'Dining & Sights',
+    'zh-TW': '美食與景點指南',
+  },
+  placesTab: {
+    en: 'All 115 Places',
+    'zh-TW': '全部地點導航',
+  },
+  primaryNavAria: {
+    en: 'Primary companion views',
+    'zh-TW': '主要瀏覽分頁',
+  },
+  travelerGroupFilterLabel: {
+    en: 'Filter by Traveler Group',
+    'zh-TW': '依同行組別篩選行程',
+  },
+  jumpToLegLabel: {
+    en: 'Jump to Trip Leg',
+    'zh-TW': '快速跳轉行程分段',
+  },
+  jumpToStart: {
+    en: 'Dec 19 Start',
+    'zh-TW': '回到 12/19 首日',
+  },
+  jumpToSplitDay: {
+    en: 'Dec 26 Split Day',
+    'zh-TW': '12/26 分組日',
+  },
+  dayPickerAria: {
+    en: 'Select trip date',
+    'zh-TW': '選擇旅遊日期',
+  },
+  periodMorning: {
+    en: 'Morning',
+    'zh-TW': '上午行程',
+  },
+  periodAfternoon: {
+    en: 'Afternoon',
+    'zh-TW': '下午行程',
+  },
+  periodEvening: {
+    en: 'Evening',
+    'zh-TW': '晚間行程',
+  },
+  tonightLodging: {
+    en: 'Tonight’s Lodging',
+    'zh-TW': '當晚下榻飯店',
+  },
+  dayCalloutsTitle: {
+    en: 'Key Cutoffs & Operational Notes',
+    'zh-TW': '當日重要時限與注意事項',
+  },
+  splitDayBadge: {
+    en: 'Split-Group Day',
+    'zh-TW': '分組行動日',
+  },
+  prevDay: {
+    en: '← Previous Day',
+    'zh-TW': '← 前一天',
+  },
+  nextDay: {
+    en: 'Next Day →',
+    'zh-TW': '後一天 →',
+  },
+  statusConfirmed: {
+    en: 'Confirmed',
+    'zh-TW': '已確認',
+  },
+  statusOptional: {
+    en: 'Optional',
+    'zh-TW': '彈性安排',
+  },
+  statusWalkIn: {
+    en: 'Walk-In',
+    'zh-TW': '現場候位',
+  },
+  statusUnbooked: {
+    en: 'To Book',
+    'zh-TW': '待預訂',
+  },
+  statusConflict: {
+    en: '⚠ Time Overlap',
+    'zh-TW': '⚠ 時段重疊待擇一',
+  },
+  venuePermClosed: {
+    en: 'Permanently Closed',
+    'zh-TW': '已永久歇業',
+  },
+  venueSeasonalClosed: {
+    en: 'Closed for Winter',
+    'zh-TW': '冬季期間歇業',
+  },
+  venueHolidayWarning: {
+    en: 'Holiday Schedule Alert',
+    'zh-TW': '節日營業時間提醒',
+  },
+  regionVegasWynn: {
+    en: 'Las Vegas · Wynn',
+    'zh-TW': '拉斯維加斯 · 永利',
+  },
+  regionVegas: {
+    en: 'Las Vegas Strip & Valley',
+    'zh-TW': '拉斯維加斯大道與市區',
+  },
+  regionZion: {
+    en: 'Zion Red Rock',
+    'zh-TW': '錫安紅岩峽谷',
+  },
+  regionPage: {
+    en: 'Page Canyon, AZ',
+    'zh-TW': '亞利桑那佩吉峽谷',
+  },
+  regionSonoma: {
+    en: 'Sonoma Wine Country',
+    'zh-TW': '索諾瑪酒鄉',
+  },
+  regionBayAirports: {
+    en: 'Bay Area & Airports',
+    'zh-TW': '灣區與各機場',
+  },
+  antelopeHazardKicker: {
+    en: 'CRITICAL NAVIGATION HAZARD · AVOID APPLE MAPS',
+    'zh-TW': '重大導航安全警示 · 嚴禁使用 APPLE 地圖',
+  },
+  antelopeHazardBody: {
+    en: 'Typing "MP 308 Hwy 98" into Apple Maps or in-car GPS misroutes drivers 9 miles away to MP 299 / downtown Page! Navigate ONLY via Google Maps to official Plus Code "RM9R+XH Page, Arizona" (36.819938, -111.308563). Check-in closes strictly at 11:20 AM.',
+    'zh-TW': '切勿於 Apple 地圖或車機輸入「MP 308 Hwy 98」，否則會誤導至 9 英里外的佩吉市區或上下羚羊峽谷！請務必點擊下方 Google 地圖導航至官方 Plus Code「RM9R+XH Page, Arizona」（36.819938, -111.308563），並於 11:20 前完成報到。',
+  },
+  smokeFreeCardKicker: {
+    en: 'INDOOR SMOKE-FREE ROUTE · PARK MGM ↔ ARIA / COSMOPOLITAN',
+    'zh-TW': '室內無菸路線指南 · PARK MGM ↔ ARIA／大都會飯店',
+  },
+  smokeFreeCriticalRule: {
+    en: 'CRITICAL TRAM RULE: Board the free ARIA Express Tram inside 100% smoke-free Park MGM, DO NOT exit at the middle "ARIA" station (casino smoke floor) — ride all the way to the "Bellagio" terminus, walk through smoke-free Vdara Lobby, and enter ARIA Main Lobby front doors!',
+    'zh-TW': '【關鍵搭車口訣】從全館禁菸的 Park MGM 搭免費輕軌電車，「千萬不要在中間 ARIA 站下車」（出口直通吸菸賭場樓層）——請一路坐到終點「Bellagio 站」，穿過無菸無賭場的 Vdara 大廳，再走 1–2 分鐘由 ARIA 主大廳正門無菸進入鼎泰豐與 Blossom！',
+  },
+  smokeFreeExpandSummary: {
+    en: 'View Step-by-Step Smoke-Free Tram Directions & Arrival Tips',
+    'zh-TW': '展開完整無菸路線步驟、推車動線與候位如廁提醒',
+  },
+  shuttleCardKicker: {
+    en: 'SAT DEC 26 · CAR-FREE ZION HOLIDAY SHUTTLE PLAN',
+    'zh-TW': '12/26（週六）錫安國家公園免開車免費接駁車全攻略',
+  },
+  shuttleRulesTitle: {
+    en: 'Essential Shuttle & Trail Rules',
+    'zh-TW': '搭乘免費接駁車與入園必備須知',
+  },
+  shuttleStepsSummary: {
+    en: '4-Step Route & Stop Maps',
+    'zh-TW': '4 站路線與站點導航',
+  },
+  seatsSuffix: {
+    en: 'Seats',
+    'zh-TW': '人座',
+  },
+  dayNavigationAria: {
+    en: 'Day navigation',
+    'zh-TW': '日期導覽',
+  },
+  relatedPlacesLabel: {
+    en: 'Nearby / Backup Venues & Stops',
+    'zh-TW': '順遊站點與備選餐廳導航',
+  },
+  accessNoteLabel: {
+    en: 'Stroller & Senior Access',
+    'zh-TW': '嬰兒推車與長輩無障礙動線',
+  },
+  petNoteLabel: {
+    en: 'Pet Policy',
+    'zh-TW': '寵物同行規範',
+  },
+  unlockInlinePrompt: {
+    en: '🔒 Unlock BookingVault for confirmation code & rate details',
+    'zh-TW': '🔒 解鎖預訂保險箱以查看訂位／訂房代號與費用明細',
+  },
+  vaultUnlockedHeading: {
+    en: 'Decrypted Booking Record (In-Memory Only)',
+    'zh-TW': '已解鎖預訂明細（僅暫存於記憶體）',
+  },
+  vaultBookedUnder: {
+    en: 'Booked Under',
+    'zh-TW': '預訂人',
+  },
+  vaultGuests: {
+    en: 'Assigned Guests',
+    'zh-TW': '入住／同行成員',
+  },
+  vaultTotalCost: {
+    en: 'Total / Estimate',
+    'zh-TW': '預訂總額／費用',
+  },
+  vaultRateDetails: {
+    en: 'Rate & Credits',
+    'zh-TW': '房價方案與禮遇折抵',
+  },
+  vaultEligibilityBadge: {
+    en: 'Check-In Eligibility ID Reminder',
+    'zh-TW': '辦理入住專案證件提醒',
+  },
+  bookingsScopeAll: {
+    en: 'Showing all 6 flights, 4 hotel stays (13 rooms), rental car & transit guides',
+    'zh-TW': '目前顯示全部 6 段航班、4 間下榻飯店（共 13 間客房）、租車與交通指南',
+  },
+  bookingsShowAllBtn: {
+    en: 'Show All Family Bookings (6 Flights · 13 Rooms)',
+    'zh-TW': '顯示全家完整訂單（6 段航班 · 13 間客房）',
+  },
+  flightsSectionTitle: {
+    en: 'Flights (6 Segments)',
+    'zh-TW': '航班總覽（共 6 段航程）',
+  },
+  hotelsSectionTitle: {
+    en: 'Hotel Stays & Room Assignments (4 Stays · 13 Rooms)',
+    'zh-TW': '下榻飯店與分房明細（4 段住宿 · 共 13 間房）',
+  },
+  transitSectionTitle: {
+    en: 'Rental Car, Smoke-Free Tram & Zion Shuttle',
+    'zh-TW': '租車資訊、賭城無菸路線與錫安接駁車',
+  },
+  diningAndTicketsSectionTitle: {
+    en: 'Confirmed Dining Reservations (14) & Ticketed Attractions (2)',
+    'zh-TW': '已排定餐廳訂位（14 筆）與門票活動（2 項）',
+  },
+  originAirportMaps: {
+    en: 'Origin Airport Maps',
+    'zh-TW': '出發機場導航',
+  },
+  destAirportMaps: {
+    en: 'Arrival Airport Maps',
+    'zh-TW': '抵達機場導航',
+  },
+  passengersAndSeats: {
+    en: 'Passengers & Seats',
+    'zh-TW': '搭乘成員與座位',
+  },
+  seatUnassigned: {
+    en: 'Seat TBD',
+    'zh-TW': '待選位',
+  },
+  checkInLabel: {
+    en: 'Check-In',
+    'zh-TW': '入住時間',
+  },
+  checkOutLabel: {
+    en: 'Check-Out',
+    'zh-TW': '退房時間',
+  },
+  parkingLabel: {
+    en: 'Parking',
+    'zh-TW': '停車資訊',
+  },
+  perksAndCreditsLabel: {
+    en: 'Perks, Bilt Credits & Policies',
+    'zh-TW': '住宿禮遇、Bilt 折抵與注意事項',
+  },
+  roomNumberPrefix: {
+    en: 'Room',
+    'zh-TW': '客房',
+  },
+  petTravelHeading: {
+    en: 'Family Pet Travel Rules',
+    'zh-TW': '家庭寵物隨行重要規範',
+  },
+  guidesHeroTitle: {
+    en: 'Curated Dining, Sightseeing & Winery Field Guide',
+    'zh-TW': '精選美食、親子景點與酒莊隨身指南',
+  },
+  guidesSearchPlaceholder: {
+    en: 'Search restaurants, trails, wineries, Bilt breakfast, KBBQ...',
+    'zh-TW': '搜尋餐廳、步道、酒莊、Bilt 早餐、韓式湯飯或燒肉...',
+  },
+  clearSearch: {
+    en: 'Clear',
+    'zh-TW': '清除',
+  },
+  allGuideSections: {
+    en: 'All 7 Sections',
+    'zh-TW': '全部 7 大主題',
+  },
+  guideRegionAll: {
+    en: 'All Regions',
+    'zh-TW': '全部地區',
+  },
+  guideRegionLasVegas: {
+    en: 'Las Vegas',
+    'zh-TW': '拉斯維加斯',
+  },
+  guideRegionWynn: {
+    en: 'Wynn Couples',
+    'zh-TW': '永利雙人專區',
+  },
+  guideRegionZion: {
+    en: 'Zion & Utah',
+    'zh-TW': '錫安與猶他',
+  },
+  guideRegionSonoma: {
+    en: 'Sonoma',
+    'zh-TW': '索諾瑪酒鄉',
+  },
+  guideCatAll: {
+    en: 'All Categories',
+    'zh-TW': '全部類別',
+  },
+  guideCatDining: {
+    en: 'Dining',
+    'zh-TW': '美食餐廳',
+  },
+  guideCatActivity: {
+    en: 'Activity',
+    'zh-TW': '景點活動',
+  },
+  guideCatWinery: {
+    en: 'Winery',
+    'zh-TW': '酒莊體驗',
+  },
+  guideCatShow: {
+    en: 'Show',
+    'zh-TW': '娛樂表演',
+  },
+  guideCatSpa: {
+    en: 'Spa',
+    'zh-TW': '水療溫泉',
+  },
+  guideRegionFilterAria: {
+    en: 'Filter guides by region',
+    'zh-TW': '依地區篩選指南',
+  },
+  guideCategoryFilterAria: {
+    en: 'Filter guides by category',
+    'zh-TW': '依類別篩選指南',
+  },
+  guideTagFilterAria: {
+    en: 'Filter guides by suitability and holiday hours',
+    'zh-TW': '依友善動線與節慶營業篩選',
+  },
+  koreanAll: {
+    en: 'All Korean Picks',
+    'zh-TW': '全部韓式餐廳',
+  },
+  koreanSoupHouse: {
+    en: 'Calm Soup & Hansang (Zero Grill Smoke)',
+    'zh-TW': '清爽湯飯／韓定食（無油煙最推長輩幼童）',
+  },
+  koreanSmokelessBbq: {
+    en: 'Smokeless Tableside KBBQ',
+    'zh-TW': '下吸排煙／專人代烤韓式燒肉',
+  },
+  tagFilterAll: {
+    en: 'All Venues',
+    'zh-TW': '全部推薦',
+  },
+  tagFilterOpenOnHoliday: {
+    en: 'Open on Holiday',
+    'zh-TW': '節慶照常營業',
+  },
+  tagFilterClosures: {
+    en: 'Closures & Holiday Alerts',
+    'zh-TW': '歇業與節日營業提醒',
+  },
+  noMatchingGuides: {
+    en: 'No guide entries match your current filter. Tap Clear to view all recommendations.',
+    'zh-TW': '沒有符合目前篩選條件的指南項目，請點擊「清除」檢視全部推薦。',
+  },
+  placesHeroTitle: {
+    en: '100% Verified Google Maps Venue Directory',
+    'zh-TW': '全部 115 個已驗證地點一鍵導航名錄',
+  },
+  placesSearchPlaceholder: {
+    en: 'Search all 115 hotels, restaurants, shuttle stops, trails, wineries...',
+    'zh-TW': '搜尋全部 115 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
+  },
+  allRegions: {
+    en: 'All Regions (115)',
+    'zh-TW': '全部地區 (115)',
+  },
+  allCategories: {
+    en: 'All Categories',
+    'zh-TW': '全部類別',
+  },
+  catHotel: {
+    en: 'Hotels',
+    'zh-TW': '飯店住宿',
+  },
+  catDining: {
+    en: 'Dining',
+    'zh-TW': '美食餐廳',
+  },
+  catActivity: {
+    en: 'Activities & Trails',
+    'zh-TW': '景點與步道',
+  },
+  catWinery: {
+    en: 'Wineries',
+    'zh-TW': '酒莊體驗',
+  },
+  catTransit: {
+    en: 'Airports, Car & Shuttles',
+    'zh-TW': '機場、租車與接駁車',
+  },
+  catShowTour: {
+    en: 'Shows & Tours',
+    'zh-TW': '表演與導覽',
+  },
+  catSpaGrocery: {
+    en: 'Spa & Grocery',
+    'zh-TW': '水療與超市補給',
+  },
+  placesCountSummary: {
+    en: 'verified places ready for 1-tap Google Maps navigation',
+    'zh-TW': '個已驗證地點（均支援一鍵開啟 Google 地圖導航）',
+  },
+  noMatchingPlaces: {
+    en: 'No places match your search. Reset filters to browse all 115 verified places.',
+    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 115 個地點。',
+  },
+  resetFilters: {
+    en: 'Reset Filters',
+    'zh-TW': '重設篩選條件',
+  },
+  closeDialog: {
+    en: 'Close',
+    'zh-TW': '關閉',
+  },
+  alertsDialogTitle: {
+    en: 'Action Alerts, Cutoffs & 2026 Venue Status',
+    'zh-TW': '待辦提醒、免費取消期限與 2026 營業異動總覽',
+  },
+  alertsOpenSection: {
+    en: 'Open Family Decisions & Deadlines',
+    'zh-TW': '待處理家庭決策與關鍵期限',
+  },
+  alertsCutoffsSection: {
+    en: 'Chronological Free Cancellation & Waiver Timeline',
+    'zh-TW': '免費取消期限與切結書時間軸（依日期排序）',
+  },
+  alertsClosuresSection: {
+    en: '2026 Verified Closures & Holiday Hours Warnings',
+    'zh-TW': '2026 已查核永久歇業、冬季休園與節日營業提醒',
+  },
+  openDocCommentLink: {
+    en: 'View Comment in Master Google Doc (Read-Only)',
+    'zh-TW': '於原始 Google 主文件檢視此留言（唯讀）',
+  },
+  priorityCritical: {
+    en: 'Critical',
+    'zh-TW': '最優先處理',
+  },
+  priorityHigh: {
+    en: 'High Priority',
+    'zh-TW': '重要提醒',
+  },
+  priorityMedium: {
+    en: 'Family Check',
+    'zh-TW': '家人確認',
+  },
+  vaultDialogTitleLocked: {
+    en: 'Unlock Family BookingVault',
+    'zh-TW': '解鎖家庭預訂保險箱 (BookingVault)',
+  },
+  vaultDialogTitleUnlocked: {
+    en: 'BookingVault Unlocked (In-Memory)',
+    'zh-TW': '預訂保險箱已解鎖（僅暫存於記憶體）',
+  },
+  vaultDialogIntro: {
+    en: 'Enter the shared family PIN to decrypt confirmation codes, airline eTickets, room rates, check-in ID reminders, and waiver links locally on your device via Web Crypto AES-256-GCM. Works 100% offline in Zion & Page canyons.',
+    'zh-TW': '請輸入家庭共用通行密碼，透過瀏覽器內建 Web Crypto AES-256-GCM 於本機記憶體即時解密訂位代號、訂房代號、電子機票、房價明細與切結書連結。於錫安峽谷與佩吉無訊號區亦可 100% 離線使用。',
+  },
+  vaultPinLabel: {
+    en: 'Family Passcode / PIN',
+    'zh-TW': '家庭通行密碼 (PIN)',
+  },
+  vaultPinPlaceholder: {
+    en: 'Enter family PIN',
+    'zh-TW': '請輸入家庭密碼',
+  },
+  vaultShowPin: {
+    en: 'Show PIN',
+    'zh-TW': '顯示密碼',
+  },
+  vaultHidePin: {
+    en: 'Hide PIN',
+    'zh-TW': '隱藏密碼',
+  },
+  vaultUnlockSubmit: {
+    en: 'Unlock Vault',
+    'zh-TW': '立即解鎖',
+  },
+  vaultUnlockingBusy: {
+    en: 'Decrypting…',
+    'zh-TW': '解密驗證中…',
+  },
+  vaultWrongPinError: {
+    en: 'Incorrect passcode. Please check the family PIN and try again.',
+    'zh-TW': '通行密碼不正確，請確認家庭密碼後重新輸入。',
+  },
+  vaultMemorySecurityNote: {
+    en: 'Security guarantee: Decrypted records live exclusively in JavaScript memory and are never saved to localStorage, sessionStorage, or cookies. Tap "Lock Vault" anytime to wipe memory immediately.',
+    'zh-TW': '安全保護機制：解密後的預訂資料僅暫存於執行階段記憶體，絕不寫入 localStorage、sessionStorage 或網址參數；點擊「鎖定保險箱」即可立即清除。',
+  },
+  vaultAllRecordsHeading: {
+    en: 'All Decrypted Family Reservations',
+    'zh-TW': '全部已解密家庭預訂紀錄',
+  },
+  syncFooterNote: {
+    en: 'Verified against Master Google Doc (Read-Only rev 221 · Baseline 2026-11-28) · 115/115 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 221 · 基準日 2026-11-28）· 全部 115 處地點皆附 Google 地圖導航',
+  },
+  pwaOfflineReady: {
+    en: 'Offline Ready',
+    'zh-TW': '可離線使用',
+  },
+  pwaOfflineMode: {
+    en: 'Offline Mode',
+    'zh-TW': '離線模式',
+  },
+  pwaOfflineReadyDetail: {
+    en: 'Canyon Offline Bundle Cached (Zion & Page Zero-Signal Ready)',
+    'zh-TW': '錫安與佩吉峽谷無訊號離線資料包已快取就緒',
+  },
+  pwaOfflineModeDetail: {
+    en: 'Zero-Signal / Airplane Mode — Serving Cached Schedule & Local Vault',
+    'zh-TW': '無訊號離線模式啟動中 — 正讀取本機快取行程與離線保險箱',
+  },
+} as const satisfies Record<string, LocalizedText>;
+
+const ZH_TAB_NUMERALS: Readonly<Record<string, string>> = {
+  '1': '一',
+  '2': '二',
+  '3': '三',
+  '4': '四',
+  '5': '五',
+};
+
+export function formatLegBadge(legNumber: number, locale: Locale): string {
+  return locale === 'zh-TW' ? `第 ${legNumber} 段` : `Leg ${legNumber}`;
+}
+
+export function formatDayBadge(dayNumber: number, locale: Locale): string {
+  return locale === 'zh-TW' ? `第 ${dayNumber} 天` : `Day ${dayNumber}`;
+}
+
+export function formatSeatsLabel(seats: number, locale: Locale): string {
+  return `${seats} ${t(UI_LABELS.seatsSuffix, locale)}`;
+}
+
+export function formatGuideTabSectionCode(code: string, locale: Locale): string {
+  if (locale === 'en') {
+    return code;
+  }
+  const match = /^Tab\s+(\d+)\s*·\s*Sec\s+([\d.]+)$/i.exec(code.trim());
+  if (!match || !match[1] || !match[2]) {
+    return code;
+  }
+  const tabZh = ZH_TAB_NUMERALS[match[1]] ?? match[1];
+  return `分頁${tabZh} · 第 ${match[2]} 節`;
+}
