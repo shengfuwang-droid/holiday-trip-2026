@@ -15,6 +15,7 @@ import type {
 import {
   UI_LABELS,
   filterItineraryByGroup,
+  normalizeTravelerGroupId,
   safeStorageGetItem,
   safeStorageSetItem,
   t,
@@ -60,6 +61,7 @@ export interface HolidayTripAppController {
 }
 
 const LOCALE_STORAGE_KEY = 'holiday-trip-locale';
+const GROUP_STORAGE_KEY = 'holiday-trip-group';
 
 function readPersistedLocale(fallback?: Locale): Locale {
   if (fallback) {
@@ -76,6 +78,19 @@ function persistLocale(locale: Locale): void {
   safeStorageSetItem(LOCALE_STORAGE_KEY, locale);
 }
 
+function readPersistedGroup(dataset: TripDataset): TravelerGroupId {
+  const saved = safeStorageGetItem(GROUP_STORAGE_KEY);
+  const normalized = normalizeTravelerGroupId(saved);
+  if (dataset.travelerGroups.some((g) => g.id === normalized)) {
+    return normalized;
+  }
+  return 'all';
+}
+
+function persistGroup(groupId: TravelerGroupId): void {
+  safeStorageSetItem(GROUP_STORAGE_KEY, groupId);
+}
+
 export function mountHolidayTripApp(
   root: HTMLElement,
   options: MountAppOptions,
@@ -86,8 +101,10 @@ export function mountHolidayTripApp(
 
   let locale: Locale = readPersistedLocale(options.initialLocale);
   let activeTab: MainTabId = 'itinerary';
-  let selectedGroupId: TravelerGroupId = 'all';
-  let selectedDate: string = dataset.dayPlans[0]?.date ?? '2026-12-19';
+  let selectedGroupId: TravelerGroupId = readPersistedGroup(dataset);
+  const initialFiltered = filterItineraryByGroup(dataset, selectedGroupId);
+  let selectedDate: string =
+    initialFiltered.dayPlans[0]?.date ?? dataset.dayPlans[0]?.date ?? '2026-12-19';
 
   const guideState: GuideFilterState = {
     search: '',
@@ -136,7 +153,8 @@ export function mountHolidayTripApp(
   }
 
   function setGroup(groupId: TravelerGroupId): void {
-    selectedGroupId = groupId;
+    selectedGroupId = normalizeTravelerGroupId(groupId);
+    persistGroup(selectedGroupId);
     const filtered = filterItineraryByGroup(dataset, selectedGroupId);
     if (!filtered.dayPlans.some((d) => d.date === selectedDate)) {
       selectedDate = filtered.dayPlans[0]?.date ?? '2026-12-19';

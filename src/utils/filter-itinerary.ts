@@ -7,30 +7,24 @@ import type {
   Leg,
   TicketedAttraction,
   TravelerGroup,
-  TravelerGroupAlias,
   TravelerGroupId,
   TripDataset,
 } from '../types/index.ts';
 
-const GROUP_ALIAS_MAP: Readonly<Record<TravelerGroupAlias, TravelerGroupId>> = {
-  'bay-area-couple': 'household-bay-area',
-  'tampa-family': 'household-tampa',
-  'mom-likuan': 'household-mom',
-};
-
-function isTravelerGroupAlias(
-  groupInput: TravelerGroupId | TravelerGroupAlias,
-): groupInput is TravelerGroupAlias {
-  return Object.hasOwn(GROUP_ALIAS_MAP, groupInput);
+export function isValidTravelerGroupId(value: unknown): value is TravelerGroupId {
+  return (
+    value === 'all' ||
+    value === 'dec26-zion' ||
+    value === 'dec26-antelope' ||
+    value === 'couples-dec19-21'
+  );
 }
 
-export function normalizeTravelerGroupId(
-  groupInput: TravelerGroupId | TravelerGroupAlias,
-): TravelerGroupId {
-  if (isTravelerGroupAlias(groupInput)) {
-    return GROUP_ALIAS_MAP[groupInput];
+export function normalizeTravelerGroupId(groupInput: unknown): TravelerGroupId {
+  if (isValidTravelerGroupId(groupInput)) {
+    return groupInput;
   }
-  return groupInput;
+  return 'all';
 }
 
 export interface FilteredItineraryView {
@@ -57,7 +51,7 @@ function matchesGroup(
 
 export function filterItineraryByGroup(
   dataset: TripDataset,
-  groupInput: TravelerGroupId | TravelerGroupAlias,
+  groupInput: TravelerGroupId | string,
 ): FilteredItineraryView {
   const groupId = normalizeTravelerGroupId(groupInput);
   const group =

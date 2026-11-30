@@ -20,6 +20,7 @@ Every pull request, ticket implementation, and `code-review` pass in `holiday-tr
 - **Mobile-first layout.** Design for `360px–430px` portrait viewports first, scaling gracefully to a centered editorial layout on tablets and desktops without horizontal overflow.
 - **Senior-friendly typography.** Maintain a minimum `16px` (`1rem`) base font size with `≥ 1.5` line-height for body copy, generous paragraph/row spacing, and `font-variant-numeric: tabular-nums` on all flight times, shuttle windows, durations, and cancellation cutoffs. Never use huge untracked display typefaces.
 - **Generous touch targets.** Every interactive element (day tabs, `TravelerGroup` filter chips, `EN` / `繁體中文` switch, Google Maps navigation buttons, `tel:` links, drawer triggers, PIN keypad buttons) must provide at least a `48px × 48px` (`3rem`) hit area with `≥ 8px` separation.
+- **Compact 4-group `TravelerGroup` filter bar (`2026-11-29` user rule).** Keep `TravelerGroupId` and `dataset.travelerGroups` scoped strictly to the 4 split-window groups in exact order: `All (7)` / `全部 (7)` (`'all'`), `Dec 26 Zion (5)` (`'dec26-zion'`), `Dec 26 Antelope (2)` (`'dec26-antelope'`), and `SF & Amber 12/19-21 (2)` (`'couples-dec19-21'`). Never add per-household filter chips during daily sync updates.
 - **Accessible interactions.** Use semantic HTML (`<main>`, `<nav>`, `<section>`, `<dialog>`, `<button>`), explicit `aria-pressed` / `aria-expanded` states, focus trapping inside modals/drawers, and `@media (prefers-reduced-motion: reduce)` fallbacks.
 
 ## 3. Strict TypeScript & Deep Modules

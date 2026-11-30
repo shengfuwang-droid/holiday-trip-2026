@@ -201,19 +201,14 @@ function shouldShowAntelopeBanner(day: DayPlan, groupId: TravelerGroupId): boole
   if (day.date !== '2026-12-26') {
     return false;
   }
-  return groupId === 'all' || groupId === 'dec26-antelope' || groupId === 'household-bay-area';
+  return groupId === 'all' || groupId === 'dec26-antelope';
 }
 
 function shouldShowZionShuttleCard(day: DayPlan, groupId: TravelerGroupId): boolean {
   if (day.date !== '2026-12-26') {
     return false;
   }
-  return (
-    groupId === 'all' ||
-    groupId === 'dec26-zion' ||
-    groupId === 'household-tampa' ||
-    groupId === 'household-mom'
-  );
+  return groupId === 'all' || groupId === 'dec26-zion';
 }
 
 export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {

@@ -11,17 +11,9 @@ export type TravelerId =
 
 export type TravelerGroupId =
   | 'all'
-  | 'couples-dec19-21'
   | 'dec26-zion'
   | 'dec26-antelope'
-  | 'household-bay-area'
-  | 'household-tampa'
-  | 'household-mom';
-
-export type TravelerGroupAlias =
-  | 'bay-area-couple'
-  | 'tampa-family'
-  | 'mom-likuan';
+  | 'couples-dec19-21';
 
 export interface TravelerMember {
   readonly id: TravelerId;
@@ -29,7 +21,6 @@ export interface TravelerMember {
   readonly aliases: readonly string[];
   readonly ageGroup: 'adult' | 'senior' | 'child';
   readonly age: number | null;
-  readonly householdGroupId: 'household-bay-area' | 'household-tampa' | 'household-mom';
   readonly activeDatesLabel: LocalizedText;
   readonly accessibilityNotes: LocalizedText;
 }

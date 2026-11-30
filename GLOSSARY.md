@@ -17,8 +17,8 @@ A single time-ordered scheduled event within a `DayPlan` — such as a flight se
 _Avoid_: Activity row, calendar event, slot, itinerary row
 
 **TravelerGroup**:
-A named subset of the seven family travelers (plus pet context where applicable) used to filter schedules for split-group windows — including the full party, the Bay Area couple (`Dec 19–21` & `Dec 26 Antelope Canyon`), the five-person `Dec 26 Zion` shuttle group, or a specific household.
-_Avoid_: Role, persona, user profile, team
+One of the four named party slices used to filter schedules for split-group windows: `All (7)` (`'all'`, full seven-person party plus pet context), `Dec 26 Zion (5)` (`'dec26-zion'`, five-person car-free shuttle group), `Dec 26 Antelope (2)` (`'dec26-antelope'`, Shengfu & Amber Page AZ tour), and `SF & Amber 12/19-21 (2)` (`'couples-dec19-21'`, Wynn couples pre-trip).
+_Avoid_: Role, persona, user profile, team, household filter
 
 ## Venues, Curated Guides & Readiness
 

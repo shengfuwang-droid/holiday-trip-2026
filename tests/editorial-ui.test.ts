@@ -90,37 +90,68 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(document.documentElement.lang).toBe('en');
   });
 
-  it('Slice 2: filters Itinerary across TravelerGroup slices (Couples Dec 19-21, Dec 26 Zion Shuttle vs Antelope Canyon X Plus Code, Mom Feb 22), updates header Leg context, and surfaces Park MGM smoke-free tram guide', () => {
+  it('Slice 2: renders exactly 4 TravelerGroup filter chips in exact order, focuses Dec 26 & Dec 19-21 slices cleanly, restores all 16 days on All (7), and falls back to all on stale stored household IDs', () => {
+    // Simulate a browser that previously stored a removed household group ID
+    localStorage.setItem('holiday-trip-group', 'household-mom');
+
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
       vaultEnvelope: encryptedVaultEnvelope,
     });
 
-    // Couples Dec 19-21 filter shows exactly 3 day pills (Dec 19, 20, 21)
-    root.querySelector<HTMLButtonElement>('#group-chip-couples-dec19-21')?.click();
-    const couplesDayPills = root.querySelectorAll('.day-pill');
-    expect(couplesDayPills.length).toBe(3);
+    // Gracefully falls back to 'all' and renders all 16 day pills (including Feb 22, 2027)
+    expect(root.querySelector('#group-chip-all')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelectorAll('.day-pill').length).toBe(16);
+    expect(root.querySelector('#day-pill-2027-02-22')).not.toBeNull();
 
-    // Jump to Dec 21 inside Couples slice -> surfaces Park MGM <-> ARIA smoke-free route warning & Leg 2 header
-    root.querySelector<HTMLButtonElement>('#day-pill-2026-12-21')?.click();
-    expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 2');
-    expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
-    expect(root.textContent).toContain('Vdara');
+    // Exactly 4 filter chips in user's exact order & compact EN labels
+    const groupChipsEn = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[id^="group-chip-"]'),
+    );
+    expect(groupChipsEn.map((c) => c.id)).toEqual([
+      'group-chip-all',
+      'group-chip-dec26-zion',
+      'group-chip-dec26-antelope',
+      'group-chip-couples-dec19-21',
+    ]);
+    expect(groupChipsEn.map((c) => c.textContent?.trim())).toEqual([
+      'All (7)',
+      'Dec 26 Zion (5)',
+      'Dec 26 Antelope (2)',
+      'SF & Amber 12/19-21 (2)',
+    ]);
 
-    // Dec 26 Zion Shuttle Group -> snaps to 2026-12-26, shows car-free shuttle + 5:45 PM Stop 9 warning, hides Antelope tour
+    // Toggle to zh-TW -> verify exact compact zh-TW labels on the 4 chips
+    root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
+    const groupChipsZh = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[id^="group-chip-"]'),
+    );
+    expect(groupChipsZh.map((c) => c.textContent?.trim())).toEqual([
+      '全部 (7)',
+      'Dec 26 Zion (5)',
+      'Dec 26 Antelope (2)',
+      'SF & Amber 12/19-21 (2)',
+    ]);
+    root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
+
+    // 1. Click Dec 26 Zion (5) -> focuses 2026-12-26 cleanly, shows car-free shuttle + 5:45 PM Stop 9 warning, hides Antelope tour
     root.querySelector<HTMLButtonElement>('#group-chip-dec26-zion')?.click();
     expect(root.querySelectorAll('.day-pill').length).toBe(1);
+    expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 3');
     expect(root.textContent).toContain('5:45 PM');
     expect(root.textContent).toContain('4-Step Route & Stop Maps');
     expect(root.textContent).toContain('Springdale Shuttle Stop 4');
     expect(root.textContent).not.toContain('Antelope Canyon X Hiking Tour');
 
-    // Dec 26 Antelope Canyon Group -> snaps to 2026-12-26, shows Apple Maps hazard + Plus Code RM9R+XH Page, Arizona + HTTPS Google Maps link
+    // 2. Click Dec 26 Antelope (2) -> focuses 2026-12-26 cleanly, shows Apple Maps hazard + Plus Code RM9R+XH Page, Arizona + HTTPS Google Maps link
     root.querySelector<HTMLButtonElement>('#group-chip-dec26-antelope')?.click();
+    expect(root.querySelectorAll('.day-pill').length).toBe(1);
+    expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.textContent).toContain('AVOID APPLE MAPS');
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
+    expect(root.textContent).not.toContain('4-Step Route & Stop Maps');
 
     const mapLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('a.btn-maps'));
     expect(mapLinks.length).toBeGreaterThan(0);
@@ -129,13 +160,26 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(link.href.toLowerCase()).not.toContain('apple.com');
     }
 
-    // Mom (Likuan) slice includes Feb 22, 2027 STARLUX JX 011 return day
-    root.querySelector<HTMLButtonElement>('#group-chip-household-mom')?.click();
-    const feb22Pill = root.querySelector<HTMLButtonElement>('#day-pill-2027-02-22');
-    expect(feb22Pill).not.toBeNull();
+    // 3. Click SF & Amber 12/19-21 (2) -> focuses 2026-12-19..2026-12-21 cleanly (3 day pills, starting on 2026-12-19)
+    root.querySelector<HTMLButtonElement>('#group-chip-couples-dec19-21')?.click();
+    const couplesDayPills = root.querySelectorAll('.day-pill');
+    expect(couplesDayPills.length).toBe(3);
+    expect(root.querySelector('#day-pill-2026-12-19')?.getAttribute('aria-pressed')).toBe('true');
+
+    // Jump to Dec 21 inside SF & Amber 12/19-21 slice -> surfaces Park MGM <-> ARIA smoke-free route warning & Leg 2 header
+    root.querySelector<HTMLButtonElement>('#day-pill-2026-12-21')?.click();
+    expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 2');
+    expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
+    expect(root.textContent).toContain('Vdara');
+
+    // 4. Switch back to All (7) -> shows all 16 days cleanly (including Feb 22, 2027 STARLUX JX 011 return day)
+    root.querySelector<HTMLButtonElement>('#group-chip-all')?.click();
+    expect(root.querySelector('#group-chip-all')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelectorAll('.day-pill').length).toBe(16);
+    expect(root.querySelector('#day-pill-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (6 Flights, 4 Hotels / 13 Rooms, Avis 2nd-vehicle alert, Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (4 group chips, 6 Flights, 4 Hotels / 13 Rooms, Avis 2nd-vehicle alert, Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -145,6 +189,16 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     // Switch to Tab 2: Flights, Hotels & Transit (active Leg header hides outside Itinerary)
     root.querySelector<HTMLButtonElement>('#tab-btn-bookings')?.click();
     expect(root.querySelector('#header-active-leg')).toBeNull();
+    expect(
+      Array.from(root.querySelectorAll<HTMLButtonElement>('[id^="bookings-group-"]')).map((c) =>
+        c.textContent?.trim(),
+      ),
+    ).toEqual([
+      'All (7)',
+      'Dec 26 Zion (5)',
+      'Dec 26 Antelope (2)',
+      'SF & Amber 12/19-21 (2)',
+    ]);
     expect(root.querySelectorAll('[data-flight-card]').length).toBe(6);
     expect(root.querySelectorAll('[data-hotel-stay]').length).toBe(4);
     expect(root.querySelectorAll('[data-hotel-room]').length).toBe(13);

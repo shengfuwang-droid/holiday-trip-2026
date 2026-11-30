@@ -1009,7 +1009,7 @@ export const actionAlerts: readonly ActionAlert[] = [
       'zh-TW': '目前 The Reserve at Park MGM 12/21–23 三間房皆掛有不可退還寵物費，但 12/27–28 三間房卻皆無寵物登記；另 The Reserve at Park MGM（12/27–28）與 The Lodge at Sonoma Resort（12/30–1/1）Polin & Meiyin 家庭房誤登記為「4 位成人」（產生額外成人加價），請於 12/17 免費取消期限前改為「2 大 2 小」並確認實際寵物房號（訂房代號請見預訂保險箱）。',
     },
     placeIds: ['the-reserve-at-park-mgm', 'the-lodge-at-sonoma-resort'],
-    travelerGroups: ['all', 'household-bay-area', 'household-tampa', 'household-mom'],
+    travelerGroups: ['all'],
     vaultItemIds: [
       'vault-hotel-parkmgm-1',
       'vault-hotel-parkmgm-2',
@@ -1044,7 +1044,7 @@ export const actionAlerts: readonly ActionAlert[] = [
       'sfo-airport',
       'harry-reid-international-airport-las',
     ],
-    travelerGroups: ['all', 'couples-dec19-21', 'household-bay-area', 'household-tampa', 'household-mom'],
+    travelerGroups: ['all', 'couples-dec19-21'],
     vaultItemIds: [
       'vault-car-avis-las',
       'vault-flight-as718',
@@ -1082,7 +1082,7 @@ export const actionAlerts: readonly ActionAlert[] = [
       'jardin-encore',
       'awakening-wynn-theater',
     ],
-    travelerGroups: ['all', 'couples-dec19-21', 'household-bay-area'],
+    travelerGroups: ['all', 'couples-dec19-21'],
     vaultItemIds: ['vault-meal-kabuto', 'vault-hotel-wynn-1'],
   },
   {
@@ -1104,7 +1104,7 @@ export const actionAlerts: readonly ActionAlert[] = [
       'zh-TW': '請 Shengfu 與 Wanning 解鎖預訂保險箱點擊專屬連結簽署 FareHarbor 數位切結書（100% 全額免費取消期限為 12/23 11:40 MT）。12/26 當日嚴禁使用 Apple Maps，請務必點擊本應用程式 Google Maps 導航至「RM9R+XH Page, Arizona」並於 11:20 前報到。',
     },
     placeIds: ['antelope-canyon-x-taadidiin-tours'],
-    travelerGroups: ['all', 'dec26-antelope', 'household-bay-area'],
+    travelerGroups: ['all', 'dec26-antelope'],
     vaultItemIds: ['vault-tour-antelope-x'],
   },
   {
@@ -1126,7 +1126,7 @@ export const actionAlerts: readonly ActionAlert[] = [
       'zh-TW': '主文件分頁二留言（doco.kJ4K7BKtuXFsDvENuWTLNA）標註 Likuan Chen、Meiyin Chen (Ariel) 與 Polin Wang 討論是否造訪 La Verkin 的 Zion Canyon Hot Springs（滿 3 歲可泡親子區；出發前請電洽確認聖誕假期時段）。',
     },
     placeIds: ['zion-canyon-hot-springs'],
-    travelerGroups: ['all', 'household-bay-area', 'household-tampa', 'household-mom'],
+    travelerGroups: ['all'],
     vaultItemIds: ['vault-note-master-gdoc'],
     unresolvedCommentId: 'doco.kJ4K7BKtuXFsDvENuWTLNA',
   },
@@ -1149,7 +1149,7 @@ export const actionAlerts: readonly ActionAlert[] = [
       'zh-TW': '12/27 晚間 18:00 同時訂有 Blossom（已預留北京烤鴨）與 Din Tai Fung（與 12/22 晚餐重複）。請由 Ariel 決定保留哪一間，並務必於 12/26（週六）18:00 免費取消期限前取消另一筆訂位代號。',
     },
     placeIds: ['blossom-aria', 'din-tai-fung-aria'],
-    travelerGroups: ['all', 'household-bay-area', 'household-tampa', 'household-mom'],
+    travelerGroups: ['all'],
     vaultItemIds: ['vault-meal-blossom-dec27', 'vault-meal-dtf-dec27'],
   },
   {
@@ -1176,7 +1176,7 @@ export const actionAlerts: readonly ActionAlert[] = [
       'layla-at-macarthur-place',
       'basque-boulangerie-cafe',
     ],
-    travelerGroups: ['all', 'household-bay-area', 'household-tampa', 'household-mom'],
+    travelerGroups: ['all'],
     vaultItemIds: ['vault-meal-el-dorado-kitchen', 'vault-meal-wit-and-wisdom'],
   },
 ];

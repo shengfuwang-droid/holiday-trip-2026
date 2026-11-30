@@ -89,13 +89,29 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(shuttle.steps.length).toBeGreaterThanOrEqual(4);
   });
 
-  it('filters schedules accurately across all 7 TravelerGroup slices and household aliases', () => {
-    const couples = filterItineraryByGroup(tripDataset, 'couples-dec19-21');
-    expect(couples.dayPlans.map((d) => d.date)).toEqual([
-      '2026-12-19',
-      '2026-12-20',
-      '2026-12-21',
+  it('filters schedules accurately across the exact 4 TravelerGroup slices and falls back to all for removed group IDs', () => {
+    expect(
+      tripDataset.travelerGroups.map((g) => ({
+        id: g.id,
+        shortLabel: g.shortLabel,
+      })),
+    ).toEqual([
+      { id: 'all', shortLabel: { en: 'All (7)', 'zh-TW': '全部 (7)' } },
+      { id: 'dec26-zion', shortLabel: { en: 'Dec 26 Zion (5)', 'zh-TW': 'Dec 26 Zion (5)' } },
+      {
+        id: 'dec26-antelope',
+        shortLabel: { en: 'Dec 26 Antelope (2)', 'zh-TW': 'Dec 26 Antelope (2)' },
+      },
+      {
+        id: 'couples-dec19-21',
+        shortLabel: { en: 'SF & Amber 12/19-21 (2)', 'zh-TW': 'SF & Amber 12/19-21 (2)' },
+      },
     ]);
+
+    const allSlice = filterItineraryByGroup(tripDataset, 'all');
+    expect(allSlice.dayPlans.length).toBe(16);
+    expect(allSlice.dayPlans.some((d) => d.date === '2027-02-22')).toBe(true);
+    expect(allSlice.flights.length).toBe(6);
 
     const zionDec26 = filterItineraryByGroup(tripDataset, 'dec26-zion');
     expect(zionDec26.dayPlans.map((d) => d.date)).toEqual(['2026-12-26']);
@@ -108,20 +124,27 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     const antelopeTitles =
       antelopeDec26.dayPlans[0]?.items.map((i) => i.title.en).join(' ') ?? '';
     expect(antelopeTitles).toContain('Antelope Canyon X');
+    expect(antelopeTitles).not.toContain('[Zion Shuttle Group]');
 
-    const momSlice = filterItineraryByGroup(tripDataset, 'household-mom');
-    const momFlightNumbers = momSlice.flights.map((f) => f.flightNumber);
-    expect(momFlightNumbers).toEqual(['WN #4257', 'UA 1924', 'JX 011']);
-    expect(momSlice.dayPlans.some((d) => d.date === '2027-02-22')).toBe(true);
+    const couples = filterItineraryByGroup(tripDataset, 'couples-dec19-21');
+    expect(couples.dayPlans.map((d) => d.date)).toEqual([
+      '2026-12-19',
+      '2026-12-20',
+      '2026-12-21',
+    ]);
+    expect(couples.flights.map((f) => f.flightNumber)).toEqual(['AS 718']);
 
-    // Legacy alias also normalizes cleanly without casts
-    const momLegacyAlias = filterItineraryByGroup(tripDataset, 'mom-likuan');
-    expect(momLegacyAlias.groupId).toBe('household-mom');
-
-    const tampaSlice = filterItineraryByGroup(tripDataset, 'household-tampa');
-    const tampaFlights = tampaSlice.flights.map((f) => f.flightNumber);
-    expect(tampaFlights).toEqual(['WN #4257', 'UA 1924', 'UA 742']);
-    expect(tampaSlice.dayPlans.some((d) => d.date === '2027-02-22')).toBe(false);
+    // Removed household group IDs gracefully fall back to 'all'
+    for (const removedId of [
+      'household-bay-area',
+      'household-tampa',
+      'household-mom',
+      'mom-likuan',
+    ]) {
+      const fallbackView = filterItineraryByGroup(tripDataset, removedId);
+      expect(fallbackView.groupId).toBe('all');
+      expect(fallbackView.dayPlans.length).toBe(16);
+    }
   });
 
   it('records SyncState baseline at headRevisionId 221 (2026-11-28T20:07:46.577Z) with SHA-256 Doc ID and real 64-hex SHA-256 digests', () => {

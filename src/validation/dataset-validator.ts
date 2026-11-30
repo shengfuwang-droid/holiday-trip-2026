@@ -185,15 +185,25 @@ const REQUIRED_CANONICAL_ZH_TW_TERMS: readonly string[] = [
   '免費取消期限',
 ];
 
-const REQUIRED_TRAVELER_GROUP_IDS: readonly TravelerGroupId[] = [
-  'all',
-  'couples-dec19-21',
-  'dec26-zion',
-  'dec26-antelope',
-  'household-bay-area',
-  'household-tampa',
-  'household-mom',
+export const EXPECTED_TRAVELER_GROUPS: readonly {
+  readonly id: TravelerGroupId;
+  readonly shortLabel: LocalizedText;
+}[] = [
+  { id: 'all', shortLabel: { en: 'All (7)', 'zh-TW': '全部 (7)' } },
+  { id: 'dec26-zion', shortLabel: { en: 'Dec 26 Zion (5)', 'zh-TW': 'Dec 26 Zion (5)' } },
+  {
+    id: 'dec26-antelope',
+    shortLabel: { en: 'Dec 26 Antelope (2)', 'zh-TW': 'Dec 26 Antelope (2)' },
+  },
+  {
+    id: 'couples-dec19-21',
+    shortLabel: { en: 'SF & Amber 12/19-21 (2)', 'zh-TW': 'SF & Amber 12/19-21 (2)' },
+  },
 ];
+
+const VALID_TRAVELER_GROUP_ID_SET: ReadonlySet<string> = new Set(
+  EXPECTED_TRAVELER_GROUPS.map((g) => g.id),
+);
 
 const REQUIRED_GUIDE_SECTIONS: readonly GuideSectionId[] = [
   'vegasActivities',
@@ -383,6 +393,24 @@ export function validateDataset(
     }
   }
 
+  const checkGroupRefs = (groups: readonly string[], context: string): void => {
+    for (const gid of groups) {
+      if (!VALID_TRAVELER_GROUP_ID_SET.has(gid)) {
+        errors.push(
+          `Disallowed TravelerGroupId "${gid}" at ${context}; only ['all', 'dec26-zion', 'dec26-antelope', 'couples-dec19-21'] are allowed.`,
+        );
+      }
+    }
+  };
+
+  for (const group of dataset.travelerGroups) {
+    if (!VALID_TRAVELER_GROUP_ID_SET.has(group.id)) {
+      errors.push(
+        `Disallowed TravelerGroup "${group.id}" in dataset.travelerGroups; only ['all', 'dec26-zion', 'dec26-antelope', 'couples-dec19-21'] are allowed.`,
+      );
+    }
+  }
+
   // Legs
   const legIds = new Set<string>();
   for (const leg of dataset.legs) {
@@ -391,6 +419,7 @@ export function validateDataset(
     }
     legIds.add(leg.id);
     checkPlaceRef(leg.lodgingPlaceId, `Leg(${leg.id}).lodgingPlaceId`);
+    checkGroupRefs(leg.travelerGroups, `Leg(${leg.id}).travelerGroups`);
   }
 
   // DayPlans & TimelineItems
@@ -403,6 +432,7 @@ export function validateDataset(
       errors.push(`DayPlan(${day.id}) references unknown legId "${day.legId}".`);
     }
     checkPlaceRef(day.lodgingPlaceId, `DayPlan(${day.id}).lodgingPlaceId`);
+    checkGroupRefs(day.travelerGroups, `DayPlan(${day.id}).travelerGroups`);
     for (const vId of day.lodgingVaultItemIds) {
       checkVaultRef(vId, `DayPlan(${day.id}).lodgingVaultItemIds`);
     }
@@ -414,6 +444,7 @@ export function validateDataset(
       }
       timelineIds.add(item.id);
       checkPlaceRef(item.placeId, `TimelineItem(${item.id}).placeId`);
+      checkGroupRefs(item.travelerGroups, `TimelineItem(${item.id}).travelerGroups`);
       for (const relId of item.relatedPlaceIds ?? []) {
         checkPlaceRef(relId, `TimelineItem(${item.id}).relatedPlaceIds`);
       }
@@ -442,6 +473,7 @@ export function validateDataset(
     checkPlaceRef(flight.originPlaceId, `Flight(${flight.id}).originPlaceId`);
     checkPlaceRef(flight.destinationPlaceId, `Flight(${flight.id}).destinationPlaceId`);
     checkVaultRef(flight.vaultItemId, `Flight(${flight.id}).vaultItemId`);
+    checkGroupRefs(flight.travelerGroups, `Flight(${flight.id}).travelerGroups`);
     if (flight.airline['zh-TW'] !== flight.airline.en) {
       errors.push(
         `Flight(${flight.id}).airline must keep English airline name in zh-TW (expected "${flight.airline.en}", received "${flight.airline['zh-TW']}").`,
@@ -471,6 +503,10 @@ export function validateDataset(
     }
     for (const room of stay.rooms) {
       checkVaultRef(room.vaultItemId, `HotelStay(${stay.id}).room[${room.roomIndex}].vaultItemId`);
+      checkGroupRefs(
+        room.travelerGroups,
+        `HotelStay(${stay.id}).room[${room.roomIndex}].travelerGroups`,
+      );
     }
   }
 
@@ -505,6 +541,7 @@ export function validateDataset(
       checkPlaceRef(bId, `DiningReservation(${reservation.id}).backupPlaceIds`);
     }
     checkVaultRef(reservation.vaultItemId, `DiningReservation(${reservation.id}).vaultItemId`);
+    checkGroupRefs(reservation.travelerGroups, `DiningReservation(${reservation.id}).travelerGroups`);
     if (reservation.conflictPartnerId && !diningIds.has(reservation.conflictPartnerId)) {
       errors.push(
         `DiningReservation(${reservation.id}) references unknown conflictPartnerId "${reservation.conflictPartnerId}".`,
@@ -516,6 +553,7 @@ export function validateDataset(
   for (const attr of dataset.ticketedAttractions) {
     checkPlaceRef(attr.placeId, `TicketedAttraction(${attr.id}).placeId`);
     checkVaultRef(attr.vaultItemId, `TicketedAttraction(${attr.id}).vaultItemId`);
+    checkGroupRefs(attr.travelerGroups, `TicketedAttraction(${attr.id}).travelerGroups`);
   }
 
   // Unresolved Comments
@@ -541,6 +579,7 @@ export function validateDataset(
 
   // Action Alerts & Cutoffs
   for (const alert of dataset.actionAlerts) {
+    checkGroupRefs(alert.travelerGroups, `ActionAlert(${alert.id}).travelerGroups`);
     for (const pid of alert.placeIds) {
       checkPlaceRef(pid, `ActionAlert(${alert.id}).placeIds`);
     }
@@ -681,11 +720,30 @@ export function validateDataset(
       );
     }
 
-    // 7 TravelerGroups
-    const groupIds = new Set(dataset.travelerGroups.map((g) => g.id));
-    for (const reqGroup of REQUIRED_TRAVELER_GROUP_IDS) {
-      if (!groupIds.has(reqGroup)) {
-        errors.push(`Missing required TravelerGroup "${reqGroup}".`);
+    // Exactly 4 TravelerGroups in user's exact order & compact labels (no extra household groups)
+    const actualGroupIds = dataset.travelerGroups.map((g) => g.id);
+    const expectedGroupIds = EXPECTED_TRAVELER_GROUPS.map((g) => g.id);
+    if (
+      actualGroupIds.length !== expectedGroupIds.length ||
+      actualGroupIds.some((id, idx) => id !== expectedGroupIds[idx])
+    ) {
+      errors.push(
+        `Expected dataset.travelerGroups to contain exactly 4 groups [${expectedGroupIds.join(', ')}], found [${actualGroupIds.join(', ')}].`,
+      );
+    } else {
+      for (const [idx, expected] of EXPECTED_TRAVELER_GROUPS.entries()) {
+        const actual = dataset.travelerGroups[idx];
+        if (!actual) {
+          continue;
+        }
+        if (
+          actual.shortLabel.en !== expected.shortLabel.en ||
+          actual.shortLabel['zh-TW'] !== expected.shortLabel['zh-TW']
+        ) {
+          errors.push(
+            `TravelerGroup("${expected.id}").shortLabel must be { en: "${expected.shortLabel.en}", "zh-TW": "${expected.shortLabel['zh-TW']}" } (received { en: "${actual.shortLabel.en}", "zh-TW": "${actual.shortLabel['zh-TW']}" }).`,
+          );
+        }
       }
     }
 

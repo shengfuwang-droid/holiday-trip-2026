@@ -278,7 +278,6 @@ describe('validateDataset seam', () => {
           aliases: ['陳麗冠'],
           ageGroup: 'senior',
           age: null,
-          householdGroupId: 'household-mom',
           activeDatesLabel: { en: 'Dec 21 – Feb 22', 'zh-TW': '12/21 – 2/22' },
           accessibilityNotes: {
             en: 'Sample note',
@@ -316,5 +315,102 @@ describe('validateDataset seam', () => {
       expect(result.errors.some((e) => e.includes(`"${token}"`))).toBe(true);
     }
     expect(result.errors.some((e) => e.includes('uiDictionary[0].vaultLeak.title'))).toBe(true);
+  });
+
+  it('enforces the 4-group TravelerGroup invariant (rejecting extra groups, wrong order, or altered compact shortLabels)', () => {
+    const place = makeValidPlace();
+    const reorderedDataset: TripDataset = {
+      ...makeMinimalDataset(),
+      travelerGroups: [
+        {
+          id: 'all',
+          label: { en: 'All (7)', 'zh-TW': '全部 (7)' },
+          shortLabel: { en: 'All (7)', 'zh-TW': '全部 (7)' },
+          description: { en: 'Full party', 'zh-TW': '全家行程' },
+          memberIds: ['shengfu'],
+        },
+        {
+          id: 'couples-dec19-21',
+          label: { en: 'SF & Amber 12/19-21 (2)', 'zh-TW': 'SF & Amber 12/19-21 (2)' },
+          shortLabel: { en: 'SF & Amber 12/19-21 (2)', 'zh-TW': 'SF & Amber 12/19-21 (2)' },
+          description: { en: 'Couples', 'zh-TW': '雙人行程' },
+          memberIds: ['shengfu', 'wanning'],
+        },
+        {
+          id: 'dec26-zion',
+          label: { en: 'Dec 26 Zion (5)', 'zh-TW': 'Dec 26 Zion (5)' },
+          shortLabel: { en: 'Dec 26 Zion (5)', 'zh-TW': 'Dec 26 Zion (5)' },
+          description: { en: 'Zion', 'zh-TW': 'Zion 接駁車' },
+          memberIds: ['polin'],
+        },
+        {
+          id: 'dec26-antelope',
+          label: { en: 'Dec 26 Antelope (2)', 'zh-TW': 'Dec 26 Antelope (2)' },
+          shortLabel: { en: 'Dec 26 Antelope (2)', 'zh-TW': 'Dec 26 Antelope (2)' },
+          description: { en: 'Antelope', 'zh-TW': 'Antelope 導覽' },
+          memberIds: ['shengfu', 'wanning'],
+        },
+      ],
+    };
+
+    const reorderedResult = validateDataset(reorderedDataset, [place], {
+      expectedPlaceCount: 1,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: true,
+    });
+    expect(reorderedResult.valid).toBe(false);
+    expect(
+      reorderedResult.errors.some((e) =>
+        e.includes(
+          'Expected dataset.travelerGroups to contain exactly 4 groups [all, dec26-zion, dec26-antelope, couples-dec19-21]',
+        ),
+      ),
+    ).toBe(true);
+
+    const wrongLabelDataset: TripDataset = {
+      ...makeMinimalDataset(),
+      travelerGroups: [
+        {
+          id: 'all',
+          label: { en: 'All (7)', 'zh-TW': '全部 (7)' },
+          shortLabel: { en: 'All (7)', 'zh-TW': '全部 (7)' },
+          description: { en: 'Full party', 'zh-TW': '全家行程' },
+          memberIds: ['shengfu'],
+        },
+        {
+          id: 'dec26-zion',
+          label: { en: 'Dec 26 Zion (5)', 'zh-TW': 'Dec 26 Zion (5)' },
+          shortLabel: { en: 'Dec 26 Zion (5)', 'zh-TW': 'Dec 26 Zion (5)' },
+          description: { en: 'Zion', 'zh-TW': 'Zion 接駁車' },
+          memberIds: ['polin'],
+        },
+        {
+          id: 'dec26-antelope',
+          label: { en: 'Dec 26 Antelope (2)', 'zh-TW': 'Dec 26 Antelope (2)' },
+          shortLabel: { en: 'Dec 26 Antelope (2)', 'zh-TW': 'Dec 26 Antelope (2)' },
+          description: { en: 'Antelope', 'zh-TW': 'Antelope 導覽' },
+          memberIds: ['shengfu', 'wanning'],
+        },
+        {
+          id: 'couples-dec19-21',
+          label: { en: 'Couples Dec 19-21', 'zh-TW': 'Couples Dec 19-21' },
+          shortLabel: { en: 'Couples Dec 19–21', 'zh-TW': 'Couples Dec 19–21' },
+          description: { en: 'Couples', 'zh-TW': '雙人行程' },
+          memberIds: ['shengfu', 'wanning'],
+        },
+      ],
+    };
+
+    const wrongLabelResult = validateDataset(wrongLabelDataset, [place], {
+      expectedPlaceCount: 1,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: true,
+    });
+    expect(wrongLabelResult.valid).toBe(false);
+    expect(
+      wrongLabelResult.errors.some((e) =>
+        e.includes('TravelerGroup("couples-dec19-21").shortLabel must be'),
+      ),
+    ).toBe(true);
   });
 });
