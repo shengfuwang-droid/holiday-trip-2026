@@ -65,6 +65,7 @@ export async function runValidation(cliOptions?: ValidateCliOptions): Promise<vo
 
   let knownVaultItemIds: ReadonlySet<string> | undefined;
   let secretsManifest: SecretsManifest | undefined;
+  let vaultRecordsForLocaleAudit: Record<string, unknown> | undefined;
 
   const localSecretsPath = resolve(REPO_ROOT, 'data/vault.secrets.local.json');
   const pin = loadVaultPinFromEnv();
@@ -76,12 +77,11 @@ export async function runValidation(cliOptions?: ValidateCliOptions): Promise<vo
     );
     secretsManifest = extractSecretsManifestFromVault(localPayload);
     knownVaultItemIds = new Set(Object.keys(localPayload.records));
+    vaultRecordsForLocaleAudit = localPayload.records;
 
     if (pin && pin !== 'change-me') {
       const decrypted = await unlockVault(encryptedVaultEnvelope, pin);
-      const decryptedKeys = Object.keys(decrypted.records).sort();
-      const localKeys = Object.keys(localPayload.records).sort();
-      if (JSON.stringify(decryptedKeys) !== JSON.stringify(localKeys)) {
+      if (JSON.stringify(decrypted) !== JSON.stringify(localPayload)) {
         failures.push(
           'src/data/encrypted-vault.json is out of sync with data/vault.secrets.local.json. Run npm run build:vault.',
         );
@@ -91,6 +91,7 @@ export async function runValidation(cliOptions?: ValidateCliOptions): Promise<vo
     const decrypted = await unlockVault(encryptedVaultEnvelope, pin);
     secretsManifest = extractSecretsManifestFromVault(decrypted);
     knownVaultItemIds = new Set(Object.keys(decrypted.records));
+    vaultRecordsForLocaleAudit = decrypted.records;
   }
 
   // 2. Validate dataset, 100% HTTPS Google Maps coverage, referential integrity & zh-TW standards
@@ -98,7 +99,9 @@ export async function runValidation(cliOptions?: ValidateCliOptions): Promise<vo
     expectedPlaceCount: 115,
     knownVaultItemIds,
     enforceFullTripInvariants: true,
-    additionalLocalizedDictionaries: [UI_LABELS],
+    additionalLocalizedDictionaries: vaultRecordsForLocaleAudit
+      ? [UI_LABELS, vaultRecordsForLocaleAudit]
+      : [UI_LABELS],
   });
 
   if (!datasetResult.valid) {

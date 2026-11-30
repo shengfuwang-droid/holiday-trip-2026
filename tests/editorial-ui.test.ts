@@ -61,7 +61,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(document.documentElement.lang).toBe('zh-TW');
     expect(root.querySelector('h1')?.textContent).toContain('年末家庭旅遊隨身指南');
     expect(root.querySelector('#header-active-leg')?.textContent).toContain(
-      '第一段 · 拉斯維加斯雙人前導假',
+      '第一段 · Las Vegas 雙人前導假期 (Wynn)',
     );
     expect(root.textContent).toContain('第 1 段');
     expect(root.textContent).toContain('第 1 天');
@@ -77,9 +77,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       '全部地點導航',
     ]);
 
-    // Verify authentic Taiwanese terminology appears in rendered view
+    // Verify authentic Taiwanese terminology + English proper names appear in rendered view
     expect(root.textContent).toContain('飯店');
     expect(root.textContent).toContain('導航');
+    expect(root.textContent).toContain('Wynn & Encore Las Vegas');
+    expect(root.textContent).toContain('SW Steakhouse');
+    expect(root.textContent).not.toContain('永利');
 
     // Toggle back to EN
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
@@ -277,7 +280,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
         'vault-hotel-wynn-1': {
           id: 'vault-hotel-wynn-1',
           category: 'hotel',
-          title: { en: 'Wynn Resort King', 'zh-TW': '永利豪華大床房' },
+          title: { en: 'Wynn Resort King', 'zh-TW': 'Wynn Resort King — 豪華大床房' },
           dateLabel: '2026-12-19 – 2026-12-21',
           confirmationCodes: ['WYNN-SYNTH-901'],
           totalCost: sampleTotal,
@@ -390,7 +393,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
         'vault-hotel-wynn-1': {
           id: 'vault-hotel-wynn-1',
           category: 'hotel',
-          title: { en: 'Wynn Resort King', 'zh-TW': '永利豪華大床房' },
+          title: { en: 'Wynn Resort King', 'zh-TW': 'Wynn Resort King — 豪華大床房' },
           dateLabel: '2026-12-19 – 2026-12-21',
           confirmationCodes: ['HOTEL-TW-202'],
         },
@@ -450,6 +453,79 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#btn-open-alerts')?.click();
     const alertsDialog = root.querySelector<HTMLDialogElement>('#alerts-dialog');
     expect(alertsDialog?.textContent).toContain('免費取消期限');
+  });
+
+  it('Slice 7: keeps all proper names (people, hotels, restaurants, parks, shows, airlines) in English when switched to zh-TW while translating UI chrome & operational guidance', () => {
+    mountHolidayTripApp(root, {
+      dataset: tripDataset,
+      places,
+      vaultEnvelope: encryptedVaultEnvelope,
+      initialLocale: 'zh-TW',
+    });
+
+    const bannedProperNames = [
+      '陳麗冠',
+      '永利',
+      '安可',
+      '鼎泰豐',
+      '百花廳',
+      '羚羊峽谷',
+      '錫安',
+      '索諾瑪',
+      '綠野仙蹤',
+      '星宇航空',
+      '阿拉斯加航空',
+      '西南航空',
+      '聯合航空',
+      '百樂宮',
+    ];
+
+    // Tab 1 (Itinerary): zh-TW UI chrome + English person/venue names
+    expect(root.textContent).toContain('每日行程');
+    expect(root.textContent).toContain('飯店');
+    expect(root.textContent).toContain('Shengfu Wang');
+    expect(root.textContent).toContain('Likuan Chen');
+    expect(root.textContent).toContain('Wynn & Encore Las Vegas');
+
+    // Tab 2 (Bookings & Transit): English airlines, hotels, restaurants + zh-TW operational labels
+    root.querySelector<HTMLButtonElement>('#tab-btn-bookings')?.click();
+    expect(root.textContent).toContain('Alaska Airlines');
+    expect(root.textContent).toContain('Southwest Airlines');
+    expect(root.textContent).toContain('United Airlines');
+    expect(root.textContent).toContain('STARLUX Airlines');
+    expect(root.textContent).toContain('Red Cliffs Lodge Zion');
+    expect(root.textContent).toContain('The Lodge at Sonoma Resort');
+    expect(root.textContent).toContain('Din Tai Fung');
+    expect(root.textContent).toContain('The Wizard of Oz at Sphere');
+    expect(root.textContent).toContain('無菸路線');
+    for (const banned of bannedProperNames) {
+      expect(root.textContent).not.toContain(banned);
+    }
+
+    // Tab 3 (Dining & Sights) & Tab 4 (All 115 Places): all 115 place cards render exact English names in zh-TW
+    root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
+    for (const banned of bannedProperNames) {
+      expect(root.textContent).not.toContain(banned);
+    }
+
+    root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
+    expect(root.querySelectorAll('[data-place-card]').length).toBe(115);
+    expect(root.textContent).toContain('Garionban');
+    expect(root.textContent).not.toContain('가리온반');
+    for (const banned of bannedProperNames) {
+      expect(root.textContent).not.toContain(banned);
+    }
+
+    // Alerts drawer in zh-TW: English proper names + zh-TW cutoffs
+    root.querySelector<HTMLButtonElement>('#btn-open-alerts')?.click();
+    const alertsText = root.querySelector('#alerts-dialog')?.textContent ?? '';
+    expect(alertsText).toContain('免費取消期限');
+    expect(alertsText).toContain('Antelope Canyon X');
+    expect(alertsText).toContain('Zion Canyon Hot Springs');
+    expect(alertsText).toContain('Likuan Chen');
+    for (const banned of bannedProperNames) {
+      expect(alertsText).not.toContain(banned);
+    }
   });
 });
 

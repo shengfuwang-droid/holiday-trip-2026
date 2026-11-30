@@ -7,11 +7,11 @@ export function t(text: LocalizedText, locale: Locale): string {
 export const UI_LABELS = {
   appTitle: {
     en: 'Holiday Companion · Vegas, Zion & Sonoma',
-    'zh-TW': '年末家庭旅遊隨身指南 · 拉斯維加斯、錫安與索諾瑪',
+    'zh-TW': '年末家庭旅遊隨身指南 · Las Vegas, Zion & Sonoma',
   },
   appKicker: {
     en: 'WANG · TSENG · CHEN FAMILY FIELD GUIDE',
-    'zh-TW': '王 · 曾 · 陳 三代七人同行隨身手冊',
+    'zh-TW': 'WANG · TSENG · CHEN 三代七人同行隨身手冊',
   },
   languageSwitch: {
     en: '繁體中文',
@@ -255,27 +255,27 @@ export const UI_LABELS = {
   },
   regionVegasWynn: {
     en: 'Las Vegas · Wynn',
-    'zh-TW': '拉斯維加斯 · 永利',
+    'zh-TW': 'Las Vegas · Wynn',
   },
   regionVegas: {
     en: 'Las Vegas Strip & Valley',
-    'zh-TW': '拉斯維加斯大道與市區',
+    'zh-TW': 'Las Vegas Strip & Valley',
   },
   regionZion: {
     en: 'Zion Red Rock',
-    'zh-TW': '錫安紅岩峽谷',
+    'zh-TW': 'Zion National Park',
   },
   regionPage: {
     en: 'Page Canyon, AZ',
-    'zh-TW': '亞利桑那佩吉峽谷',
+    'zh-TW': 'Page, AZ',
   },
   regionSonoma: {
     en: 'Sonoma Wine Country',
-    'zh-TW': '索諾瑪酒鄉',
+    'zh-TW': 'Sonoma Wine Country',
   },
   regionBayAirports: {
     en: 'Bay Area & Airports',
-    'zh-TW': '灣區與各機場',
+    'zh-TW': 'Bay Area & 各機場',
   },
   antelopeHazardKicker: {
     en: 'CRITICAL NAVIGATION HAZARD · AVOID APPLE MAPS',
@@ -283,15 +283,15 @@ export const UI_LABELS = {
   },
   antelopeHazardBody: {
     en: 'Typing "MP 308 Hwy 98" into Apple Maps or in-car GPS misroutes drivers 9 miles away to MP 299 / downtown Page! Navigate ONLY via Google Maps to official Plus Code "RM9R+XH Page, Arizona" (36.819938, -111.308563). Check-in closes strictly at 11:20 AM.',
-    'zh-TW': '切勿於 Apple 地圖或車機輸入「MP 308 Hwy 98」，否則會誤導至 9 英里外的佩吉市區或上下羚羊峽谷！請務必點擊下方 Google 地圖導航至官方 Plus Code「RM9R+XH Page, Arizona」（36.819938, -111.308563），並於 11:20 前完成報到。',
+    'zh-TW': '切勿於 Apple 地圖或車機輸入「MP 308 Hwy 98」，否則會誤導至 9 英里外的 Page 市區或 Upper/Lower Antelope Canyon！請務必點擊下方 Google 地圖導航至官方 Plus Code「RM9R+XH Page, Arizona」（36.819938, -111.308563），並於 11:20 前完成報到。',
   },
   smokeFreeCardKicker: {
     en: 'INDOOR SMOKE-FREE ROUTE · PARK MGM ↔ ARIA / COSMOPOLITAN',
-    'zh-TW': '室內無菸路線指南 · PARK MGM ↔ ARIA／大都會飯店',
+    'zh-TW': '室內無菸路線指南 · PARK MGM ↔ ARIA / THE COSMOPOLITAN',
   },
   smokeFreeCriticalRule: {
     en: 'CRITICAL TRAM RULE: Board the free ARIA Express Tram inside 100% smoke-free Park MGM, DO NOT exit at the middle "ARIA" station (casino smoke floor) — ride all the way to the "Bellagio" terminus, walk through smoke-free Vdara Lobby, and enter ARIA Main Lobby front doors!',
-    'zh-TW': '【關鍵搭車口訣】從全館禁菸的 Park MGM 搭免費輕軌電車，「千萬不要在中間 ARIA 站下車」（出口直通吸菸賭場樓層）——請一路坐到終點「Bellagio 站」，穿過無菸無賭場的 Vdara 大廳，再走 1–2 分鐘由 ARIA 主大廳正門無菸進入鼎泰豐與 Blossom！',
+    'zh-TW': '【關鍵搭車口訣】從全館禁菸的 Park MGM 搭免費 ARIA Express Tram，「千萬不要在中間 ARIA 站下車」（出口直通吸菸賭場樓層）——請一路坐到終點「Bellagio 站」，穿過無菸無賭場的 Vdara 大廳，再走 1–2 分鐘由 ARIA Main Lobby 正門無菸進入 Din Tai Fung 與 Blossom！',
   },
   smokeFreeExpandSummary: {
     en: 'View Step-by-Step Smoke-Free Tram Directions & Arrival Tips',
@@ -299,7 +299,7 @@ export const UI_LABELS = {
   },
   shuttleCardKicker: {
     en: 'SAT DEC 26 · CAR-FREE ZION HOLIDAY SHUTTLE PLAN',
-    'zh-TW': '12/26（週六）錫安國家公園免開車免費接駁車全攻略',
+    'zh-TW': '12/26（週六）Zion National Park 免開車免費接駁車全攻略',
   },
   shuttleRulesTitle: {
     en: 'Essential Shuttle & Trail Rules',
@@ -375,7 +375,7 @@ export const UI_LABELS = {
   },
   transitSectionTitle: {
     en: 'Rental Car, Smoke-Free Tram & Zion Shuttle',
-    'zh-TW': '租車資訊、賭城無菸路線與錫安接駁車',
+    'zh-TW': '租車資訊、Las Vegas 無菸路線與 Zion 接駁車',
   },
   diningAndTicketsSectionTitle: {
     en: 'Confirmed Dining Reservations (14) & Ticketed Attractions (2)',
@@ -443,19 +443,19 @@ export const UI_LABELS = {
   },
   guideRegionLasVegas: {
     en: 'Las Vegas',
-    'zh-TW': '拉斯維加斯',
+    'zh-TW': 'Las Vegas',
   },
   guideRegionWynn: {
     en: 'Wynn Couples',
-    'zh-TW': '永利雙人專區',
+    'zh-TW': 'Wynn 雙人專區',
   },
   guideRegionZion: {
     en: 'Zion & Utah',
-    'zh-TW': '錫安與猶他',
+    'zh-TW': 'Zion & UT',
   },
   guideRegionSonoma: {
     en: 'Sonoma',
-    'zh-TW': '索諾瑪酒鄉',
+    'zh-TW': 'Sonoma',
   },
   guideCatAll: {
     en: 'All Categories',
@@ -623,7 +623,7 @@ export const UI_LABELS = {
   },
   vaultDialogIntro: {
     en: 'Enter the shared family PIN to decrypt confirmation codes, airline eTickets, room rates, check-in ID reminders, and waiver links locally on your device via Web Crypto AES-256-GCM. Works 100% offline in Zion & Page canyons.',
-    'zh-TW': '請輸入家庭共用通行密碼，透過瀏覽器內建 Web Crypto AES-256-GCM 於本機記憶體即時解密訂位代號、訂房代號、電子機票、房價明細與切結書連結。於錫安峽谷與佩吉無訊號區亦可 100% 離線使用。',
+    'zh-TW': '請輸入家庭共用通行密碼，透過瀏覽器內建 Web Crypto AES-256-GCM 於本機記憶體即時解密訂位代號、訂房代號、電子機票、房價明細與切結書連結。於 Zion Canyon 與 Page 無訊號區亦可 100% 離線使用。',
   },
   vaultPinLabel: {
     en: 'Family Passcode / PIN',
@@ -675,7 +675,7 @@ export const UI_LABELS = {
   },
   pwaOfflineReadyDetail: {
     en: 'Canyon Offline Bundle Cached (Zion & Page Zero-Signal Ready)',
-    'zh-TW': '錫安與佩吉峽谷無訊號離線資料包已快取就緒',
+    'zh-TW': 'Zion 與 Page 峽谷無訊號離線資料包已快取就緒',
   },
   pwaOfflineModeDetail: {
     en: 'Zero-Signal / Airplane Mode — Serving Cached Schedule & Local Vault',

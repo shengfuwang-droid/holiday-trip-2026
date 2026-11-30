@@ -42,12 +42,19 @@ describe('Slice 1: Runtime JSON Type Guards & Static PWA Text Validation Seam', 
     );
   });
 
-  it('checks static PWA files (HTML & manifest) for Simplified Hanzi, banned zh-TW terms, and Apple Maps links', () => {
+  it('checks static PWA files (HTML & manifest) for Simplified Hanzi, banned zh-TW terms, translated proper names, and Apple Maps links', () => {
     const cleanManifest = JSON.stringify({
       name: 'Holiday Trip: Vegas · Zion · Sonoma · 年末家庭旅遊隨身指南',
-      description: '支援錫安峽谷與佩吉可離線使用的一鍵導航與飯店行程指南',
+      description: '支援 Zion Canyon 與 Page 可離線使用的一鍵導航與飯店行程指南',
     });
     expect(validateStaticTextContent(cleanManifest, 'manifest.webmanifest')).toEqual([]);
+
+    const dirtyProperNames = '<p>陳麗冠入住永利飯店並前往鼎泰豐與錫安峽谷</p>';
+    const properNameErrors = validateStaticTextContent(dirtyProperNames, 'proper-names.html');
+    expect(properNameErrors.some((e) => e.includes('陳麗冠'))).toBe(true);
+    expect(properNameErrors.some((e) => e.includes('永利'))).toBe(true);
+    expect(properNameErrors.some((e) => e.includes('鼎泰豐'))).toBe(true);
+    expect(properNameErrors.some((e) => e.includes('錫安'))).toBe(true);
 
     const dirtySimplifiedAndMainland = '<title>拉斯维加斯賓館路線規劃</title>';
     const simplifiedErrors = validateStaticTextContent(dirtySimplifiedAndMainland, 'dirty.html');

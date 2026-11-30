@@ -37,6 +37,10 @@ const VALID_GOOGLE_MAPS_PREFIXES = [
 const SIMPLIFIED_ONLY_HANZI_REGEX =
   /[维宾馆饭订确认预号机车东马电导门开关时间点线级园峡圣乔罗兰赌场厅楼层费员儿乐汤烧韩铁桥岛湾摆这无规划赁驳烟]/u;
 
+// Disallow CJK Hanzi, Korean Hangul, and Japanese Kana inside English-only proper name fields.
+const NON_ENGLISH_NAME_SCRIPT_REGEX =
+  /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
 const BANNED_ZH_TW_PHRASES: readonly { readonly phrase: string; readonly replacement: string }[] = [
   { phrase: '賓館', replacement: '飯店' },
   { phrase: '確認號', replacement: '訂位代號 / 訂房代號' },
@@ -57,6 +61,113 @@ const BANNED_ZH_TW_PHRASES: readonly { readonly phrase: string; readonly replace
   { phrase: '寵物友好', replacement: '寵物友善' },
   { phrase: '家庭友好', replacement: '親子友善' },
   { phrase: '退改截止', replacement: '免費取消期限' },
+];
+
+// CODING_STANDARDS.md §6 (2026-11-29 rule): Never translate proper names into Chinese in zh-TW.
+export const BANNED_ZH_TW_PROPER_NAMES: readonly {
+  readonly token: string;
+  readonly englishName: string;
+}[] = [
+  // People
+  { token: '陳麗冠', englishName: 'Likuan Chen' },
+  { token: '王勝富', englishName: 'Shengfu Wang' },
+  { token: '曾婉寧', englishName: 'Wanning Tseng' },
+  { token: '和久田哲也', englishName: 'Tetsuya Wakuda' },
+  { token: '法蘭克辛納屈', englishName: 'Frank Sinatra' },
+  // Hotels, Casinos, Resorts & Shopping Centers
+  { token: '永利', englishName: 'Wynn / Wing Lei' },
+  { token: '安可', englishName: 'Encore' },
+  { token: '百樂宮', englishName: 'Bellagio' },
+  { token: '大都會', englishName: 'The Cosmopolitan' },
+  { token: '公園美高梅', englishName: 'The Reserve at Park MGM' },
+  { token: '威尼斯人', englishName: 'The Venetian' },
+  { token: '帕拉佐', englishName: 'The Palazzo' },
+  { token: '凱撒', englishName: 'Caesars Palace' },
+  { token: '曼德勒海灣', englishName: 'Mandalay Bay' },
+  { token: '盧克索', englishName: 'Luxor' },
+  { token: '石中劍', englishName: 'Excalibur' },
+  { token: '馬戲團渡假', englishName: 'Circus Circus' },
+  { token: '紐約紐約', englishName: 'New York-New York' },
+  { token: '水晶購物中心', englishName: 'The Shops at Crystals' },
+  { token: '大運河購物中心', englishName: 'Grand Canal Shoppes' },
+  { token: '論壇購物中心', englishName: 'The Forum Shops' },
+  { token: '萬豪', englishName: 'Marriott' },
+  { token: '傲途格', englishName: 'Autograph Collection' },
+  { token: '紅崖莊園', englishName: 'Red Cliffs Lodge Zion' },
+  { token: '紅岩', englishName: 'Red Rock Grill / Red Cliffs Lodge Zion' },
+  { token: '索諾瑪莊園', englishName: 'The Lodge at Sonoma Resort' },
+  // Restaurants, Cafés & Groceries
+  { token: '鼎泰豐', englishName: 'Din Tai Fung' },
+  { token: '百花廳', englishName: 'Blossom' },
+  { token: '桃福', englishName: 'Momofuku' },
+  { token: '老芋頭', englishName: 'Old Taro Taiwanese Cuisine' },
+  { token: '大阪日本料理', englishName: 'Osaka Japanese Bistro' },
+  { token: '森本正治', englishName: 'Morimoto Las Vegas' },
+  { token: '李家傳統', englishName: "Yi's Traditional Korean Beef Soup" },
+  { token: '兄弟釜山', englishName: '1953 Brother Kitchen' },
+  { token: '南瓜燒肉', englishName: 'Hobak Korean BBQ' },
+  { token: '溫暖小狗', englishName: 'The Warm Puppy Café' },
+  { token: '好市多', englishName: 'Costco' },
+  { token: '가리온반', englishName: 'Garionban' },
+  { token: '무봉리순대', englishName: 'Moobongri Soondae' },
+  // Parks, Trails, Landmarks, Museums & Shows
+  { token: '錫安', englishName: 'Zion National Park / Zion' },
+  { token: '羚羊峽谷', englishName: 'Antelope Canyon X' },
+  { token: '索諾瑪', englishName: 'Sonoma' },
+  { token: '綠野仙蹤', englishName: 'The Wizard of Oz at Sphere' },
+  { token: '夢之湖', englishName: 'Lake of Dreams' },
+  { token: '鯊魚礁', englishName: 'Shark Reef Aquarium' },
+  { token: '豪客摩天輪', englishName: 'High Roller' },
+  { token: '貨櫃公園', englishName: 'Downtown Container Park' },
+  { token: '探索兒童博物館', englishName: "DISCOVERY Children's Museum" },
+  { token: '交響樂公園', englishName: 'Symphony Park' },
+  { token: '帕魯斯', englishName: "Pa'rus Trail" },
+  { token: '河濱步道', englishName: 'The Riverside Walk' },
+  { token: '下翡翠池', englishName: 'Lower Emerald Pool' },
+  { token: '翡翠池', englishName: 'Emerald Pools' },
+  { token: '希納瓦瓦', englishName: 'Temple of Sinawava' },
+  { token: '石窟區', englishName: 'The Grotto' },
+  { token: '石窟野餐區', englishName: 'Grotto Picnic Area' },
+  { token: '棋盤山', englishName: 'Checkerboard Mesa' },
+  { token: '卡梅爾山', englishName: 'Zion–Mt. Carmel' },
+  { token: '維京河', englishName: 'Virgin River' },
+  { token: '格拉夫頓', englishName: 'Grafton Ghost Town' },
+  { token: '查爾斯', englishName: 'Charles M. Schulz Museum' },
+  { token: '舒茲', englishName: 'Charles M. Schulz Museum' },
+  { token: '史努比', englishName: "Snoopy / Snoopy's Home Ice" },
+  { token: '索拉諾', englishName: 'Mission San Francisco Solano' },
+  // Airlines, Airports & Vehicles
+  { token: '星宇航空', englishName: 'STARLUX Airlines' },
+  { token: '星宇', englishName: 'STARLUX Airlines' },
+  { token: '阿拉斯加航空', englishName: 'Alaska Airlines' },
+  { token: '西南航空', englishName: 'Southwest Airlines' },
+  { token: '聯合航空', englishName: 'United Airlines' },
+  { token: '哈里·瑞德', englishName: 'Harry Reid International Airport' },
+  { token: '雪佛蘭', englishName: 'Chevrolet' },
+  { token: '空中巴士', englishName: 'Airbus' },
+  // Cities, Neighborhoods & States
+  { token: '拉斯維加斯', englishName: 'Las Vegas' },
+  { token: '賭城', englishName: 'Las Vegas' },
+  { token: '佩吉', englishName: 'Page' },
+  { token: '史普林代爾', englishName: 'Springdale' },
+  { token: '聖喬治', englishName: 'St. George' },
+  { token: '聖羅莎', englishName: 'Santa Rosa' },
+  { token: '格倫艾倫', englishName: 'Glen Ellen' },
+  { token: '肯伍德', englishName: 'Kenwood' },
+  { token: '卡內羅斯', englishName: 'Carneros' },
+  { token: '拉弗金', englishName: 'La Verkin' },
+  { token: '洛克維爾', englishName: 'Rockville' },
+  { token: '舊金山', englishName: 'San Francisco' },
+  { token: '坦帕', englishName: 'Tampa' },
+  { token: '桃園', englishName: 'Taoyuan / TPE' },
+  { token: '內華達', englishName: 'Nevada / NV' },
+  { token: '猶他', englishName: 'Utah / UT' },
+  { token: '亞利桑那', englishName: 'Arizona / AZ' },
+  { token: '加州', englishName: 'California / CA' },
+  { token: '佛州', englishName: 'Florida / FL' },
+  { token: '中國城', englishName: 'Chinatown' },
+  { token: '春谷', englishName: 'Spring Valley' },
+  { token: '佛蒙特', englishName: 'Fremont' },
 ];
 
 const REQUIRED_CANONICAL_ZH_TW_TERMS: readonly string[] = [
@@ -170,6 +281,14 @@ export function validateStaticTextContent(content: string, sourceLabel: string):
     }
   }
 
+  for (const bannedName of BANNED_ZH_TW_PROPER_NAMES) {
+    if (content.includes(bannedName.token)) {
+      errors.push(
+        `Banned translated proper name "${bannedName.token}" in ${sourceLabel}; keep proper names in English ("${bannedName.englishName}").`,
+      );
+    }
+  }
+
   return errors;
 }
 
@@ -198,6 +317,17 @@ export function validateDataset(
     }
     placeMap.set(place.id, place);
 
+    if (place.name['zh-TW'] !== place.name.en) {
+      errors.push(
+        `Place "${place.id}" must keep English proper name in zh-TW (expected "${place.name.en}", received "${place.name['zh-TW']}").`,
+      );
+    }
+    if (NON_ENGLISH_NAME_SCRIPT_REGEX.test(place.name.en)) {
+      errors.push(
+        `Place "${place.id}" name.en contains non-English CJK/Hangul script: "${place.name.en}".`,
+      );
+    }
+
     if (containsAppleMapsUrl(place.googleMapsUrl)) {
       errors.push(`Apple Maps URL forbidden on place "${place.id}": ${place.googleMapsUrl}`);
     }
@@ -205,6 +335,26 @@ export function validateDataset(
       errors.push(
         `Place "${place.id}" lacks a valid HTTPS Google Maps URL (received "${place.googleMapsUrl}").`,
       );
+    }
+  }
+
+  for (const traveler of dataset.travelers) {
+    if (traveler.name['zh-TW'] !== traveler.name.en) {
+      errors.push(
+        `Traveler "${traveler.id}" must keep English name in zh-TW (expected "${traveler.name.en}", received "${traveler.name['zh-TW']}").`,
+      );
+    }
+    if (NON_ENGLISH_NAME_SCRIPT_REGEX.test(traveler.name.en)) {
+      errors.push(
+        `Traveler "${traveler.id}" name contains non-English script: "${traveler.name.en}".`,
+      );
+    }
+    for (const alias of traveler.aliases) {
+      if (NON_ENGLISH_NAME_SCRIPT_REGEX.test(alias)) {
+        errors.push(
+          `Traveler "${traveler.id}" alias "${alias}" contains non-English script; keep traveler names in English.`,
+        );
+      }
     }
   }
 
@@ -292,11 +442,33 @@ export function validateDataset(
     checkPlaceRef(flight.originPlaceId, `Flight(${flight.id}).originPlaceId`);
     checkPlaceRef(flight.destinationPlaceId, `Flight(${flight.id}).destinationPlaceId`);
     checkVaultRef(flight.vaultItemId, `Flight(${flight.id}).vaultItemId`);
+    if (flight.airline['zh-TW'] !== flight.airline.en) {
+      errors.push(
+        `Flight(${flight.id}).airline must keep English airline name in zh-TW (expected "${flight.airline.en}", received "${flight.airline['zh-TW']}").`,
+      );
+    }
+    for (const pax of flight.passengers) {
+      if (pax.name['zh-TW'] !== pax.name.en) {
+        errors.push(
+          `Flight(${flight.id}).passenger(${pax.travelerId}) must keep English name in zh-TW (expected "${pax.name.en}", received "${pax.name['zh-TW']}").`,
+        );
+      }
+      if (NON_ENGLISH_NAME_SCRIPT_REGEX.test(pax.name.en)) {
+        errors.push(
+          `Flight(${flight.id}).passenger(${pax.travelerId}) name contains non-English script: "${pax.name.en}".`,
+        );
+      }
+    }
   }
 
   // Hotel Stays & Rooms
   for (const stay of dataset.hotelStays) {
     checkPlaceRef(stay.placeId, `HotelStay(${stay.id}).placeId`);
+    if (stay.propertyName['zh-TW'] !== stay.propertyName.en) {
+      errors.push(
+        `HotelStay(${stay.id}).propertyName must keep English hotel name in zh-TW (expected "${stay.propertyName.en}", received "${stay.propertyName['zh-TW']}").`,
+      );
+    }
     for (const room of stay.rooms) {
       checkVaultRef(room.vaultItemId, `HotelStay(${stay.id}).room[${room.roomIndex}].vaultItemId`);
     }
@@ -428,6 +600,14 @@ export function validateDataset(
         if (zh.includes(banned.phrase)) {
           errors.push(
             `Banned non-Taiwanese term "${banned.phrase}" at ${path}; use "${banned.replacement}" instead.`,
+          );
+        }
+      }
+
+      for (const bannedName of BANNED_ZH_TW_PROPER_NAMES) {
+        if (zh.includes(bannedName.token)) {
+          errors.push(
+            `Banned translated proper name "${bannedName.token}" in zh-TW at ${path}; keep proper names in English ("${bannedName.englishName}").`,
           );
         }
       }

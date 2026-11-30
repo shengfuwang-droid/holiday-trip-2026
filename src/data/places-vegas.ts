@@ -1,15 +1,15 @@
 import type { Place } from '../types/index.ts';
 
-const SUB_WYNN = { en: 'Wynn / Encore', 'zh-TW': '永利與安可渡假區' } as const;
-const SUB_PARK_ARIA = { en: 'Park MGM / ARIA / Cosmo', 'zh-TW': 'Park MGM／ARIA／大都會區' } as const;
-const SUB_SOUTH_STRIP = { en: 'Airport / South Strip / Off-Strip', 'zh-TW': '機場／南大道／大道外圍' } as const;
-const SUB_STRIP = { en: 'Central & North Strip', 'zh-TW': '拉斯維加斯大道中北段' } as const;
-const SUB_DOWNTOWN = { en: 'Downtown / Arts District', 'zh-TW': '舊城區／藝術特區' } as const;
-const SUB_CHINATOWN = { en: 'Chinatown / Spring Valley', 'zh-TW': '中國城／春谷區' } as const;
+const SUB_WYNN = { en: 'Wynn / Encore', 'zh-TW': 'Wynn / Encore' } as const;
+const SUB_PARK_ARIA = { en: 'Park MGM · ARIA · Cosmopolitan', 'zh-TW': 'Park MGM · ARIA · Cosmopolitan' } as const;
+const SUB_SOUTH_STRIP = { en: 'Airport / South Strip / Off-Strip', 'zh-TW': 'LAS 機場 · South Strip · Off-Strip' } as const;
+const SUB_STRIP = { en: 'Central & North Strip', 'zh-TW': 'Las Vegas Strip（中北段）' } as const;
+const SUB_DOWNTOWN = { en: 'Downtown / Arts District', 'zh-TW': 'Downtown Las Vegas · Arts District' } as const;
+const SUB_CHINATOWN = { en: 'Chinatown / Spring Valley', 'zh-TW': 'Chinatown · Spring Valley' } as const;
 
 const PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY = {
   en: 'Recommended Kid-Friendly Smoke-Free Route: From 100% smoke-free Park MGM, board the free ARIA Express Tram -> DO NOT exit at ARIA Station (opens onto smoky 2F casino) -> ride to Bellagio/Vdara terminus -> walk through 100% smoke-free, non-gaming Vdara Lobby -> cross outdoor circular drive (1–2 min) straight into ARIA Main Lobby front doors.',
-  'zh-TW': '最推薦親子無菸路線：從全館禁菸的 Park MGM 室內依「Tram」指標搭乘免費 ARIA Express 輕軌電車 →【關鍵】千萬不要在「ARIA 站」下車（出口直通二樓吸菸賭場區）→ 請直接坐到終點 Bellagio／Vdara 站 → 穿過全館禁菸且無賭場的 Vdara 飯店大廳走出正門 → 沿戶外圓環步道步行 1–2 分鐘由 ARIA 主大廳（Main Lobby）正門進入，徹底避開賭場二手菸。',
+  'zh-TW': '最推薦親子無菸路線：從全館禁菸的 Park MGM 室內依「Tram」指標搭乘免費 ARIA Express Tram →【關鍵】千萬不要在「ARIA 站」下車（出口直通二樓吸菸賭場區）→ 請直接坐到終點 Bellagio / Vdara 站 → 穿過全館禁菸且無賭場的 Vdara 飯店大廳走出正門 → 沿戶外圓環步道步行 1–2 分鐘由 ARIA Main Lobby 正門進入，徹底避開賭場二手菸。',
 } as const;
 
 export const placesVegas: readonly Place[] = [
@@ -17,7 +17,7 @@ export const placesVegas: readonly Place[] = [
     id: 'wynn-encore-las-vegas',
     name: {
       en: 'Wynn & Encore Las Vegas',
-      'zh-TW': '永利與安可拉斯維加斯渡假飯店 (Wynn & Encore)',
+      'zh-TW': 'Wynn & Encore Las Vegas',
     },
     category: 'hotel',
     region: 'las-vegas',
@@ -27,13 +27,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Wynn Resort Tower main registration off Las Vegas Blvd (3131 S Las Vegas Blvd); connected indoors via Encore Esplanade to Encore Tower (3121 S Las Vegas Blvd). Self-park garages off Las Vegas Blvd and Sands Ave; step-free elevator access throughout.',
-      'zh-TW': '永利主塔報到大廳位於拉斯維加斯大道（3131 S Las Vegas Blvd），室內可經購物長廊連通安可塔（3121 S Las Vegas Blvd）；附設自助停車塔與無障礙電梯，長輩友善。',
+      'zh-TW': 'Wynn Resort Tower 報到大廳位於 Las Vegas Blvd（3131 S Las Vegas Blvd），室內可經 Encore Esplanade 購物長廊連通 Encore Tower（3121 S Las Vegas Blvd）；附設自助停車塔與無障礙電梯，長輩友善。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Stay 1 (Dec 19–21)', 'zh-TW': '第一段住宿（12/19–21 已確認）' },
     statusSummary: {
       en: 'Verified open. Confirmed Couples Pre-Trip Stay 1 (Dec 19–21, check-in 3:00 PM, check-out 12:00 PM). Jardin (Encore) permanently closed in 2026 — redeem daily Bilt breakfast credits at Tableau, Terrace Pointe Café, Caffè Al Teatro, Espresso, or Tower Suites Bar (Urth Caffé & in-room dining excluded). Unlock BookingVault for confirmation code and rate details.',
-      'zh-TW': '已確認正常營業。12/19–21 雙人前導行程入住飯店（15:00 入住、12:00 退房）。注意：安可 Jardin 已於 2026 年永久歇業，每日 Bilt 早餐禮遇請改訂 Tableau、Terrace Pointe Café、Caffè Al Teatro、Espresso 或 Tower Suites Bar（不含客房餐飲與 Urth Caffé）。訂房代號與免費取消期限請解鎖預訂保險箱。',
+      'zh-TW': '已確認正常營業。12/19–21 雙人前導行程入住飯店（15:00 入住、12:00 退房）。注意：Encore 館內 Jardin 已於 2026 年永久歇業，每日 Bilt 早餐禮遇請改訂 Tableau、Terrace Pointe Café、Caffè Al Teatro、Espresso 或 Tower Suites Bar（不含客房餐飲與 Urth Caffé）。訂房代號與免費取消期限請解鎖預訂保險箱。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/',
     phone: '(702) 770-7000',
@@ -45,7 +45,7 @@ export const placesVegas: readonly Place[] = [
     id: 'the-reserve-at-park-mgm',
     name: {
       en: 'The Reserve at Park MGM, Autograph Collection',
-      'zh-TW': '公園美高梅臻選飯店 (The Reserve at Park MGM)',
+      'zh-TW': 'The Reserve at Park MGM, Autograph Collection',
     },
     category: 'hotel',
     region: 'las-vegas',
@@ -66,7 +66,7 @@ export const placesVegas: readonly Place[] = [
     statusBadge: { en: '100% Smoke-Free · Stay 2', 'zh-TW': '全館禁菸 · 第二及第四段飯店' },
     statusSummary: {
       en: 'Verified open (rebranded from NoMad Las Vegas to Marriott Autograph Collection). Confirmed family home base for Dec 21–23 (3 rooms) and Dec 27–28 (3 rooms); check-in 3:00 PM, check-out 11:00 AM, paid self & valet parking.',
-      'zh-TW': '已確認正常營業（已更名為萬豪傲途格精選飯店）。全家人於 12/21–23（3 間房）及 12/27–28（3 間房）入住（15:00 入住、11:00 退房，提供付費自助與代客停車）。訂房代號請見預訂保險箱。',
+      'zh-TW': '已確認正常營業（已由 NoMad Las Vegas 更名為 Marriott Autograph Collection 旗下精品飯店）。全家人於 12/21–23（3 間房）及 12/27–28（3 間房）入住（15:00 入住、11:00 退房，提供付費自助與代客停車）。訂房代號請見預訂保險箱。',
     },
     websiteUrl: 'https://thereserveatparkmgm.mgmresorts.com/en.html',
     phone: '(702) 730-7777',
@@ -85,7 +85,7 @@ export const placesVegas: readonly Place[] = [
     id: 'harry-reid-international-airport-las',
     name: {
       en: 'Harry Reid International Airport (LAS)',
-      'zh-TW': '哈里·瑞德國際機場 (LAS)',
+      'zh-TW': 'Harry Reid International Airport (LAS)',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -95,12 +95,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Harry+Reid+International+Airport+5757+Wayne+Newton+Blvd+Las+Vegas+NV+89119',
     accessAndStrollerNote: {
       en: 'Two separate terminal buildings: Terminal 3 (Level 2 ticketing / Concourse E) serves Alaska Airlines (AS 718, AS 613) and United Airlines (UA 1924); Terminal 1 (Concourses B/C) serves Southwest Airlines (WN #4257). Free Rent-A-Car Center shuttles board at Terminal 1 Level 1 (Doors 10–11) and Terminal 3 Level 0 (Doors 51–58).',
-      'zh-TW': '分為兩座獨立航廈：第 3 航廈服務阿拉斯加航空（AS 718、AS 613）與聯合航空（UA 1924）；第 1 航廈服務西南航空（WN #4257）。免費租車中心接駁車於第 1 航廈 1 樓（10–11 號門）及第 3 航廈 0 樓（51–58 號門）搭乘，嬰兒推車友善且長輩友善。',
+      'zh-TW': '分為兩座獨立航廈：Terminal 3 服務 Alaska Airlines（AS 718、AS 613）與 United Airlines（UA 1924）；Terminal 1 服務 Southwest Airlines（WN #4257）。免費租車中心接駁車於 Terminal 1 一樓（10–11 號門）及 Terminal 3 零樓（51–58 號門）搭乘，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Open 24 hours. Note terminal split: Mon Dec 21 Southwest WN #4257 (4:15 PM arrival) lands at Terminal 1; Mon Dec 28 both Alaska AS 613 (10:16 AM) and United UA 1924 (11:00 AM) depart from Terminal 3.',
-      'zh-TW': '24 小時全天候開放。請留意航廈區分：12/21（週一）西南航空 WN #4257（16:15 抵達）降落於第 1 航廈；12/28（週一）AS 613（10:16 起飛）與 UA 1924（11:00 起飛）皆由第 3 航廈出發。訂位代號與電子機票請見保險箱。',
+      'zh-TW': '24 小時全天候開放。請留意航廈區分：12/21（週一）Southwest Airlines WN #4257（16:15 抵達）降落於 Terminal 1；12/28（週一）Alaska Airlines AS 613（10:16 起飛）與 United Airlines UA 1924（11:00 起飛）皆由 Terminal 3 出發。訂位代號與電子機票請見保險箱。',
     },
     websiteUrl: 'https://www.harryreidairport.com/',
     phone: '(702) 261-5211',
@@ -112,7 +112,7 @@ export const placesVegas: readonly Place[] = [
     id: 'mccarran-rent-a-car-center-avis',
     name: {
       en: 'McCarran Rent A Car Center (Avis)',
-      'zh-TW': '拉斯維加斯機場租車中心 (Avis)',
+      'zh-TW': 'McCarran Rent A Car Center (Avis)',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -122,13 +122,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Avis+Car+Rental+McCarran+Rent+A+Car+Center+7135+Gilespie+St+Las+Vegas+NV+89119',
     accessAndStrollerNote: {
       en: 'Consolidated Harry Reid Rent-A-Car Center (~3 mi south of terminals via Gilespie St); dedicated blue-and-white airport shuttle runs every 5–10 minutes to/from Terminal 1 and Terminal 3. Follow Car Rental Return signs off Gilespie St.',
-      'zh-TW': '機場集中式租車中心（位於航廈南方約 3 英里 Gilespie St），藍白塗裝免費機場接駁車每 5–10 分鐘往返第 1 與第 3 航廈；還車請依 Gilespie St「Car Rental Return」指標進場。',
+      'zh-TW': 'LAS 機場集中式租車中心（位於航廈南方約 3 英里 Gilespie St），藍白塗裝免費機場接駁車每 5–10 分鐘往返 Terminal 1 與 Terminal 3；還車請依 Gilespie St「Car Rental Return」指標進場。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Open 24/7 · 5-Seat SUV', 'zh-TW': '24 小時營業 · 5 人座休旅租車' },
     statusSummary: {
       en: 'Open 24 hours daily. Confirmed Avis Chevrolet Equinox pickup Sat Dec 19 at 10:00 AM and early return Mon Dec 28 by ~8:15–8:30 AM ahead of 10:16 AM AS 613. Smoke-free vehicle policy; coordinate a 2nd family vehicle for Dec 21–28 when all 7 travelers are together.',
-      'zh-TW': '每日 24 小時營業。已預訂 Avis 雪佛蘭 Equinox 休旅租車，12/19（週六）10:00 取車，12/28（週一）建議於 08:15–08:30 提早還車以銜接 10:16 班機。車內全面禁菸；12/21–28 全家 7 人同行期間需另行協調第二輛家庭車。訂位代號請見保險箱。',
+      'zh-TW': '每日 24 小時營業。已預訂 Avis Chevrolet Equinox 休旅租車，12/19（週六）10:00 取車，12/28（週一）建議於 08:15–08:30 提早還車以銜接 10:16 班機。車內全面禁菸；12/21–28 全家 7 人同行期間需另行協調第二輛家庭租車。訂位代號請見保險箱。',
     },
     websiteUrl: 'https://www.avis.com/en/locations/nam/us/nv/las-vegas/las',
     phone: '(702) 531-1500',
@@ -140,7 +140,7 @@ export const placesVegas: readonly Place[] = [
     id: 'aria-express-tram-park-mgm',
     name: {
       en: 'ARIA Express Tram – Park MGM Station',
-      'zh-TW': 'ARIA 免費輕軌電車（Park MGM 站）',
+      'zh-TW': 'ARIA Express Tram – Park MGM Station',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -151,12 +151,12 @@ export const placesVegas: readonly Place[] = [
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
     accessAndStrollerNote: {
       en: 'Southern terminus located via the indoor corridor between Park MGM / The Reserve elevators and ARIA Resort & Casino (Level 2 elevated platform with elevator and escalator access; 100% smoke-free path from Park MGM).',
-      'zh-TW': '南端起點站，由 Park MGM／The Reserve 電梯廳沿室內指標前往二樓高架月台（設有電梯與電扶梯，從客房至月台全程為全館禁菸無菸路線），嬰兒推車友善且長輩友善。',
+      'zh-TW': '南端起點站，由 Park MGM / The Reserve 電梯廳沿室內指標前往二樓高架月台（設有電梯與電扶梯，從客房至月台全程為全館禁菸無菸路線），嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified operating daily 8:00 AM – 2:00 AM (free, air-conditioned, stroller/wheelchair accessible; trains every ~4 minutes; ~2.5 min end-to-end to Bellagio/Vdara terminus).',
-      'zh-TW': '每日 08:00–02:00 免費營運（空調車廂、嬰兒推車與輪椅可直接搭乘，約每 4 分鐘一班，約 2.5 分鐘直達百樂宮／Vdara 終點站）。',
+      'zh-TW': '每日 08:00–02:00 免費營運（空調車廂、嬰兒推車與輪椅可直接搭乘，約每 4 分鐘一班，約 2.5 分鐘直達 Bellagio / Vdara 終點站）。',
     },
     websiteUrl: 'https://aria.mgmresorts.com/en/amenities/transportation.html',
     phone: '(702) 730-7777',
@@ -167,7 +167,7 @@ export const placesVegas: readonly Place[] = [
     id: 'aria-express-tram-crystals',
     name: {
       en: 'ARIA Express Tram – Crystals / ARIA Station',
-      'zh-TW': 'ARIA 免費輕軌電車（Crystals 水晶購物中心站）',
+      'zh-TW': 'ARIA Express Tram – Crystals / ARIA Station',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -177,16 +177,16 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=The+Shops+at+Crystals+3720+S+Las+Vegas+Blvd+Las+Vegas+NV+89158',
     smokeFreeRouteNote: {
       en: 'Great smoke-free stop for Momofuku (connects via Crystals luxury mall indoor bridge to Cosmopolitan Blvd Tower L2). WARNING for ARIA Din Tai Fung / Blossom: do NOT take the ARIA casino escalator down from the ARIA tram exit — instead ride to Bellagio/Vdara terminus and enter ARIA Main Lobby from outside Vdara.',
-      'zh-TW': '前往桃福 Momofuku 可於本站下車，經 Crystals 精品商場室內連通道直達大都會飯店二樓。但若帶幼童前往 ARIA 鼎泰豐或 Blossom，【切勿】由 ARIA 電車站出口下樓（直通二樓吸菸賭場），請續搭至終點 Bellagio／Vdara 站走無菸路線。',
+      'zh-TW': '前往 Momofuku Las Vegas 可於本站下車，經 The Shops at Crystals 精品商場室內連通道直達 The Cosmopolitan 二樓。但若帶幼童前往 ARIA Din Tai Fung 或 Blossom，【切勿】由 ARIA 電車站出口下樓（直通二樓吸菸賭場），請續搭至終點 Bellagio / Vdara 站走無菸路線。',
     },
     accessAndStrollerNote: {
       en: 'Middle tram station inside The Shops at Crystals (Upper Level) with full elevator access and climate-controlled luxury retail walkways to The Cosmopolitan Boulevard Tower Level 2.',
-      'zh-TW': '位於 Crystals 水晶購物中心二樓的中間站，備有無障礙電梯與恆溫室內連通道，可舒適步行前往大都會飯店 Boulevard Tower 二樓。',
+      'zh-TW': '位於 The Shops at Crystals 二樓的中間站，備有無障礙電梯與恆溫室內連通道，可舒適步行前往 The Cosmopolitan Boulevard Tower 二樓。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified operating daily 8:00 AM – 2:00 AM. Best indoor transit stop from Park MGM to Momofuku at The Cosmopolitan.',
-      'zh-TW': '每日 08:00–02:00 免費營運，為從 Park MGM 前往大都會飯店 Momofuku 晚餐最便捷的室內站點。',
+      'zh-TW': '每日 08:00–02:00 免費營運，為從 Park MGM 前往 The Cosmopolitan 內 Momofuku 晚餐最便捷的室內站點。',
     },
     websiteUrl: 'https://aria.mgmresorts.com/en/amenities/transportation.html',
     phone: '(702) 590-9299',
@@ -197,7 +197,7 @@ export const placesVegas: readonly Place[] = [
     id: 'aria-express-tram-bellagio',
     name: {
       en: 'ARIA Express Tram – Bellagio / Vdara Station',
-      'zh-TW': 'ARIA 免費輕軌電車（百樂宮／Vdara 終點站）',
+      'zh-TW': 'ARIA Express Tram – Bellagio / Vdara Station',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -208,7 +208,7 @@ export const placesVegas: readonly Place[] = [
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
     accessAndStrollerNote: {
       en: 'Northern terminus at Bellagio Spa Tower with direct indoor connectors to both 100% smoke-free Vdara Hotel (for the smoke-free transfer to ARIA Main Lobby) and Bellagio Conservatory & Botanical Gardens (bypassing Bellagio main casino floor).',
-      'zh-TW': '北端終點站（位於百樂宮 Spa Tower），一邊連接全館禁菸無賭場的 Vdara 飯店（轉往 ARIA 主大廳的無菸路線關鍵站），另一邊經平面室內精品長廊直達百樂宮溫室花園，免穿過主賭場區。',
+      'zh-TW': '北端終點站（位於 Bellagio Spa Tower），一邊連接全館禁菸無賭場的 Vdara 飯店（轉往 ARIA Main Lobby 的無菸路線關鍵站），另一邊經平面室內精品長廊直達 Bellagio Conservatory & Botanical Gardens，免穿過主賭場區。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -224,7 +224,7 @@ export const placesVegas: readonly Place[] = [
     id: 'excalibur-mandalay-bay-tram',
     name: {
       en: 'Mandalay Bay – Luxor – Excalibur Tram',
-      'zh-TW': '曼德勒海灣—盧克索—石中劍免費輕軌電車',
+      'zh-TW': 'Mandalay Bay – Luxor – Excalibur Tram',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -234,12 +234,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Excalibur+Tram+Station+3850+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Northern station at Excalibur North Tram Station (near Tropicana Ave pedestrian bridge across from New York-New York / Park MGM); runs nonstop southbound to Mandalay Bay (~3–5 min) and northbound stopping at Luxor and Excalibur. Elevator accessible.',
-      'zh-TW': '北站位於石中劍飯店北側（近 Tropicana 天橋、紐約紐約與 Park MGM 對面），南下直達曼德勒海灣約 3–5 分鐘，北上停靠盧克索與石中劍站，設有電梯，嬰兒推車友善。',
+      'zh-TW': '北站位於 Excalibur 飯店北側（近 Tropicana Ave 天橋、New York-New York 與 Park MGM 對面），南下直達 Mandalay Bay 約 3–5 分鐘，北上停靠 Luxor 與 Excalibur 站，設有電梯，嬰兒推車友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified free tram operating daily ~9:00 AM – 12:00 AM; convenient car-free option for visiting Shark Reef Aquarium at Mandalay Bay.',
-      'zh-TW': '每日約 09:00–00:00 免費行駛，為不開車前往曼德勒海灣鯊魚礁水族館的便利接駁選擇。',
+      'zh-TW': '每日約 09:00–00:00 免費行駛，為不開車前往 Shark Reef Aquarium at Mandalay Bay 的便利接駁車／電車選擇。',
     },
     websiteUrl: 'https://mandalaybay.mgmresorts.com/en/amenities/transportation.html',
     phone: '(702) 597-7777',
@@ -250,7 +250,7 @@ export const placesVegas: readonly Place[] = [
     id: 'container-park-parking-7th-st',
     name: {
       en: 'Downtown Container Park Lot (118 S 7th St)',
-      'zh-TW': '貨櫃公園第 7 街平面停車場',
+      'zh-TW': 'Downtown Container Park Lot (118 S 7th St)',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -260,7 +260,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Container+Park+Parking+Lot+118+S+7th+St+Las+Vegas+NV+89101',
     accessAndStrollerNote: {
       en: 'Flat surface paid parking lot directly across S 7th St from Downtown Container Park west/south entrance; shortest walk for strollers and seniors.',
-      'zh-TW': '緊鄰市中心貨櫃公園西南入口對街的平面付費停車場，下車過馬路即達，推嬰兒推車與長輩步行距離最短。',
+      'zh-TW': '緊鄰 Downtown Container Park 西南入口對街（118 S 7th St）的平面付費停車場，下車過馬路即達，推嬰兒推車與長輩步行距離最短。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -276,7 +276,7 @@ export const placesVegas: readonly Place[] = [
     id: 'llama-lot-fremont-parking',
     name: {
       en: 'Llama Lot Parking (910 E Fremont St)',
-      'zh-TW': '佛蒙特街 Llama Lot 平面停車場',
+      'zh-TW': 'Llama Lot Parking (910 E Fremont St)',
     },
     category: 'transit',
     region: 'las-vegas',
@@ -286,7 +286,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Llama+Lot+910+E+Fremont+St+Las+Vegas+NV+89101',
     accessAndStrollerNote: {
       en: 'Large open surface parking lot at E Fremont St & 9th St (~1.5 flat blocks east of Downtown Container Park).',
-      'zh-TW': '位於 E Fremont St 與第 9 街口的大型平面停車場，距貨櫃公園約 1.5 個平坦街區。',
+      'zh-TW': '位於 E Fremont St 與 9th St 路口的大型平面停車場，距 Downtown Container Park 約 1.5 個平坦街區。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -302,7 +302,7 @@ export const placesVegas: readonly Place[] = [
     id: 'sphere-las-vegas-wizard-of-oz',
     name: {
       en: 'Sphere Las Vegas (The Wizard of Oz at Sphere)',
-      'zh-TW': '拉斯維加斯巨蛋 Sphere（綠野仙蹤沉浸式體驗）',
+      'zh-TW': 'Sphere Las Vegas (The Wizard of Oz at Sphere)',
     },
     category: 'show',
     region: 'las-vegas',
@@ -312,13 +312,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Sphere+255+Sands+Ave+Las+Vegas+NV+89169',
     accessAndStrollerNote: {
       en: 'East of the Strip behind The Venetian Expo. Enter via Plaza Entry (Sands Ave rideshare & paid lots) or the enclosed climate-controlled Venetian Expo Pedestrian Bridge from Venetian Level 2. Elevators serve upper seating levels; strollers must be checked at Guest Services; small clutches max 6"×6"×2" only.',
-      'zh-TW': '位於威尼斯人會展中心後方。可由 Sands Ave 東側廣場入口進場，或從威尼斯人飯店二樓走室內恆溫連通天橋前往。場館設有電梯直達高樓層座位區；僅限攜帶 6"×6"×2" 以下隨身小包，嬰兒推車須於入口賓客服務台寄放。',
+      'zh-TW': '位於 The Venetian Expo 後方。可由 Sands Ave 東側廣場入口進場，或從 The Venetian 飯店二樓走室內恆溫連通天橋前往。場館設有電梯直達高樓層座位區；僅限攜帶 6"×6"×2" 以下隨身小包，嬰兒推車須於入口賓客服務台寄放。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Tue Dec 22 · 2:00 PM', 'zh-TW': '12/22（週二）14:00 場次已購票' },
     statusSummary: {
       en: 'Confirmed Tue Dec 22, 2026 at 2:00 PM (doors open 1:15 PM; STRICT NO LATE SEATING). Mobile-only Ticketmaster tickets, cashless venue, 4D sensory effects (seat haptics, wind, mist, scent & loud audio — consider ear protection for ages 4 & 6). Unlock BookingVault for order number and seats.',
-      'zh-TW': '已確認 2026/12/22（週二）14:00 場次（13:15 開放入場，【嚴格禁止遲到入場】）。全面採用 Ticketmaster 手機電子票與無現金支付，含 4D 座椅震動、微風、水霧與環繞音效（建議為 4 歲與 6 歲幼童備妥護耳耳罩）。訂位代號與座位號碼請解鎖保險箱。',
+      'zh-TW': '已確認 2026/12/22（週二）14:00 The Wizard of Oz at Sphere 場次（13:15 開放入場，【嚴格禁止遲到入場】）。全面採用 Ticketmaster 手機電子票與無現金支付，含 4D 座椅震動、微風、水霧與環繞音效（建議為 4 歲與 6 歲幼童備妥護耳耳罩）。訂位代號與座位號碼請解鎖保險箱。',
     },
     websiteUrl: 'https://www.thesphere.com/',
     phone: '(725) 258-0001',
@@ -330,7 +330,7 @@ export const placesVegas: readonly Place[] = [
     id: 'awakening-wynn-theater',
     name: {
       en: 'Awakening (Wynn Theater)',
-      'zh-TW': '永利劇院《Awakening》大秀（已永久停演）',
+      'zh-TW': 'Awakening (Wynn Theater)',
     },
     category: 'show',
     region: 'las-vegas',
@@ -340,13 +340,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Encore+Theater+at+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Formerly staged at Awakening Theater off the Wynn promenade near Caffè Al Teatro. Encore Theater remains active for touring comedy and concerts.',
-      'zh-TW': '原演出場地鄰近永利 Caffè Al Teatro 長廊；目前安可劇院（Encore Theater）仍持續舉辦巡迴演唱會與喜劇演出。',
+      'zh-TW': '原演出場地鄰近 Wynn 館內 Caffè Al Teatro 長廊；目前 Encore Theater 仍持續舉辦巡迴演唱會與喜劇演出。',
     },
     operationalStatus: 'permanently-closed',
     statusBadge: { en: 'Permanently Closed (Oct 10, 2026)', 'zh-TW': '已於 2026/10/10 永久停演' },
     statusSummary: {
       en: 'PERMANENTLY CLOSED on October 10, 2026 after a four-year run (verified 2026-11-28). Disregard the Dec 19–20 showtime suggestions in Tab 2 Section 4; check Encore Theater headliners or free Lake of Dreams shows instead.',
-      'zh-TW': '【重要警示】已於 2026 年 10 月 10 日正式謝幕永久停演（2026-11-28 查證確認）。請勿依舊版指南安排 12/19–20 場次，建議改賞免費「夢之湖 Lake of Dreams」水舞光影秀或查詢 Encore Theater 當期演出。',
+      'zh-TW': '【重要警示】Awakening 已於 2026 年 10 月 10 日正式謝幕永久停演（2026-11-28 查證確認）。請勿依舊版指南安排 12/19–20 場次，建議改賞免費 Lake of Dreams 水舞光影秀或查詢 Encore Theater 當期演出。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/entertainment',
     phone: '(702) 770-9966',
@@ -357,7 +357,7 @@ export const placesVegas: readonly Place[] = [
     id: 'shark-reef-aquarium',
     name: {
       en: 'Shark Reef Aquarium at Mandalay Bay',
-      'zh-TW': '曼德勒海灣鯊魚礁水族館',
+      'zh-TW': 'Shark Reef Aquarium at Mandalay Bay',
     },
     category: 'activity',
     region: 'las-vegas',
@@ -367,7 +367,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Shark+Reef+Aquarium+at+Mandalay+Bay+3950+S+Las+Vegas+Blvd+Las+Vegas+NV+89119',
     accessAndStrollerNote: {
       en: 'Located at the south end of Mandalay Bay Resort near the Convention Center; 100% indoor, climate-controlled, flat stroller-friendly paths accessible via Mandalay Bay garage or free Excalibur–Luxor–Mandalay Bay Tram.',
-      'zh-TW': '位於曼德勒海灣渡假飯店南側會展中心旁，100% 室內恆溫平面動線，可開車停放飯店車庫或搭乘石中劍—盧克索—曼德勒海灣免費輕軌前往，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 Mandalay Bay 渡假飯店南側會展中心旁，100% 室內恆溫平面動線，可開車停放飯店車庫或搭乘 Excalibur – Luxor – Mandalay Bay Tram 免費輕軌前往，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -383,7 +383,7 @@ export const placesVegas: readonly Place[] = [
     id: 'bellagio-conservatory-and-fountains',
     name: {
       en: 'Bellagio Conservatory & Botanical Gardens & Fountains',
-      'zh-TW': '百樂宮溫室花園與音樂噴泉',
+      'zh-TW': 'Bellagio Conservatory & Botanical Gardens & Fountains',
     },
     category: 'activity',
     region: 'las-vegas',
@@ -393,17 +393,17 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Bellagio+Conservatory+%26+Botanical+Gardens+3600+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     smokeFreeRouteNote: {
       en: 'Smoke-free indoor route from Park MGM: ride free ARIA Express Tram to Bellagio Spa Tower terminus and follow the flat retail promenade straight into the Conservatory, bypassing the main casino floor.',
-      'zh-TW': '無菸路線：從 Park MGM 搭乘免費 ARIA Express 輕軌直達終點百樂宮 Spa Tower 站，沿室內精品長廊即可平路直達溫室花園，完全避開主賭場吸菸區。',
+      'zh-TW': '無菸路線：從 Park MGM 搭乘免費 ARIA Express Tram 直達終點 Bellagio Spa Tower 站，沿室內精品長廊即可平路直達 Bellagio Conservatory，完全避開主賭場吸菸區。',
     },
     accessAndStrollerNote: {
       en: 'Step-free conservatory paths immediately past Bellagio main lobby plus outdoor lakeside courtyard benches for seniors along the Fountains of Bellagio.',
-      'zh-TW': '溫室花園緊鄰百樂宮大廳，全程無階梯平坦步道，戶外噴泉湖畔亦設有長椅供長輩歇腳觀賞，嬰兒推車友善且長輩友善。',
+      'zh-TW': '溫室花園緊鄰 Bellagio 大廳，全程無階梯平坦步道，戶外 Fountains of Bellagio 湖畔亦設有長椅供長輩歇腳觀賞，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Free · Open 24/7', 'zh-TW': '免費參觀 · 冬季聖誕花展' },
     statusSummary: {
       en: 'Verified open & free. Conservatory holiday display runs 24 hours daily through early Jan 2027. Fountains run every 30 min afternoons (Mon–Fri from 3:00 PM; Sat/Sun/holidays from 12:00 PM) and every 15 min 7:00 PM – 12:00 AM.',
-      'zh-TW': '免費開放。14,000 平方英尺冬季奇幻聖誕花展全天 24 小時展出至一月初；音樂噴泉平日 15:00 起（週末及假日 12:00 起）每 30 分鐘一場，19:00–00:00 每 15 分鐘一場。',
+      'zh-TW': '免費開放。14,000 平方英尺冬季奇幻聖誕花展全天 24 小時展出至一月初；Fountains of Bellagio 音樂噴泉平日 15:00 起（週末及假日 12:00 起）每 30 分鐘一場，19:00–00:00 每 15 分鐘一場。',
     },
     websiteUrl: 'https://bellagio.mgmresorts.com/en/entertainment/conservatory-botanical-garden.html',
     phone: '(702) 693-7111',
@@ -414,7 +414,7 @@ export const placesVegas: readonly Place[] = [
     id: 'discovery-childrens-museum',
     name: {
       en: "DISCOVERY Children's Museum",
-      'zh-TW': '拉斯維加斯探索兒童博物館',
+      'zh-TW': "DISCOVERY Children's Museum",
     },
     category: 'activity',
     region: 'las-vegas',
@@ -424,7 +424,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=DISCOVERY+Children%27s+Museum+360+Promenade+Pl+Las+Vegas+NV+89106',
     accessAndStrollerNote: {
       en: 'Donald W. Reynolds Discovery Center at Symphony Park (3 indoor floors with elevators, 58,000 sq ft). Free dedicated parking garage entrance at 388 W Robin Leach Ln.',
-      'zh-TW': '位於交響樂公園（Symphony Park），三層樓共 58,000 平方英尺室內互動空間並設有無障礙電梯；專屬免費立體停車場入口位於 388 W Robin Leach Ln，嬰兒推車友善。',
+      'zh-TW': '位於 Symphony Park，三層樓共 58,000 平方英尺室內互動空間並設有無障礙電梯；專屬免費立體停車場入口位於 388 W Robin Leach Ln，嬰兒推車友善。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Closed Mondays (Dec 21 & 28)', 'zh-TW': '每週一休館（12/21、12/28 不開放）' },
@@ -441,7 +441,7 @@ export const placesVegas: readonly Place[] = [
     id: 'high-roller-and-the-linq',
     name: {
       en: 'High Roller Observation Wheel & The LINQ Promenade',
-      'zh-TW': '豪客摩天輪與 LINQ 戶外步行街',
+      'zh-TW': 'High Roller Observation Wheel & The LINQ Promenade',
     },
     category: 'activity',
     region: 'las-vegas',
@@ -451,12 +451,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=High+Roller+3545+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'East end of the flat pedestrian-only LINQ Promenade; enclosed climate-controlled 40-person glass cabins easily roll strollers and wheelchairs aboard with bench seating for seniors.',
-      'zh-TW': '位於平坦行人徒步區 LINQ 步行街東端；40 人座大型全封閉恆溫玻璃車廂可直接推入嬰兒推車並設有座位，長輩友善且視野開闊。',
+      'zh-TW': '位於平坦行人徒步區 The LINQ Promenade 東端；40 人座大型全封閉恆溫玻璃車廂可直接推入嬰兒推車並設有座位，長輩友善且視野開闊。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open Mon–Thu 12:30 PM – 11:30 PM, Fri–Sun 12:30 PM – 1:30 AM. Smooth 30-minute rotation with 360° Strip views; children ages 3 & under ride free.',
-      'zh-TW': '週一至週四 12:30–23:30、週五至週日 12:30–01:30 營業。繞行一圈約 30 分鐘，飽覽 360 度賭城全景；3 歲以下幼童免費搭乘。',
+      'zh-TW': '週一至週四 12:30–23:30、週五至週日 12:30–01:30 營業。繞行一圈約 30 分鐘，飽覽 360 度 Las Vegas Strip 全景；3 歲以下幼童免費搭乘。',
     },
     websiteUrl: 'https://www.caesars.com/linq/things-to-do/attractions/high-roller',
     phone: '(855) 234-7469',
@@ -467,7 +467,7 @@ export const placesVegas: readonly Place[] = [
     id: 'downtown-container-park',
     name: {
       en: 'Downtown Container Park',
-      'zh-TW': '拉斯維加斯市中心貨櫃公園',
+      'zh-TW': 'Downtown Container Park',
     },
     category: 'activity',
     region: 'las-vegas',
@@ -477,7 +477,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Downtown+Container+Park+707+E+Fremont+St+Las+Vegas+NV+89101',
     accessAndStrollerNote: {
       en: 'Open-air shipping-container plaza at E Fremont St & S 7th St with elevator access to upper decks. Note: strollers are not permitted inside the central Treehouse play structure (park strollers outside play zone).',
-      'zh-TW': '位於 E Fremont St 與第 7 街口的露天貨櫃文創廣場，備有電梯通往上層平台；中央樹屋溜滑梯遊戲區內不可推入嬰兒推車（可停放於遊戲區入口旁）。',
+      'zh-TW': '位於 E Fremont St 與 S 7th St 路口的露天貨櫃文創廣場，備有電梯通往上層平台；中央 Treehouse 溜滑梯遊戲區內不可推入嬰兒推車（可停放於遊戲區入口旁）。',
     },
     petPolicyNote: {
       en: 'Strictly NO pets allowed (trained service animals only).',
@@ -486,7 +486,7 @@ export const placesVegas: readonly Place[] = [
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open Mon–Thu 11:30 AM – 11:00 PM, Fri 11:00 AM – 1:00 AM, Sat 10:00 AM – 1:00 AM, Sun 10:00 AM – 11:00 PM (closed Christmas Day; 21+ only after 10:00 PM). Features Treehouse slide, evening fire-breathing Mantis sculpture, Mob Pie, Waffelato & Sugar Shop.',
-      'zh-TW': '免費入場，週一至週四 11:30–23:00、週五 11:00–01:00、週六 10:00–01:00、週日 10:00–23:00（聖誕節休園；22:00 後限 21 歲以上入場）。設有樹屋溜滑梯、夜間噴火螳螂裝置藝術，以及 Mob Pie 披薩、Waffelato 冰淇淋與糖果店。',
+      'zh-TW': '免費入場，週一至週四 11:30–23:00、週五 11:00–01:00、週六 10:00–01:00、週日 10:00–23:00（聖誕節休園；22:00 後限 21 歲以上入場）。設有 Treehouse 溜滑梯、夜間噴火螳螂裝置藝術，以及 Mob Pie 披薩、Waffelato 冰淇淋與 Sugar Shop。',
     },
     websiteUrl: 'https://downtowncontainerpark.com/',
     phone: '(702) 359-9982',
@@ -497,7 +497,7 @@ export const placesVegas: readonly Place[] = [
     id: 'the-spa-at-wynn-and-encore',
     name: {
       en: 'The Spa at Wynn / The Spa at Encore',
-      'zh-TW': '永利與安可五星級水療中心 (The Spa at Wynn / Encore)',
+      'zh-TW': 'The Spa at Wynn / The Spa at Encore',
     },
     category: 'spa',
     region: 'las-vegas',
@@ -507,7 +507,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=The+Spa+at+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Two separate Forbes Five-Star spas accessed via Wynn Resort Tower elevators or Encore Resort Tower elevators (guests 18+ only).',
-      'zh-TW': '由永利主塔或安可塔專屬電梯直達水療樓層，榮獲富比士五星評鑑（限 18 歲以上成人入場）。',
+      'zh-TW': '由 Wynn Resort Tower 或 Encore Resort Tower 專屬電梯直達水療樓層，榮獲 Forbes 五星評鑑（限 18 歲以上成人入場）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Bilt Spa Credit Eligible', 'zh-TW': '適用 Bilt 水療禮遇折抵' },
@@ -525,7 +525,7 @@ export const placesVegas: readonly Place[] = [
     id: 'sw-steakhouse',
     name: {
       en: 'SW Steakhouse',
-      'zh-TW': '永利 SW 牛排館 (SW Steakhouse)',
+      'zh-TW': 'SW Steakhouse',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -535,13 +535,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=SW+Steakhouse+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Inside Wynn Las Vegas off the main registration lobby / Parasol Down escalator on the Lake of Dreams lower terrace (elevator accessible; children under 5 not admitted).',
-      'zh-TW': '位於永利飯店報到大廳旁下層夢之湖畔露台（設有電梯；未滿 5 歲幼童謝絕入場，適合 12/19–20 雙人約會晚餐）。',
+      'zh-TW': '位於 Wynn Las Vegas 報到大廳旁下層 Lake of Dreams 湖畔露台（設有電梯；未滿 5 歲幼童謝絕入場，適合 12/19–20 雙人約會晚餐）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Sat Dec 19 · 6:00 PM', 'zh-TW': '12/19（週六）18:00 已訂位' },
     statusSummary: {
       en: 'Verified open Sun–Thu 5:30 PM – 10:00 PM, Fri–Sat 5:30 PM – 10:30 PM. Confirmed Sat Dec 19 at 6:00 PM for 2 guests (indoor Lake of Dreams view requested; 15-min grace period; upscale casual dress code). Unlock BookingVault for confirmation code.',
-      'zh-TW': '週日至週四 17:30–22:00、週五至週六 17:30–22:30 營業。已確認 12/19（週六）18:00 雙人晚餐（已備註希望室內夢之湖景觀位；保留 15 分鐘；請著優雅休閒服裝，勿穿運動短褲）。訂位代號請見保險箱。',
+      'zh-TW': '週日至週四 17:30–22:00、週五至週六 17:30–22:30 營業。已確認 12/19（週六）18:00 雙人晚餐（已備註希望室內 Lake of Dreams 景觀位；保留 15 分鐘；請著優雅休閒服裝，勿穿運動短褲）。訂位代號請見保險箱。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/fine-dining/sw-steakhouse',
     phone: '(702) 770-3325',
@@ -553,7 +553,7 @@ export const placesVegas: readonly Place[] = [
     id: 'kabuto-edomae-sushi',
     name: {
       en: 'KABUTO EDOMAE SUSHI',
-      'zh-TW': '兜 江戶前壽司 (Kabuto Edomae Sushi)',
+      'zh-TW': 'KABUTO EDOMAE SUSHI',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -563,7 +563,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Kabuto+Edomae+Sushi+5040+W+Spring+Mountain+Rd+%234+Las+Vegas+NV+89146',
     accessAndStrollerNote: {
       en: 'Ground-floor suite (#4) in Golden Spring Plaza strip center on W Spring Mountain Rd just west of S Decatur Blvd (~12–15 min west of Wynn); free surface lot right outside.',
-      'zh-TW': '位於中國城 W Spring Mountain Rd 與 S Decatur Blvd 西側 Golden Spring 廣場一樓（#4 號店面，距永利車程約 12–15 分鐘），門口附設免費平面停車場，全室禁菸。',
+      'zh-TW': '位於 Chinatown 商圈 W Spring Mountain Rd 與 S Decatur Blvd 西側 Golden Spring Plaza 一樓（#4 號店面，距 Wynn 車程約 12–15 分鐘），門口附設免費平面停車場，全室禁菸。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Sun Dec 20 · 5:30 PM', 'zh-TW': '12/20（週日）17:30 板前已訂位' },
@@ -581,7 +581,7 @@ export const placesVegas: readonly Place[] = [
     id: 'momofuku-las-vegas',
     name: {
       en: 'Momofuku Las Vegas',
-      'zh-TW': '桃福餐廳 (Momofuku Las Vegas)',
+      'zh-TW': 'Momofuku Las Vegas',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -591,11 +591,11 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Momofuku+The+Cosmopolitan+3708+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     smokeFreeRouteNote: {
       en: 'Indoor route from Park MGM (~8–10 min): ride the free ARIA Express Tram one stop to Crystals Station, walk through smoke-free Shops at Crystals, and cross the indoor bridge directly into Cosmopolitan Boulevard Tower Level 2.',
-      'zh-TW': '無菸路線（約 8–10 分鐘）：由全館禁菸的 Park MGM 搭乘免費 ARIA Express 輕軌至 Crystals 水晶購物中心站，穿過無菸精品商場與室內天橋直達大都會飯店 Boulevard Tower 二樓餐廳區。',
+      'zh-TW': '無菸路線（約 8–10 分鐘）：由全館禁菸的 Park MGM 搭乘免費 ARIA Express Tram 至 Crystals 站，穿過無菸精品商場與室內天橋直達 The Cosmopolitan Boulevard Tower 二樓餐廳區。',
     },
     accessAndStrollerNote: {
       en: 'Boulevard Tower Level 2 (The District) inside The Cosmopolitan of Las Vegas; elevator accessible and spacious booth seating for 7.',
-      'zh-TW': '位於大都會飯店 Boulevard Tower 二樓餐飲區，設有電梯、寬敞卡座與兒童座椅，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 The Cosmopolitan Boulevard Tower 二樓餐飲區，設有電梯、寬敞卡座與兒童座椅，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Mon Dec 21 · 6:30 PM', 'zh-TW': '12/21（週一）18:30 全家迎賓晚餐' },
@@ -613,7 +613,7 @@ export const placesVegas: readonly Place[] = [
     id: '1228-main',
     name: {
       en: '1228 Main',
-      'zh-TW': '1228 Main 職人烘焙早午餐餐廳',
+      'zh-TW': '1228 Main',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -623,7 +623,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=1228+Main+1228+S+Main+St+Las+Vegas+NV+89104',
     accessAndStrollerNote: {
       en: 'Street-level corner artisan bakery and airy dining room at S Main St & E California Ave in the Downtown Arts District; step-free entry with street and nearby surface parking.',
-      'zh-TW': '位於舊城藝術特區 S Main St 與 E California Ave 轉角一樓的明亮烘焙餐廳，平面無階梯入口，周邊設有路邊與平面停車位，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 Downtown Arts District 內 S Main St 與 E California Ave 轉角一樓的明亮烘焙餐廳，平面無階梯入口，周邊設有路邊與平面停車位，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Tue Dec 22 · 9:00 AM', 'zh-TW': '12/22（週二）09:00 已訂位' },
@@ -641,7 +641,7 @@ export const placesVegas: readonly Place[] = [
     id: 'din-tai-fung-aria',
     name: {
       en: 'Din Tai Fung (ARIA)',
-      'zh-TW': '鼎泰豐（ARIA 渡假飯店）',
+      'zh-TW': 'Din Tai Fung (ARIA)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -652,7 +652,7 @@ export const placesVegas: readonly Place[] = [
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
     accessAndStrollerNote: {
       en: 'Adjacent to ARIA Main Lobby near Lift Bar; glass Xiao Long Bao kitchen, roomy booths, and high chairs. Keep children toward the Main Lobby side while waiting and use Main Lobby restrooms rather than casino restrooms.',
-      'zh-TW': '緊鄰 ARIA 主大廳接待櫃檯與 Lift Bar 旁，設有透明小籠包廚房、寬敞卡座與兒童餐椅。候位與如廁時請往無菸主大廳（Main Lobby）方向移動，勿走入賭場區洗手間。',
+      'zh-TW': '緊鄰 ARIA Main Lobby 接待櫃檯與 Lift Bar 旁，設有透明小籠包廚房、寬敞卡座與兒童餐椅。候位與如廁時請往無菸 Main Lobby 方向移動，勿走入賭場區洗手間。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Dec 22 · Dec 27 Overlap', 'zh-TW': '12/22 已確認 · 12/27 撞期須擇一' },
@@ -670,7 +670,7 @@ export const placesVegas: readonly Place[] = [
     id: 'blossom-aria',
     name: {
       en: 'Blossom (ARIA)',
-      'zh-TW': 'Blossom 中餐廳（ARIA 渡假飯店）',
+      'zh-TW': 'Blossom (ARIA)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -681,13 +681,13 @@ export const placesVegas: readonly Place[] = [
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
     accessAndStrollerNote: {
       en: 'Off ARIA Main Lobby next to Lobby Bar; step-free access via ARIA Main Lobby front entrance using the Vdara tram smoke-free transfer, welcoming to children and seniors.',
-      'zh-TW': '位於 ARIA 主大廳旁（Lobby Bar 側），可走 Vdara 轉乘無菸路線由 ARIA 正門直接進入，免穿越賭場核心，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 ARIA Main Lobby 旁（Lobby Bar 側），可走 Vdara 轉乘無菸路線由 ARIA 正門直接進入，免穿越賭場核心，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Confirmed Sun Dec 27 · 6 PM Overlap', 'zh-TW': '12/27 烤鴨已預留 · 6 PM 撞期須擇一' },
     statusSummary: {
       en: 'Open Mon & Thu–Sun evenings (CLOSED Tue–Wed; open Sun Dec 27). Confirmed Sun Dec 27 at 6:00 PM for 7 guests with Peking duck pre-reserved and kids confirmed welcome — overlaps 6:00 PM Din Tai Fung; cancel unselected booking by Sat Dec 26 at 6:00 PM.',
-      'zh-TW': '週一及週四至週日晚間營業（週二、週三公休；12/27 週日正常營業）。已確認 12/27（週日）18:00 全家 7 人晚餐並預留北京烤鴨（餐廳確認歡迎孩童）；因與鼎泰豐同時段重疊，請於 12/26 18:00 前確認保留哪一間並取消另一筆訂位代號。',
+      'zh-TW': '週一及週四至週日晚間營業（週二、週三公休；12/27 週日正常營業）。已確認 12/27（週日）18:00 全家 7 人晚餐並預留北京烤鴨（餐廳確認歡迎孩童）；因與 Din Tai Fung 同時段重疊，請於 12/26 18:00 前確認保留哪一間並取消另一筆訂位代號。',
     },
     websiteUrl: 'https://aria.mgmresorts.com/en/restaurants/blossom.html',
     phone: '(702) 590-8620',
@@ -699,7 +699,7 @@ export const placesVegas: readonly Place[] = [
     id: 'tableau-wynn',
     name: {
       en: 'Tableau',
-      'zh-TW': '永利 Tableau 花園早午餐',
+      'zh-TW': 'Tableau',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -709,13 +709,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Tableau+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Inside Wynn Tower Suites conservatory atrium overlooking the Tower Suites pool and gardens; flat indoor walk from Wynn Resort Tower elevators.',
-      'zh-TW': '位於永利 Tower Suites 貴賓大廳陽光溫室中庭，俯瞰花園泳池，由永利主塔電梯可循室內平路抵達。',
+      'zh-TW': '位於 Wynn Tower Suites 貴賓大廳陽光溫室中庭，俯瞰花園泳池，由 Wynn Resort Tower 電梯可循室內平路抵達。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Top Bilt Breakfast Pick', 'zh-TW': 'Bilt 早餐禮遇首選餐廳' },
     statusSummary: {
       en: 'Verified open daily 7:00 AM – 3:00 PM (refreshed early 2026). Primary sit-down reservation choice for Wynn daily Bilt breakfast credit on Sun Dec 20 or Mon Dec 21.',
-      'zh-TW': '每日 07:00–15:00 營業（2026 年初完成空間翻新）。為 12/20（週日）或 12/21（週一）使用永利 Bilt 早餐折抵禮遇的精緻入座首選，建議提前訂位。',
+      'zh-TW': '每日 07:00–15:00 營業（2026 年初完成空間翻新）。為 12/20（週日）或 12/21（週一）使用 Wynn Bilt 早餐折抵禮遇的精緻入座首選，建議提前訂位。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/fine-dining/tableau',
     phone: '(702) 770-3330',
@@ -726,7 +726,7 @@ export const placesVegas: readonly Place[] = [
     id: 'jardin-encore',
     name: {
       en: 'Jardin (Encore)',
-      'zh-TW': '安可 Jardin 花園餐廳（已永久歇業）',
+      'zh-TW': 'Jardin (Encore)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -736,13 +736,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Encore+at+Wynn+Las+Vegas+3121+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Formerly located off the Encore esplanade overlooking the Encore pool; space closed for gut renovation.',
-      'zh-TW': '原位於安可購物長廊池畔，目前封閉進行全面改裝工程。',
+      'zh-TW': '原位於 Encore 購物長廊池畔，目前封閉進行全面改裝工程。',
     },
     operationalStatus: 'permanently-closed',
     statusBadge: { en: 'Permanently Closed (2026)', 'zh-TW': '已於 2026 年永久歇業' },
     statusSummary: {
       en: 'PERMANENTLY CLOSED in Spring/June 2026 for a restaurant remodel (verified 2026-11-28). Do NOT plan Wynn Bilt breakfast credits here — book Tableau or Terrace Pointe Café instead.',
-      'zh-TW': '【重要警示】已於 2026 年春季／6 月永久歇業改建（2026-11-28 查證確認）。切勿安排前往使用 Bilt 早餐禮遇，請改訂永利 Tableau 或 Terrace Pointe Café。',
+      'zh-TW': '【重要警示】Jardin 已於 2026 年春季／6 月永久歇業改建（2026-11-28 查證確認）。切勿安排前往使用 Bilt 早餐禮遇，請改訂 Wynn 館內 Tableau 或 Terrace Pointe Café。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/restaurants',
     phone: '(702) 770-7000',
@@ -753,7 +753,7 @@ export const placesVegas: readonly Place[] = [
     id: 'terrace-pointe-cafe-wynn',
     name: {
       en: 'Terrace Pointe Café',
-      'zh-TW': '永利 Terrace Pointe Café 池畔餐廳',
+      'zh-TW': 'Terrace Pointe Café',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -763,13 +763,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Terrace+Pointe+Cafe+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Lower promenade off Wynn Resort Tower elevators overlooking the main pools and manicured gardens; step-free elevator access.',
-      'zh-TW': '位於永利主塔電梯下層長廊，坐擁花園泳池景觀，設有無障礙電梯與舒適室內外座位。',
+      'zh-TW': '位於 Wynn Resort Tower 電梯下層長廊，坐擁花園泳池景觀，設有無障礙電梯與舒適室內外座位。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Bilt Breakfast Eligible', 'zh-TW': '適用 Bilt 早餐禮遇' },
     statusSummary: {
       en: 'Verified open daily 7:00 AM – 3:00 PM. Eligible for Wynn daily Bilt breakfast credit — best second morning sit-down pick alongside Tableau now that Jardin is closed.',
-      'zh-TW': '每日 07:00–15:00 營業。適用永利每日 Bilt 早餐折抵禮遇，因 Jardin 已歇業，建議與 Tableau 分別作為兩天早晨的入座早午餐選擇。',
+      'zh-TW': '每日 07:00–15:00 營業。適用 Wynn 每日 Bilt 早餐折抵禮遇，因 Jardin 已歇業，建議與 Tableau 分別作為兩天早晨的入座早午餐選擇。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/casual-dining/terrace-pointe-cafe',
     phone: '(702) 770-3360',
@@ -780,7 +780,7 @@ export const placesVegas: readonly Place[] = [
     id: 'caffe-al-teatro-wynn',
     name: {
       en: 'Caffè Al Teatro',
-      'zh-TW': '永利 Caffè Al Teatro 24 小時義式咖啡館',
+      'zh-TW': 'Caffè Al Teatro',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -790,13 +790,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Caffe+Al+Teatro+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Wynn main floor near the Wynn Resort Registration Lobby with express pastry/espresso counter and café tables.',
-      'zh-TW': '鄰近永利主報到大廳一樓，設有義式濃縮咖啡烘焙櫃檯與內用座位區，平面動線便利。',
+      'zh-TW': '鄰近 Wynn 主報到大廳一樓，設有義式濃縮咖啡烘焙櫃檯與內用座位區，平面動線便利。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Open 24/7 · Bilt Eligible', 'zh-TW': '24 小時營業 · 適用 Bilt 早餐' },
     statusSummary: {
       en: 'Verified open 24 hours daily. Eligible for Wynn daily Bilt breakfast credit for quick espresso, pastries, and breakfast sandwiches.',
-      'zh-TW': '全天 24 小時營業，適用永利每日 Bilt 早餐禮遇，適合快速享用精品咖啡、可頌烘焙與早餐輕食。',
+      'zh-TW': '全天 24 小時營業，適用 Wynn 每日 Bilt 早餐禮遇，適合快速享用精品咖啡、可頌烘焙與早餐輕食。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/casual-dining/caffe-al-teatro',
     phone: '(702) 770-3345',
@@ -807,7 +807,7 @@ export const placesVegas: readonly Place[] = [
     id: 'espresso-encore',
     name: {
       en: 'Espresso (Encore)',
-      'zh-TW': '安可 Espresso 輕食咖啡館',
+      'zh-TW': 'Espresso (Encore)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -817,13 +817,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Espresso+Encore+Las+Vegas+3121+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Inside Encore adjacent to Encore Hotel Registration on the main level.',
-      'zh-TW': '位於安可飯店報到大廳旁一樓，室內連通道可由永利輕鬆步行抵達。',
+      'zh-TW': '位於 Encore 飯店報到大廳旁一樓，室內連通道可由 Wynn 輕鬆步行抵達。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Bilt Breakfast Eligible', 'zh-TW': '適用 Bilt 早餐禮遇' },
     statusSummary: {
       en: 'Verified open daily from 6:00 AM. Eligible for Wynn daily Bilt breakfast credit for casual Encore-side coffee, smoothies, and hot breakfast items.',
-      'zh-TW': '每日清晨 06:00 起營業，適用永利每日 Bilt 早餐折抵禮遇，提供現沖咖啡、果昔與熱食早餐。',
+      'zh-TW': '每日清晨 06:00 起營業，適用 Wynn 每日 Bilt 早餐折抵禮遇，提供現沖咖啡、果昔與熱食早餐。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/casual-dining/espresso',
     phone: '(702) 770-5300',
@@ -834,7 +834,7 @@ export const placesVegas: readonly Place[] = [
     id: 'tower-suites-bar-wynn',
     name: {
       en: 'Tower Suites Bar',
-      'zh-TW': '永利 Tower Suites Bar 貴賓廳咖啡酒吧',
+      'zh-TW': 'Tower Suites Bar',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -844,13 +844,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Tower+Suites+Bar+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Calm lounge inside Wynn Tower Suites lobby immediately adjacent to Tableau, away from casino noise.',
-      'zh-TW': '位於永利 Tower Suites 貴賓大廳內、緊鄰 Tableau 旁，遠離賭場喧囂，環境優雅安靜。',
+      'zh-TW': '位於 Wynn Tower Suites 貴賓大廳內、緊鄰 Tableau 旁，遠離賭場喧囂，環境優雅安靜。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Bilt Breakfast Eligible', 'zh-TW': '適用 Bilt 早餐禮遇' },
     statusSummary: {
       en: 'Verified open daily from 6:00 AM for morning espresso/pastries and evening cocktails; eligible for Wynn daily Bilt breakfast credit.',
-      'zh-TW': '每日清晨 06:00 起供應晨間義式咖啡與精緻糕點，晚間供應調酒；適用永利每日 Bilt 早餐禮遇。',
+      'zh-TW': '每日清晨 06:00 起供應晨間義式咖啡與精緻糕點，晚間供應調酒；適用 Wynn 每日 Bilt 早餐禮遇。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/bars-and-nightlife/bars-and-lounges',
     phone: '(702) 770-7000',
@@ -861,7 +861,7 @@ export const placesVegas: readonly Place[] = [
     id: 'urth-caffe-wynn',
     name: {
       en: 'Urth Caffé (Wynn Plaza)',
-      'zh-TW': '永利廣場 Urth Caffé 有機咖啡館',
+      'zh-TW': 'Urth Caffé (Wynn Plaza)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -871,13 +871,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Urth+Caffe+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Level 2 of Wynn Plaza Shops at the NW Strip-front corner of Wynn Las Vegas (elevator accessible, smoke-free retail plaza).',
-      'zh-TW': '位於永利西北角 Wynn Plaza 精品商場二樓（設有電梯，商場區域無菸舒適），嬰兒推車友善。',
+      'zh-TW': '位於 Wynn Las Vegas 西北角 Wynn Plaza 精品商場二樓（設有電梯，商場區域無菸舒適），嬰兒推車友善。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Excluded from Bilt Credit', 'zh-TW': '不適用 Bilt 早餐折抵' },
     statusSummary: {
       en: 'Verified open Sun–Thu 6:30 AM – 9:00 PM, Fri–Sat 6:30 AM – 10:00 PM. Explicitly EXCLUDED from the Wynn Bilt daily breakfast credit.',
-      'zh-TW': '週日至週四 06:30–21:00、週五至週六 06:30–22:00 營業。請注意：本餐廳【不適用】永利 Bilt 每日早餐折抵禮遇。',
+      'zh-TW': '週日至週四 06:30–21:00、週五至週六 06:30–22:00 營業。請注意：本餐廳【不適用】Wynn Bilt 每日早餐折抵禮遇。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/casual-dining/urth-caffe',
     phone: '(702) 659-7000',
@@ -888,7 +888,7 @@ export const placesVegas: readonly Place[] = [
     id: 'old-taro-taiwanese',
     name: {
       en: 'Old Taro Taiwanese Cuisine',
-      'zh-TW': '老芋頭台灣料理 (Old Taro Taiwanese)',
+      'zh-TW': 'Old Taro Taiwanese Cuisine',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -898,12 +898,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Old+Taro+Taiwanese+Cuisine+5035+S+Fort+Apache+Rd+Unit+106+Las+Vegas+NV+89148',
     accessAndStrollerNote: {
       en: 'Ground-floor suite (#106) in suburban Spring Valley plaza (~15 min SW of Park MGM); free surface parking, high chairs, and changing tables.',
-      'zh-TW': '位於春谷區（Spring Valley，距 Park MGM 西南約 15 分鐘車程）一樓店面，附免費平面停車場、兒童餐椅與尿布台，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 Spring Valley 商場（距 Park MGM 西南約 15 分鐘車程）一樓店面，附免費平面停車場、兒童餐椅與尿布台，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open daily 11:00 AM – 9:00 PM. Family-run Taiwanese comfort spot famed for braised beef noodle soup, popcorn chicken over rice, and pan-fried dumplings.',
-      'zh-TW': '每日 11:00–21:00 營業。溫馨道地的家庭式台灣料理，招牌為紅燒牛肉麵、鹽酥雞滷肉飯與手工煎餃，適合長輩與幼童口味。',
+      'zh-TW': '每日 11:00–21:00 營業。溫馨道地的家庭式台式料理，招牌為紅燒牛肉麵、鹽酥雞滷肉飯與手工煎餃，適合長輩與幼童口味。',
     },
     websiteUrl: 'https://www.facebook.com/100093309291004/',
     phone: '(702) 666-0986',
@@ -914,7 +914,7 @@ export const placesVegas: readonly Place[] = [
     id: 'pot-on-fire',
     name: {
       en: 'Pot On Fire',
-      'zh-TW': 'Pot On Fire 台式個人小火鍋',
+      'zh-TW': 'Pot On Fire',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -924,7 +924,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Pot+On+Fire+4355+W+Spring+Mountain+Rd+%23106+Las+Vegas+NV+89102',
     accessAndStrollerNote: {
       en: 'Ground-floor suite (#106) at 4355 W Spring Mountain Rd in central Chinatown (1 block west of Chinatown Plaza); free plaza parking and individual induction burners.',
-      'zh-TW': '位於中國城核心路段 4355 W Spring Mountain Rd 一樓（附免費商場平面停車位），採用安全的個人電磁爐無明火設計，親子與長輩用餐安心。',
+      'zh-TW': '位於 Chinatown 核心路段 4355 W Spring Mountain Rd 一樓（附免費商場平面停車位），採用安全的個人電磁爐無明火設計，親子與長輩用餐安心。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -940,7 +940,7 @@ export const placesVegas: readonly Place[] = [
     id: 'carmines-las-vegas',
     name: {
       en: "Carmine's Italian Restaurant",
-      'zh-TW': "Carmine's 義式家庭餐廳（凱撒宮論壇購物中心）",
+      'zh-TW': "Carmine's Italian Restaurant",
     },
     category: 'dining',
     region: 'las-vegas',
@@ -950,7 +950,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Carmine%27s+Italian+Restaurant+3500+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Inside smoke-free Forum Shops at Caesars Palace with Strip-front entrance near the north Caesars Palace plaza; elevator accessible.',
-      'zh-TW': '位於禁菸的凱撒宮論壇購物中心（Forum Shops）臨拉斯維加斯大道入口旁，設有電梯與大型圓桌，嬰兒推車友善且適合 7 人聚餐。',
+      'zh-TW': '位於禁菸的 The Forum Shops at Caesars Palace 臨 Las Vegas Blvd 入口旁，設有電梯與大型圓桌，嬰兒推車友善且適合 7 人聚餐。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -966,7 +966,7 @@ export const placesVegas: readonly Place[] = [
     id: 'maggianos-little-italy',
     name: {
       en: "Maggiano's Little Italy",
-      'zh-TW': "Maggiano's 義式家庭餐廳（Fashion Show 購物中心）",
+      'zh-TW': "Maggiano's Little Italy",
     },
     category: 'dining',
     region: 'las-vegas',
@@ -976,12 +976,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Maggiano%27s+Little+Italy+3200+S+Las+Vegas+Blvd+Ste+2144+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Upper Level (Suite 2144) on the Strip-front plaza of smoke-free Fashion Show Mall, directly across Las Vegas Blvd from Wynn via pedestrian bridge with elevators.',
-      'zh-TW': '位於永利正對面 Fashion Show 禁菸購物中心二樓臨街廣場（2144 號櫃位），可走設有電梯的行人天橋抵達，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 Wynn 正對面 Fashion Show Mall 禁菸購物中心二樓臨街廣場（Suite 2144），可走設有電梯的行人天橋抵達，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: "Verified open daily 11:00 AM – 11:00 PM. Dedicated kids' menu, classic family-style pastas, and Strip-view seating.",
-      'zh-TW': '每日 11:00–23:00 營業。備有專屬兒童菜單、家庭分享義大利麵與大道景觀座位。',
+      'zh-TW': '每日 11:00–23:00 營業。備有專屬兒童菜單、家庭分享義大利麵與 Las Vegas Strip 景觀座位。',
     },
     websiteUrl: 'https://www.maggianos.com/locations/nevada/las-vegas/3200-las-vegas-blvd-south',
     phone: '(702) 732-2550',
@@ -992,7 +992,7 @@ export const placesVegas: readonly Place[] = [
     id: 'ferraros-ristorante',
     name: {
       en: "Ferraro's Ristorante",
-      'zh-TW': "Ferraro's 經典義式餐廳",
+      'zh-TW': "Ferraro's Ristorante",
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1002,7 +1002,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Ferraro%27s+Ristorante+4480+Paradise+Rd+Ste+200+Las+Vegas+NV+89169',
     accessAndStrollerNote: {
       en: 'Standalone off-Strip plaza (~1.2 mi east of Strip across from Virgin Hotels); step-free ground-floor entry with complimentary self and valet parking.',
-      'zh-TW': '位於大道東側約 1.2 英里的獨立商場（Virgin 飯店對面），一樓平面無障礙入口並提供免費自助與代客停車，完全免走賭場，長輩友善。',
+      'zh-TW': '位於 Las Vegas Strip 東側約 1.2 英里的獨立商場（Virgin Hotels 對面），一樓平面無障礙入口並提供免費自助與代客停車，完全免走賭場，長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1018,7 +1018,7 @@ export const placesVegas: readonly Place[] = [
     id: 'sushisamba-las-vegas',
     name: {
       en: 'SUSHISAMBA Las Vegas',
-      'zh-TW': 'SUSHISAMBA 日巴秘魯融合料理（威尼斯人帕拉佐）',
+      'zh-TW': 'SUSHISAMBA Las Vegas',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1028,12 +1028,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=SUSHISAMBA+Las+Vegas+3327+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Level 2 inside smoke-free Grand Canal Shoppes at The Palazzo / Venetian Resort (elevator & escalator access from the pedestrian bridge).',
-      'zh-TW': '位於帕拉佐／威尼斯人渡假飯店二樓禁菸大運河購物中心內，由行人天橋搭乘電梯或電扶梯即可抵達，嬰兒推車友善。',
+      'zh-TW': '位於 The Palazzo / The Venetian 二樓禁菸 Grand Canal Shoppes 內，由行人天橋搭乘電梯或電扶梯即可抵達，嬰兒推車友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: "Verified open Sun–Thu 11:30 AM – 12:00 AM, Fri–Sat 11:30 AM – 1:00 AM. Dramatic 3D tree canopy room with dedicated kids' menu (mild sushi, chicken katsu) plus A5 Wagyu gyoza & robata.",
-      'zh-TW': '週日至週四 11:30–00:00、週五至週六 11:30–01:00 營業。吸睛立體樹冠裝潢，備有專屬兒童菜單（不辣壽司、炸雞排）以及和牛煎餃與爐端燒。',
+      'zh-TW': '週日至週四 11:30–00:00、週五至週六 11:30–01:00 營業。吸睛立體樹冠裝潢，備有專屬兒童菜單（不辣壽司、炸雞排）以及 A5 和牛煎餃與爐端燒。',
     },
     websiteUrl: 'https://www.sushisamba.com/locations/las-vegas',
     phone: '(702) 607-0700',
@@ -1044,7 +1044,7 @@ export const placesVegas: readonly Place[] = [
     id: 'osaka-japanese-bistro',
     name: {
       en: 'Osaka Japanese Bistro',
-      'zh-TW': '大阪日本料理 (Osaka Japanese Bistro)',
+      'zh-TW': 'Osaka Japanese Bistro',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1054,7 +1054,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Osaka+Japanese+Bistro+4205+W+Sahara+Ave+Las+Vegas+NV+89102',
     accessAndStrollerNote: {
       en: 'Single-story retail plaza on W Sahara Ave (~10 min west of Wynn) with free surface lot directly outside.',
-      'zh-TW': '位於 W Sahara Ave 獨立一層樓商場（距永利向西約 10 分鐘車程），門口即有免費平面停車場，長輩上下車方便。',
+      'zh-TW': '位於 W Sahara Ave 獨立一層樓商場（距 Wynn 向西約 10 分鐘車程），門口即有免費平面停車場，長輩上下車方便。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1070,7 +1070,7 @@ export const placesVegas: readonly Place[] = [
     id: 'morimoto-las-vegas',
     name: {
       en: 'Morimoto Las Vegas',
-      'zh-TW': '森本正治日本料理 (Morimoto Las Vegas)',
+      'zh-TW': 'Morimoto Las Vegas',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1096,7 +1096,7 @@ export const placesVegas: readonly Place[] = [
     id: 'bavettes-steakhouse',
     name: {
       en: "Bavette's Steakhouse & Bar",
-      'zh-TW': "Bavette's 法式復古牛排館（Park MGM）",
+      'zh-TW': "Bavette's Steakhouse & Bar",
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1126,7 +1126,7 @@ export const placesVegas: readonly Place[] = [
     id: 'flemings-prime-steakhouse-town-square',
     name: {
       en: "Fleming's Prime Steakhouse & Wine Bar",
-      'zh-TW': "Fleming's 頂級牛排館（Town Square 購物村）",
+      'zh-TW': "Fleming's Prime Steakhouse & Wine Bar",
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1136,7 +1136,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Fleming%27s+Prime+Steakhouse+%26+Wine+Bar+6515+S+Las+Vegas+Blvd+Las+Vegas+NV+89119',
     accessAndStrollerNote: {
       en: 'Standalone ground-floor building at the north entrance of open-air Town Square (~3 mi south of Park MGM near Rent-A-Car Center); easy surface & garage parking, zero casino walk.',
-      'zh-TW': '位於大道南端 Town Square 露天購物村北入口獨立一樓建築（近機場租車中心），停車便利、免穿越賭場，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 South Strip Town Square 露天購物村北入口獨立一樓建築（近機場租車中心），停車便利、免穿越賭場，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1152,7 +1152,7 @@ export const placesVegas: readonly Place[] = [
     id: 'the-steak-house-circus-circus',
     name: {
       en: 'THE Steak House (Circus Circus)',
-      'zh-TW': '馬戲團渡假飯店經典牛排館 (THE Steak House)',
+      'zh-TW': 'THE Steak House (Circus Circus)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1162,7 +1162,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=THE+Steak+House+Circus+Circus+2880+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Mezzanine / Promenade Level inside Circus Circus (~0.7 mi NW of Wynn); elevator accessible.',
-      'zh-TW': '位於北大道 Circus Circus 渡假飯店二樓長廊層（距永利西北約 0.7 英里），設有電梯可達。',
+      'zh-TW': '位於 Circus Circus 渡假飯店二樓長廊層（距 Wynn 西北約 0.7 英里），設有電梯可達。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1178,7 +1178,7 @@ export const placesVegas: readonly Place[] = [
     id: 'bouchon-venetian',
     name: {
       en: 'Bouchon (The Venetian)',
-      'zh-TW': 'Bouchon 法式小酒館（威尼斯人 Venezia 塔 10 樓）',
+      'zh-TW': 'Bouchon (The Venetian)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1188,11 +1188,11 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Bouchon+at+The+Venetian+3355+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     smokeFreeRouteNote: {
       en: 'Bypasses casino floor: enter The Venetian main lobby, walk through the Grand Colonnade, and take the Venezia Tower elevators near Bouchon Bakery straight to the 10th floor.',
-      'zh-TW': '無菸路線：由威尼斯人正門大廳進入 Grand Colonnade 長廊，於 Bouchon 烘焙坊旁搭乘 Venezia 塔電梯直達 10 樓花園餐廳，全程避開賭場區。',
+      'zh-TW': '無菸路線：由 The Venetian 正門大廳進入 Grand Colonnade 長廊，於 Bouchon Bakery 旁搭乘 Venezia Tower 電梯直達 10 樓花園餐廳，全程避開賭場區。',
     },
     accessAndStrollerNote: {
       en: '10th Floor of Venezia Tower overlooking a tranquil courtyard pool terrace; quiet, bright, and stroller/senior friendly.',
-      'zh-TW': '位於威尼斯人 Venezia 塔 10 樓靜謐空中花園旁，採光極佳、環境優雅安靜，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 The Venetian Venezia Tower 10 樓靜謐空中花園旁，採光極佳、環境優雅安靜，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Brunch Thu–Sun Only', 'zh-TW': '早午餐僅限週四至週日供應' },
@@ -1209,7 +1209,7 @@ export const placesVegas: readonly Place[] = [
     id: 'hash-house-a-go-go-linq',
     name: {
       en: 'Hash House A Go Go at The LINQ',
-      'zh-TW': 'Hash House A Go Go 美式早午餐（The LINQ 飯店 2 樓）',
+      'zh-TW': 'Hash House A Go Go at The LINQ',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1235,7 +1235,7 @@ export const placesVegas: readonly Place[] = [
     id: 'blueberry-hill-west-flamingo',
     name: {
       en: 'Blueberry Hill Family Restaurant & Bakery',
-      'zh-TW': 'Blueberry Hill 美式家庭烘焙餐廳（西佛朗明哥大道店）',
+      'zh-TW': 'Blueberry Hill Family Restaurant & Bakery',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1261,7 +1261,7 @@ export const placesVegas: readonly Place[] = [
     id: 'moobongri-soondae',
     name: {
       en: 'Moobongri Soondae',
-      'zh-TW': '무봉리순대 韓式血腸豬骨湯 (Moobongri Soondae)',
+      'zh-TW': 'Moobongri Soondae',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1276,7 +1276,7 @@ export const placesVegas: readonly Place[] = [
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open daily 10:00 AM – 11:00 PM. 2026 LVRJ Top 100 smoke-free soup house serving rich pork-bone broths, bossam, galbi-jjim & naengmyeon; walk-in friendly.',
-      'zh-TW': '每日 10:00–23:00 營業。獲選 2026 拉斯維加斯百大餐廳的清爽湯飯店，招牌濃郁豬骨湯、菜包肉（Bossam）、燉牛小排與冷麵，免訂位可直接入座。',
+      'zh-TW': '每日 10:00–23:00 營業。獲選 2026 LVRJ Top 100 的清爽湯飯店，招牌濃郁豬骨湯、菜包肉（Bossam）、燉牛小排與冷麵，免訂位可直接入座。',
     },
     websiteUrl: 'https://moobongri.com/',
     phone: '(702) 331-6790',
@@ -1286,8 +1286,8 @@ export const placesVegas: readonly Place[] = [
   {
     id: 'garionban',
     name: {
-      en: 'Garionban (가리온반)',
-      'zh-TW': '가리온반 韓式定食湯飯 (Garionban)',
+      en: 'Garionban',
+      'zh-TW': 'Garionban',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1313,7 +1313,7 @@ export const placesVegas: readonly Place[] = [
     id: 'yis-traditional-korean-beef-soup',
     name: {
       en: "Yi's Traditional Korean Beef Soup",
-      'zh-TW': "李家傳統雪濃湯 (Yi's Traditional Beef Soup)",
+      'zh-TW': "Yi's Traditional Korean Beef Soup",
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1340,7 +1340,7 @@ export const placesVegas: readonly Place[] = [
     id: '777-korean-restaurant',
     name: {
       en: '777 Korean Restaurant',
-      'zh-TW': '777 韓式家常料理 (777 Korean Restaurant)',
+      'zh-TW': '777 Korean Restaurant',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1350,7 +1350,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=777+Korean+Restaurant+3401+S+Jones+Blvd+Las+Vegas+NV+89146',
     accessAndStrollerNote: {
       en: 'West side of S Jones Blvd north of Spring Mountain Rd (near 168 Market plaza); calm ground-floor room with no open flame at table and free surface parking.',
-      'zh-TW': '位於 S Jones Blvd（近 168 超市廣場）一樓，免費平面停車、桌邊無明火且氣氛溫和安靜，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 S Jones Blvd（近 168 Market 廣場）一樓，免費平面停車、桌邊無明火且氣氛溫和安靜，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1366,7 +1366,7 @@ export const placesVegas: readonly Place[] = [
     id: '1953-brother-kitchen',
     name: {
       en: '1953 Brother Kitchen',
-      'zh-TW': '1953 兄弟釜山豬肉湯飯 (1953 Brother Kitchen)',
+      'zh-TW': '1953 Brother Kitchen',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1376,13 +1376,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=1953+Brother+Kitchen+4375+W+Desert+Inn+Rd+Ste+A+Las+Vegas+NV+89102',
     accessAndStrollerNote: {
       en: 'Ground-floor Suite A at W Desert Inn Rd & S Arville St on the northern edge of Chinatown; bright smoke-free dining room and free surface lot.',
-      'zh-TW': '位於中國城北側 W Desert Inn Rd 與 S Arville St 口一樓，室內明亮無菸並附免費平面停車場。',
+      'zh-TW': '位於 Chinatown 北側 W Desert Inn Rd 與 S Arville St 路口一樓，室內明亮無菸並附免費平面停車場。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Verify Holiday Evening Hours', 'zh-TW': '出發前建議致電確認晚間營業時間' },
     statusSummary: {
       en: 'Fall 2026 U.S. debut of a 70-year Busan soup institution (regular hours daily 9:00 AM – 10:00 PM; confirm December holiday evening hours by phone at (702) 331-3400). Specialties: Busan dwaeji gukbap with stone-pot rice, milmyeon & bossam.',
-      'zh-TW': '韓國釜山 70 年豬肉湯飯名店 2026 秋季全美首店（常規營業 09:00–22:00；12 月節慶晚間時段建議先致電 (702) 331-3400 確認）。招牌釜山豬肉湯飯配石鍋飯、小麥冷麵與菜包肉。',
+      'zh-TW': 'Busan 70 年豬肉湯飯名店 2026 秋季全美首店（常規營業 09:00–22:00；12 月節慶晚間時段建議先致電 (702) 331-3400 確認）。招牌韓式豬肉湯飯配石鍋飯、小麥冷麵與菜包肉。',
     },
     websiteUrl: 'https://www.1953bros.com/en',
     phone: '(702) 331-3400',
@@ -1393,7 +1393,7 @@ export const placesVegas: readonly Place[] = [
     id: 'meat-salon-korean-bbq',
     name: {
       en: 'Meat Salon Korean BBQ',
-      'zh-TW': 'Meat Salon 韓式無煙燒肉',
+      'zh-TW': 'Meat Salon Korean BBQ',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1419,7 +1419,7 @@ export const placesVegas: readonly Place[] = [
     id: '8oz-korean-steak-house',
     name: {
       en: '8oz Korean Steak House and Bar',
-      'zh-TW': '8oz 韓式牛排燒肉館',
+      'zh-TW': '8oz Korean Steak House and Bar',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1445,7 +1445,7 @@ export const placesVegas: readonly Place[] = [
     id: 'hobak-korean-bbq',
     name: {
       en: 'Hobak Korean BBQ',
-      'zh-TW': 'Hobak 韓式燒肉（南瓜燒肉）',
+      'zh-TW': 'Hobak Korean BBQ',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1460,7 +1460,7 @@ export const placesVegas: readonly Place[] = [
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open daily 11:30 AM – 10:00 PM. Famed for tableside-grilled marinated USDA Prime galbi; arrive around 5:00 PM for calmer acoustics.',
-      'zh-TW': '每日 11:30–22:00 營業。以秘製醬醃美國極佳級牛小排專人代烤聞名，建議於 17:00 早場時段入座較不吵雜。',
+      'zh-TW': '每日 11:30–22:00 營業。以秘製醬醃 USDA Prime 牛小排專人代烤聞名，建議於 17:00 早場時段入座較不吵雜。',
     },
     websiteUrl: 'https://hobakkoreanbbq.com/',
     phone: '(702) 257-1526',
@@ -1471,7 +1471,7 @@ export const placesVegas: readonly Place[] = [
     id: 'nalsso-kbbq-and-sushi',
     name: {
       en: 'Nalsso Korean BBQ & Sushi',
-      'zh-TW': 'Nalsso 韓式燒肉與壽司吃到飽',
+      'zh-TW': 'Nalsso Korean BBQ & Sushi',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1497,7 +1497,7 @@ export const placesVegas: readonly Place[] = [
     id: 'cote-vegas',
     name: {
       en: 'COTE Vegas',
-      'zh-TW': 'COTE Vegas 米其林韓式牛排館（威尼斯人）',
+      'zh-TW': 'COTE Vegas',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1507,7 +1507,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=COTE+Vegas+The+Venetian+3355+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Restaurant Row & Waterfall Atrium Level inside The Venetian Resort; smokeless gold downdraft grills and step-free access.',
-      'zh-TW': '位於威尼斯人渡假飯店瀑布中庭餐廳街（Restaurant Row），配備金色無煙下吸式烤爐與無障礙動線。',
+      'zh-TW': '位於 The Venetian 瀑布中庭餐廳街（Restaurant Row），配備金色無煙下吸式烤爐與無障礙動線。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Call for Party of 7', 'zh-TW': '7 人訂位需電話預約' },
@@ -1524,7 +1524,7 @@ export const placesVegas: readonly Place[] = [
     id: 'mizumi-wynn',
     name: {
       en: 'Mizumi (Wynn)',
-      'zh-TW': '永利 Mizumi 日本料理',
+      'zh-TW': 'Mizumi (Wynn)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1534,7 +1534,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Mizumi+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Off Wynn Tower Suites fine-dining promenade overlooking Japanese gardens, koi pond, and 90-ft waterfall (children under 5 not admitted).',
-      'zh-TW': '位於永利精品餐飲長廊，坐擁日式庭園錦鯉池與 90 英尺瀑布景致（未滿 5 歲幼童不入場，適合 12/19–20 雙人備選）。',
+      'zh-TW': '位於 Wynn Tower Suites 精品餐飲長廊，坐擁日式庭園錦鯉池與 90 英尺瀑布景致（未滿 5 歲幼童不入場，適合 12/19–20 雙人備選）。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1550,7 +1550,7 @@ export const placesVegas: readonly Place[] = [
     id: 'pisces-bar-and-seafare-wynn',
     name: {
       en: 'PISCES Bar & Seafare (Wynn)',
-      'zh-TW': '永利 PISCES 地中海海鮮餐廳',
+      'zh-TW': 'PISCES Bar & Seafare (Wynn)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1560,7 +1560,7 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=PISCES+Bar+%26+Seafare+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Lower level directly on the Lake of Dreams at Wynn Las Vegas adjacent to SW Steakhouse (children under 5 not admitted).',
-      'zh-TW': '位於永利夢之湖畔下層（緊鄰 SW 牛排館），可欣賞每 30 分鐘一場的水舞秀（未滿 5 歲幼童不入場）。',
+      'zh-TW': '位於 Wynn Las Vegas 館內 Lake of Dreams 湖畔下層（緊鄰 SW Steakhouse），可欣賞每 30 分鐘一場的水舞秀（未滿 5 歲幼童不入場）。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1576,7 +1576,7 @@ export const placesVegas: readonly Place[] = [
     id: 'wing-lei-wynn',
     name: {
       en: 'Wing Lei (Wynn)',
-      'zh-TW': '永利軒 (Wing Lei)',
+      'zh-TW': 'Wing Lei (Wynn)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1586,13 +1586,13 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Wing+Lei+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Along Wynn Tower Suites fine-dining corridor in an intimate gold-leaf dining room (children under 5 not admitted).',
-      'zh-TW': '位於永利 Tower Suites 精緻餐飲長廊，金箔古典裝潢高雅私密（未滿 5 歲幼童不入場）。',
+      'zh-TW': '位於 Wynn Tower Suites 精緻餐飲長廊，金箔古典裝潢高雅私密（未滿 5 歲幼童不入場）。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Closed Tue–Wed (Open Dec 19–20)', 'zh-TW': '週二三公休（12/19–20 正常營業）' },
     statusSummary: {
       en: 'Open Thu, Sun & Mon 5:30 PM – 9:30 PM, Fri–Sat 5:30 PM – 10:00 PM (CLOSED Tue–Wed; open both Sat Dec 19 & Sun Dec 20). Forbes Five-Star Cantonese famed for Imperial Peking Duck.',
-      'zh-TW': '週四、週日、週一 17:30–21:30，週五至週六 17:30–22:00 營業（週二、週三公休；12/19 週六與 12/20 週日均正常營業）。富比士五星粵菜名店，以桌邊片皮帝皇北京烤鴨聞名。',
+      'zh-TW': '週四、週日、週一 17:30–21:30，週五至週六 17:30–22:00 營業（週二、週三公休；12/19 週六與 12/20 週日均正常營業）。Forbes 五星粵菜名店，以桌邊片皮帝皇北京烤鴨聞名。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/fine-dining/wing-lei',
     phone: '(702) 770-3388',
@@ -1603,7 +1603,7 @@ export const placesVegas: readonly Place[] = [
     id: 'sinatra-encore',
     name: {
       en: 'Sinatra (Encore)',
-      'zh-TW': '安可 Sinatra 義式餐廳',
+      'zh-TW': 'Sinatra (Encore)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1613,12 +1613,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=Sinatra+Encore+Las+Vegas+3121+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Off the Encore Esplanade near Encore Hotel Registration (children under 5 not admitted).',
-      'zh-TW': '位於安可飯店報到大廳旁購物長廊（未滿 5 歲幼童不入場，適合 12/19–20 雙人晚餐備選）。',
+      'zh-TW': '位於 Encore 飯店報到大廳旁購物長廊（未滿 5 歲幼童不入場，適合 12/19–20 雙人晚餐備選）。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open Sun–Thu 5:00 PM – 9:30 PM, Fri–Sat 5:00 PM – 10:00 PM. Classic handmade pastas and Osso Buco in tribute to Frank Sinatra.',
-      'zh-TW': '週日至週四 17:00–21:30、週五至週六 17:00–22:00 營業。致敬法蘭克辛納屈的經典義式料理，招牌為手工義大利麵與米蘭燉牛膝。',
+      'zh-TW': '週日至週四 17:00–21:30、週五至週六 17:00–22:00 營業。致敬 Frank Sinatra 的經典義式料理，招牌為手工義大利麵與慢燉牛膝。',
     },
     websiteUrl: 'https://www.wynnlasvegas.com/dining/fine-dining/sinatra',
     phone: '(702) 770-5320',
@@ -1629,7 +1629,7 @@ export const placesVegas: readonly Place[] = [
     id: 'wakuda-palazzo',
     name: {
       en: 'WAKUDA (The Palazzo)',
-      'zh-TW': '帕拉佐 WAKUDA 現代日本料理',
+      'zh-TW': 'WAKUDA (The Palazzo)',
     },
     category: 'dining',
     region: 'las-vegas',
@@ -1639,12 +1639,12 @@ export const placesVegas: readonly Place[] = [
       'https://www.google.com/maps/search/?api=1&query=WAKUDA+The+Palazzo+3325+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     accessAndStrollerNote: {
       en: 'Lobby Level (#1790) of The Palazzo at The Venetian Resort; ~5–8 min walk south from Wynn/Encore via the Las Vegas Blvd pedestrian bridge.',
-      'zh-TW': '位於帕拉佐渡假飯店大廳層（#1790），由永利／安可經拉斯維加斯大道行人天橋向南步行約 5–8 分鐘即達。',
+      'zh-TW': '位於 The Palazzo 渡假飯店大廳層（#1790），由 Wynn / Encore 經 Las Vegas Blvd 行人天橋向南步行約 5–8 分鐘即達。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open daily 5:00 PM – 10:00 PM. Two-Michelin-star Chef Tetsuya Wakuda flagship Tokyo-style sushi and Japanese cuisine.',
-      'zh-TW': '每日 17:00–22:00 營業。米其林二星名廚和久田哲也（Tetsuya Wakuda）主理的當代東京江戶前壽司與割烹料理。',
+      'zh-TW': '每日 17:00–22:00 營業。米其林二星名廚 Tetsuya Wakuda 主理的當代日式板前壽司與割烹料理。',
     },
     websiteUrl: 'https://www.venetianlasvegas.com/dining/restaurants/wakuda.html',
     phone: '(702) 665-8592',

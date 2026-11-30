@@ -5,10 +5,10 @@ import { validateDataset } from '../src/validation/dataset-validator.ts';
 function makeValidPlace(overrides?: Partial<Place>): Place {
   return {
     id: 'sample-hotel',
-    name: { en: 'Sample Hotel', 'zh-TW': '範例渡假飯店' },
+    name: { en: 'Sample Hotel', 'zh-TW': 'Sample Hotel' },
     category: 'hotel',
     region: 'las-vegas',
-    subArea: { en: 'Central Strip', 'zh-TW': '賭城大道中段' },
+    subArea: { en: 'Central Strip', 'zh-TW': 'Central Strip' },
     address: '3772 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Sample+Hotel+Las+Vegas',
@@ -23,7 +23,7 @@ function makeValidPlace(overrides?: Partial<Place>): Place {
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open daily.',
-      'zh-TW': '已確認每日正常營業；租車與訂房代號、訂位代號、電子機票、免費取消期限請見保險箱。',
+      'zh-TW': '已確認每日正常營業；飯店租車與訂房代號、訂位代號、電子機票、免費取消期限請見保險箱。',
     },
     websiteUrl: 'https://example.com',
     phone: '(702) 555-0100',
@@ -63,9 +63,9 @@ function makeMinimalDataset(placeId = 'sample-hotel'): TripDataset {
         startDate: '2026-12-19',
         endDate: '2026-12-21',
         nights: 2,
-        regionLabel: { en: 'Las Vegas', 'zh-TW': '拉斯維加斯' },
+        regionLabel: { en: 'Las Vegas', 'zh-TW': 'Las Vegas' },
         lodgingPlaceId: placeId,
-        lodgingSummary: { en: 'Sample Hotel', 'zh-TW': '範例渡假飯店' },
+        lodgingSummary: { en: 'Sample Hotel', 'zh-TW': 'Sample Hotel 渡假飯店' },
         travelerGroups: ['all'],
         highlights: { en: 'Arrival', 'zh-TW': '抵達入住飯店' },
       },
@@ -79,13 +79,13 @@ function makeMinimalDataset(placeId = 'sample-hotel'): TripDataset {
         legId: 'leg-1',
         dateLabel: { en: 'Sat, Dec 19, 2026', 'zh-TW': '2026年12月19日（週六）' },
         shortChipLabel: { en: 'Dec 19', 'zh-TW': '12/19 (六)' },
-        regionLabel: { en: 'Las Vegas', 'zh-TW': '拉斯維加斯' },
+        regionLabel: { en: 'Las Vegas', 'zh-TW': 'Las Vegas' },
         timeZoneLabel: { en: 'PT (UTC-8)', 'zh-TW': '太平洋時間 PT' },
         travelerGroups: ['all'],
         activeTravelerIds: ['shengfu'],
         isSplitDay: false,
         lodgingPlaceId: placeId,
-        lodgingLabel: { en: 'Sample Hotel', 'zh-TW': '範例渡假飯店' },
+        lodgingLabel: { en: 'Sample Hotel', 'zh-TW': 'Sample Hotel' },
         lodgingVaultItemIds: ['vault-sample-1'],
         callouts: [],
         items: [
@@ -134,7 +134,7 @@ function makeMinimalDataset(placeId = 'sample-hotel'): TripDataset {
     dec26ZionShuttlePlan: {
       id: 'zion-shuttle',
       date: '2026-12-26',
-      title: { en: 'Zion Shuttle Plan', 'zh-TW': '錫安國家公園免開車接駁車計畫' },
+      title: { en: 'Zion Shuttle Plan', 'zh-TW': 'Zion National Park 免開車接駁車計畫' },
       travelerGroupId: 'dec26-zion',
       participantIds: ['polin'],
       overview: { en: 'Car-free day', 'zh-TW': '搭乘免費接駁車遊園' },
@@ -220,7 +220,7 @@ describe('validateDataset seam', () => {
 
   it('rejects missing zh-TW copy, Simplified Chinese characters, and banned zh-CN vocabulary', () => {
     const badPlace = makeValidPlace({
-      name: { en: 'Bad Zh', 'zh-TW': '拉斯维加斯宾馆' }, // Simplified + 宾馆
+      name: { en: 'Bad Zh', 'zh-TW': '拉斯维加斯宾馆' }, // Simplified + 宾馆 + mismatch
       smokeFreeRouteNote: { en: 'Smoke-free corridor', 'zh-TW': '請走無煙通道搭乘擺渡車並查確認號' },
       accessAndStrollerNote: { en: 'Friendly', 'zh-TW': '推車友好與老人友好' },
       statusSummary: { en: 'Open', 'zh-TW': '   ' }, // empty zh-TW
@@ -240,5 +240,81 @@ describe('validateDataset seam', () => {
     expect(result.errors.some((e) => e.includes('確認號'))).toBe(true);
     expect(result.errors.some((e) => e.includes('推車友好'))).toBe(true);
     expect(result.errors.some((e) => e.includes('statusSummary'))).toBe(true);
+  });
+
+  it('enforces CODING_STANDARDS.md §6 English-only proper names on Places, Travelers, Flights, Hotels, and banned zh-TW proper-name tokens', () => {
+    const hangulPlace = makeValidPlace({
+      id: 'garionban-test',
+      name: { en: 'Garionban (가리온반)', 'zh-TW': 'Garionban (가리온반)' },
+    });
+    const translatedPlace = makeValidPlace({
+      id: 'wynn-test',
+      name: { en: 'Wynn Las Vegas', 'zh-TW': '永利渡假飯店' },
+    });
+
+    const bannedTokensSample = [
+      '陳麗冠',
+      '永利',
+      '安可',
+      '鼎泰豐',
+      '百花廳',
+      '羚羊峽谷',
+      '錫安',
+      '索諾瑪',
+      '綠野仙蹤',
+      '星宇航空',
+      '阿拉斯加航空',
+      '西南航空',
+      '聯合航空',
+      '百樂宮',
+    ];
+
+    const dataset: TripDataset = {
+      ...makeMinimalDataset('wynn-test'),
+      travelers: [
+        {
+          id: 'likuan',
+          name: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen (陳麗冠)' },
+          aliases: ['陳麗冠'],
+          ageGroup: 'senior',
+          age: null,
+          householdGroupId: 'household-mom',
+          activeDatesLabel: { en: 'Dec 21 – Feb 22', 'zh-TW': '12/21 – 2/22' },
+          accessibilityNotes: {
+            en: 'Sample note',
+            'zh-TW': `包含禁用翻譯專有名詞：${bannedTokensSample.join('、')}`,
+          },
+        },
+      ],
+    };
+
+    const result = validateDataset(dataset, [hangulPlace, translatedPlace], {
+      expectedPlaceCount: 2,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: false,
+      additionalLocalizedDictionaries: [
+        {
+          vaultLeak: {
+            title: { en: 'Din Tai Fung ARIA', 'zh-TW': 'ARIA 鼎泰豐晚餐' },
+          },
+        },
+      ],
+    });
+
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((e) => e.includes('garionban-test') && e.includes('non-English'))).toBe(
+      true,
+    );
+    expect(
+      result.errors.some((e) => e.includes('wynn-test') && e.includes('must keep English proper name')),
+    ).toBe(true);
+    expect(result.errors.some((e) => e.includes('Traveler "likuan" must keep English name'))).toBe(
+      true,
+    );
+    expect(result.errors.some((e) => e.includes('Traveler "likuan" alias'))).toBe(true);
+    for (const token of bannedTokensSample) {
+      expect(result.errors.some((e) => e.includes(`"${token}"`))).toBe(true);
+    }
+    expect(result.errors.some((e) => e.includes('uiDictionary[0].vaultLeak.title'))).toBe(true);
   });
 });

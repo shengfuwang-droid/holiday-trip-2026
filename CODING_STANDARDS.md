@@ -43,11 +43,12 @@ Every pull request, ticket implementation, and `code-review` pass in `holiday-tr
 ## 6. Bilingual Parity & Taiwan Mandarin (`zh-TW`) Terminology
 
 - **Complete `en` / `zh-TW` coverage.** Every user-visible label, `Leg`, `DayPlan`, `TimelineItem`, `Place`, `GuideEntry`, and `ActionAlert` must provide both English (`en`) and Traditional Chinese (`zh-TW`) text.
-- **Authentic Taiwan Mandarin (`zh-TW`).** Write natural Taiwanese phrasing and Traditional characters (`繁體中文`). Never output Simplified Chinese characters or Mainland China (`zh-CN`) vocabulary. Enforce these canonical terms across UI chrome and data:
+- **English-only proper names in `zh-TW` (`2026-11-29` user rule).** Never translate proper names — including people, hotels, casinos, restaurants, cafés, wineries, parks, trails, shuttle stops, museums, shows, airlines, airports, cities, or states — into Chinese when rendering `zh-TW`; always use their exact English names (`Place.name['zh-TW'] === Place.name.en`, `TravelerMember.name['zh-TW'] === TravelerMember.name.en`, e.g., `Shengfu Wang`, `Likuan Chen`, `Wynn`, `Encore`, `Bellagio`, `The Cosmopolitan`, `Din Tai Fung`, `Blossom`, `Red Cliffs Lodge Zion`, `Red Rock Grill`, `Zion National Park`, `Antelope Canyon X`, `Sonoma`, `The Wizard of Oz at Sphere`, `STARLUX Airlines`, `Southwest Airlines`, `Alaska Airlines`, `United Airlines`). Remove non-English parenthetical scripts (such as Hangul or Hanzi) from `Place` and `TravelerMember` names.
+- **Authentic Taiwan Mandarin (`zh-TW`) for UI chrome & prose.** Write natural Taiwanese phrasing and Traditional characters (`繁體中文`) for UI labels, operational instructions, and safety guidance. Never output Simplified Chinese characters or Mainland China (`zh-CN`) vocabulary. Enforce these canonical terms across UI chrome and data:
 
 | Concept | Required `zh-TW` Term | Avoid (`zh-CN` / Non-Taiwanese) |
 | :--- | :--- | :--- |
-| Hotel | `飯店` (preserve official proper nouns like `永利酒店` only inside full brand names if needed; use `飯店` in UI/prose) | `賓館`, generic `酒店` |
+| Hotel | `飯店` (pair with English hotel proper names, e.g., `Wynn Las Vegas 渡假飯店`) | `賓館`, generic `酒店`, translated hotel names (`永利`) |
 | Confirmation code | `訂位代號` (dining/flights/tours), `訂房代號` (hotels) | `確認號`, `預訂號` |
 | eTicket | `電子機票` | `客票號` |
 | Car rental | `租車` | `租賃汽車` |

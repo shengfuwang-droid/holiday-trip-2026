@@ -132,26 +132,35 @@ function renderPrerenderedPreviewMarkup(): PrerenderedDomFragments {
       const mapLinks = Array.from(dayPlaceIds)
         .map((pid) => placesById.get(pid))
         .filter((p): p is Place => p !== undefined)
-        .map((place) =>
-          el('a', {
+        .map((place) => {
+          const placeLabel =
+            place.name.en === place.name['zh-TW']
+              ? place.name.en
+              : `${place.name.en} · ${place.name['zh-TW']}`;
+          return el('a', {
             className: 'btn',
-            text: `📍 ${place.name.en} · ${place.name['zh-TW']} · 導航`,
+            text: `📍 ${placeLabel} · 導航`,
             attrs: {
               href: place.googleMapsUrl,
               target: '_blank',
               rel: 'noopener noreferrer',
             },
-          }),
-        );
+          });
+        });
 
       const itemSummaryText = day.items
         .map((item) => `${item.timeLabel.en}: ${item.title.en} (${item.title['zh-TW']})`)
         .join(' · ');
 
+      const regionHeading =
+        day.regionLabel.en === day.regionLabel['zh-TW']
+          ? day.regionLabel.en
+          : `${day.regionLabel.en} / ${day.regionLabel['zh-TW']}`;
+
       return el('div', { className: 'noscript-day-item' }, [
         el('h3', {
           className: 'noscript-day-heading tabular-nums',
-          text: `${day.dateLabel.en} · ${day.dateLabel['zh-TW']} — ${day.regionLabel.en} / ${day.regionLabel['zh-TW']}`,
+          text: `${day.dateLabel.en} · ${day.dateLabel['zh-TW']} — ${regionHeading}`,
         }),
         el('p', {
           className: 'noscript-day-summary tabular-nums',

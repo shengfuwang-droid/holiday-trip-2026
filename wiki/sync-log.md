@@ -4,6 +4,12 @@ Related pages: [Wiki Index](./index.md) • [Daily Sync Protocol](./daily-sync-p
 
 Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus Option B Google Drive single-file HTML publication milestones.
 
+## 2026-11-29 — Bilingual English Proper-Names Refactor, Validator Guardrails & In-Place Google Drive Republish
+
+- **Executed On:** `2026-11-29` (evening Pacific Time, building on `holiday-trip-app@c001018` following the user's `2026-11-29T16:36-08:00` correction: *"Don't translate names when switching to Chinese in the app. Just use English names for all."*).
+- **Dataset, Vault & Mechanical Guardrail Updates:** Set `name['zh-TW'] === name.en` across all `115` `Place` records and all `7` `TravelerMember` records, replaced all translated Chinese proper names across `src/data/*.ts`, `src/utils/i18n.ts`, `public/manifest.webmanifest`, and `data/vault.secrets.local.json` (`35` records re-encrypted into `src/data/encrypted-vault.json` via `npm run build:vault` using `VAULT_PIN` in gitignored `.env`), codified the rule in `CODING_STANDARDS.md` §6, and added mechanical enforcement (`BANNED_ZH_TW_PROPER_NAMES`, English-script checks, and vault dictionary locale validation) in `src/validation/dataset-validator.ts` and `scripts/validate.ts`.
+- **In-Place Google Drive & Preview Republish (`Holiday_Trip_Companion.html`):** Verified `100%` pass via `npm run check` (`0` secret/ID leaks across tracked files, `dist/`, and `dist-single/holiday-trip-preview.html`), republished `Holiday_Trip_Companion.html` **in-place** on Google Drive via `npm run publish:drive` (`DRIVE_PREVIEW_FILE_ID` in gitignored `.env`, SHA-256 digest `sha256:29b94761e71f4408ee72e424f008072e34ea53c5dddbdbf0b399c6ceca8ef236`, zero `gdrive mutate share` calls and zero `mutate` calls against `MASTER_DOC_ID` or `COMPANION_DOC_ID`), and refreshed the standalone chat preview artifact identically.
+
 ## 2026-11-29 — Afternoon Sync Check & Option B Google Drive Single-File HTML Publication
 
 - **Executed On:** `2026-11-29` (`16:48–16:50-08:00` Pacific Time / `2026-11-30T00:48:21Z`–`00:49:23.135Z` UTC), building on `holiday-trip-app@85966c6` following the user's `2026-11-29T16:33-08:00` decision to adopt **Option B — Save to Google Drive (No GitHub Needed)**.

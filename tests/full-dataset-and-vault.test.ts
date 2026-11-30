@@ -41,9 +41,11 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
   it('validates all 115 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 14 dining slots, 7 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
+    let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
     if (pin) {
       const unlocked = await unlockVault(encryptedVaultEnvelope, pin);
       knownVaultItemIds = new Set(Object.keys(unlocked.records));
+      additionalLocalizedDictionaries = [unlocked.records];
       expect(knownVaultItemIds.size).toBe(35);
       expect(knownVaultItemIds.has('vault-note-master-gdoc')).toBe(true);
     }
@@ -57,6 +59,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       expectedPlaceCount: 115,
       knownVaultItemIds,
       enforceFullTripInvariants: true,
+      additionalLocalizedDictionaries,
     });
 
     expect(validation.errors).toEqual([]);

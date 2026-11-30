@@ -11,7 +11,7 @@ import type {
 export const flights: readonly FlightSegment[] = [
   {
     id: 'flight-1-as718',
-    airline: { en: 'Alaska Airlines', 'zh-TW': '阿拉斯加航空 (Alaska Airlines)' },
+    airline: { en: 'Alaska Airlines', 'zh-TW': 'Alaska Airlines' },
     flightNumber: 'AS 718',
     date: '2026-12-19',
     dayOfWeekLabel: { en: 'Sat, Dec 19', 'zh-TW': '12/19（週六）' },
@@ -22,7 +22,10 @@ export const flights: readonly FlightSegment[] = [
     destinationPlaceId: 'harry-reid-international-airport-las',
     departureTimeLocal: '7:00 AM',
     arrivalTimeLocal: '8:40 AM',
-    scheduleNote: { en: 'Updated Aug 21 · SFO Terminal 1 → LAS Terminal 3', 'zh-TW': '8/21 時刻更新 · 舊金山 T1 → 拉斯維加斯 T3' },
+    scheduleNote: {
+      en: 'Updated Aug 21 · SFO Terminal 1 → LAS Terminal 3',
+      'zh-TW': '8/21 時刻更新 · SFO Terminal 1 → LAS Terminal 3',
+    },
     passengers: [
       { travelerId: 'shengfu', name: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' }, seat: '19A' },
       { travelerId: 'wanning', name: { en: 'Wanning Tseng', 'zh-TW': 'Wanning Tseng' }, seat: '19B' },
@@ -33,14 +36,14 @@ export const flights: readonly FlightSegment[] = [
     },
     logisticsNote: {
       en: 'Lands 8:40 AM ahead of 10:00 AM Avis SUV pickup; attach flight AS 718 to Avis reservation.',
-      'zh-TW': '08:40 抵達後搭乘免費接駁車前往租車中心銜接 10:00 Avis 取車；記得將航班 AS 718 登錄至租車訂單。訂位代號與電子機票請解鎖保險箱。',
+      'zh-TW': '08:40 抵達後搭乘免費接駁車前往 McCarran Rent A Car Center 銜接 10:00 Avis 取車；記得將航班 AS 718 登錄至租車訂單。訂位代號與電子機票請解鎖保險箱。',
     },
     travelerGroups: ['all', 'couples-dec19-21', 'household-bay-area'],
     vaultItemId: 'vault-flight-as718',
   },
   {
     id: 'flight-2-wn4257',
-    airline: { en: 'Southwest Airlines', 'zh-TW': '西南航空 (Southwest Airlines)' },
+    airline: { en: 'Southwest Airlines', 'zh-TW': 'Southwest Airlines' },
     flightNumber: 'WN #4257',
     date: '2026-12-21',
     dayOfWeekLabel: { en: 'Mon, Dec 21', 'zh-TW': '12/21（週一）' },
@@ -51,7 +54,7 @@ export const flights: readonly FlightSegment[] = [
     destinationPlaceId: 'harry-reid-international-airport-las',
     departureTimeLocal: '2:20 PM',
     arrivalTimeLocal: '4:15 PM',
-    scheduleNote: { en: 'Arrives LAS Terminal 1', 'zh-TW': '抵達拉斯維加斯第 1 航廈 (T1)' },
+    scheduleNote: { en: 'Arrives LAS Terminal 1', 'zh-TW': '抵達 LAS Terminal 1' },
     cabinLabel: {
       en: 'Extra Legroom (03C) / Standard (18C–18F)',
       'zh-TW': '加大腿部空間 (03C)／標準經濟艙 (18C–18F)',
@@ -59,25 +62,25 @@ export const flights: readonly FlightSegment[] = [
     passengers: [
       {
         travelerId: 'likuan',
-        name: { en: 'Likuan Chen (Mom)', 'zh-TW': '陳麗冠（媽媽）' },
+        name: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         seat: '03C',
         seatNote: { en: 'Extra Legroom', 'zh-TW': '加大腿部空間' },
       },
       { travelerId: 'polin', name: { en: 'Polin Wang', 'zh-TW': 'Polin Wang' }, seat: '18C' },
       { travelerId: 'meiyin', name: { en: 'Meiyin Chen', 'zh-TW': 'Meiyin Chen' }, seat: '18D' },
-      { travelerId: 'enyu', name: { en: 'Enyu Wang (6)', 'zh-TW': 'Enyu Wang (6歲)' }, seat: '18E' },
-      { travelerId: 'pj', name: { en: 'PJ Wang (4)', 'zh-TW': 'PJ Wang (4歲)' }, seat: '18F' },
+      { travelerId: 'enyu', name: { en: 'Enyu Wang (6)', 'zh-TW': 'Enyu Wang (6)' }, seat: '18E' },
+      { travelerId: 'pj', name: { en: 'PJ Wang (4)', 'zh-TW': 'PJ Wang (4)' }, seat: '18F' },
     ],
     logisticsNote: {
       en: '3 separate Southwest confirmation codes across 5 travelers; transfer from LAS Terminal 1 to The Reserve at Park MGM before 6:30 PM Momofuku welcome dinner.',
-      'zh-TW': '5 位家人共分 3 組西南航空訂位代號；16:15 抵達 T1 後前往全館禁菸 Park MGM 入住，迎接 18:30 Momofuku 團圓晚餐。訂位代號請見保險箱。',
+      'zh-TW': '5 位家人共分 3 組 Southwest Airlines 訂位代號；16:15 抵達 LAS Terminal 1 後前往全館禁菸 The Reserve at Park MGM 入住，迎接 18:30 Momofuku 團圓晚餐。訂位代號請見保險箱。',
     },
     travelerGroups: ['all', 'household-tampa', 'household-mom'],
     vaultItemId: 'vault-flight-wn4257',
   },
   {
     id: 'flight-3-as613',
-    airline: { en: 'Alaska Airlines', 'zh-TW': '阿拉斯加航空 (Alaska Airlines)' },
+    airline: { en: 'Alaska Airlines', 'zh-TW': 'Alaska Airlines' },
     flightNumber: 'AS 613',
     previousFlightNumber: 'AS 222',
     date: '2026-12-28',
@@ -89,7 +92,10 @@ export const flights: readonly FlightSegment[] = [
     destinationPlaceId: 'sfo-airport',
     departureTimeLocal: '10:16 AM',
     arrivalTimeLocal: '12:02 PM',
-    scheduleNote: { en: 'Formerly AS 222 · LAS Terminal 3 → SFO Terminal 1', 'zh-TW': '原班號 AS 222 · 拉斯維加斯 T3 → 舊金山 T1' },
+    scheduleNote: {
+      en: 'Formerly AS 222 · LAS Terminal 3 → SFO Terminal 1',
+      'zh-TW': '原班號 AS 222 · LAS Terminal 3 → SFO Terminal 1',
+    },
     passengers: [
       { travelerId: 'shengfu', name: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' }, seat: '19A' },
       { travelerId: 'wanning', name: { en: 'Wanning Tseng', 'zh-TW': 'Wanning Tseng' }, seat: '19B' },
@@ -100,14 +106,14 @@ export const flights: readonly FlightSegment[] = [
     },
     logisticsNote: {
       en: 'Return Avis Equinox at Rent-A-Car Center by ~8:15–8:30 AM to ride shuttle to LAS Terminal 3.',
-      'zh-TW': '請於 08:15–08:30 前抵達機場租車中心還車，預留充裕時間轉乘接駁車前往第 3 航廈。訂位代號與電子機票請見保險箱。',
+      'zh-TW': '請於 08:15–08:30 前抵達 McCarran Rent A Car Center 還車，預留充裕時間轉乘接駁車前往 LAS Terminal 3。訂位代號與電子機票請見保險箱。',
     },
     travelerGroups: ['all', 'household-bay-area'],
     vaultItemId: 'vault-flight-as613',
   },
   {
     id: 'flight-4-ua1924',
-    airline: { en: 'United Airlines', 'zh-TW': '聯合航空 (United Airlines)' },
+    airline: { en: 'United Airlines', 'zh-TW': 'United Airlines' },
     flightNumber: 'UA 1924',
     date: '2026-12-28',
     dayOfWeekLabel: { en: 'Mon, Dec 28', 'zh-TW': '12/28（週一）' },
@@ -118,29 +124,32 @@ export const flights: readonly FlightSegment[] = [
     destinationPlaceId: 'sfo-airport',
     departureTimeLocal: '11:00 AM',
     arrivalTimeLocal: '12:47 PM',
-    scheduleNote: { en: 'LAS Terminal 3 → SFO Terminal 3', 'zh-TW': '拉斯維加斯 T3 → 舊金山 T3（與 AS 613 相隔 45 分鐘抵達）' },
+    scheduleNote: {
+      en: 'LAS Terminal 3 → SFO Terminal 3',
+      'zh-TW': 'LAS Terminal 3 → SFO Terminal 3（與 AS 613 相隔 45 分鐘抵達）',
+    },
     cabinLabel: { en: 'Economy', 'zh-TW': '經濟艙' },
     passengers: [
       { travelerId: 'polin', name: { en: 'Polin Wang', 'zh-TW': 'Polin Wang' }, seat: null },
       { travelerId: 'meiyin', name: { en: 'Meiyin Chen', 'zh-TW': 'Meiyin Chen' }, seat: null },
-      { travelerId: 'enyu', name: { en: 'Enyu Wang (6)', 'zh-TW': 'Enyu Wang (6歲)' }, seat: null },
-      { travelerId: 'pj', name: { en: 'PJ Wang (4)', 'zh-TW': 'PJ Wang (4歲)' }, seat: null },
-      { travelerId: 'likuan', name: { en: 'Likuan Chen (Mom)', 'zh-TW': '陳麗冠（媽媽）' }, seat: null },
+      { travelerId: 'enyu', name: { en: 'Enyu Wang (6)', 'zh-TW': 'Enyu Wang (6)' }, seat: null },
+      { travelerId: 'pj', name: { en: 'PJ Wang (4)', 'zh-TW': 'PJ Wang (4)' }, seat: null },
+      { travelerId: 'likuan', name: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' }, seat: null },
     ],
     seatActionNote: {
       en: 'Seat numbers not yet recorded — verify family adjacent seats in United app',
-      'zh-TW': '尚未登錄座位號碼——請於聯合航空 App 確認家人相鄰座位',
+      'zh-TW': '尚未登錄座位號碼——請於 United Airlines App 確認家人相鄰座位',
     },
     logisticsNote: {
       en: 'Departs LAS Terminal 3 at 11:00 AM and lands SFO 12:47 PM (~45 min after AS 613) to regroup for Bay Area transfer.',
-      'zh-TW': '11:00 由拉斯維加斯 T3 起飛，12:47 抵達舊金山（比 AS 613 晚約 45 分鐘），於 SFO 會合後一同返回灣區。',
+      'zh-TW': '11:00 由 LAS Terminal 3 起飛，12:47 抵達 SFO（比 AS 613 晚約 45 分鐘），於 SFO 會合後一同前往 Bay Area。',
     },
     travelerGroups: ['all', 'household-tampa', 'household-mom'],
     vaultItemId: 'vault-flight-ua1924',
   },
   {
     id: 'flight-5-ua742',
-    airline: { en: 'United Airlines', 'zh-TW': '聯合航空 (United Airlines)' },
+    airline: { en: 'United Airlines', 'zh-TW': 'United Airlines' },
     flightNumber: 'UA 742',
     date: '2027-01-02',
     dayOfWeekLabel: { en: 'Sat, Jan 2, 2027', 'zh-TW': '2027/1/2（週六）' },
@@ -151,32 +160,35 @@ export const flights: readonly FlightSegment[] = [
     destinationPlaceId: 'tpa-airport',
     departureTimeLocal: '7:15 AM',
     arrivalTimeLocal: '3:23 PM',
-    scheduleNote: { en: 'Depart Bay Area for SFO ~5:00 AM', 'zh-TW': '清晨約 05:00 自灣區出發前往 SFO 機場' },
+    scheduleNote: {
+      en: 'Depart Bay Area for SFO ~5:00 AM',
+      'zh-TW': '清晨約 05:00 自 Bay Area 出發前往 SFO',
+    },
     cabinLabel: { en: 'Economy', 'zh-TW': '經濟艙' },
     passengers: [
       { travelerId: 'polin', name: { en: 'Polin Wang', 'zh-TW': 'Polin Wang' }, seat: null },
       { travelerId: 'meiyin', name: { en: 'Meiyin Chen', 'zh-TW': 'Meiyin Chen' }, seat: null },
-      { travelerId: 'enyu', name: { en: 'Enyu Wang (6)', 'zh-TW': 'Enyu Wang (6歲)' }, seat: null },
-      { travelerId: 'pj', name: { en: 'PJ Wang (4)', 'zh-TW': 'PJ Wang (4歲)' }, seat: null },
+      { travelerId: 'enyu', name: { en: 'Enyu Wang (6)', 'zh-TW': 'Enyu Wang (6)' }, seat: null },
+      { travelerId: 'pj', name: { en: 'PJ Wang (4)', 'zh-TW': 'PJ Wang (4)' }, seat: null },
     ],
     seatActionNote: {
       en: 'Seat numbers not yet recorded — verify seats in United app',
-      'zh-TW': '尚未登錄座位號碼——請提前於聯合航空 App 選位',
+      'zh-TW': '尚未登錄座位號碼——請提前於 United Airlines App 選位',
     },
     logisticsNote: {
       en: 'Early morning 7:15 AM departure returning Tampa nuclear family to TPA (3:23 PM ET arrival); Likuan remains in Bay Area until Feb 22.',
-      'zh-TW': '坦帕一家四口搭乘 07:15 早班機返回佛州坦帕（美東時間 15:23 抵達）；媽媽續留灣區至 2/22 返臺。',
+      'zh-TW': 'Polin & Meiyin 一家四口搭乘 07:15 早班機返回 Tampa (TPA，美東時間 15:23 抵達)；Likuan Chen 續留 Bay Area 至 2/22 返程。',
     },
     travelerGroups: ['all', 'household-tampa'],
     vaultItemId: 'vault-flight-ua742',
   },
   {
     id: 'flight-6-jx011',
-    airline: { en: 'STARLUX Airlines', 'zh-TW': '星宇航空 (STARLUX Airlines)' },
+    airline: { en: 'STARLUX Airlines', 'zh-TW': 'STARLUX Airlines' },
     flightNumber: 'JX 011',
     date: '2027-02-22',
     arrivalDate: '2027-02-24',
-    dayOfWeekLabel: { en: 'Mon, Feb 22, 2027 (+2d Feb 24)', 'zh-TW': '2027/2/22（週一）出發（+2日 2/24 清晨抵臺）' },
+    dayOfWeekLabel: { en: 'Mon, Feb 22, 2027 (+2d Feb 24)', 'zh-TW': '2027/2/22（週一）出發（+2日 2/24 清晨抵達 TPE）' },
     routeLabel: 'SFO → TPE',
     originCode: 'SFO',
     destinationCode: 'TPE',
@@ -184,20 +196,23 @@ export const flights: readonly FlightSegment[] = [
     destinationPlaceId: 'tpe-airport',
     departureTimeLocal: '11:10 PM',
     arrivalTimeLocal: '5:15 AM',
-    scheduleNote: { en: 'Arrives Wed, Feb 24 at 5:15 AM TPE · SFO Intl Terminal A', 'zh-TW': '舊金山國際線 A 航廈起飛 · 2/24（週三）05:15 抵達桃園 T2' },
+    scheduleNote: {
+      en: 'Arrives Wed, Feb 24 at 5:15 AM TPE · SFO Intl Terminal A',
+      'zh-TW': 'SFO International Terminal A 起飛 · 2/24（週三）05:15 抵達 TPE Terminal 2',
+    },
     cabinLabel: { en: 'Business Class', 'zh-TW': '商務艙 (Business Class)' },
     aircraft: 'Airbus A350-900',
     passengers: [
       {
         travelerId: 'likuan',
-        name: { en: 'Likuan Chen (Mom)', 'zh-TW': '陳麗冠（媽媽）' },
+        name: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         seat: null,
-        seatNote: { en: 'Business Class · A350-900', 'zh-TW': 'A350-900 商務艙' },
+        seatNote: { en: 'Business Class · A350-900', 'zh-TW': 'Airbus A350-900 商務艙' },
       },
     ],
     logisticsNote: {
       en: 'Extended return segment for Likuan Chen departing SFO 11:10 PM Mon Feb 22, 2027 and arriving Taipei Taoyuan Terminal 2 at 5:15 AM Wed Feb 24.',
-      'zh-TW': '媽媽返臺航班：2027/2/22（週一）23:10 自舊金山起飛，2/24（週三）清晨 05:15 抵達桃園機場第二航廈。訂位代號與電子機票請解鎖預訂保險箱。',
+      'zh-TW': 'Likuan Chen 返程航班：2027/2/22（週一）23:10 自 SFO 起飛，2/24（週三）清晨 05:15 抵達 TPE Terminal 2。訂位代號與電子機票請解鎖預訂保險箱。',
     },
     travelerGroups: ['all', 'household-mom'],
     vaultItemId: 'vault-flight-jx011',
@@ -211,11 +226,11 @@ export const hotelStays: readonly HotelStay[] = [
     placeId: 'wynn-encore-las-vegas',
     title: {
       en: 'Stay 1 · Wynn & Encore Las Vegas (Dec 19–21)',
-      'zh-TW': '第一段住宿 · 永利與安可拉斯維加斯渡假飯店（12/19–21）',
+      'zh-TW': '第一段住宿 · Wynn & Encore Las Vegas（12/19–21）',
     },
     propertyName: {
       en: 'Wynn & Encore Las Vegas',
-      'zh-TW': '永利與安可拉斯維加斯渡假飯店',
+      'zh-TW': 'Wynn & Encore Las Vegas',
     },
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     phone: '(702) 770-7000',
@@ -224,7 +239,7 @@ export const hotelStays: readonly HotelStay[] = [
     checkOutLabel: { en: 'Mon, Dec 21 at 12:00 PM', 'zh-TW': '12/21（週一）12:00 退房' },
     parkingSummary: {
       en: 'Self-park garages off Las Vegas Blvd (Wynn) and Sands Ave (Encore)',
-      'zh-TW': '永利與安可均設有室內停車塔',
+      'zh-TW': 'Wynn 與 Encore 均設有室內停車塔',
     },
     perksAndPoliciesSummary: {
       en: 'Bilt Home Away from Home perks: daily breakfast credit at Tableau, Terrace Pointe Café, Caffè Al Teatro, Espresso, or Tower Suites Bar (Jardin permanently closed; Urth Caffé & in-room dining excluded) + once-per-stay spa credit + Wi-Fi & space-available upgrade.',
@@ -242,9 +257,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-19',
         checkOutDate: '2026-12-21',
         nights: 2,
-        roomType: { en: 'Wynn Resort King (1 Bed)', 'zh-TW': '永利豪華大床房 (Wynn Resort King)' },
+        roomType: { en: 'Wynn Resort King (1 Bed)', 'zh-TW': 'Wynn Resort King（豪華一大床房）' },
         assignedTravelerIds: ['shengfu', 'wanning'],
-        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang、Wanning Tseng' },
+        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Guests', 'zh-TW': '2 位成人' },
         freeCancelCutoffLabel: { en: 'Dec 16, 2026', 'zh-TW': '2026/12/16' },
         travelerGroups: ['all', 'couples-dec19-21', 'household-bay-area'],
@@ -257,11 +272,11 @@ export const hotelStays: readonly HotelStay[] = [
     placeId: 'the-reserve-at-park-mgm',
     title: {
       en: 'Stay 2 · The Reserve at Park MGM (Dec 21–23 & Dec 27–28)',
-      'zh-TW': '第二及第四段住宿 · 公園美高梅臻選飯店（12/21–23 及 12/27–28）',
+      'zh-TW': '第二及第四段住宿 · The Reserve at Park MGM（12/21–23 及 12/27–28）',
     },
     propertyName: {
       en: 'The Reserve at Park MGM, Autograph Collection',
-      'zh-TW': '公園美高梅臻選飯店 (The Reserve at Park MGM)',
+      'zh-TW': 'The Reserve at Park MGM, Autograph Collection',
     },
     address: '3772 S Las Vegas Blvd, Las Vegas, NV 89109',
     phone: '(702) 730-7777',
@@ -292,13 +307,13 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-21',
         checkOutDate: '2026-12-23',
         nights: 2,
-        roomType: { en: 'Classic, 1 King', 'zh-TW': '經典一大床房 (Classic 1 King)' },
+        roomType: { en: 'Classic, 1 King', 'zh-TW': 'Classic, 1 King（經典一大床房）' },
         assignedTravelerIds: ['likuan'],
-        assignedGuestsLabel: { en: 'Likuan Chen (Mom)', 'zh-TW': '陳麗冠（媽媽）' },
+        assignedGuestsLabel: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '可住 2 位成人' },
         petPolicyWarning: {
-          en: 'Non-refundable pet fee currently attached — verify before Dec 17 11:59 PM whether Mom\'s room needs pet fee.',
-          'zh-TW': '目前掛有不可退還寵物費——請於 12/17 23:59 前確認媽媽房間是否實際入住寵物。',
+          en: 'Non-refundable pet fee currently attached — verify before Dec 17 11:59 PM whether Likuan Chen\'s room needs pet fee.',
+          'zh-TW': '目前掛有不可退還寵物費——請於 12/17 23:59 前確認 Likuan Chen 房間是否實際入住寵物。',
         },
         freeCancelCutoffLabel: { en: 'Thu, Dec 17 at 11:59 PM', 'zh-TW': '12/17（週四）23:59' },
         travelerGroups: ['all', 'household-mom'],
@@ -310,9 +325,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-21',
         checkOutDate: '2026-12-23',
         nights: 2,
-        roomType: { en: 'Classic, 2 Queen', 'zh-TW': '經典雙皇后床房 (Classic 2 Queen)' },
+        roomType: { en: 'Classic, 2 Queen', 'zh-TW': 'Classic, 2 Queen（經典雙皇后床房）' },
         assignedTravelerIds: ['shengfu', 'wanning'],
-        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang、Wanning Tseng' },
+        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '2 位成人' },
         petPolicyWarning: {
           en: 'Non-refundable pet fee currently attached — verify before Dec 17 11:59 PM whether this room needs pet fee.',
@@ -328,9 +343,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-21',
         checkOutDate: '2026-12-23',
         nights: 2,
-        roomType: { en: 'Salon Double, 2 Queen', 'zh-TW': '沙龍雙皇后床寬敞客房 (Salon Double 2 Queen)' },
+        roomType: { en: 'Salon Double, 2 Queen', 'zh-TW': 'Salon Double, 2 Queen（沙龍雙皇后床寬敞客房）' },
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
-        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin、Meiyin、Enyu、PJ' },
+        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
         capacityLabel: { en: '2 Adults, 2 Kids', 'zh-TW': '2 大 2 小' },
         petPolicyWarning: {
           en: 'Non-refundable pet fee attached — confirm which single room hosts the family pet.',
@@ -346,9 +361,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-27',
         checkOutDate: '2026-12-28',
         nights: 1,
-        roomType: { en: 'Classic, 1 King', 'zh-TW': '經典一大床房 (Classic 1 King)' },
+        roomType: { en: 'Classic, 1 King', 'zh-TW': 'Classic, 1 King（經典一大床房）' },
         assignedTravelerIds: ['likuan'],
-        assignedGuestsLabel: { en: 'Likuan Chen (Mom)', 'zh-TW': '陳麗冠（媽媽）' },
+        assignedGuestsLabel: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         capacityLabel: { en: '1 Adult', 'zh-TW': '1 位成人' },
         petPolicyWarning: {
           en: 'No pet fee listed on any Dec 27–28 room — verify pet room before cutoff.',
@@ -364,9 +379,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-27',
         checkOutDate: '2026-12-28',
         nights: 1,
-        roomType: { en: 'Salon Double, 2 Queen', 'zh-TW': '沙龍雙皇后床寬敞客房 (Salon Double 2 Queen)' },
+        roomType: { en: 'Salon Double, 2 Queen', 'zh-TW': 'Salon Double, 2 Queen（沙龍雙皇后床寬敞客房）' },
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
-        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin、Meiyin、Enyu、PJ' },
+        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
         capacityLabel: { en: '4 Adults (⚠ Verify 2A+2K)', 'zh-TW': '目前登記 4 成人（⚠ 請改為 2大2小）' },
         capacityWarning: {
           en: 'Currently booked as 4 Adults (triggering extra-adult fee); update to 2 Adults + 2 Kids.',
@@ -386,9 +401,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-27',
         checkOutDate: '2026-12-28',
         nights: 1,
-        roomType: { en: 'Classic, 1 King', 'zh-TW': '經典一大床房 (Classic 1 King)' },
+        roomType: { en: 'Classic, 1 King', 'zh-TW': 'Classic, 1 King（經典一大床房）' },
         assignedTravelerIds: ['shengfu', 'wanning'],
-        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang、Wanning Tseng' },
+        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '2 位成人' },
         petPolicyWarning: {
           en: 'No pet fee listed on any Dec 27–28 room.',
@@ -405,20 +420,20 @@ export const hotelStays: readonly HotelStay[] = [
     placeId: 'red-cliffs-lodge-zion',
     title: {
       en: 'Stay 3 · Red Cliffs Lodge Zion (Dec 23–27)',
-      'zh-TW': '第三段住宿 · 錫安紅崖莊園飯店（12/23–27 聖誕 4 晚）',
+      'zh-TW': '第三段住宿 · Red Cliffs Lodge Zion（12/23–27 聖誕 4 晚）',
     },
     propertyName: {
       en: 'Red Cliffs Lodge Zion, a Tribute Portfolio Hotel',
-      'zh-TW': '錫安紅崖莊園飯店 (Red Cliffs Lodge Zion)',
+      'zh-TW': 'Red Cliffs Lodge Zion, a Tribute Portfolio Hotel',
     },
     address: '792 Zion Park Blvd, Springdale, UT 84767',
     phone: '(435) 627-5280',
     isSmokeFree: true,
-    checkInLabel: { en: 'Wed, Dec 23 at 4:00 PM MT', 'zh-TW': '12/23（週三）16:00 山區時間入住' },
-    checkOutLabel: { en: 'Sun, Dec 27 at 12:00 PM MT', 'zh-TW': '12/27（週日）12:00 山區時間退房' },
+    checkInLabel: { en: 'Wed, Dec 23 at 4:00 PM MT', 'zh-TW': '12/23（週三）16:00 MT 入住' },
+    checkOutLabel: { en: 'Sun, Dec 27 at 12:00 PM MT', 'zh-TW': '12/27（週日）12:00 MT 退房' },
     parkingSummary: {
       en: 'Paid on-site self-parking; 3–4 min walk north to Springdale Shuttle Stop 4',
-      'zh-TW': '附設付費平面停車場；往北步行 3–4 分鐘即達免費接駁車第 4 站',
+      'zh-TW': '附設付費平面停車場；往北步行 3–4 分鐘即達免費接駁車 Springdale Shuttle Stop 4',
     },
     perksAndPoliciesSummary: {
       en: '3 rooms for 4 Christmas nights. Two rooms carry partner rate ID check-in requirements and one has 4 Nightly Upgrade Awards pending review from Fri Dec 18 (unlock BookingVault for details).',
@@ -436,9 +451,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-23',
         checkOutDate: '2026-12-27',
         nights: 4,
-        roomType: { en: 'Standard, 2 Queen', 'zh-TW': '標準雙皇后床房 (Standard 2 Queen)' },
+        roomType: { en: 'Standard, 2 Queen', 'zh-TW': 'Standard, 2 Queen（標準雙皇后床房）' },
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
-        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin、Meiyin、Enyu、PJ' },
+        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
         capacityLabel: { en: '2 Adults, 2 Kids (Pet Registered)', 'zh-TW': '2 大 2 小（含寵物入住登記）' },
         rateEligibilityReminder: {
           en: 'Partner rate — unlock BookingVault for required check-in ID reminder.',
@@ -454,9 +469,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-23',
         checkOutDate: '2026-12-27',
         nights: 4,
-        roomType: { en: 'Standard, 1 King + Sofa Bed', 'zh-TW': '標準一大床附沙發床房 (1 King + Sofa Bed)' },
+        roomType: { en: 'Standard, 1 King + Sofa Bed', 'zh-TW': 'Standard, 1 King + Sofa Bed（標準一大床附沙發床房）' },
         assignedTravelerIds: ['shengfu', 'wanning'],
-        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang、Wanning Tseng' },
+        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '2 位成人' },
         rateEligibilityReminder: {
           en: '4 Nightly Upgrade Awards requested (check status starting Fri Dec 18); partner rate ID required (see BookingVault).',
@@ -472,9 +487,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-23',
         checkOutDate: '2026-12-27',
         nights: 4,
-        roomType: { en: '1-BR Suite, 1 King, Sofa Bed, Patio', 'zh-TW': '單臥室露台套房（一大床＋沙發床）' },
+        roomType: { en: '1-BR Suite, 1 King, Sofa Bed, Patio', 'zh-TW': '1-BR Suite, 1 King, Sofa Bed, Patio（單臥室露台套房）' },
         assignedTravelerIds: ['likuan'],
-        assignedGuestsLabel: { en: 'Likuan Chen (Mom)', 'zh-TW': '陳麗冠（媽媽）' },
+        assignedGuestsLabel: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '可住 2 位成人' },
         freeCancelCutoffLabel: { en: 'Sun, Dec 20 at 11:59 PM', 'zh-TW': '12/20（週日）23:59' },
         travelerGroups: ['all', 'dec26-zion', 'household-mom'],
@@ -487,11 +502,11 @@ export const hotelStays: readonly HotelStay[] = [
     placeId: 'the-lodge-at-sonoma-resort',
     title: {
       en: 'Stay 4 · The Lodge at Sonoma Resort (Dec 30 – Jan 1)',
-      'zh-TW': '第六段住宿 · 索諾瑪莊園渡假飯店（12/30–1/1 跨年 2 晚）',
+      'zh-TW': '第六段住宿 · The Lodge at Sonoma Resort（12/30–1/1 跨年 2 晚）',
     },
     propertyName: {
       en: 'The Lodge at Sonoma Resort, Autograph Collection',
-      'zh-TW': '索諾瑪莊園渡假飯店 (The Lodge at Sonoma Resort)',
+      'zh-TW': 'The Lodge at Sonoma Resort, Autograph Collection',
     },
     address: '1325 Broadway, Sonoma, CA 95476',
     phone: '(707) 935-6600',
@@ -504,7 +519,7 @@ export const hotelStays: readonly HotelStay[] = [
     },
     perksAndPoliciesSummary: {
       en: 'Two ground-floor Cottage Jr Suites with patios & fireplaces plus one Lodge Double room. Verify 2A+2K guest count and partner-rate ID requirement on Room 3.',
-      'zh-TW': '兩間一樓壁爐露台小木屋套房＋一間主樓雙床房。請確認第三間房 2 大 2 小入住人數與專案證件（詳見預訂保險箱）。',
+      'zh-TW': '兩間一樓壁爐露台 Cottage Jr Suite ＋ 一間主樓 Lodge Double 雙床房。請確認第三間房 2 大 2 小入住人數與專案證件（詳見預訂保險箱）。',
     },
     freeCancelSummary: {
       en: 'Free cancellation until Fri, Dec 25, 2026 at 11:59 PM',
@@ -520,10 +535,10 @@ export const hotelStays: readonly HotelStay[] = [
         nights: 2,
         roomType: {
           en: 'Cottage Jr Suite, 1 King, Sofa Bed, Patio & Fireplace (Ground Floor)',
-          'zh-TW': '一樓庭園小木屋套房（一大床、沙發床、露台與壁爐）',
+          'zh-TW': 'Cottage Jr Suite, 1 King, Sofa Bed, Patio & Fireplace（一樓庭園壁爐套房）',
         },
         assignedTravelerIds: ['shengfu', 'wanning'],
-        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang、Wanning Tseng' },
+        assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '2 位成人' },
         freeCancelCutoffLabel: { en: 'Fri, Dec 25 at 11:59 PM', 'zh-TW': '12/25（週五）23:59' },
         travelerGroups: ['all', 'household-bay-area'],
@@ -537,10 +552,10 @@ export const hotelStays: readonly HotelStay[] = [
         nights: 2,
         roomType: {
           en: 'Cottage Jr Suite, 1 King, Sofa Bed, Patio & Fireplace (Ground Floor)',
-          'zh-TW': '一樓庭園小木屋套房（一大床、沙發床、露台與壁爐）',
+          'zh-TW': 'Cottage Jr Suite, 1 King, Sofa Bed, Patio & Fireplace（一樓庭園壁爐套房）',
         },
         assignedTravelerIds: ['likuan'],
-        assignedGuestsLabel: { en: 'Likuan Chen (Mom)', 'zh-TW': '陳麗冠（媽媽）' },
+        assignedGuestsLabel: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '可住 2 位成人' },
         freeCancelCutoffLabel: { en: 'Fri, Dec 25 at 11:59 PM', 'zh-TW': '12/25（週五）23:59' },
         travelerGroups: ['all', 'household-mom'],
@@ -552,9 +567,9 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-30',
         checkOutDate: '2027-01-01',
         nights: 2,
-        roomType: { en: 'Lodge Double, 2 Double Beds', 'zh-TW': '主樓雙床客房 (Lodge Double)' },
+        roomType: { en: 'Lodge Double, 2 Double Beds', 'zh-TW': 'Lodge Double, 2 Double Beds（主樓雙床客房）' },
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
-        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin、Meiyin、Enyu、PJ' },
+        assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
         capacityLabel: { en: '4 Adults (⚠ Verify 2A+2K)', 'zh-TW': '目前登記 4 成人（⚠ 請改為 2大2小）' },
         capacityWarning: {
           en: 'Booked as 4 Adults — confirm 2 Adults + 2 Kids guest count.',
@@ -578,18 +593,18 @@ export const rentalCar: RentalCarSummary = {
   driverId: 'shengfu',
   vehicleLabel: {
     en: 'Chevrolet Equinox or similar (Compact SUV · Automatic · Unlimited Mileage · Smoke-Free)',
-    'zh-TW': '雪佛蘭 Chevrolet Equinox 或同級中型休旅租車（自排 · 不限里程 · 車內禁菸）',
+    'zh-TW': 'Chevrolet Equinox 或同級中型休旅租車（自排 · 不限里程 · 車內禁菸）',
   },
   seats: 5,
   zionTunnelWidthNote: {
     en: 'Width 74.9" — comfortably under the 7\'10" Zion–Mt. Carmel Tunnel limit (no tunnel escort permit needed).',
-    'zh-TW': '車寬 74.9 英吋，低於錫安—卡梅爾山隧道 7 呎 10 吋寬度上限，無須申請隧道護送通行證即可自駕穿越。',
+    'zh-TW': '車寬 74.9 英吋，低於 Zion–Mt. Carmel Tunnel 7 呎 10 吋寬度上限，無須申請隧道護送通行證即可自駕穿越。',
   },
   pickUpDate: '2026-12-19',
   pickUpTimeLabel: { en: 'Sat, Dec 19 at 10:00 AM', 'zh-TW': '12/19（週六）10:00 取車' },
   pickUpNote: {
     en: 'McCarran Rent A Car Center (7135 Gilespie St) after 8:40 AM AS 718 arrival; attach flight AS 718 to reservation.',
-    'zh-TW': 'AS 718 班機 08:40 抵達後搭機場免費接駁車前往租車中心（7135 Gilespie St）取車；請預先登錄航班編號。',
+    'zh-TW': 'AS 718 班機 08:40 抵達後搭機場免費接駁車前往 McCarran Rent A Car Center（7135 Gilespie St）取車；請預先登錄航班編號。',
   },
   dropOffDate: '2026-12-28',
   dropOffTimeLabel: {
@@ -598,7 +613,7 @@ export const rentalCar: RentalCarSummary = {
   },
   dropOffNote: {
     en: 'Return early by ~8:15–8:30 AM to ride shuttle to LAS Terminal 3 for 10:16 AM AS 613 flight.',
-    'zh-TW': '請於 08:15–08:30 提早還車，以便搭接駁車前往第 3 航廈報到 10:16 起飛的 AS 613 班機。',
+    'zh-TW': '請於 08:15–08:30 提早還車，以便搭接駁車前往 LAS Terminal 3 報到 10:16 起飛的 AS 613 班機。',
   },
   requirements: [
     {
@@ -615,7 +630,7 @@ export const rentalCar: RentalCarSummary = {
     windowLabel: { en: 'Mon, Dec 21 – Mon, Dec 28, 2026', 'zh-TW': '2026/12/21（一）– 12/28（一）' },
     summary: {
       en: 'CAPACITY SHORTFALL: The Avis Chevrolet Equinox seats 5 passengers, whereas all 7 family members travel together Dec 21–28 (Vegas group outings & Las Vegas ↔ Springdale Zion road trip). Coordinate a 2nd family vehicle starting Fri Dec 18.',
-      'zh-TW': '【座位不足提醒】Avis Equinox 僅有 5 個座位，但 12/21–28 期間共有 7 位家人同行（包含拉斯維加斯市區接送及往返猶他州錫安長途自駕），請於 12/18 起確認第二輛家庭租車安排。',
+      'zh-TW': '【座位不足提醒】Avis Chevrolet Equinox 僅有 5 個座位，但 12/21–28 期間共有 7 位家人同行（包含 Las Vegas 市區接送及往返 Springdale / Zion National Park 長途自駕），請於 12/18 起確認第二輛家庭租車安排。',
     },
   },
   vaultItemId: 'vault-car-avis-las',
@@ -626,22 +641,22 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
   date: '2026-12-26',
   title: {
     en: 'Sat, Dec 26 · Car-Free Zion Shuttle Plan (5-Person Family Group)',
-    'zh-TW': '12/26（週六）錫安國家公園五人免開車免費接駁車全攻略',
+    'zh-TW': '12/26（週六）Zion National Park 五人免開車免費接駁車全攻略',
   },
   travelerGroupId: 'dec26-zion',
   participantIds: ['polin', 'meiyin', 'likuan', 'enyu', 'pj'],
   overview: {
-    en: 'While Shengfu & Wanning drive the Avis Equinox to Page, AZ (~8:15 AM–3:30 PM) for Antelope Canyon X, the free Holiday Shuttle resumes Sat Dec 26 and Zion Canyon Scenic Drive becomes shuttle-only — giving Polin, Meiyin, Mom, Enyu & PJ a seamless car-free day right from the hotel sidewalk.',
-    'zh-TW': '當 Shengfu 與 Wanning 開車前往佩吉市參加羚羊峽谷 X 區導覽（約 08:15–15:30）時，錫安年末免費假日接駁車正好於 12/26（週六）首日恢復營運（峽谷景觀公路全面禁止私家車），Polin、Meiyin、媽媽、Enyu 與 PJ 從飯店門口走路即可輕鬆搭免費接駁車暢遊峽谷！',
+    en: 'While Shengfu & Wanning drive the Avis Equinox to Page, AZ (~8:15 AM–3:30 PM) for Antelope Canyon X, the free Holiday Shuttle resumes Sat Dec 26 and Zion Canyon Scenic Drive becomes shuttle-only — giving Polin, Meiyin, Likuan Chen, Enyu & PJ a seamless car-free day right from the hotel sidewalk.',
+    'zh-TW': '當 Shengfu & Wanning 開車前往 Page, AZ 參加 Antelope Canyon X 導覽（約 08:15–15:30）時，園區年末免費假日接駁車正好於 12/26（週六）首日恢復營運（Zion Canyon Scenic Drive 全面禁止私家車），Polin、Meiyin、Likuan Chen、Enyu 與 PJ 從飯店門口走路即可輕鬆搭免費接駁車暢遊峽谷！',
   },
   criticalLastBusWarning: {
     en: 'STRICT 5:45 PM LAST BUS CUTOFF: The final shuttle departing Stop 9 (Temple of Sinawava) leaves at 5:45 PM sharp. Missing it requires an 8-mile walk out in freezing dusk!',
-    'zh-TW': '【17:45 末班接駁車鐵則】由峽谷最深處第 9 站（希納瓦瓦神殿）下山的末班接駁車於下午 5:45（17:45）準時發車，錯過必須在寒冬暮色中徒步 8 英里出谷，請務必提早下山！',
+    'zh-TW': '【17:45 末班接駁車鐵則】由峽谷最深處 Stop 9（Temple of Sinawava）下山的末班接駁車於下午 5:45（17:45）準時發車，錯過必須在寒冬暮色中徒步 8 英里出谷，請務必提早下山！',
   },
   rules: [
     {
       en: 'Bring National Park entry pass (America the Beautiful Pass + photo ID) to walk through the South Pedestrian Gate.',
-      'zh-TW': '請隨身攜帶美國國家公園年票（America the Beautiful Pass）與證件，於第 1 站行人閘門驗票入園。',
+      'zh-TW': '請隨身攜帶國家公園年票（America the Beautiful Pass）與證件，於 Stop 1 行人閘門驗票入園。',
     },
     {
       en: 'Fold strollers before boarding to load onto the exterior shuttle rack.',
@@ -649,11 +664,11 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
     },
     {
       en: "NO pets allowed on shuttles — Pa'rus Trail (from Visitor Center) is the sole pet-permitted trail in Zion.",
-      'zh-TW': "免費接駁車嚴禁攜帶寵物——園內僅遊客中心旁的帕魯斯步道（Pa'rus Trail）允許繫繩溜寵。",
+      'zh-TW': "免費接駁車嚴禁攜帶寵物——園內僅遊客中心旁的 Pa'rus Trail 允許繫繩溜寵。",
     },
     {
       en: 'Castle Dome Café is CLOSED for winter — eat lunch upstairs at Red Rock Grill inside Zion Lodge (Stop 5) or pack picnic sandwiches.',
-      'zh-TW': '錫安山莊一樓 Castle Dome Café 冬季歇業——午餐請直接前往山莊二樓 Red Rock Grill 景觀餐廳（冬季園內唯一營業餐廳）或自備野餐三明治。',
+      'zh-TW': 'Zion Lodge 一樓 Castle Dome Café 冬季歇業——午餐請直接前往山莊二樓 Red Rock Grill（冬季園內唯一營業餐廳）或自備野餐三明治。',
     },
   ],
   steps: [
@@ -662,11 +677,11 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
       timeWindow: { en: '~9:00 AM', 'zh-TW': '上午約 09:00' },
       title: {
         en: 'Walk 3–4 Min to Springdale Shuttle Stop 4 → Ride to Visitor Center (Stop 1)',
-        'zh-TW': '由飯店步行 3–4 分鐘至鎮內接駁車第 4 站 → 搭至遊客中心（第 1 站）',
+        'zh-TW': '由飯店步行 3–4 分鐘至 Springdale Shuttle Stop 4 → 搭至 Zion Visitor Center (Stop 1)',
       },
       description: {
         en: 'Walk north along the flat sidewalk from Red Cliffs Lodge to Stop 4 (Desert Pearl Inn / Canyon Ranch Motel; buses every 10–15 min, 8:00 AM–6:00 PM). Cross the pedestrian bridge into Zion Visitor Center (opens 8:00 AM) to pick up or swear in Junior Ranger booklets if not completed Dec 24.',
-        'zh-TW': '從紅崖莊園飯店沿平坦人行道向北走 3–4 分鐘至第 4 站（Desert Pearl Inn 前；08:00–18:00 每 10–15 分鐘一班免費鎮內線），搭至第 1 站過行人橋進入錫安遊客中心（若 12/24 尚未領取或宣誓小小巡邏員徽章可於此時辦理）。',
+        'zh-TW': '從 Red Cliffs Lodge Zion 沿平坦人行道向北走 3–4 分鐘至 Stop 4（Desert Pearl Inn 前；08:00–18:00 每 10–15 分鐘一班免費鎮內線），搭至 Stop 1 過行人橋進入 Zion Canyon Visitor Center（若 12/24 尚未領取或宣誓 Junior Ranger 徽章可於此時辦理）。',
       },
       placeIds: [
         'red-cliffs-lodge-zion',
@@ -680,11 +695,11 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
       timeWindow: { en: '~9:45 AM – 12:00 PM', 'zh-TW': '上午約 09:45 – 12:00' },
       title: {
         en: 'Zion Canyon Line to Stop 9 (Temple of Sinawava) → Paved Riverside Walk',
-        'zh-TW': '轉乘峽谷接駁線直達第 9 站終點 → 漫步平坦河濱步道（Riverside Walk）',
+        'zh-TW': '轉乘峽谷接駁線直達 Stop 9 (Temple of Sinawava) → 漫步平坦 The Riverside Walk',
       },
       description: {
         en: 'Board the free Zion Canyon Shuttle (runs every 5–10 min from 8:00 AM) all the way up to Stop 9 for the flat, stroller- and senior-friendly 2.2-mi RT Riverside Walk along the Virgin River.',
-        'zh-TW': '於遊客中心轉搭園區峽谷線（每 5–10 分鐘一班）直達最深處第 9 站，悠閒漫步來回 2.2 英里的平坦柏油河濱步道，嬰兒推車友善且長輩友善。',
+        'zh-TW': '於遊客中心轉搭園區峽谷線（每 5–10 分鐘一班）直達最深處 Stop 9，悠閒漫步沿 Virgin River 來回 2.2 英里的平坦柏油步道 The Riverside Walk，嬰兒推車友善且長輩友善。',
       },
       placeIds: ['temple-of-sinawava-shuttle-stop-9', 'riverside-walk-temple-of-sinawava'],
     },
@@ -693,11 +708,11 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
       timeWindow: { en: '12:15 PM – 2:30 PM', 'zh-TW': '中午 12:15 – 下午 14:30' },
       title: {
         en: 'Ride Down to Stop 5 (Zion Lodge) → Lunch at Red Rock Grill & Reopened Footbridge',
-        'zh-TW': '下山至第 5 站錫安山莊 → Red Rock Grill 午餐與新建行人吊橋體驗',
+        'zh-TW': '下山至 Stop 5 (Zion Lodge) → Red Rock Grill 午餐與新建行人吊橋體驗',
       },
       description: {
         en: 'Dine upstairs at Red Rock Grill (sole open winter restaurant in Zion NP since Castle Dome Café is closed for winter) or picnic at Stop 6 Grotto. Steady walkers can optionally cross the newly reopened Stop 5 footbridge to Lower Emerald Pool (1.2 mi RT, steep/icy — not stroller-friendly).',
-        'zh-TW': '於山莊二樓 Red Rock Grill 享用熱食午餐（一樓簡餐吧冬季歇業），或於大草坪與第 6 站石窟區野餐。體力充沛者可跨過重新開放的第 5 站行人橋走訪下翡翠池步道（坡陡不適合推車，留意薄冰）。',
+        'zh-TW': '於 Zion Lodge 二樓 Red Rock Grill 享用熱食午餐（一樓 Castle Dome Café 冬季歇業），或於大草坪與 Stop 6 Grotto Picnic Area 野餐。體力充沛者可跨過重新開放的 Stop 5 行人橋走訪 Lower Emerald Pool（坡陡不適合推車，留意薄冰）。',
       },
       placeIds: [
         'zion-lodge-shuttle-stop-5',
@@ -713,11 +728,11 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
       timeWindow: { en: 'Afternoon & ~6:00 PM Regroup', 'zh-TW': '午後散步與傍晚 18:00 全家團圓晚餐' },
       title: {
         en: "Sunny Pa'rus Trail Stroll → Return Before 5:45 PM → ~6:00 PM Dinner at Oscar's Cafe",
-        'zh-TW': "午後溫暖帕魯斯步道散步 → 返回飯店會合 → 18:00 Oscar's Cafe 團圓晚餐",
+        'zh-TW': "午後溫暖 Pa'rus Trail 散步 → 返回飯店會合 → 18:00 Oscar's Cafe 團圓晚餐",
       },
       description: {
         en: "Ride back to Stop 1 for an easy sunny stroll on flat Pa'rus Trail, ride Springdale Shuttle back to Stop 4, reunite with Shengfu & Wanning (returning ~3:30 PM from Page), and walk 3 min south to Oscar's Cafe (or Wild Thyme / Brew Pub / Whiptail / Camp Outpost backup).",
-        'zh-TW': "返回第 1 站於陽光充足的帕魯斯步道輕鬆散步，再搭鎮內接駁車回第 4 站飯店休息，與下午約 15:30 自羚羊峽谷返抵的雙人組會合，傍晚約 18:00 一同散步 3 分鐘前往 Oscar's Cafe（或鎮內備選餐廳）享用晚餐。",
+        'zh-TW': "返回 Stop 1 於陽光充足的 Pa'rus Trail 輕鬆散步，再搭鎮內接駁車回 Stop 4 飯店休息，與下午約 15:30 自 Page 返抵的 Shengfu & Wanning 會合，傍晚約 18:00 一同散步 3 分鐘前往 Oscar's Cafe（或鎮內備選餐廳）享用晚餐。",
       },
       placeIds: [
         'parus-trail-south-entrance',
@@ -737,7 +752,7 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
   companionDocShared: false,
   title: {
     en: 'Park MGM → ARIA Smoke-Free Family Route Guide (Din Tai Fung & Blossom)',
-    'zh-TW': '拉斯維加斯無菸路線指南：從全館禁菸 Park MGM 至 ARIA 鼎泰豐／Blossom',
+    'zh-TW': '無菸路線指南：從全館禁菸 Park MGM 至 ARIA (Din Tai Fung & Blossom)',
   },
   subtitle: {
     en: 'Embedded in-app so family members never hit the unshared companion Google Doc permission wall.',
@@ -752,18 +767,18 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
   ],
   originAdvantage: {
     en: 'Origin Advantage — The Reserve at Park MGM is one of the very few 100% smoke-free resorts on the Strip (including casino, lobby, hallways, rooms & restaurants), giving kids and seniors completely clean air from room door to tram platform.',
-    'zh-TW': '起點優勢——Park MGM／The Reserve 是賭城大道極少數全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳）的渡假飯店，從房門出發即享有完全清新的無菸空氣。',
+    'zh-TW': '起點優勢——The Reserve at Park MGM 是 Las Vegas Strip 極少數全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳）的渡假飯店，從房門出發即享有完全清新的無菸空氣。',
   },
   cosmopolitanMomofukuNote: {
     en: 'For Mon Dec 21 Momofuku (Cosmopolitan Blvd Tower L2): ride ARIA Express Tram 1 stop to Crystals Station and walk through smoke-free Shops at Crystals + indoor bridge (~8–10 min total).',
-    'zh-TW': '前往 12/21（週一）大都會飯店 Momofuku：搭乘免費電車 1 站至 Crystals 站下車，穿過無菸精品商場與室內連通天橋即可直達（全程約 8–10 分鐘）。',
+    'zh-TW': '前往 12/21（週一）The Cosmopolitan 二樓 Momofuku：搭乘免費電車 1 站至 Crystals Station 下車，穿過無菸精品商場 The Shops at Crystals 與室內連通天橋即可直達（全程約 8–10 分鐘）。',
   },
   routes: [
     {
       id: 'route-1-tram-via-vdara',
       title: {
         en: 'Route 1 · Free ARIA Express Tram via Vdara (Most Recommended & Best for Kids)',
-        'zh-TW': '路線一 · 搭乘免費電車經 Vdara 飯店轉乘（最推薦、最適合幼童與長輩）',
+        'zh-TW': '路線一 · 搭乘免費 ARIA Express Tram 經 Vdara 飯店轉乘（最推薦、最適合幼童與長輩）',
       },
       recommendedFor: {
         en: 'Cold winter evenings, strollers, seniors & zero secondhand smoke exposure',
@@ -771,7 +786,7 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
       },
       summary: {
         en: 'Uses 100% smoke-free, non-gaming Vdara Hotel at the northern tram terminus to enter ARIA Main Lobby from the front drive — completely bypassing ARIA\'s smoky casino floor.',
-        'zh-TW': '巧妙利用終點站全館禁菸且無賭場的 Vdara 精品飯店中轉，由 ARIA 正門接待大廳直接進入餐廳，完美繞過 ARIA 二樓與賭場吸菸區。',
+        'zh-TW': '巧妙利用終點站全館禁菸且無賭場的 Vdara Hotel 中轉，由 ARIA Main Lobby 正門接待大廳直接進入餐廳，完美繞過 ARIA 二樓與賭場吸菸區。',
       },
       steps: [
         {
@@ -780,27 +795,27 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
         },
         {
           en: '2. Board Free Tram: Step onto the free, climate-controlled ARIA Express Tram (strollers roll straight aboard).',
-          'zh-TW': '2. 搭乘免費電車：登上免費恆溫的 ARIA Express 輕軌電車（嬰兒推車免摺疊可直接推入）。',
+          'zh-TW': '2. 搭乘免費電車：登上免費恆溫的 ARIA Express Tram 輕軌電車（嬰兒推車免摺疊可直接推入）。',
         },
         {
           en: '3. CRITICAL — DO NOT Exit at "ARIA" Station: The middle ARIA tram exit leads directly onto ARIA\'s 2nd-floor casino level where smoking is permitted.',
-          'zh-TW': '3. 【關鍵秘訣】千萬不要在「ARIA 站」下車：ARIA 電車站出口會直接帶入允許吸菸的二樓賭場區，容易聞到濃重菸味。',
+          'zh-TW': '3. 【關鍵秘訣】千萬不要在中間「ARIA」站下車：ARIA 電車站出口會直接帶入允許吸菸的二樓賭場區，容易聞到濃重菸味。',
         },
         {
           en: '4. Ride to Bellagio / Vdara Terminus: Stay aboard all the way to the final "Bellagio" terminus (Vdara side connector).',
-          'zh-TW': '4. 坐到終點站下車：請直接坐到最北端終點「Bellagio 站」（走 Vdara 連接通道方向）。',
+          'zh-TW': '4. 坐到終點站下車：請直接坐到最北端終點「Bellagio」站（走 Vdara 連接通道方向）。',
         },
         {
           en: '5. Walk Through Smoke-Free Vdara Lobby: Follow signs into Vdara Hotel (100% smoke-free & non-gaming), cross Vdara\'s clean lobby, and exit Vdara\'s front doors.',
-          'zh-TW': '5. 穿越無菸 Vdara 大廳：順指標走進全館禁菸且不設賭場的 Vdara 飯店，穿過清新乾淨的大廳由正門走出戶外。',
+          'zh-TW': '5. 穿越無菸 Vdara 大廳：順指標走進全館禁菸且不設賭場的 Vdara Hotel，穿過清新乾淨的大廳由正門走出戶外。',
         },
         {
           en: '6. Cross 1–2 Min to ARIA Main Lobby: Walk 1–2 minutes along the outdoor circular drive sidewalk straight through ARIA Main Lobby\'s front entrance.',
-          'zh-TW': '6. 步行 1–2 分鐘進 ARIA 正門：走出 Vdara 正門即見對面 ARIA 圓環車道，沿人行步道走約 1–2 分鐘直接由 ARIA 主大廳（Main Lobby）正門進入。',
+          'zh-TW': '6. 步行 1–2 分鐘進 ARIA 正門：走出 Vdara 正門即見對面 ARIA 圓環車道，沿人行步道走約 1–2 分鐘直接由 ARIA Main Lobby 正門進入。',
         },
         {
           en: '7. Arrive Smoke-Free at Din Tai Fung / Blossom: Inside ARIA Main Lobby reception, Din Tai Fung (next to Lift Bar) and Blossom (next to Lobby Bar) sit right off the lobby without stepping into the casino core.',
-          'zh-TW': '7. 無菸直達鼎泰豐與 Blossom：一進 ARIA 主大廳接待區，鼎泰豐（Lift Bar 旁）與 Blossom（Lobby Bar 旁）就在大廳側邊，完全不必踏入賭場核心區！',
+          'zh-TW': '7. 無菸直達 Din Tai Fung 與 Blossom：一進 ARIA Main Lobby 接待區，Din Tai Fung（Lift Bar 旁）與 Blossom（Lobby Bar 旁）就在大廳側邊，完全不必踏入賭場核心區！',
         },
       ],
     },
@@ -821,7 +836,7 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
       steps: [
         {
           en: '1. Exit Toward The Strip: Walk out of The Reserve / Park MGM lobby toward Las Vegas Blvd.',
-          'zh-TW': '1. 走向戶外：由 The Reserve 或 Park MGM 大廳朝拉斯維加斯大道方向走出戶外大門。',
+          'zh-TW': '1. 走向戶外：由 The Reserve 或 Park MGM 大廳朝 Las Vegas Blvd 方向走出戶外大門。',
         },
         {
           en: '2. Stroll Through "The Park": Turn right into The Park outdoor tree-lined promenade with public art & open air.',
@@ -833,7 +848,7 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
         },
         {
           en: '4. Enter ARIA Main Lobby Front Doors: Step straight into ARIA Main Lobby to reach Din Tai Fung and Blossom smoke-free.',
-          'zh-TW': '4. 由 ARIA 主大廳正門進入：直接推開 Main Lobby 正門抵達接待大廳與餐廳，成功避開所有吸菸博弈區。',
+          'zh-TW': '4. 由 ARIA Main Lobby 正門進入：直接推開 Main Lobby 正門抵達接待大廳與 Din Tai Fung／Blossom，成功避開所有吸菸博弈區。',
         },
       ],
     },
@@ -843,21 +858,21 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
       topic: { en: 'Restaurant Border Awareness', 'zh-TW': '餐廳候位邊界提醒' },
       guidance: {
         en: 'Inside Din Tai Fung and Blossom is 100% smoke-free, but the Lift Bar / Lobby edge borders the casino. Keep young kids on the Main Lobby side while waiting to be seated.',
-        'zh-TW': '餐廳內部完全無菸，但門口鄰近 Lift Bar 交界處；候位時請讓幼童待在主大廳（Main Lobby）一側，勿往吃角子老虎機方向走動。',
+        'zh-TW': 'Din Tai Fung 與 Blossom 餐廳內部完全無菸，但門口鄰近 Lift Bar 交界處；候位時請讓幼童待在 Main Lobby 一側，勿往吃角子老虎機方向走動。',
       },
     },
     {
       topic: { en: 'Restroom Routing with Kids', 'zh-TW': '帶孩童如廁動線' },
       guidance: {
         en: 'Always use restrooms toward the ARIA Main Lobby / Front Desk (smoke-free zone); NEVER use casino-floor restrooms.',
-        'zh-TW': '用餐前後如需帶孩童使用洗手間，請務必往主大廳／接待櫃檯方向的無菸區洗手間移動，切勿走進賭場內部的洗手間。',
+        'zh-TW': '用餐前後如需帶孩童使用洗手間，請務必往 ARIA Main Lobby／接待櫃檯方向的無菸區洗手間移動，切勿走進賭場內部的洗手間。',
       },
     },
     {
       topic: { en: 'Full-Party Seating Policy', 'zh-TW': '全員到齊準時入座' },
       guidance: {
         en: 'ARIA Din Tai Fung requires the entire party of 7 to be present to seat (15-min hold) — arrive together via the Vdara route to avoid waiting near the lobby border.',
-        'zh-TW': 'ARIA 鼎泰豐規定 7 人全員到齊方可帶位（僅保留 15 分鐘），建議全家一同搭電車走 Vdara 無菸路線準時抵達免久候。',
+        'zh-TW': 'ARIA Din Tai Fung 規定 7 人全員到齊方可帶位（僅保留 15 分鐘），建議全家一同搭電車走 Vdara 無菸路線準時抵達免久候。',
       },
     },
   ],
@@ -884,7 +899,7 @@ export const diningPlan: readonly DiningReservation[] = [
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
     publicNotes: {
       en: 'Lake of Dreams lower level (indoor view requested). 15-min grace period; upscale casual dress code (no shorts/athletic wear); no children under 5.',
-      'zh-TW': '位於夢之湖畔下層（已備註希望室內湖景座位）。保留 15 分鐘；請著優雅休閒服裝（勿穿短褲或運動服）；未滿 5 歲不入場。訂位代號請見保險箱。',
+      'zh-TW': '位於 Lake of Dreams 湖畔下層（已備註希望室內湖景座位）。保留 15 分鐘；請著優雅休閒服裝（勿穿短褲或運動服）；未滿 5 歲不入場。訂位代號請見保險箱。',
     },
     vaultItemId: 'vault-meal-sw-steakhouse',
   },
@@ -912,7 +927,7 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     publicNotes: {
       en: '~12–15 min west of Wynn in Chinatown. Holiday omakase course menu only; report allergies ≥24 hrs ahead; 15-min hold; Amex Resy Credit eligible.',
-      'zh-TW': '距永利向西車程約 12–15 分鐘。節慶期間僅供應板前無菜單套餐；如有過敏食材須於 24 小時前告知；保留 15 分鐘；適用 Amex Resy 折抵。',
+      'zh-TW': '距 Wynn 向西車程約 12–15 分鐘（Chinatown）。節慶期間僅供應板前無菜單套餐；如有過敏食材須於 24 小時前告知；保留 15 分鐘；適用 Amex Resy 折抵。',
     },
     vaultItemId: 'vault-meal-kabuto',
   },
@@ -940,7 +955,7 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     publicNotes: {
       en: 'The Cosmopolitan Blvd Tower Level 2 (~8–10 min indoor walk via ARIA Express Tram to Crystals + bridge from Park MGM); earns MGM Rewards.',
-      'zh-TW': '位於大都會飯店二樓，自 Park MGM 搭乘免費輕軌至 Crystals 站走室內連通道約 8–10 分鐘無菸抵達；可累積 MGM 點數。訂位代號請見保險箱。',
+      'zh-TW': '位於 The Cosmopolitan Boulevard Tower 二樓，自 Park MGM 搭乘免費輕軌至 Crystals Station 走室內連通道約 8–10 分鐘無菸抵達；可累積 MGM Rewards 點數。訂位代號請見保險箱。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-momofuku',
@@ -969,7 +984,7 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     publicNotes: {
       en: '9:00–10:45 AM breakfast/bakery stop in the Downtown Arts District ahead of the 2:00 PM Sphere show.',
-      'zh-TW': '09:00–10:45 藝術特區職人烘焙早午餐時段，用完餐可從容銜接下午 Sphere 巨蛋演出。訂位代號請見保險箱。',
+      'zh-TW': '09:00–10:45 Downtown Arts District 職人烘焙早午餐時段，用完餐可從容銜接下午 14:00 The Wizard of Oz at Sphere 演出。訂位代號請見保險箱。',
     },
     vaultItemId: 'vault-meal-1228-main',
   },
@@ -990,10 +1005,10 @@ export const diningPlan: readonly DiningReservation[] = [
     status: 'confirmed',
     statusBadge: { en: 'Confirmed · SevenRooms', 'zh-TW': '已確認訂位 · SevenRooms' },
     platform: 'SevenRooms',
-    bookedUnderLabel: { en: 'Meiyin (Ariel)', 'zh-TW': 'Meiyin（Ariel）' },
+    bookedUnderLabel: { en: 'Meiyin Chen (Ariel)', 'zh-TW': 'Meiyin Chen (Ariel)' },
     publicNotes: {
       en: 'Full party must be present to seat (15-min hold, 2-hr dining window, resort casual). Follow the Park MGM → Vdara → ARIA Main Lobby Smoke-Free Route.',
-      'zh-TW': '須 7 人全員到齊方可入座（保留 15 分鐘、用餐時間 2 小時）。請遵循「Park MGM → 電車坐到底經 Vdara → ARIA 主大廳正門」無菸路線前往。',
+      'zh-TW': '須 7 人全員到齊方可入座（保留 15 分鐘、用餐時間 2 小時）。請遵循「Park MGM → 電車坐到底經 Vdara → ARIA Main Lobby 正門」無菸路線前往。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-dtf-dec22',
@@ -1018,7 +1033,7 @@ export const diningPlan: readonly DiningReservation[] = [
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
     publicNotes: {
       en: 'On-site inside Red Cliffs Lodge Zion lobby (verified with Maria at front desk) — easy arrival dinner after the road trip from Vegas.',
-      'zh-TW': '位於下榻錫安紅崖莊園飯店一樓餐廳（已與櫃檯人員 Maria 確認無誤），長途行車抵達後免再外出即可輕鬆用餐。',
+      'zh-TW': '位於下榻 Red Cliffs Lodge Zion 一樓餐廳（已與櫃檯人員 Maria 確認無誤），自 Las Vegas 長途行車抵達後免再外出即可輕鬆用餐。',
     },
     vaultItemId: 'vault-meal-scout',
   },
@@ -1042,7 +1057,7 @@ export const diningPlan: readonly DiningReservation[] = [
     platform: 'First-come public park',
     publicNotes: {
       en: 'First-come charcoal grills, picnic tables, heated restrooms & playground in sunny 48°F–54°F valley warmth (warmer than shaded Grotto Picnic Area). Pick up supplies at St. George Costco/Smith\'s on Dec 23 or Sol Foods in Springdale.',
-      'zh-TW': '免費使用炭烤爐、野餐桌、暖氣公廁與兒童遊戲場，正午冬陽比峽谷內石窟野餐區溫暖舒適；食材可於 12/23 途經聖喬治好市多／Smith\'s 或鎮上 Sol Foods 超市採買。',
+      'zh-TW': "免費使用炭烤爐、野餐桌、暖氣公廁與兒童遊戲場，正午冬陽比峽谷內 Grotto Picnic Area 溫暖舒適；食材可於 12/23 途經 St. George 的 Costco Wholesale／Smith's Marketplace 或鎮上 Sol Foods Supermarket 採買。",
     },
   },
   {
@@ -1065,7 +1080,7 @@ export const diningPlan: readonly DiningReservation[] = [
     platform: 'OpenTable',
     publicNotes: {
       en: "Christmas Eve family bistro dinner at Flanigan's Resort (~0.6 mi north of Red Cliffs Lodge).",
-      'zh-TW': "於紅崖莊園北側 Flanigan's 渡假村享用溫馨平安夜美式餐酒館晚餐。訂位連結請見保險箱。",
+      'zh-TW': "於 Red Cliffs Lodge Zion 北側 Flanigan's Resort & Spa 享用溫馨平安夜美式餐酒館晚餐。訂位連結請見保險箱。",
     },
     vaultItemId: 'vault-meal-spotted-dog',
   },
@@ -1090,7 +1105,7 @@ export const diningPlan: readonly DiningReservation[] = [
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
     publicNotes: {
       en: 'Inside Zion National Park Lodge (sole open winter restaurant in Zion NP). 10-min grace period — call (435) 772-7760 if delayed. Private cars are still permitted to drive up Scenic Drive on Dec 25 before shuttle-only starts Dec 26.',
-      'zh-TW': '位於錫安國家公園山莊內（冬季園內唯一營業餐廳）。保留 10 分鐘，若延誤請致電 (435) 772-7760。12/25 當日私家車仍可直接開進峽谷停靠山莊（12/26 起方實施接駁車管制）。',
+      'zh-TW': '位於 Zion National Park Lodge 內（冬季園內唯一營業餐廳）。保留 10 分鐘，若延誤請致電 (435) 772-7760。12/25 當日私家車仍可直接開上 Zion Canyon Scenic Drive 停靠山莊（12/26 起方實施接駁車管制）。',
     },
     vaultItemId: 'vault-meal-red-rock-grill',
   },
@@ -1125,7 +1140,7 @@ export const diningPlan: readonly DiningReservation[] = [
     platform: 'Walk-in',
     publicNotes: {
       en: '3-min walk south of Red Cliffs Lodge (~8 AM–8 PM, walk-in only) once Shengfu & Wanning return from Page (~3:30 PM). Backups: Wild Thyme Bistro (online waitlist), Zion Canyon Brew Pub, Whiptail Grill, or Camp Outpost.',
-      'zh-TW': '雙人組約 15:30 自佩吉返抵休息後，全家步行 3 分鐘前往 Oscar\'s Cafe 聚餐（免預約現場入座）。備選：Wild Thyme（可線上候位）、Zion Canyon Brew Pub、Whiptail Grill 或 Camp Outpost。',
+      'zh-TW': "Shengfu & Wanning 約 15:30 自 Page 返抵休息後，全家步行 3 分鐘前往 Oscar's Cafe 聚餐（免預約現場入座）。備選：Wild Thyme Bistro（可線上候位）、Zion Canyon Brew Pub、Whiptail Grill 或 Camp Outpost Co.。",
     },
   },
   {
@@ -1143,7 +1158,7 @@ export const diningPlan: readonly DiningReservation[] = [
     participantIds: ['shengfu', 'wanning', 'polin', 'meiyin', 'likuan', 'enyu', 'pj'],
     travelerGroups: ['all', 'household-bay-area', 'household-tampa', 'household-mom'],
     status: 'conflict',
-    statusBadge: { en: '⚠ 6:00 PM Overlap vs. Din Tai Fung', 'zh-TW': '⚠ 18:00 與鼎泰豐撞期（待擇一）' },
+    statusBadge: { en: '⚠ 6:00 PM Overlap vs. Din Tai Fung', 'zh-TW': '⚠ 18:00 與 Din Tai Fung 撞期（待擇一）' },
     platform: 'SevenRooms',
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
     conflictPartnerId: 'meal-12-dtf-dec27',
@@ -1153,7 +1168,7 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     publicNotes: {
       en: 'Peking duck pre-reserved; kids confirmed allowed. Use Vdara → ARIA Main Lobby smoke-free route. Overlaps 6:00 PM Din Tai Fung — awaiting Ariel\'s decision before Sat Dec 26 6:00 PM.',
-      'zh-TW': '已預留招牌北京烤鴨且確認歡迎孩童入座；可走 Vdara → ARIA 主大廳無菸路線。與同時段鼎泰豐重疊，請於 12/26 18:00 前由 Ariel 拍板擇一。',
+      'zh-TW': '已預留招牌烤鴨且確認歡迎孩童入座；可走 Vdara → ARIA Main Lobby 無菸路線。與同時段 Din Tai Fung 重疊，請於 12/26 18:00 前由 Meiyin Chen (Ariel) 拍板擇一。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-blossom-dec27',
@@ -1175,7 +1190,7 @@ export const diningPlan: readonly DiningReservation[] = [
     status: 'conflict',
     statusBadge: { en: '⚠ 6:00 PM Overlap vs. Blossom', 'zh-TW': '⚠ 18:00 與 Blossom 撞期（且與 12/22 重複）' },
     platform: 'SevenRooms',
-    bookedUnderLabel: { en: 'Meiyin (Ariel)', 'zh-TW': 'Meiyin（Ariel）' },
+    bookedUnderLabel: { en: 'Meiyin Chen (Ariel)', 'zh-TW': 'Meiyin Chen (Ariel)' },
     conflictPartnerId: 'meal-11-blossom-dec27',
     cancelCutoffLabel: {
       en: 'Cancel unselected table by Sat, Dec 26 at 6:00 PM',
@@ -1183,7 +1198,7 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     publicNotes: {
       en: '15-min hold, 2-hr window. Overlaps 6:00 PM Blossom and duplicates Tue Dec 22 Din Tai Fung dinner — cancel unselected table ≥24 hrs ahead.',
-      'zh-TW': '保留 15 分鐘、用餐限時 2 小時。與同時段 Blossom 撞期且與 12/22 晚餐重複，請於 24 小時前（12/26 18:00）取消未選訂位代號。',
+      'zh-TW': '保留 15 分鐘、用餐限時 2 小時。與同時段 Blossom 撞期且與 12/22 Din Tai Fung 晚餐重複，請於 24 小時前（12/26 18:00）取消未選訂位代號。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-dtf-dec27',
@@ -1212,7 +1227,7 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     publicNotes: {
       en: 'On-site inside The Lodge at Sonoma Resort • 15-min hold; Amex Resy Credit eligible. (Note: Wit & Wisdom is closed on Fri Jan 1 New Year\'s Day.)',
-      'zh-TW': '位於下榻索諾瑪莊園渡假飯店內，免開車外出；保留 15 分鐘，適用 Amex Resy 折抵。（提醒：本餐廳 1/1 元旦公休。）',
+      'zh-TW': '位於下榻 The Lodge at Sonoma Resort 內，免開車外出；保留 15 分鐘，適用 Amex Resy 折抵。（提醒：Wit & Wisdom 於 1/1 元旦公休。）',
     },
     vaultItemId: 'vault-meal-wit-and-wisdom',
   },
@@ -1241,7 +1256,7 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     publicNotes: {
       en: "Historic Sonoma Plaza (4 min north of hotel). Festive 4-Course NYE Prix-Fixe (3-hr window, 15-min hold) timed early to wrap up before kids' bedtime.",
-      'zh-TW': '位於索諾瑪歷史廣場西北角（距飯店 4 分鐘車程）。跨年四道式節慶套餐，早場 17:45 入座可於幼童睡前悠閒完餐並欣賞廣場燈海。訂位代號請見保險箱。',
+      'zh-TW': '位於 Historic Sonoma Plaza 西北角（距飯店 4 分鐘車程）。跨年四道式節慶套餐，早場 17:45 入座可於幼童睡前悠閒完餐並欣賞廣場燈海。訂位代號請見保險箱。',
     },
     vaultItemId: 'vault-meal-el-dorado-kitchen',
   },
@@ -1254,7 +1269,7 @@ export const ticketedAttractions: readonly TicketedAttraction[] = [
     placeId: 'sphere-las-vegas-wizard-of-oz',
     eventTitle: {
       en: 'The Wizard of Oz at Sphere',
-      'zh-TW': '拉斯維加斯巨蛋 Sphere《綠野仙蹤》沉浸式演出',
+      'zh-TW': 'The Wizard of Oz at Sphere',
     },
     partySize: 7,
     partyLabel: { en: '7 Guests (Full Family)', 'zh-TW': '全家 7 位同行' },
@@ -1290,20 +1305,20 @@ export const ticketedAttractions: readonly TicketedAttraction[] = [
     placeId: 'antelope-canyon-x-taadidiin-tours',
     eventTitle: {
       en: 'Antelope Canyon X – Hiking Tour',
-      'zh-TW': '羚羊峽谷 X 區徒步導覽（Antelope Canyon X）',
+      'zh-TW': 'Antelope Canyon X – Hiking Tour',
     },
-    operatorLabel: { en: 'Taadidiin Tours (Page, AZ)', 'zh-TW': 'Taadidiin Tours（亞利桑那州佩吉市）' },
+    operatorLabel: { en: 'Taadidiin Tours (Page, AZ)', 'zh-TW': 'Taadidiin Tours (Page, AZ)' },
     partySize: 2,
     partyLabel: { en: '2 Adults (Shengfu & Wanning)', 'zh-TW': '2 位成人（Shengfu & Wanning）' },
     participantIds: ['shengfu', 'wanning'],
     travelerGroups: ['all', 'dec26-antelope', 'household-bay-area'],
     timingSummary: {
       en: 'Sat, Dec 26 · Depart Springdale ~8:15 AM (~2.5 hrs via UT-9 → US-89) · Check in 11:20 AM · Tour 11:40 AM – 12:45 PM AZ/MST · Return ~3:30 PM',
-      'zh-TW': '12/26（週六）約 08:15 自錫安出發（車程約 2.5 小時）· 11:20 報到截止 · 11:40–12:45 導覽 · 約 15:30 返回錫安（12 月亞利桑那與猶他無時差）',
+      'zh-TW': '12/26（週六）約 08:15 自 Springdale 出發（車程約 2.5 小時）· 11:20 報到截止 · 11:40–12:45 導覽 · 約 15:30 返回 Springdale（12 月 Arizona 與 Utah 無時差）',
     },
     criticalCutoffWarning: {
       en: 'AVOID APPLE MAPS! Navigate ONLY via Google Maps Plus Code "RM9R+XH Page, Arizona" (36.819938, -111.308563). Check-in closes 11:20 AM; strict no-show at 11:35 AM.',
-      'zh-TW': '【嚴禁使用 Apple 地圖】請務必使用 Google 地圖導航至官方 Plus Code「RM9R+XH Page, Arizona」（36.819938, -111.308563）！11:20 報到截止，11:35 逾時取消資格。',
+      'zh-TW': '【嚴禁使用 Apple Maps】請務必使用 Google Maps 導航至官方 Plus Code「RM9R+XH Page, Arizona」（36.819938, -111.308563）！11:20 報到截止，11:35 逾時取消資格。',
     },
     rulesAndTips: [
       {
@@ -1317,7 +1332,7 @@ export const ticketedAttractions: readonly TicketedAttraction[] = [
     ],
     refundCutoffLabel: {
       en: '100% refund cutoff Wed, Dec 23 at 11:40 AM MT',
-      'zh-TW': '全額免費取消期限：12/23（週三）11:40 山區時間前',
+      'zh-TW': '全額免費取消期限：12/23（週三）11:40 MT 前',
     },
     vaultItemId: 'vault-tour-antelope-x',
   },
