@@ -2,7 +2,20 @@
 
 Related pages: [Wiki Index](./index.md) • [Daily Sync Protocol](./daily-sync-protocol.md) • [Source Documents](./source-documents.md) • [Venue Findings (2026-11-28)](./venue-findings-2026-11-28.md)
 
-Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus Option B Google Drive single-file HTML publication milestones.
+Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus `2026-11-29` Option B Google Drive single-file HTML publication milestones and `2026-11-30` active dual-target GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`) + Google Drive (`Holiday_Trip_Companion.html`) delivery milestones.
+
+## 2026-11-30 — Daily Pacific Rollover Sync Check & Dual-Target Ship Verification
+
+- **Executed On:** `2026-11-30` (`10:40:46-08:00` Pacific Time / `2026-11-30T18:40:46.542Z` UTC), building on `shengfuwang-droid/holiday-trip-2026@6df56cb`, via `npm run sync -- --check-cadence` (`STALE_NEEDS_SYNC` due to Pacific calendar-day rollover from `2026-11-29` to `2026-11-30`, `17.85h` since `2026-11-30T00:49:23.135Z` UTC) followed by `npm run sync` (`scripts/sync-check.ts`).
+- **Commands Invoked:** Strictly allowlisted `gdrive readonly` (`info`, `revisions`, `list-comments`) and `gdocs readonly` (`list-tabs`) against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`). Zero `mutate` calls executed against upstream Google Docs.
+- **Result Status:** `UNCHANGED` (`headRevisionId: 221`, `modifiedTime: 2026-11-28T20:07:46.577Z`, `1` open comment `doco.kJ4K7BKtuXFsDvENuWTLNA`, companion Doc `rev 1` with `shared: false`, SHA-256 content digest unchanged at `67195442da2c4ed5015c30065890141bf236c73127b58eeab338fa1aa18cc01f`).
+- **Sync State & Dual-Target Ship Gate:** Advanced `lastCheckedAt` in `data/sync-state.json` to `2026-11-30T18:40:46.542Z` (`[sync:cadence] FRESH` verified immediately afterward) and shipped via `npm run ship` (`scripts/ship.ts` at `shengfuwang-droid/holiday-trip-2026@6df56cb`: `npm run check`, in-place Google Drive `Holiday_Trip_Companion.html` MD5 parity verification, and `git push origin main` updating GitHub Pages `deploy.yml` at `https://shengfuwang-droid.github.io/holiday-trip-2026/`).
+
+## 2026-11-30 — Antigravity Project Restore, GitHub Pages Activation & Dual-Target Delivery (`shengfuwang-droid/holiday-trip-2026@6df56cb`)
+
+- **Executed On:** `2026-11-30` (`10:35–10:36-08:00` Pacific Time / `2026-11-30T18:35:01Z`–`18:36:03Z` UTC) in the GitHub-connected `Holiday Trip 2026` Antigravity Project (`shengfuwang-droid/holiday-trip-2026`).
+- **Dual-Target Publication:** Pushed `shengfuwang-droid/holiday-trip-2026@6df56cb` (`scripts/ship.ts` dual-target ship pipeline) to `origin/main` and verified GitHub Actions `deploy.yml` run `46485871087` (`conclusion: success`, `https://github.com/shengfuwang-droid/holiday-trip-2026/actions/runs/46485871087`) serving HTTP `200` at `https://shengfuwang-droid.github.io/holiday-trip-2026/`, alongside standing in-place Google Drive parity on `Holiday_Trip_Companion.html` (`DRIVE_PREVIEW_FILE_ID` digest `sha256:29b94761e71f4408ee72e424f008072e34ea53c5dddbdbf0b399c6ceca8ef236`, `localMd5 === remoteMd5 === 91a613eaeaa66c107460721922fa3a0f`).
+- **Supersession Record:** Superseded the `2026-11-29` Option B Drive-only hosting state with active dual-target delivery across `https://shengfuwang-droid.github.io/holiday-trip-2026/` and Google Drive `Holiday_Trip_Companion.html`.
 
 ## 2026-11-29 — Standing Google Drive Parity Gate (`verify:drive` & `ship`) & Live MD5 Verification
 
@@ -32,7 +45,7 @@ Chronological record of strictly read-only upstream polls against the Master Iti
 
 - **Executed On:** `2026-11-29` (`holiday-trip-app@85966c6` on `main`).
 - **Security Hardening:** Moved raw `MASTER_DOC_ID` and `COMPANION_DOC_ID` into gitignored `.env`, replaced tracked `docId` / `companionDocId` fields with SHA-256 digests (`sha256:34557332...` and `sha256:15e15c8b...`), moved upstream Google Doc & `doco.kJ4K7BKtuXFsDvENuWTLNA` comment URLs into encrypted `BookingVault` record `vault-note-master-gdoc` (`35` records), scrubbed all superseded Drive IDs and personal family email addresses across `src/`, `tests/`, `wiki/`, `docs/`, and `.scratch/`, added `google-doc-id` + `family-email-address` detectors to `scanForSecretLeaks`, and rebuilt a clean zero-leak `main` commit history (`holiday-trip-app@85966c6`) verified by `npm run check` (`0` leaks across all tracked files, `dist/`, `dist-single/`, and `git log -p main`).
-- **Delivery Direction Update (`2026-11-29T16:33-08:00`):** Superseded GitHub Pages publication in favor of Option B (direct Google Drive single-file `Holiday_Trip_Companion.html` upload + daily in-place `npm run publish:drive` updates through `2027-01-03`, while retaining `.github/workflows/deploy.yml` in-repo if static hosting is ever desired later).
+- **Delivery Direction Update (`2026-11-29T16:33-08:00`, Drive-only hosting state superseded `2026-11-30`):** Superseded GitHub Pages publication in favor of Option B (direct Google Drive single-file `Holiday_Trip_Companion.html` upload + daily in-place `npm run publish:drive` updates through `2027-01-03`, while retaining `.github/workflows/deploy.yml` in-repo if static hosting is ever desired later). *(Superseded as a Drive-only hosting state on `2026-11-30` by active dual-target delivery across `https://shengfuwang-droid.github.io/holiday-trip-2026/` and Google Drive `Holiday_Trip_Companion.html` at `shengfuwang-droid/holiday-trip-2026@6df56cb`, GitHub Actions `deploy.yml` run `46485871087`.)*
 
 ## 2026-11-29 — Daily Pacific Rollover Sync Check
 

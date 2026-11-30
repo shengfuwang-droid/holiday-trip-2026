@@ -1,6 +1,6 @@
 # AGENTS.md — `holiday-trip-app`
 
-Mobile-first, offline-ready bilingual (`en` / `zh-TW`) PWA travel companion for the Dec 19, 2026 – Jan 2, 2027 family holiday trip (Las Vegas, Zion National Park, Page AZ, Bay Area, and Sonoma), delivered in-place on Google Drive (`Holiday_Trip_Companion.html`).
+Mobile-first, offline-ready bilingual (`en` / `zh-TW`) PWA travel companion for the Dec 19, 2026 – Jan 2, 2027 family holiday trip (Las Vegas, Zion National Park, Page AZ, Bay Area, and Sonoma), delivered via dual-target publishing on GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`) and in-place on Google Drive (`Holiday_Trip_Companion.html`).
 
 ## Hard Guardrails
 

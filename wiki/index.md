@@ -1,10 +1,10 @@
 # Chief-of-Staff Wiki Index
 
-Historical memory for the 2026–2027 Wang–Tseng–Chen Family Holiday Trip Companion (`holiday-trip-app`), initialized on `2026-11-28`, consolidated onto zero-leak release baseline `holiday-trip-app@85966c6` on `2026-11-29`, and updated on `2026-11-29` following the user's Option B decision to publish `Holiday_Trip_Companion.html` directly to Google Drive (`DRIVE_PREVIEW_FILE_ID` in `.env`, `sha256:29b94761...`) with pre-rendered Quick-Look markup and daily in-place `npm run publish:drive` sync updates through `2027-01-03`. Every page records dated historical observations and decisions rather than timeless claims about code.
+Historical memory for the 2026–2027 Wang–Tseng–Chen Family Holiday Trip Companion (`holiday-trip-app`), initialized on `2026-11-28`, consolidated onto zero-leak release baseline `holiday-trip-app@85966c6` on `2026-11-29`, updated on `2026-11-29` following the user's Option B decision to publish `Holiday_Trip_Companion.html` directly to Google Drive (`DRIVE_PREVIEW_FILE_ID` in `.env`, `sha256:29b94761...`) with pre-rendered Quick-Look markup, and updated on `2026-11-30` (`shengfuwang-droid/holiday-trip-2026@6df56cb`, GitHub Actions `deploy.yml` run `46485871087`) when Drive-only hosting was superseded by active dual-target delivery across GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`) and in-place Google Drive (`Holiday_Trip_Companion.html`) via `npm run ship` through `2027-01-03`. Every page records dated historical observations and decisions rather than timeless claims about code.
 
 ## User Preferences & Decisions
 
-- [User Preferences & Product Decisions](./user-preferences.md) — Five foundational decisions confirmed by the trip owner on `2026-11-28` plus the `2026-11-29` custom family `BookingVault` passcode rotation, Option B Google Drive single-file HTML delivery, English-only proper names in `zh-TW`, compact 4-group `TravelerGroup` filter, and standing cryptographic Google Drive parity rule (`npm run ship` / `npm run verify:drive`).
+- [User Preferences & Product Decisions](./user-preferences.md) — Five foundational decisions confirmed by the trip owner on `2026-11-28`, the `2026-11-29` custom family `BookingVault` passcode rotation, Option B Google Drive single-file HTML delivery, English-only proper names in `zh-TW`, compact 4-group `TravelerGroup` filter, and standing Google Drive parity rule (`npm run ship` / `npm run verify:drive`), plus the `2026-11-30` activation of dual-target GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`, `deploy.yml` run `46485871087`) + Google Drive delivery superseding `2026-11-29` Drive-only hosting.
 
 ## Source Documents & Findings
 
@@ -18,6 +18,7 @@ Historical memory for the 2026–2027 Wang–Tseng–Chen Family Holiday Trip Co
 
 ## Daily Sync & Operations
 
-- [Daily Google Doc Sync Protocol (Through 2027-01-03)](./daily-sync-protocol.md) — `2026-11-28`–`2026-11-29` protocol for read-only revision/comment polling, pinned `rev 221` SHA-256 digests, `.sync-cache/` digest-backed diffing, Pacific calendar-day rollover + `18h` wakeup cadence, and `npm run sync` → `npm run ship` (`npm run publish:drive` + `verifyDriveParity` MD5 parity gate) delivery through `2027-01-03`.
-- [Upstream Sync Execution Log](./sync-log.md) — Chronological log of dated read-only sync runs against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) from `2026-11-28` through `2026-11-29`, plus `2026-11-29` Option B `Holiday_Trip_Companion.html` Google Drive publications and `verify:drive` parity checks.
+- [Daily Google Doc Sync Protocol (Through 2027-01-03)](./daily-sync-protocol.md) — `2026-11-28`–`2026-11-30` protocol for read-only revision/comment polling, pinned `rev 221` SHA-256 digests, `.sync-cache/` digest-backed diffing, Pacific calendar-day rollover + `18h` wakeup cadence, and dual-target `npm run sync` → `npm run ship` (`https://shengfuwang-droid.github.io/holiday-trip-2026/` via `deploy.yml` + in-place Google Drive `Holiday_Trip_Companion.html` with `verifyDriveParity` MD5 parity gate) delivery through `2027-01-03`.
+- [Upstream Sync Execution Log](./sync-log.md) — Chronological log of dated read-only sync runs against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) from `2026-11-28` through `2026-11-30`, plus `2026-11-29` Option B `Holiday_Trip_Companion.html` Google Drive publications, `verify:drive` parity checks, and `2026-11-30` dual-target GitHub Pages (`deploy.yml` run `46485871087`) + Google Drive shipping.
+
 
