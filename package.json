@@ -17,6 +17,7 @@
     "sync": "tsx scripts/sync-check.ts",
     "publish:drive": "tsx scripts/publish-drive.ts",
     "verify:drive": "tsx scripts/publish-drive.ts --verify-only",
+    "verify:pages": "tsx scripts/verify-pages.ts",
     "ship": "tsx scripts/ship.ts",
     "test": "vitest run",
     "test:watch": "vitest",

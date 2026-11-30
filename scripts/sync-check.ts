@@ -20,6 +20,68 @@ import {
 } from '../src/validation/index.ts';
 import { REPO_ROOT } from './env-loader.ts';
 
+export interface SyncPublishPreflightResult {
+  readonly blocked: boolean;
+  readonly originConfigured: boolean;
+  readonly workingTreeDirty: boolean;
+  readonly syncStateDirty: boolean;
+  readonly guidance?: string;
+}
+
+function defaultCaptureGit(args: readonly string[], repoRoot: string): string {
+  return execFileSync('git', [...args], {
+    cwd: repoRoot,
+    shell: false,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    encoding: 'utf8',
+    maxBuffer: 16 * 1024 * 1024,
+  });
+}
+
+export function evaluateSyncPublishPreflight(
+  repoRoot: string = REPO_ROOT,
+  captureGit: (args: readonly string[], repoRoot: string) => string = defaultCaptureGit,
+): SyncPublishPreflightResult {
+  let originConfigured = false;
+  try {
+    originConfigured = captureGit(['remote', 'get-url', 'origin'], repoRoot).trim().length > 0;
+  } catch {
+    originConfigured = false;
+  }
+
+  let porcelain = '';
+  try {
+    porcelain = captureGit(['status', '--porcelain'], repoRoot).trim();
+  } catch {
+    porcelain = '';
+  }
+
+  const workingTreeDirty = porcelain.length > 0;
+  const syncStateDirty = porcelain
+    .split('\n')
+    .some((line) => line.trim().endsWith('data/sync-state.json'));
+
+  if (originConfigured && workingTreeDirty) {
+    const targetDetail = syncStateDirty
+      ? 'data/sync-state.json has uncommitted changes'
+      : 'working tree has uncommitted changes';
+    return {
+      blocked: true,
+      originConfigured,
+      workingTreeDirty,
+      syncStateDirty,
+      guidance: `${targetDetail} while "origin" remote is configured. Commit data/sync-state.json (and any dataset/wiki updates) first, then run "npm run ship" — or run "npm run ship -- --no-push" for a Google Drive-only update.`,
+    };
+  }
+
+  return {
+    blocked: false,
+    originConfigured,
+    workingTreeDirty,
+    syncStateDirty,
+  };
+}
+
 function loadSyncStateFromDisk(syncStatePath: string): SyncState {
   if (!existsSync(syncStatePath)) {
     return syncStateBaseline;
@@ -45,8 +107,9 @@ function loadOptionalLocalSecretsManifest(): SecretsManifest | undefined {
 
 function runVerificationGate(npmArgs: readonly string[], quietStdout: boolean): boolean {
   try {
-    execFileSync('npm', npmArgs, {
+    execFileSync('npm', [...npmArgs], {
       cwd: REPO_ROOT,
+      shell: false,
       stdio: quietStdout ? 'pipe' : 'inherit',
       encoding: 'utf8',
     });
@@ -74,7 +137,7 @@ function printHelp(): void {
       '  --max-age-hours <N>     Cadence freshness window in hours (default: 18)',
       '  --now <ISO>             Override evaluation timestamp (ISO-8601)',
       '  --skip-gates            Skip automatic npm run validate + npm run build on CHANGED',
-      '  --publish-drive         Execute npm run ship (npm run check && npm run publish:drive) after sync check',
+      '  --publish-drive         Execute npm run ship after sync check (requires clean git status when origin is configured)',
       '  -h, --help              Show this help message',
     ].join('\n'),
   );
@@ -122,15 +185,29 @@ async function main(): Promise<void> {
 
   if (!report.hasChanges) {
     let shipPassed: boolean | undefined;
+    let shipGuidance: string | undefined;
     if (cliArgs.publishDrive) {
       if (cliArgs.dryRun) {
         if (!cliArgs.json) {
-          console.log('[sync:ship] Skipped npm run ship (--dry-run); run "npm run ship" to check and publish to Google Drive.');
+          console.log(
+            '[sync:ship] Skipped npm run ship (--dry-run); commit changes and run "npm run ship" to check and publish.',
+          );
         }
       } else {
-        shipPassed = runVerificationGate(['run', 'ship'], cliArgs.json);
-        if (!cliArgs.json) {
-          console.log(`[sync:ship] npm run ship=${shipPassed ? 'PASSED' : 'FAILED'}`);
+        const preflight = evaluateSyncPublishPreflight(REPO_ROOT);
+        if (preflight.blocked && preflight.guidance !== undefined) {
+          shipPassed = false;
+          shipGuidance = preflight.guidance;
+          if (cliArgs.json) {
+            console.error(`[sync:ship] ${preflight.guidance}`);
+          } else {
+            console.log(`[sync:ship] ${preflight.guidance}`);
+          }
+        } else {
+          shipPassed = runVerificationGate(['run', 'ship'], cliArgs.json);
+          if (!cliArgs.json) {
+            console.log(`[sync:ship] npm run ship=${shipPassed ? 'PASSED' : 'FAILED'}`);
+          }
         }
       }
     }
@@ -138,7 +215,11 @@ async function main(): Promise<void> {
     if (cliArgs.json) {
       console.log(
         JSON.stringify(
-          shipPassed !== undefined ? { ...report, shipPassed } : report,
+          {
+            ...report,
+            ...(shipPassed !== undefined ? { shipPassed } : {}),
+            ...(shipGuidance !== undefined ? { shipGuidance } : {}),
+          },
           null,
           2,
         ),
@@ -159,7 +240,11 @@ async function main(): Promise<void> {
   mkdirSync(cacheDir, { recursive: true });
   const initialBrief = formatChiefOfStaffSyncBrief(report);
   writeFileSync(resolve(cacheDir, 'latest-sync-brief.md'), `${initialBrief}\n`, 'utf8');
-  writeFileSync(resolve(cacheDir, 'latest-sync-report.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  writeFileSync(
+    resolve(cacheDir, 'latest-sync-report.json'),
+    `${JSON.stringify(report, null, 2)}\n`,
+    'utf8',
+  );
 
   if (!cliArgs.json) {
     console.log(initialBrief);
@@ -171,16 +256,33 @@ async function main(): Promise<void> {
     buildPassed: true,
   };
   let shipPassed: boolean | undefined;
+  let shipGuidance: string | undefined;
 
   if (cliArgs.publishDrive && !cliArgs.dryRun) {
-    shipPassed = runVerificationGate(['run', 'ship'], cliArgs.json);
-    gates = {
-      executed: true,
-      validatePassed: shipPassed,
-      buildPassed: shipPassed,
-    };
-    if (!cliArgs.json) {
-      console.log(`\n[sync:ship] npm run ship=${shipPassed ? 'PASSED' : 'FAILED'}`);
+    const preflight = evaluateSyncPublishPreflight(REPO_ROOT);
+    if (preflight.blocked && preflight.guidance !== undefined) {
+      shipPassed = false;
+      shipGuidance = preflight.guidance;
+      gates = {
+        executed: false,
+        validatePassed: false,
+        buildPassed: false,
+      };
+      if (cliArgs.json) {
+        console.error(`[sync:ship] ${preflight.guidance}`);
+      } else {
+        console.log(`\n[sync:ship] ${preflight.guidance}`);
+      }
+    } else {
+      shipPassed = runVerificationGate(['run', 'ship'], cliArgs.json);
+      gates = {
+        executed: true,
+        validatePassed: shipPassed,
+        buildPassed: shipPassed,
+      };
+      if (!cliArgs.json) {
+        console.log(`\n[sync:ship] npm run ship=${shipPassed ? 'PASSED' : 'FAILED'}`);
+      }
     }
   } else if (!cliArgs.skipGates) {
     const buildPassed = runVerificationGate(['run', 'build'], cliArgs.json);
@@ -199,7 +301,7 @@ async function main(): Promise<void> {
       );
       if (cliArgs.publishDrive && cliArgs.dryRun) {
         console.log(
-          '[sync:ship] Skipped npm run ship (--dry-run); after ingesting upstream edits, run "npm run ship".',
+          '[sync:ship] Skipped npm run ship (--dry-run); after ingesting & committing upstream edits, run "npm run ship".',
         );
       }
     }
@@ -212,6 +314,7 @@ async function main(): Promise<void> {
           ...report,
           verificationGates: gates,
           ...(shipPassed !== undefined ? { shipPassed } : {}),
+          ...(shipGuidance !== undefined ? { shipGuidance } : {}),
         },
         null,
         2,
@@ -227,8 +330,13 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((err: unknown) => {
-  const message = err instanceof Error ? err.message : String(err);
-  console.error(`[sync] FAILED: ${message}`);
-  process.exit(1);
-});
+const isDirectExecution =
+  process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(import.meta.filename);
+
+if (isDirectExecution) {
+  main().catch((err: unknown) => {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`[sync] FAILED: ${message}`);
+    process.exit(1);
+  });
+}
