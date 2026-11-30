@@ -39,6 +39,7 @@ export function formatChiefOfStaffSyncBrief(
       '## Summary',
       `- Upstream Master Google Doc and companion smoke-free route guide match \`data/sync-state.json\` at revision \`${report.liveHeadRevisionId}\` with identical open comments.`,
       `- \`data/sync-state.json\` timestamp updated: \`${String(report.updatedSyncStateTimestamp)}\`.`,
+      '- Standing Google Drive parity check: run `npm run verify:drive` (or `npm run ship` after any UI, dataset, or `BookingVault` change).',
     );
     return lines.join('\n');
   }
@@ -133,6 +134,12 @@ export function formatChiefOfStaffSyncBrief(
       `- \`npm run build\`: ${gates.buildPassed ? 'PASSED' : 'FAILED'}`,
     );
   }
+
+  lines.push(
+    '',
+    '## Required Delivery Gate (`npm run ship`)',
+    '- After ingesting upstream changes into `src/data/`, `BookingVault`, and `wiki/sync-log.md`, finish with `npm run ship` (`npm run check && npm run publish:drive` + automatic MD5 parity verification) and update the `Holiday_Trip_Companion.html` chat preview artifact.',
+  );
 
   return lines.join('\n');
 }

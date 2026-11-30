@@ -74,6 +74,7 @@ function printHelp(): void {
       '  --max-age-hours <N>     Cadence freshness window in hours (default: 18)',
       '  --now <ISO>             Override evaluation timestamp (ISO-8601)',
       '  --skip-gates            Skip automatic npm run validate + npm run build on CHANGED',
+      '  --publish-drive         Execute npm run ship (npm run check && npm run publish:drive) after sync check',
       '  -h, --help              Show this help message',
     ].join('\n'),
   );
@@ -120,10 +121,36 @@ async function main(): Promise<void> {
   });
 
   if (!report.hasChanges) {
+    let shipPassed: boolean | undefined;
+    if (cliArgs.publishDrive) {
+      if (cliArgs.dryRun) {
+        if (!cliArgs.json) {
+          console.log('[sync:ship] Skipped npm run ship (--dry-run); run "npm run ship" to check and publish to Google Drive.');
+        }
+      } else {
+        shipPassed = runVerificationGate(['run', 'ship'], cliArgs.json);
+        if (!cliArgs.json) {
+          console.log(`[sync:ship] npm run ship=${shipPassed ? 'PASSED' : 'FAILED'}`);
+        }
+      }
+    }
+
     if (cliArgs.json) {
-      console.log(JSON.stringify(report, null, 2));
-    } else {
+      console.log(
+        JSON.stringify(
+          shipPassed !== undefined ? { ...report, shipPassed } : report,
+          null,
+          2,
+        ),
+      );
+    } else if (!cliArgs.publishDrive) {
       console.log(formatChiefOfStaffSyncBrief(report));
+    } else {
+      console.log(`\n${formatChiefOfStaffSyncBrief(report)}`);
+    }
+
+    if (shipPassed === false) {
+      process.exit(1);
     }
     return;
   }
@@ -143,8 +170,19 @@ async function main(): Promise<void> {
     validatePassed: true,
     buildPassed: true,
   };
+  let shipPassed: boolean | undefined;
 
-  if (!cliArgs.skipGates) {
+  if (cliArgs.publishDrive && !cliArgs.dryRun) {
+    shipPassed = runVerificationGate(['run', 'ship'], cliArgs.json);
+    gates = {
+      executed: true,
+      validatePassed: shipPassed,
+      buildPassed: shipPassed,
+    };
+    if (!cliArgs.json) {
+      console.log(`\n[sync:ship] npm run ship=${shipPassed ? 'PASSED' : 'FAILED'}`);
+    }
+  } else if (!cliArgs.skipGates) {
     const buildPassed = runVerificationGate(['run', 'build'], cliArgs.json);
     const validatePassed = buildPassed
       ? runVerificationGate(['run', 'validate', '--', '--require-dist'], cliArgs.json)
@@ -159,6 +197,11 @@ async function main(): Promise<void> {
       console.log(
         `\n[sync:gates] build=${buildPassed ? 'PASSED' : 'FAILED'} | validate=${validatePassed ? 'PASSED' : 'FAILED'}`,
       );
+      if (cliArgs.publishDrive && cliArgs.dryRun) {
+        console.log(
+          '[sync:ship] Skipped npm run ship (--dry-run); after ingesting upstream edits, run "npm run ship".',
+        );
+      }
     }
   }
 
@@ -168,6 +211,7 @@ async function main(): Promise<void> {
         {
           ...report,
           verificationGates: gates,
+          ...(shipPassed !== undefined ? { shipPassed } : {}),
         },
         null,
         2,
@@ -175,7 +219,10 @@ async function main(): Promise<void> {
     );
   }
 
-  if (gates.executed && (!gates.validatePassed || !gates.buildPassed)) {
+  if (
+    (gates.executed && (!gates.validatePassed || !gates.buildPassed)) ||
+    shipPassed === false
+  ) {
     process.exit(1);
   }
 }

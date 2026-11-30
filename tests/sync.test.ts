@@ -649,11 +649,12 @@ describe('Seam 5: Revision bump, tab markdown diff, comment resolution/reply, sn
       expect.arrayContaining(['confirmation-code', 'eticket-13-digit', 'hotel-dollar-rate']),
     );
 
-    // Structured Chief-of-Staff brief contains zero leaked secrets
+    // Structured Chief-of-Staff brief contains zero leaked secrets and points to npm run ship
     const brief = formatChiefOfStaffSyncBrief(report);
     expect(brief).toContain('CHANGED');
     expect(brief).toContain('Oscars Steakhouse Downtown');
     expect(brief).toContain('doco.kJ4K7BKtuXFsDvENuWTLNA');
+    expect(brief).toContain('npm run ship');
     expect(brief).not.toContain('DTF-778899');
     expect(brief).not.toContain('ZCHS-99112');
 
@@ -690,19 +691,21 @@ describe('Seam 5: Revision bump, tab markdown diff, comment resolution/reply, sn
 });
 
 describe('Seam 6: CLI flag parsing & safety defaults (parseSyncCliArgs)', () => {
-  it('enables secret redaction and timestamp updates by default, and parses --json, --dry-run, --check-cadence, and --no-redact', () => {
+  it('enables secret redaction and timestamp updates by default, and parses --json, --dry-run, --check-cadence, --publish-drive, and --no-redact', () => {
     const defaults = parseSyncCliArgs([]);
     expect(defaults.redact).toBe(true);
     expect(defaults.dryRun).toBe(false);
     expect(defaults.json).toBe(false);
     expect(defaults.checkCadenceOnly).toBe(false);
     expect(defaults.updateTimestamp).toBe(true);
+    expect(defaults.publishDrive).toBe(false);
     expect(defaults.maxAgeHours).toBe(18);
 
     const custom = parseSyncCliArgs([
       '--dry-run',
       '--json',
       '--check-cadence',
+      '--publish-drive',
       '--max-age-hours',
       '12',
       '--now',
@@ -711,6 +714,7 @@ describe('Seam 6: CLI flag parsing & safety defaults (parseSyncCliArgs)', () => 
     expect(custom.dryRun).toBe(true);
     expect(custom.json).toBe(true);
     expect(custom.checkCadenceOnly).toBe(true);
+    expect(custom.publishDrive).toBe(true);
     expect(custom.maxAgeHours).toBe(12);
     expect(custom.now).toBe('2026-12-20T16:00:00Z');
 

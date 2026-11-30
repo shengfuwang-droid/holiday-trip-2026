@@ -5,6 +5,7 @@ export interface ParsedSyncCliArgs {
   readonly redact: boolean;
   readonly updateTimestamp: boolean;
   readonly skipGates: boolean;
+  readonly publishDrive: boolean;
   readonly help: boolean;
   readonly maxAgeHours: number;
   readonly now?: string;
@@ -24,6 +25,7 @@ export function parseSyncCliArgs(
   let redact = true;
   let updateTimestamp = true;
   let skipGates = false;
+  let publishDrive = false;
   let help = false;
   let maxAgeHours = 18;
   let now: string | undefined;
@@ -74,6 +76,10 @@ export function parseSyncCliArgs(
       skipGates = true;
       continue;
     }
+    if (arg === '--publish-drive') {
+      publishDrive = true;
+      continue;
+    }
     if (arg === '--help' || arg === '-h') {
       help = true;
       continue;
@@ -106,6 +112,7 @@ export function parseSyncCliArgs(
     redact,
     updateTimestamp,
     skipGates,
+    publishDrive,
     help,
     maxAgeHours,
     ...(now ? { now } : {}),

@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, readFileSync, statSync } from 'node:fs';
-import { basename, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join, resolve } from 'node:path';
 import {
   COMPANION_SMOKE_FREE_DOC_ID_SHA256,
   MASTER_DOC_ID_SHA256,
@@ -10,6 +11,7 @@ import {
 import {
   type SecretsManifest,
   extractSecretsManifestFromVault,
+  isPlainObject,
   parseBookingVaultPayload,
   scanForSecretLeaks,
 } from '../src/validation/index.ts';
@@ -22,6 +24,7 @@ import {
 
 export const STAGED_DRIVE_HTML_FILENAME = 'Holiday_Trip_Companion.html';
 export const DEFAULT_STAGED_DRIVE_HTML_PATH = `/tmp/${STAGED_DRIVE_HTML_FILENAME}`;
+export const DRIVE_OUT_OF_SYNC_BANNER = 'GOOGLE DRIVE OUT OF SYNC — run npm run ship';
 
 const PLACEHOLDER_TOKENS: ReadonlySet<string> = new Set([
   'drive-preview-file-id-from-env',
@@ -54,6 +57,37 @@ export class DrivePublishTargetError extends Error {
   constructor(reason: DrivePublishViolationReason, detail: string) {
     super(`[DrivePublishTargetError:${reason}] ${detail}`);
     this.reason = reason;
+  }
+}
+
+export type DriveOutOfSyncReason =
+  | 'missing-local-preview'
+  | 'remote-file-trashed'
+  | 'size-mismatch'
+  | 'md5-mismatch';
+
+export interface DriveOutOfSyncMetadata {
+  readonly localMd5?: string;
+  readonly remoteMd5?: string;
+  readonly localSize?: number;
+  readonly remoteSize?: number;
+}
+
+export class DriveOutOfSyncError extends Error {
+  override readonly name = 'DriveOutOfSyncError';
+  readonly reason: DriveOutOfSyncReason;
+  readonly localMd5?: string;
+  readonly remoteMd5?: string;
+  readonly localSize?: number;
+  readonly remoteSize?: number;
+
+  constructor(reason: DriveOutOfSyncReason, detail: string, metadata?: DriveOutOfSyncMetadata) {
+    super(`${DRIVE_OUT_OF_SYNC_BANNER} (${detail})`);
+    this.reason = reason;
+    this.localMd5 = metadata?.localMd5;
+    this.remoteMd5 = metadata?.remoteMd5;
+    this.localSize = metadata?.localSize;
+    this.remoteSize = metadata?.remoteSize;
   }
 }
 
@@ -144,6 +178,29 @@ export function buildInPlaceDriveUpdateArgs(
   ];
 }
 
+export interface VerifyDriveOptions {
+  readonly repoRoot?: string;
+  readonly previewHtmlPath?: string;
+  readonly drivePreviewFileId?: string | null;
+  readonly masterDocId?: string | null;
+  readonly companionDocId?: string | null;
+  readonly secretsManifest?: SecretsManifest;
+  readonly executeGdrive?: (args: readonly string[]) => string;
+}
+
+export interface DriveParitySummary {
+  readonly previewHtmlPath: string;
+  readonly targetFileIdSha256: string;
+  readonly localSize: number;
+  readonly remoteSize: number;
+  readonly localMd5: string;
+  readonly remoteMd5: string;
+  readonly localSha256: string;
+  readonly remoteSha256?: string;
+  readonly remoteModifiedTime: string;
+  readonly md5Source: 'drive-info-metadata' | 'readonly-download';
+}
+
 export interface PublishDriveOptions {
   readonly repoRoot?: string;
   readonly previewHtmlPath?: string;
@@ -162,6 +219,40 @@ export interface PublishDriveSummary {
   readonly targetFileIdSha256: string;
   readonly driveUrl: string;
   readonly gdriveArgsExecuted: readonly string[];
+  readonly parity: DriveParitySummary;
+}
+
+export interface ParsedPublishDriveCliArgs {
+  readonly verifyOnly: boolean;
+  readonly json: boolean;
+  readonly help: boolean;
+}
+
+export function parsePublishDriveCliArgs(argv: readonly string[]): ParsedPublishDriveCliArgs {
+  let verifyOnly = false;
+  let json = false;
+  let help = false;
+
+  for (const arg of argv) {
+    if (arg === '--') {
+      continue;
+    }
+    if (arg === '--verify-only') {
+      verifyOnly = true;
+      continue;
+    }
+    if (arg === '--json') {
+      json = true;
+      continue;
+    }
+    if (arg === '--help' || arg === '-h') {
+      help = true;
+      continue;
+    }
+    throw new Error(`Unknown flag "${arg}". Pass --help for supported options.`);
+  }
+
+  return { verifyOnly, json, help };
 }
 
 function loadOptionalLocalManifest(repoRoot: string): SecretsManifest | undefined {
@@ -195,6 +286,161 @@ function defaultExecuteGdrive(args: readonly string[]): string {
     encoding: 'utf8',
     maxBuffer: 16 * 1024 * 1024,
   });
+}
+
+export function verifyDriveParity(options?: VerifyDriveOptions): DriveParitySummary {
+  const repoRoot = options?.repoRoot ?? REPO_ROOT;
+  const previewHtmlPath =
+    options?.previewHtmlPath ?? resolve(repoRoot, 'dist-single/holiday-trip-preview.html');
+
+  const drivePreviewFileId =
+    options?.drivePreviewFileId !== undefined
+      ? options.drivePreviewFileId
+      : loadDrivePreviewFileIdFromEnv();
+  const masterDocId =
+    options?.masterDocId !== undefined ? options.masterDocId : loadMasterDocIdFromEnv();
+  const companionDocId =
+    options?.companionDocId !== undefined ? options.companionDocId : loadCompanionDocIdFromEnv();
+
+  const validatedFileId = assertSafeDrivePublishTarget({
+    drivePreviewFileId,
+    masterDocId,
+    companionDocId,
+  });
+
+  if (!existsSync(previewHtmlPath) || statSync(previewHtmlPath).size === 0) {
+    throw new DriveOutOfSyncError(
+      'missing-local-preview',
+      `local preview "${previewHtmlPath}" is missing or empty`,
+    );
+  }
+
+  const manifest = options?.secretsManifest ?? loadOptionalLocalManifest(repoRoot);
+  const leakScan = scanForSecretLeaks([previewHtmlPath], manifest, { repoRoot });
+  if (!leakScan.clean) {
+    const detail = leakScan.findings
+      .map((f) => `[SECRET LEAK · ${f.category}] ${f.description}`)
+      .join('; ');
+    throw new Error(`Aborted Google Drive parity verification due to secret leak(s): ${detail}`);
+  }
+
+  const localBytes = readFileSync(previewHtmlPath);
+  const localSize = localBytes.byteLength;
+  const localMd5 = createHash('md5').update(localBytes).digest('hex');
+  const localSha256 = createHash('sha256').update(localBytes).digest('hex');
+
+  const executeGdrive = options?.executeGdrive ?? defaultExecuteGdrive;
+  const rawInfo = executeGdrive(['readonly', 'info', validatedFileId, '--json']);
+  let parsedInfo: unknown;
+  try {
+    parsedInfo = JSON.parse(rawInfo);
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    throw new Error(`Failed to parse gdrive readonly info JSON response: ${msg}`);
+  }
+
+  if (!isPlainObject(parsedInfo)) {
+    throw new Error('Unexpected non-object JSON payload from gdrive readonly info.');
+  }
+
+  if (parsedInfo['trashed'] === true) {
+    throw new DriveOutOfSyncError('remote-file-trashed', 'remote Google Drive file is in trash', {
+      localMd5,
+      localSize,
+    });
+  }
+
+  const rawRemoteSize = parsedInfo['size'];
+  const remoteSize =
+    rawRemoteSize !== undefined && rawRemoteSize !== null && String(rawRemoteSize).trim() !== ''
+      ? Number(rawRemoteSize)
+      : Number.NaN;
+  const remoteModifiedTime =
+    typeof parsedInfo['modifiedTime'] === 'string' ? parsedInfo['modifiedTime'] : '';
+  const infoMd5 =
+    typeof parsedInfo['md5Checksum'] === 'string' && parsedInfo['md5Checksum'].trim().length > 0
+      ? parsedInfo['md5Checksum'].trim().toLowerCase()
+      : undefined;
+
+  if (!Number.isFinite(remoteSize) || remoteSize !== localSize) {
+    throw new DriveOutOfSyncError(
+      'size-mismatch',
+      `size mismatch: local=${localSize} bytes vs remote=${String(rawRemoteSize)} bytes`,
+      {
+        localMd5,
+        ...(infoMd5 ? { remoteMd5: infoMd5 } : {}),
+        localSize,
+        ...(Number.isFinite(remoteSize) ? { remoteSize } : {}),
+      },
+    );
+  }
+
+  let remoteMd5: string;
+  let remoteSha256: string | undefined;
+  let md5Source: 'drive-info-metadata' | 'readonly-download';
+
+  if (infoMd5 !== undefined) {
+    remoteMd5 = infoMd5;
+    md5Source = 'drive-info-metadata';
+  } else {
+    // Live gdrive Go CLI readonly info omits md5Checksum from its fields mask;
+    // verify exact stored Drive bytes via strictly read-only download to an ephemeral directory.
+    const verifyDir = mkdtempSync(join(tmpdir(), 'holiday-drive-verify-'));
+    const downloadedPath = join(verifyDir, STAGED_DRIVE_HTML_FILENAME);
+    try {
+      executeGdrive(['readonly', 'download', validatedFileId, '--out', downloadedPath]);
+      if (!existsSync(downloadedPath)) {
+        throw new Error(
+          'gdrive readonly download completed without writing verification payload to disk.',
+        );
+      }
+      const remoteBytes = readFileSync(downloadedPath);
+      if (remoteBytes.byteLength !== localSize) {
+        const downloadedMd5 = createHash('md5').update(remoteBytes).digest('hex');
+        throw new DriveOutOfSyncError(
+          'size-mismatch',
+          `downloaded byte size mismatch: local=${localSize} bytes vs remote=${remoteBytes.byteLength} bytes`,
+          {
+            localMd5,
+            remoteMd5: downloadedMd5,
+            localSize,
+            remoteSize: remoteBytes.byteLength,
+          },
+        );
+      }
+      remoteMd5 = createHash('md5').update(remoteBytes).digest('hex');
+      remoteSha256 = createHash('sha256').update(remoteBytes).digest('hex');
+      md5Source = 'readonly-download';
+    } finally {
+      rmSync(verifyDir, { recursive: true, force: true });
+    }
+  }
+
+  if (remoteMd5 !== localMd5) {
+    throw new DriveOutOfSyncError(
+      'md5-mismatch',
+      `md5Checksum mismatch: local=${localMd5} vs remote=${remoteMd5}`,
+      {
+        localMd5,
+        remoteMd5,
+        localSize,
+        remoteSize,
+      },
+    );
+  }
+
+  return {
+    previewHtmlPath,
+    targetFileIdSha256: hashSyncDocId(validatedFileId),
+    localSize,
+    remoteSize,
+    localMd5,
+    remoteMd5,
+    localSha256,
+    ...(remoteSha256 ? { remoteSha256 } : {}),
+    remoteModifiedTime,
+    md5Source,
+  };
 }
 
 export function publishPreviewToDrive(options?: PublishDriveOptions): PublishDriveSummary {
@@ -255,33 +501,102 @@ export function publishPreviewToDrive(options?: PublishDriveOptions): PublishDri
   executeGdrive(updateArgs);
   const driveUrl = executeGdrive(['readonly', 'url', validatedFileId]).trim();
 
+  // 6. Cryptographically verify post-upload parity (remote.md5Checksum === localMd5 && Number(remote.size) === localSize)
+  const parity = verifyDriveParity({
+    repoRoot,
+    previewHtmlPath,
+    drivePreviewFileId: validatedFileId,
+    masterDocId,
+    companionDocId,
+    secretsManifest: manifest,
+    executeGdrive,
+  });
+
   return {
     stagedHtmlPath,
     byteSize: stagedSize,
     targetFileIdSha256: hashSyncDocId(validatedFileId),
     driveUrl,
     gdriveArgsExecuted: updateArgs,
+    parity,
   };
+}
+
+function printCliHelp(): void {
+  console.log(
+    [
+      'Usage: tsx scripts/publish-drive.ts [options]',
+      '',
+      'In-place Google Drive HTML publisher & cryptographic MD5 parity verifier.',
+      '',
+      'Options:',
+      '  --verify-only   Read-only parity check (local dist-single MD5 & size === live Google Drive)',
+      '  --json          Emit structured JSON summary (zero raw IDs or URLs)',
+      '  -h, --help      Show this help message',
+    ].join('\n'),
+  );
 }
 
 const isDirectExecution =
   process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(import.meta.filename);
 
 if (isDirectExecution) {
+  let cliModeLabel = 'publish:drive';
   try {
-    const res = publishPreviewToDrive();
-    const kb = (res.byteSize / 1024).toFixed(1);
-    console.log(
-      [
-        '[publish:drive] Updated Holiday_Trip_Companion.html IN-PLACE on Google Drive (same link & permissions preserved)',
-        `  • Staged HTML: ${res.stagedHtmlPath} (${kb} KB, 0 secret leaks)`,
-        `  • Target Digest: ${res.targetFileIdSha256}`,
-        `  • Drive URL: ${res.driveUrl}`,
-      ].join('\n'),
-    );
+    const cliArgs = parsePublishDriveCliArgs(process.argv.slice(2));
+    if (cliArgs.help) {
+      printCliHelp();
+      process.exit(0);
+    }
+
+    if (cliArgs.verifyOnly) {
+      cliModeLabel = 'verify:drive';
+      const parity = verifyDriveParity();
+      if (cliArgs.json) {
+        console.log(JSON.stringify(parity, null, 2));
+      } else {
+        const kb = (parity.localSize / 1024).toFixed(1);
+        console.log(
+          [
+            `[verify:drive] PASS — Google Drive matches dist-single/holiday-trip-preview.html byte-for-byte`,
+            `  • Size Parity: ${parity.localSize} === ${parity.remoteSize} bytes (${kb} KB, 0 secret leaks)`,
+            `  • MD5 Parity: ${parity.localMd5} === ${parity.remoteMd5} (source: ${parity.md5Source})`,
+            `  • Remote Modified: ${parity.remoteModifiedTime || 'n/a'}`,
+            `  • Target Digest: ${parity.targetFileIdSha256}`,
+          ].join('\n'),
+        );
+      }
+    } else {
+      const res = publishPreviewToDrive();
+      if (cliArgs.json) {
+        console.log(
+          JSON.stringify(
+            {
+              stagedHtmlPath: res.stagedHtmlPath,
+              byteSize: res.byteSize,
+              targetFileIdSha256: res.targetFileIdSha256,
+              parity: res.parity,
+            },
+            null,
+            2,
+          ),
+        );
+      } else {
+        const kb = (res.byteSize / 1024).toFixed(1);
+        console.log(
+          [
+            '[publish:drive] Updated Holiday_Trip_Companion.html IN-PLACE on Google Drive (same link & permissions preserved)',
+            `  • Staged HTML: ${res.stagedHtmlPath} (${kb} KB, 0 secret leaks)`,
+            `  • MD5 Parity Verified: ${res.parity.localMd5} === ${res.parity.remoteMd5} (${res.parity.remoteSize} bytes, modified ${res.parity.remoteModifiedTime || 'n/a'})`,
+            `  • Target Digest: ${res.targetFileIdSha256}`,
+            `  • Drive URL: ${res.driveUrl}`,
+          ].join('\n'),
+        );
+      }
+    }
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
-    console.error(`[publish:drive] FAILED: ${message}`);
+    console.error(`[${cliModeLabel}] FAILED: ${message}`);
     process.exit(1);
   }
 }
