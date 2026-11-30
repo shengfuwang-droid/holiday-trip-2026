@@ -24,7 +24,7 @@ export const DOLLAR_UNIT_RATE_REGEX = /\$\d[\d,]*\s*\/\s*(?:night|day|pp|person)
 export const VAULT_PIN_ASSIGNMENT_REGEX =
   /^\s*VAULT_PIN\s*=\s*(?!['"]?change-me['"]?\s*$|['"]?\$)[^\s#]{4,}/m;
 export const DOC_ID_ASSIGNMENT_REGEX =
-  /^\s*(?:MASTER_DOC_ID|COMPANION_DOC_ID)\s*=\s*(?!['"]?(?:master-doc-id-from-env|companion-doc-id-from-env|change-me)['"]?\s*$|['"]?\$)[^\s#]{8,}/m;
+  /^\s*(?:MASTER_DOC_ID|COMPANION_DOC_ID|DRIVE_PREVIEW_FILE_ID)\s*=\s*(?!['"]?(?:master-doc-id-from-env|companion-doc-id-from-env|drive-preview-file-id-from-env|change-me)['"]?\s*$|['"]?\$)[^\s#]{8,}/m;
 
 export const GMAIL_URL_REGEX = new RegExp(`https?://${escapeRegExp(GMAIL_HOST)}[^\\s"'<>)*]*`, 'i');
 export const KEEP_URL_REGEX = new RegExp(`https?://${escapeRegExp(KEEP_HOST)}[^\\s"'<>)*]*`, 'i');
@@ -49,12 +49,13 @@ export const GMAIL_EMAIL_REGEX = new RegExp(
   'i',
 );
 
-const CANDIDATE_GOOGLE_DRIVE_ID_REGEX = /\b1[A-Za-z0-9_-]{40,46}\b/g;
+const CANDIDATE_GOOGLE_DRIVE_ID_REGEX = /\b1[A-Za-z0-9_-]{28,46}\b/g;
 
-// SHA-256 digests of Master Doc, Companion Doc, and all superseded July/Oct/2025 Drive Doc IDs.
+// SHA-256 digests of Master Doc, Companion Doc, Drive HTML target, and all superseded July/Oct/2025 Drive Doc IDs.
 export const RESTRICTED_DOC_ID_SHA256_SET: ReadonlySet<string> = new Set([
   '3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
   '15e15c8b6fdc7598161b419abfe3dcabcdfa077636a3bc2ef2cc5adfa0b8ad87',
+  '29b94761e71f4408ee72e424f008072e34ea53c5dddbdbf0b399c6ceca8ef236',
   'b32716202b349dd0ce3bbafbbf5fd1be916cc768ebb9c2dc8ace23e0ad78e1bc',
   'c5e397556b9e3b8d633fefd60faf327dfbbd21c0c65cca86259e34d5d67a2c28',
   '559bcbd42f819c98f2b99c23b2f36f144b21b300716f02d8803fe2c7d3795401',
@@ -73,6 +74,7 @@ export function hasRestrictedGoogleDocId(
         trimmed.length >= 16 &&
         trimmed !== 'master-doc-id-from-env' &&
         trimmed !== 'companion-doc-id-from-env' &&
+        trimmed !== 'drive-preview-file-id-from-env' &&
         !trimmed.startsWith('env:') &&
         !trimmed.startsWith('sha256:') &&
         content.includes(trimmed)

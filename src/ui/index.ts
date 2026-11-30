@@ -433,3 +433,5 @@ export function mountHolidayTripApp(
   };
 }
 
+export { mountHolidayTripApp as mountEditorialApp };
+

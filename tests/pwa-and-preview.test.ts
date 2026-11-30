@@ -363,7 +363,11 @@ describe('Slice 3: Zero-Signal Canyon Service Worker & Localized Offline UI Seam
 
 import { execFileSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
-import { buildStandalonePreview } from '../scripts/build-preview.ts';
+import {
+  NOSCRIPT_INTERACTIVE_BANNER_TEXT,
+  buildStandalonePreview,
+} from '../scripts/build-preview.ts';
+import { mountEditorialApp } from '../src/ui/index.ts';
 import {
   type SecretsManifest,
   extractSecretsManifestFromVault,
@@ -415,6 +419,8 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
       expect(html).not.toContain('./assets/');
       expect(html).not.toContain('./manifest.webmanifest');
       expect(html).toContain('data:image/svg+xml;base64,');
+      expect(html).toContain(NOSCRIPT_INTERACTIVE_BANNER_TEXT);
+      expect(html).toContain('class="app-shell"');
 
       // Now inject a synthetic secret leak and prove buildStandalonePreview aborts and deletes output
       const canaryRate = ['$', '499', '.99'].join('');
@@ -435,7 +441,7 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
     }
   });
 
-  it('builds real dist/ + dist/sw.js + dist-single/holiday-trip-preview.html with 100% precache coverage and 0 secret leaks', () => {
+  it('builds real dist/ + dist/sw.js + dist-single/holiday-trip-preview.html with pre-rendered #app markup, bilingual <noscript> tip, zero duplicate hydration elements, 100% precache coverage, and 0 secret leaks', () => {
     execFileSync('npm', ['run', 'build'], { cwd: REPO_ROOT, encoding: 'utf8' });
 
     const distDir = resolve(REPO_ROOT, 'dist');
@@ -481,7 +487,68 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
     );
     expect(previewHtml).toContain('RM9R+XH Page, Arizona');
 
-    // Scan both dist/ and dist-single/ against local vault manifest if available
+    // Verify pre-rendered initial #app DOM + bilingual <noscript> banner at top of <body>
+    expect(previewHtml).toContain(NOSCRIPT_INTERACTIVE_BANNER_TEXT);
+    expect(previewHtml).toContain('class="noscript-banner"');
+    expect(previewHtml).toContain('class="noscript-fallback-days"');
+    expect(previewHtml).toContain('data-places-ready="115"');
+    expect(previewHtml).toContain('data-days-ready="16"');
+    expect(previewHtml).toContain('class="app-shell"');
+    expect(previewHtml).toContain('class="site-header"');
+
+    const bodyMatch = previewHtml.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    expect(bodyMatch).not.toBeNull();
+    const bodyInner = bodyMatch ? (bodyMatch[1] ?? '') : '';
+    expect(bodyInner.trimStart().startsWith('<noscript>')).toBe(true);
+
+    // Mount mountEditorialApp directly onto the pre-rendered #app markup and confirm zero duplicate elements + working Google Maps links across all 16 days
+    const withoutScripts = bodyInner.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+    document.body.innerHTML = withoutScripts;
+    const appRoot = document.getElementById('app');
+    expect(appRoot).not.toBeNull();
+    if (!appRoot) {
+      throw new Error('Expected pre-rendered #app root');
+    }
+    expect(appRoot.querySelectorAll('.app-shell').length).toBe(1);
+
+    const store = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
+    try {
+      const controller = mountEditorialApp(appRoot, {
+        dataset: tripDataset,
+        places,
+        vaultEnvelope: encryptedVaultEnvelope,
+        initialLocale: 'en',
+        pwaStatusStore: store,
+      });
+      expect(controller.isVaultUnlocked()).toBe(false);
+      expect(appRoot.querySelectorAll('.app-shell').length).toBe(1);
+      expect(appRoot.querySelectorAll('.site-header').length).toBe(1);
+      expect(appRoot.querySelectorAll('.site-footer').length).toBe(1);
+      expect(appRoot.querySelectorAll('dialog').length).toBe(2);
+
+      for (const day of tripDataset.dayPlans) {
+        const dayBtn = appRoot.querySelector<HTMLButtonElement>(`#day-pill-${day.date}`);
+        expect(dayBtn).not.toBeNull();
+        dayBtn?.click();
+
+        const mapLinks = Array.from(
+          appRoot.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]'),
+        ).filter(
+          (a) =>
+            a.href.startsWith('https://www.google.com/maps/') ||
+            a.href.startsWith('https://maps.google.com/'),
+        );
+        expect(mapLinks.length).toBeGreaterThan(0);
+        for (const link of mapLinks) {
+          expect(link.getAttribute('target')).toBe('_blank');
+          expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+        }
+      }
+    } finally {
+      store.dispose();
+    }
+
+    // Scan both dist/ and dist-single/holiday-trip-preview.html against local vault manifest if available
     let manifest: SecretsManifest | undefined;
     const localSecretsPath = resolve(REPO_ROOT, 'data/vault.secrets.local.json');
     if (existsSync(localSecretsPath)) {
@@ -491,6 +558,12 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
       );
       manifest = extractSecretsManifestFromVault(payload);
     }
+
+    const previewOnlyScan = scanForSecretLeaks([previewPath], manifest, {
+      repoRoot: REPO_ROOT,
+    });
+    expect(previewOnlyScan.clean).toBe(true);
+    expect(previewOnlyScan.findings).toEqual([]);
 
     const leakScan = scanForSecretLeaks([distDir, resolve(REPO_ROOT, 'dist-single')], manifest, {
       repoRoot: REPO_ROOT,

@@ -2,13 +2,19 @@
 
 Related pages: [Wiki Index](./index.md) • [Daily Sync Protocol](./daily-sync-protocol.md) • [Source Documents](./source-documents.md) • [Venue Findings (2026-11-28)](./venue-findings-2026-11-28.md)
 
-Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus GitHub Pages deployment milestones.
+Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus Option B Google Drive single-file HTML publication milestones.
 
-## 2026-11-29 — Zero-Leak Hardening & Clean-History GitHub Pages Staging
+## 2026-11-29 — Afternoon Sync Check & Option B Google Drive Single-File HTML Publication
 
-- **Executed On:** `2026-11-29` prior to public GitHub repository creation.
-- **Security Hardening:** Moved raw `MASTER_DOC_ID` and `COMPANION_DOC_ID` into gitignored `.env`, replaced tracked `docId` / `companionDocId` fields with SHA-256 digests (`sha256:34557332...` and `sha256:15e15c8b...`), moved upstream Google Doc & `doco.kJ4K7BKtuXFsDvENuWTLNA` comment URLs into encrypted `BookingVault` record `vault-note-master-gdoc` (`35` records), scrubbed all superseded Drive IDs and personal family email addresses across `src/`, `tests/`, `wiki/`, `docs/`, and `.scratch/`, added `google-doc-id` + `family-email-address` detectors to `scanForSecretLeaks`, and rebuilt a clean zero-leak `main` commit history verified by `npm run check` (`0` leaks across all tracked files, `dist/`, `dist-single/`, and `git log -p main`).
-- **GitHub Pages Status (`2026-11-29`):** Clean `main` branch staged locally with `.github/workflows/deploy.yml` (`actions/deploy-pages@v4`, subpath-safe `./` PWA bundle); awaiting GitHub plugin connection in Antigravity to push `origin/main` and enable GitHub Pages.
+- **Executed On:** `2026-11-29` (`16:48–16:50-08:00` Pacific Time / `2026-11-30T00:48:21Z`–`00:49:23.135Z` UTC), building on `holiday-trip-app@85966c6` following the user's `2026-11-29T16:33-08:00` decision to adopt **Option B — Save to Google Drive (No GitHub Needed)**.
+- **Upstream Read-Only Sync Result (`npm run sync`):** `UNCHANGED` (`headRevisionId: 221`, `modifiedTime: 2026-11-28T20:07:46.577Z`, 1 open comment `doco.kJ4K7BKtuXFsDvENuWTLNA`, companion Doc `rev 1` with `shared: false`, SHA-256 content digest unchanged at `67195442da2c4ed5015c30065890141bf236c73127b58eeab338fa1aa18cc01f`). Advanced `lastCheckedAt` in `data/sync-state.json` to `2026-11-30T00:49:23.135Z`. Zero `mutate` calls executed against `MASTER_DOC_ID` or `COMPANION_DOC_ID`.
+- **Google Drive Delivery (`Holiday_Trip_Companion.html`):** Built leak-verified pre-rendered single-file HTML (`dist-single/holiday-trip-preview.html` → `/tmp/Holiday_Trip_Companion.html`, `0` secret leaks, pre-rendered `#app` + bilingual `<noscript>` Quick-Look tip + 16-day `<noscript>` Google Maps fallback), uploaded `Holiday_Trip_Companion.html` (`mimeType: text/html`) to the user's Google Drive root (`DRIVE_PREVIEW_FILE_ID` stored strictly in gitignored `.env`, SHA-256 digest `sha256:29b94761e71f4408ee72e424f008072e34ea53c5dddbdbf0b399c6ceca8ef236`, zero `gdrive mutate share` calls so sharing remains 100% user-controlled), and verified in-place updates via `npm run publish:drive` (`scripts/publish-drive.ts`).
+
+## 2026-11-29 — Zero-Leak Hardening & Clean-History Release Baseline (`holiday-trip-app@85966c6`)
+
+- **Executed On:** `2026-11-29` (`holiday-trip-app@85966c6` on `main`).
+- **Security Hardening:** Moved raw `MASTER_DOC_ID` and `COMPANION_DOC_ID` into gitignored `.env`, replaced tracked `docId` / `companionDocId` fields with SHA-256 digests (`sha256:34557332...` and `sha256:15e15c8b...`), moved upstream Google Doc & `doco.kJ4K7BKtuXFsDvENuWTLNA` comment URLs into encrypted `BookingVault` record `vault-note-master-gdoc` (`35` records), scrubbed all superseded Drive IDs and personal family email addresses across `src/`, `tests/`, `wiki/`, `docs/`, and `.scratch/`, added `google-doc-id` + `family-email-address` detectors to `scanForSecretLeaks`, and rebuilt a clean zero-leak `main` commit history (`holiday-trip-app@85966c6`) verified by `npm run check` (`0` leaks across all tracked files, `dist/`, `dist-single/`, and `git log -p main`).
+- **Delivery Direction Update (`2026-11-29T16:33-08:00`):** Superseded GitHub Pages publication in favor of Option B (direct Google Drive single-file `Holiday_Trip_Companion.html` upload + daily in-place `npm run publish:drive` updates through `2027-01-03`, while retaining `.github/workflows/deploy.yml` in-repo if static hosting is ever desired later).
 
 ## 2026-11-29 — Daily Pacific Rollover Sync Check
 

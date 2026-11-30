@@ -548,3 +548,62 @@
   height: 1px;
   background-color: var(--border-subtle);
 }
+
+/* Bilingual <noscript> Quick-Look Banner & All-Days Maps Fallback */
+.noscript-banner {
+  background-color: var(--tone-amber-bg);
+  color: var(--tone-amber-ink);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.875rem 1rem;
+}
+
+.noscript-banner-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.noscript-fallback-days {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1rem 2.5rem;
+}
+
+.noscript-fallback-card {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1.125rem 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.noscript-day-item {
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.noscript-day-heading {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.noscript-day-summary {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.noscript-day-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-touch);
+}
+

@@ -15,6 +15,7 @@
     "validate": "tsc --noEmit && tsx scripts/validate.ts",
     "check": "npm test && npm run build && npm run build:preview && npm run validate -- --require-dist --require-preview",
     "sync": "tsx scripts/sync-check.ts",
+    "publish:drive": "tsx scripts/publish-drive.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepare": "git config core.hooksPath scripts/hooks || true"

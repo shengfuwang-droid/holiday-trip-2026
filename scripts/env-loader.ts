@@ -42,3 +42,9 @@ export function loadCompanionDocIdFromEnv(): string | null {
   const val = loadEnvValue('COMPANION_DOC_ID');
   return val && val !== 'companion-doc-id-from-env' ? val : null;
 }
+
+export function loadDrivePreviewFileIdFromEnv(): string | null {
+  const val = loadEnvValue('DRIVE_PREVIEW_FILE_ID');
+  return val && val !== 'drive-preview-file-id-from-env' ? val : null;
+}
+

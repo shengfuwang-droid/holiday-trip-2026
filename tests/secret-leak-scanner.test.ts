@@ -125,6 +125,7 @@ describe('scanForSecretLeaks seam', () => {
         'VAULT_PIN=change-me',
         'MASTER_DOC_ID=master-doc-id-from-env',
         'COMPANION_DOC_ID=companion-doc-id-from-env',
+        'DRIVE_PREVIEW_FILE_ID=drive-preview-file-id-from-env',
       ].join('\n') + '\n',
       'utf8',
     );
@@ -139,7 +140,7 @@ describe('scanForSecretLeaks seam', () => {
     expect(leakedResult.findings.map((f) => f.category)).toEqual(['vault-pin-assignment']);
   });
 
-  it('detects Google Doc URLs, non-placeholder Doc ID env assignments, and Gmail email addresses without literal substrings in test source', () => {
+  it('detects Google Doc URLs, non-placeholder Doc/Drive ID env assignments, and Gmail email addresses without literal substrings in test source', () => {
     const dir = createTempDir();
     const leakedDocUrl = [
       'https://docs.google.com',
@@ -151,7 +152,7 @@ describe('scanForSecretLeaks seam', () => {
     const leakedEmail = ['family.member', '@', 'gmail', '.', 'com'].join('');
     writeFileSync(
       join(dir, 'leaked-doc-and-email.md'),
-      `Doc: ${leakedDocUrl}\nContact: ${leakedEmail}\nMASTER_DOC_ID=1SyntheticEnvAssignedDocIdToken9876543210\n`,
+      `Doc: ${leakedDocUrl}\nContact: ${leakedEmail}\nMASTER_DOC_ID=1SyntheticEnvAssignedDocIdToken9876543210\nDRIVE_PREVIEW_FILE_ID=1SyntheticDriveHtmlPreviewIdToken98765\n`,
       'utf8',
     );
 
@@ -160,5 +161,16 @@ describe('scanForSecretLeaks seam', () => {
     const categories = new Set(result.findings.map((f) => f.category));
     expect(categories.has('google-doc-id')).toBe(true);
     expect(categories.has('family-email-address')).toBe(true);
+
+    const driveOnlyDir = createTempDir();
+    writeFileSync(
+      join(driveOnlyDir, 'leaked-drive-env.txt'),
+      'DRIVE_PREVIEW_FILE_ID=1SyntheticDriveHtmlPreviewIdToken98765\n',
+      'utf8',
+    );
+    const driveOnlyScan = scanForSecretLeaks([driveOnlyDir]);
+    expect(driveOnlyScan.clean).toBe(false);
+    expect(driveOnlyScan.findings.map((f) => f.category)).toEqual(['google-doc-id']);
   });
 });
+

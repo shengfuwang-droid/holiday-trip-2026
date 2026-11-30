@@ -212,14 +212,16 @@ export function extractSecretsManifestFromVault(payload: BookingVaultPayload): S
 
 function loadConfiguredEnvDocIds(repoRoot?: string): readonly string[] {
   const collected = new Set<string>();
-  for (const key of ['MASTER_DOC_ID', 'COMPANION_DOC_ID'] as const) {
+  const envKeys = ['MASTER_DOC_ID', 'COMPANION_DOC_ID', 'DRIVE_PREVIEW_FILE_ID'] as const;
+  const placeholders = new Set([
+    'master-doc-id-from-env',
+    'companion-doc-id-from-env',
+    'drive-preview-file-id-from-env',
+  ]);
+
+  for (const key of envKeys) {
     const val = process.env[key]?.trim();
-    if (
-      val &&
-      val !== 'master-doc-id-from-env' &&
-      val !== 'companion-doc-id-from-env' &&
-      !val.startsWith('env:')
-    ) {
+    if (val && !placeholders.has(val) && !val.startsWith('env:')) {
       collected.add(val);
     }
   }
@@ -232,16 +234,11 @@ function loadConfiguredEnvDocIds(repoRoot?: string): readonly string[] {
       if (trimmed.length === 0 || trimmed.startsWith('#')) {
         continue;
       }
-      for (const key of ['MASTER_DOC_ID', 'COMPANION_DOC_ID'] as const) {
+      for (const key of envKeys) {
         const prefix = `${key}=`;
         if (trimmed.startsWith(prefix)) {
           const raw = trimmed.slice(prefix.length).trim().replace(/^['"]|['"]$/g, '');
-          if (
-            raw.length > 0 &&
-            raw !== 'master-doc-id-from-env' &&
-            raw !== 'companion-doc-id-from-env' &&
-            !raw.startsWith('env:')
-          ) {
+          if (raw.length > 0 && !placeholders.has(raw) && !raw.startsWith('env:')) {
             collected.add(raw);
           }
         }

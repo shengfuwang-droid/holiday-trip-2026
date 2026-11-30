@@ -1,12 +1,22 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
+import { Window } from 'happy-dom';
+import { encryptedVaultEnvelope, places, tripDataset } from '../src/data/index.ts';
+import { createPwaStatusStore } from '../src/pwa/index.ts';
+import type { Place } from '../src/types/index.ts';
+import { el } from '../src/ui/dom.ts';
+import { mountEditorialApp } from '../src/ui/index.ts';
 import {
   type SecretsManifest,
   extractSecretsManifestFromVault,
   parseBookingVaultPayload,
   scanForSecretLeaks,
+  validateStaticTextContent,
 } from '../src/validation/index.ts';
 import { REPO_ROOT } from './env-loader.ts';
+
+export const NOSCRIPT_INTERACTIVE_BANNER_TEXT =
+  'Interactive Mode: Download this file and open in Chrome or Safari to switch days, toggle EN / 繁體中文, filter travelers, and unlock bookings · 互動模式提示：請下載檔案並以 Chrome 或 Safari 開啟，即可切換日期、繁體中文、篩選成員與解鎖訂位代號';
 
 export interface BuildPreviewOptions {
   readonly distDir?: string;
@@ -21,6 +31,188 @@ export interface BuildPreviewSummary {
   readonly inlinedCssCount: number;
   readonly inlinedJsCount: number;
   readonly scannedFileCount: number;
+}
+
+interface PrerenderedDomFragments {
+  readonly noscriptBannerHtml: string;
+  readonly prerenderedAppHtml: string;
+  readonly noscriptAllDaysHtml: string;
+}
+
+const SWAPPED_DOM_GLOBALS = ['window', 'document', 'HTMLElement', 'localStorage'] as const;
+
+function renderPrerenderedPreviewMarkup(): PrerenderedDomFragments {
+  const savedDescriptors = new Map<string, PropertyDescriptor | undefined>();
+  for (const key of SWAPPED_DOM_GLOBALS) {
+    savedDescriptors.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
+  }
+
+  const happyWindow = new Window({ url: 'https://localhost/' });
+  let pwaStore: ReturnType<typeof createPwaStatusStore> | null = null;
+
+  try {
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      writable: true,
+      value: happyWindow,
+    });
+    Object.defineProperty(globalThis, 'document', {
+      configurable: true,
+      writable: true,
+      value: happyWindow.document,
+    });
+    Object.defineProperty(globalThis, 'HTMLElement', {
+      configurable: true,
+      writable: true,
+      value: happyWindow.HTMLElement,
+    });
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: happyWindow.localStorage,
+    });
+
+    document.body.innerHTML = '<div id="app"></div>';
+    const appRoot = document.getElementById('app');
+    if (!appRoot) {
+      throw new Error('Failed to create #app root in happy-dom pre-render window.');
+    }
+
+    pwaStore = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
+    const controller = mountEditorialApp(appRoot, {
+      dataset: tripDataset,
+      places,
+      vaultEnvelope: encryptedVaultEnvelope,
+      initialLocale: 'en',
+      pwaStatusStore: pwaStore,
+    });
+
+    if (controller.isVaultUnlocked()) {
+      throw new Error(
+        'Security invariant violated: BookingVault must remain locked during static HTML pre-rendering.',
+      );
+    }
+
+    const prerenderedAppHtml = appRoot.outerHTML;
+
+    const noscriptBannerNode = el('noscript', {}, [
+      el(
+        'aside',
+        {
+          className: 'noscript-banner',
+          attrs: {
+            role: 'note',
+            'aria-label': 'Interactive Mode Tip · 互動模式提示',
+          },
+        },
+        [
+          el('p', {
+            className: 'noscript-banner-inner',
+            text: NOSCRIPT_INTERACTIVE_BANNER_TEXT,
+          }),
+        ],
+      ),
+    ]);
+
+    const placesById = new Map<string, Place>(places.map((p) => [p.id, p]));
+    const dayNodes = tripDataset.dayPlans.map((day) => {
+      const dayPlaceIds = new Set<string>();
+      if (day.lodgingPlaceId) {
+        dayPlaceIds.add(day.lodgingPlaceId);
+      }
+      for (const item of day.items) {
+        if (item.placeId) {
+          dayPlaceIds.add(item.placeId);
+        }
+        for (const relId of item.relatedPlaceIds ?? []) {
+          dayPlaceIds.add(relId);
+        }
+      }
+
+      const mapLinks = Array.from(dayPlaceIds)
+        .map((pid) => placesById.get(pid))
+        .filter((p): p is Place => p !== undefined)
+        .map((place) =>
+          el('a', {
+            className: 'btn',
+            text: `📍 ${place.name.en} · ${place.name['zh-TW']} · 導航`,
+            attrs: {
+              href: place.googleMapsUrl,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+            },
+          }),
+        );
+
+      const itemSummaryText = day.items
+        .map((item) => `${item.timeLabel.en}: ${item.title.en} (${item.title['zh-TW']})`)
+        .join(' · ');
+
+      return el('div', { className: 'noscript-day-item' }, [
+        el('h3', {
+          className: 'noscript-day-heading tabular-nums',
+          text: `${day.dateLabel.en} · ${day.dateLabel['zh-TW']} — ${day.regionLabel.en} / ${day.regionLabel['zh-TW']}`,
+        }),
+        el('p', {
+          className: 'noscript-day-summary tabular-nums',
+          text: itemSummaryText,
+        }),
+        mapLinks.length > 0 ? el('div', { className: 'noscript-day-links' }, mapLinks) : null,
+      ]);
+    });
+
+    const noscriptAllDaysNode = el('noscript', {}, [
+      el(
+        'section',
+        {
+          className: 'noscript-fallback-days',
+          attrs: {
+            'aria-label': 'All 16 Days Quick-Look & Google Maps · 全部 16 天行程總覽與導航',
+          },
+        },
+        [
+          el('div', { className: 'noscript-fallback-card' }, [
+            el('details', { className: 'editorial-details' }, [
+              el('summary', {
+                text: 'All 16 Days Schedule & Google Maps Links (Quick-Look Fallback) · 全部 16 天行程總覽與 Google 地圖導航',
+              }),
+              el('div', { className: 'details-content' }, dayNodes),
+            ]),
+          ]),
+        ],
+      ),
+    ]);
+
+    const noscriptBannerHtml = noscriptBannerNode.outerHTML;
+    const noscriptAllDaysHtml = noscriptAllDaysNode.outerHTML;
+
+    const staticTextErrors = validateStaticTextContent(
+      `${noscriptBannerHtml}\n${prerenderedAppHtml}\n${noscriptAllDaysHtml}`,
+      'prerendered-preview-dom',
+    );
+    if (staticTextErrors.length > 0) {
+      throw new Error(
+        `Pre-rendered preview DOM failed static text validation: ${staticTextErrors.join('; ')}`,
+      );
+    }
+
+    return {
+      noscriptBannerHtml,
+      prerenderedAppHtml,
+      noscriptAllDaysHtml,
+    };
+  } finally {
+    pwaStore?.dispose();
+    for (const key of SWAPPED_DOM_GLOBALS) {
+      const prior = savedDescriptors.get(key);
+      if (prior !== undefined) {
+        Object.defineProperty(globalThis, key, prior);
+      } else {
+        Reflect.deleteProperty(globalThis, key);
+      }
+    }
+    void happyWindow.happyDOM.close();
+  }
 }
 
 function loadOptionalLocalManifest(repoRoot: string): SecretsManifest | undefined {
@@ -151,6 +343,30 @@ export function buildStandalonePreview(options?: BuildPreviewOptions): BuildPrev
   if (inlinedCssCount === 0 || inlinedJsCount === 0) {
     throw new Error(
       `Standalone preview bundling incomplete (inlinedCssCount=${inlinedCssCount}, inlinedJsCount=${inlinedJsCount}).`,
+    );
+  }
+
+  // 5b. Pre-render initial locked #app DOM + bilingual <noscript> banner at top of <body> + all-days <noscript> fallback
+  const { noscriptBannerHtml, prerenderedAppHtml, noscriptAllDaysHtml } =
+    renderPrerenderedPreviewMarkup();
+
+  let injectedBodyBanner = false;
+  html = html.replace(/<body\b[^>]*>/i, (bodyOpenTag) => {
+    injectedBodyBanner = true;
+    return `${bodyOpenTag}\n    ${noscriptBannerHtml}`;
+  });
+  if (!injectedBodyBanner) {
+    throw new Error('Cannot pre-render standalone preview: missing <body> tag in index.html.');
+  }
+
+  let injectedAppContainer = false;
+  html = html.replace(/<div\b[^>]*\bid=["']app["'][^>]*>\s*<\/div>/i, () => {
+    injectedAppContainer = true;
+    return `${prerenderedAppHtml}\n    ${noscriptAllDaysHtml}`;
+  });
+  if (!injectedAppContainer) {
+    throw new Error(
+      'Cannot pre-render standalone preview: missing <div id="app"></div> container in index.html.',
     );
   }
 
