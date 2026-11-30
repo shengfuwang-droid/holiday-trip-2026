@@ -1,15 +1,22 @@
 # Upstream Sync Execution Log
 
-Related pages: [Wiki Index](./index.md) • [Daily Sync Protocol](./daily-sync-protocol.md) • [Source Documents](./source-documents.md) • [Venue Findings (2026-11-28)](./venue-findings-2026-11-28.md)
+Related pages: [Wiki Index](./index.md) • [Daily Sync Protocol](./daily-sync-protocol.md) • [Retrospective (2026-11-30)](./retro-2026-11-30.md) • [Source Documents](./source-documents.md) • [Venue Findings (2026-11-28)](./venue-findings-2026-11-28.md)
 
-Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus `2026-11-29` Option B Google Drive single-file HTML publication milestones and `2026-11-30` active dual-target GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`) + Google Drive (`Holiday_Trip_Companion.html`) delivery milestones.
+Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus `2026-11-29` Option B Google Drive single-file HTML publication milestones and `2026-11-30` active dual-target GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`) + Google Drive (`Holiday_Trip_Companion.html`) delivery and 4-step parity verification milestones.
 
-## 2026-11-30 — Daily Pacific Rollover Sync Check & Dual-Target Ship Verification
+## 2026-11-30 — Afternoon Read-Only Sync Check & 4-Step Ship Pipeline Hardening (`shengfuwang-droid/holiday-trip-2026@98451ce`)
+
+- **Executed On:** `2026-11-30` (`13:37:08-08:00` Pacific Time / `2026-11-30T21:37:08.700Z` UTC), building on `shengfuwang-droid/holiday-trip-2026@2b40de9` (`deploy.yml` run `46488483564`, `CACHE_NAME` `holiday-trip-pwa-v1-6b4dcec5907b`) and hardened at `shengfuwang-droid/holiday-trip-2026@98451ce` ([Retrospective (2026-11-30)](./retro-2026-11-30.md)).
+- **Commands Invoked:** Strictly allowlisted `gdrive readonly` (`info`, `revisions`, `list-comments`) and `gdocs readonly` (`list-tabs`) via `npm run sync` (`scripts/sync-check.ts`). Zero `mutate` calls executed against `MASTER_DOC_ID` or `COMPANION_DOC_ID`.
+- **Result Status:** `UNCHANGED` (`headRevisionId: 221`, `modifiedTime: 2026-11-28T20:07:46.577Z`, `1` open comment `doco.kJ4K7BKtuXFsDvENuWTLNA`, companion Doc `rev 1` with `shared: false`, SHA-256 content digest unchanged at `67195442da2c4ed5015c30065890141bf236c73127b58eeab338fa1aa18cc01f`).
+- **Pipeline Hardening & Sync State Update:** Advanced `lastCheckedAt` in `data/sync-state.json` to `2026-11-30T21:37:08.700Z`, introduced `scripts/verify-pages.ts` (`npm run verify:pages`) + preflight `ShipDirtyWorkingTreeError` in `scripts/ship.ts` (`shengfuwang-droid/holiday-trip-2026@98451ce`, `102/102` Vitest tests), committed cleanly on `main`, and shipped end-to-end via the 4-step `npm run ship` (`check` → `publish:drive` MD5 parity → `git push origin main` → `verify:pages` `deploy.yml` + `CACHE_NAME` parity).
+
+## 2026-11-30 — Daily Pacific Rollover Sync Check & Dual-Target Ship Verification (`shengfuwang-droid/holiday-trip-2026@2b40de9`)
 
 - **Executed On:** `2026-11-30` (`10:40:46-08:00` Pacific Time / `2026-11-30T18:40:46.542Z` UTC), building on `shengfuwang-droid/holiday-trip-2026@6df56cb`, via `npm run sync -- --check-cadence` (`STALE_NEEDS_SYNC` due to Pacific calendar-day rollover from `2026-11-29` to `2026-11-30`, `17.85h` since `2026-11-30T00:49:23.135Z` UTC) followed by `npm run sync` (`scripts/sync-check.ts`).
 - **Commands Invoked:** Strictly allowlisted `gdrive readonly` (`info`, `revisions`, `list-comments`) and `gdocs readonly` (`list-tabs`) against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`). Zero `mutate` calls executed against upstream Google Docs.
 - **Result Status:** `UNCHANGED` (`headRevisionId: 221`, `modifiedTime: 2026-11-28T20:07:46.577Z`, `1` open comment `doco.kJ4K7BKtuXFsDvENuWTLNA`, companion Doc `rev 1` with `shared: false`, SHA-256 content digest unchanged at `67195442da2c4ed5015c30065890141bf236c73127b58eeab338fa1aa18cc01f`).
-- **Sync State & Dual-Target Ship Gate:** Advanced `lastCheckedAt` in `data/sync-state.json` to `2026-11-30T18:40:46.542Z` (`[sync:cadence] FRESH` verified immediately afterward) and shipped via `npm run ship` (`scripts/ship.ts` at `shengfuwang-droid/holiday-trip-2026@6df56cb`: `npm run check`, in-place Google Drive `Holiday_Trip_Companion.html` MD5 parity verification, and `git push origin main` updating GitHub Pages `deploy.yml` at `https://shengfuwang-droid.github.io/holiday-trip-2026/`).
+- **Sync State & Dual-Target Ship Gate:** Advanced `lastCheckedAt` in `data/sync-state.json` to `2026-11-30T18:40:46.542Z` (`[sync:cadence] FRESH` verified immediately afterward) and shipped at `shengfuwang-droid/holiday-trip-2026@2b40de9` via `npm run ship` (`npm run check`, in-place Google Drive `Holiday_Trip_Companion.html` MD5 parity verification, and `git push origin main` updating GitHub Pages via `deploy.yml` run `46488483564` at `https://shengfuwang-droid.github.io/holiday-trip-2026/`).
 
 ## 2026-11-30 — Antigravity Project Restore, GitHub Pages Activation & Dual-Target Delivery (`shengfuwang-droid/holiday-trip-2026@6df56cb`)
 
