@@ -994,30 +994,28 @@ export const actionAlerts: readonly ActionAlert[] = [
     id: 'alert-01-park-mgm-pet-and-guests',
     sortDeadlineIso: '2026-12-17T23:59:00-08:00',
     deadlineLabel: {
-      en: 'By Thu, Dec 17 at 11:59 PM PT',
-      'zh-TW': '免費取消期限：12/17（週四）23:59 前',
+      en: 'By Thu, Dec 17 at 11:59 PM PT (Zion: Sun, Dec 20 11:59 PM)',
+      'zh-TW': '免費取消期限：12/17（週四）23:59 前（Zion：12/20 23:59 前）',
     },
     category: 'mismatch',
     priority: 'critical',
     status: 'open',
     title: {
-      en: 'Park MGM & Sonoma Pet-Fee & 2A+2K Guest-Count Mismatch',
-      'zh-TW': 'The Reserve at Park MGM 與 The Lodge at Sonoma Resort 飯店寵物設定及 2大2小人數核對',
+      en: 'Remaining Pet Fees: The Reserve at Park MGM (Dec 17) & Red Cliffs Lodge Zion (Dec 20)',
+      'zh-TW': '尚待處理寵物清潔費：The Reserve at Park MGM（12/17 前）與 Red Cliffs Lodge Zion（12/20 前）',
     },
     summary: {
-      en: 'All 3 Park MGM Dec 21–23 rooms currently attach a non-refundable nightly pet fee while 0 Dec 27–28 rooms list a pet fee; also confirm 2 Adults + 2 Kids guest counts (currently booked as 4 Adults with extra-adult charges) on the Polin & Meiyin family rooms at Park MGM (Dec 27–28) and Lodge at Sonoma (Dec 30–Jan 1). Unlock BookingVault for exact room confirmation numbers.',
-      'zh-TW': '目前 The Reserve at Park MGM 12/21–23 三間房皆掛有不可退還寵物費，但 12/27–28 三間房卻皆無寵物登記；另 The Reserve at Park MGM（12/27–28）與 The Lodge at Sonoma Resort（12/30–1/1）Polin & Meiyin 家庭房誤登記為「4 位成人」（產生額外成人加價），請於 12/17 免費取消期限前改為「2 大 2 小」並確認實際寵物房號（訂房代號請見預訂保險箱）。',
+      en: "Latest Jul 16 Marriott confirmations still show a non-refundable pet fee on Likuan Chen's The Reserve at Park MGM Dec 21–23 room (free cancel by Thu, Dec 17 at 11:59 PM) and Polin Wang & Meiyin Chen (Ariel)'s Red Cliffs Lodge Zion Dec 23–27 room (free cancel by Sun, Dec 20 at 11:59 PM). No updated email found as of Nov 30 — remove or confirm with the hotels. (Pet fees on Park MGM Rooms 2 & 3 were removed Nov 30, and prior 2A+2K guest-count verification flags on Park MGM Room 5 & Sonoma Room 3 were cleared.) Unlock BookingVault for exact room confirmation numbers.",
+      'zh-TW':
+        '最新 7/16 Marriott 確認信仍顯示兩筆不可退還寵物清潔費：Likuan Chen 的 The Reserve at Park MGM 12/21–23 客房（免費取消期限至 12/17 週四 23:59）及 Polin Wang 與 Meiyin Chen (Ariel) 一家的 Red Cliffs Lodge Zion 12/23–27 客房（免費取消期限至 12/20 週日 23:59）。截至 11/30 尚無更新確認信，請向兩間飯店移除或確認。（The Reserve at Park MGM 第 2、3 間房已於 11/30 移除寵物費，且第 5 間房與 The Lodge at Sonoma Resort 第 3 間房原先的 2 大 2 小人數待確認註記已解除。）訂房代號請見預訂保險箱。',
     },
-    placeIds: ['the-reserve-at-park-mgm', 'the-lodge-at-sonoma-resort'],
+    placeIds: ['the-reserve-at-park-mgm', 'red-cliffs-lodge-zion'],
     travelerGroups: ['all'],
     vaultItemIds: [
       'vault-hotel-parkmgm-1',
+      'vault-hotel-zion-1',
       'vault-hotel-parkmgm-2',
       'vault-hotel-parkmgm-3',
-      'vault-hotel-parkmgm-4',
-      'vault-hotel-parkmgm-5',
-      'vault-hotel-parkmgm-6',
-      'vault-hotel-sonoma-3',
     ],
   },
   {
@@ -1198,8 +1196,8 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
     sortDateIso: '2026-12-17T23:59:00-08:00',
     cutoffLabel: { en: 'Thu, Dec 17 at 11:59 PM PT', 'zh-TW': '12/17（週四）23:59' },
     summary: {
-      en: 'Park MGM Dec 21–23 stay free cancel & pet/guest count verification',
-      'zh-TW': 'The Reserve at Park MGM 第一段住宿（12/21–23）免費取消期限與寵物房核對',
+      en: "Park MGM Dec 21–23 free cancel & remove/confirm remaining pet fee on Likuan Chen's room",
+      'zh-TW': 'The Reserve at Park MGM 第一段住宿（12/21–23）免費取消期限與 Likuan Chen 客房寵物費移除／確認',
     },
     placeId: 'the-reserve-at-park-mgm',
     vaultItemIds: [
@@ -1246,8 +1244,8 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
     sortDateIso: '2026-12-20T23:59:00-07:00',
     cutoffLabel: { en: 'Sun, Dec 20 at 11:59 PM MT', 'zh-TW': '12/20（週日）23:59' },
     summary: {
-      en: 'Red Cliffs Lodge Zion (3 rooms, Dec 23–27) free cancellation deadline',
-      'zh-TW': 'Red Cliffs Lodge Zion 飯店（12/23–27 三間房）免費取消期限',
+      en: 'Red Cliffs Lodge Zion (3 rooms, Dec 23–27) free cancel & remove/confirm remaining Room 1 pet fee',
+      'zh-TW': 'Red Cliffs Lodge Zion 飯店（12/23–27 三間房）免費取消期限與第 1 間房寵物費移除／確認',
     },
     placeId: 'red-cliffs-lodge-zion',
     vaultItemIds: ['vault-hotel-zion-1', 'vault-hotel-zion-2', 'vault-hotel-zion-3'],

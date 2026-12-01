@@ -59,9 +59,9 @@ const LABELED_DOLLAR_GLOBAL =
   /(\b(?:Rate|Total|Fee|Cost|Deposit|房價|總計)\s*[:=]?\s*)\$\d[\d,]*(?:\.\d{2})?\b/gi;
 
 const LABELED_CONFIRMATION_GLOBAL =
-  /(\b(?:Confirmation|Conf\.?|Reservation|Booking|Record\s+Locator|Locator|PNR|Voucher|訂位代號|訂房代號)(?:\s*(?:#|No\.?|Number|Code|ID))?\s*[:#-]?\s*)#?(?!(?:REDACTED|AS|WN|UA|AA|DL|JX)\b)[A-Z0-9][A-Z0-9-]{3,19}\b/gi;
+  /(\b(?:Confirmation|Conf\.?|Reservation|Booking|Record\s+Locator|Locator|PNR|Voucher|訂位代號|訂房代號)(?:\s*(?:#|No\.?|Number|Code|ID))?\s*[:#-]?\s*)\\?#?(?!(?:REDACTED|AS|WN|UA|AA|DL|JX)\b)[A-Z0-9][A-Z0-9-]{3,19}\b/gi;
 
-const HASH_PREF_CONFIRMATION_GLOBAL = /#[A-Z0-9][A-Z0-9-]{4,19}\b/g;
+const HASH_PREF_CONFIRMATION_GLOBAL = /\\?#[A-Z0-9][A-Z0-9-]{4,19}\b/g;
 
 const STANDALONE_PNR_GLOBAL = /(?<![+\-./=%])\b([A-Z0-9]{6})\b(?![+\-./=%])/g;
 const FLIGHT_DESIGNATOR_REGEX = /^(?:AS|WN|UA|AA|DL|B6|JX|BR|CI|SQ|NH|JL|CX)\d{3,4}$/;

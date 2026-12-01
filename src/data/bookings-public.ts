@@ -292,8 +292,9 @@ export const hotelStays: readonly HotelStay[] = [
       'zh-TW': '提供付費自助停車與代客停車（詳細費率請見預訂保險箱）',
     },
     perksAndPoliciesSummary: {
-      en: '6 room reservations total (3 rooms Dec 21–23 + 3 rooms Dec 27–28). Verify pet room assignments and 2A+2K capacity before Dec 17 cutoff.',
-      'zh-TW': '兩段共 6 筆訂房代號（12/21–23 三間房 ＋ 12/27–28 三間房）。請於 12/17 免費取消期限前核對寵物房設定與 2 大 2 小人數。',
+      en: "6 room reservations total (3 rooms Dec 21–23 + 3 rooms Dec 27–28). Pet fees removed Nov 30 on Dec 21–23 Rooms 2 & 3; latest Jul 16 Marriott confirmation still lists a pet fee on Likuan Chen's Dec 21–23 room (no updated email as of Nov 30) — remove or confirm before Thu, Dec 17 at 11:59 PM.",
+      'zh-TW':
+        '兩段共 6 筆訂房代號（12/21–23 三間房 ＋ 12/27–28 三間房）。12/21–23 第 2、3 間房已於 11/30 移除寵物清潔費；惟最新 7/16 Marriott 確認信仍於 Likuan Chen 的 12/21–23 客房列有寵物清潔費（截至 11/30 無更新信件）——請於 12/17（週四）23:59 免費取消期限前向飯店移除或確認。',
     },
     freeCancelSummary: {
       en: 'Free cancel by 11:59 PM on Thu Dec 17 (for Dec 21–23) & Wed Dec 23 (for Dec 27–28)',
@@ -312,8 +313,9 @@ export const hotelStays: readonly HotelStay[] = [
         assignedGuestsLabel: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '可住 2 位成人' },
         petPolicyWarning: {
-          en: 'Non-refundable pet fee currently attached — verify before Dec 17 11:59 PM whether Likuan Chen\'s room needs pet fee.',
-          'zh-TW': '目前掛有不可退還寵物費——請於 12/17 23:59 前確認 Likuan Chen 房間是否實際入住寵物。',
+          en: 'Latest Jul 16 Marriott confirmation still shows a non-refundable pet fee (no updated email found as of Nov 30) — remove or confirm with hotel before Thu, Dec 17 at 11:59 PM.',
+          'zh-TW':
+            '最新 7/16 Marriott 確認信仍列有不可退還寵物清潔費（截至 11/30 無更新信件）——請於 12/17（週四）23:59 免費取消期限前向飯店移除或確認。',
         },
         freeCancelCutoffLabel: { en: 'Thu, Dec 17 at 11:59 PM', 'zh-TW': '12/17（週四）23:59' },
         travelerGroups: ['all'],
@@ -321,7 +323,10 @@ export const hotelStays: readonly HotelStay[] = [
       {
         roomIndex: 2,
         vaultItemId: 'vault-hotel-parkmgm-2',
-        datesLabel: { en: 'Dec 21–23 (2 Nights)', 'zh-TW': '12/21–23（2 晚）' },
+        datesLabel: {
+          en: 'Dec 21–23 (2 Nights · Pet Fee Removed Nov 30)',
+          'zh-TW': '12/21–23（2 晚 · 11/30 已移除寵物費）',
+        },
         checkInDate: '2026-12-21',
         checkOutDate: '2026-12-23',
         nights: 2,
@@ -329,17 +334,16 @@ export const hotelStays: readonly HotelStay[] = [
         assignedTravelerIds: ['shengfu', 'wanning'],
         assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '2 位成人' },
-        petPolicyWarning: {
-          en: 'Non-refundable pet fee currently attached — verify before Dec 17 11:59 PM whether this room needs pet fee.',
-          'zh-TW': '目前掛有不可退還寵物費——請於 12/17 23:59 前確認本房是否需保留寵物設定。',
-        },
         freeCancelCutoffLabel: { en: 'Thu, Dec 17 at 11:59 PM', 'zh-TW': '12/17（週四）23:59' },
         travelerGroups: ['all', 'couples-dec19-21'],
       },
       {
         roomIndex: 3,
         vaultItemId: 'vault-hotel-parkmgm-3',
-        datesLabel: { en: 'Dec 21–23 (2 Nights)', 'zh-TW': '12/21–23（2 晚）' },
+        datesLabel: {
+          en: 'Dec 21–23 (2 Nights · Pet Fee Removed Nov 30)',
+          'zh-TW': '12/21–23（2 晚 · 11/30 已移除寵物費）',
+        },
         checkInDate: '2026-12-21',
         checkOutDate: '2026-12-23',
         nights: 2,
@@ -347,10 +351,6 @@ export const hotelStays: readonly HotelStay[] = [
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
         assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
         capacityLabel: { en: '2 Adults, 2 Kids', 'zh-TW': '2 大 2 小' },
-        petPolicyWarning: {
-          en: 'Non-refundable pet fee attached — confirm which single room hosts the family pet.',
-          'zh-TW': '目前含不可退還寵物費——請確認實際由哪一間房接待家庭寵物。',
-        },
         freeCancelCutoffLabel: { en: 'Thu, Dec 17 at 11:59 PM', 'zh-TW': '12/17（週四）23:59' },
         travelerGroups: ['all'],
       },
@@ -365,10 +365,6 @@ export const hotelStays: readonly HotelStay[] = [
         assignedTravelerIds: ['likuan'],
         assignedGuestsLabel: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         capacityLabel: { en: '1 Adult', 'zh-TW': '1 位成人' },
-        petPolicyWarning: {
-          en: 'No pet fee listed on any Dec 27–28 room — verify pet room before cutoff.',
-          'zh-TW': '12/27–28 三間房目前均未登記寵物——請提前確認寵物入住安排。',
-        },
         freeCancelCutoffLabel: { en: 'Wed, Dec 23 at 11:59 PM', 'zh-TW': '12/23（週三）23:59' },
         travelerGroups: ['all'],
       },
@@ -382,15 +378,7 @@ export const hotelStays: readonly HotelStay[] = [
         roomType: { en: 'Salon Double, 2 Queen', 'zh-TW': 'Salon Double, 2 Queen（沙龍雙皇后床寬敞客房）' },
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
         assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
-        capacityLabel: { en: '4 Adults (⚠ Verify 2A+2K)', 'zh-TW': '目前登記 4 成人（⚠ 請改為 2大2小）' },
-        capacityWarning: {
-          en: 'Currently booked as 4 Adults (triggering extra-adult fee); update to 2 Adults + 2 Kids.',
-          'zh-TW': '目前訂單誤設為 4 位成人（產生額外成人加價），請更新為 2 大 2 小。',
-        },
-        petPolicyWarning: {
-          en: 'No pet fee listed on Dec 27–28 stay — verify if pet stays in this room.',
-          'zh-TW': '12/27–28 尚未加註寵物——請確認寵物是否入住本房。',
-        },
+        capacityLabel: { en: '4 Adults', 'zh-TW': '4 位成人' },
         freeCancelCutoffLabel: { en: 'Wed, Dec 23 at 11:59 PM', 'zh-TW': '12/23（週三）23:59' },
         travelerGroups: ['all'],
       },
@@ -405,10 +393,6 @@ export const hotelStays: readonly HotelStay[] = [
         assignedTravelerIds: ['shengfu', 'wanning'],
         assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '2 位成人' },
-        petPolicyWarning: {
-          en: 'No pet fee listed on any Dec 27–28 room.',
-          'zh-TW': '12/27–28 未登記寵物。',
-        },
         freeCancelCutoffLabel: { en: 'Wed, Dec 23 at 11:59 PM', 'zh-TW': '12/23（週三）23:59' },
         travelerGroups: ['all'],
       },
@@ -436,8 +420,9 @@ export const hotelStays: readonly HotelStay[] = [
       'zh-TW': '附設付費平面停車場；往北步行 3–4 分鐘即達免費接駁車 Springdale Shuttle Stop 4',
     },
     perksAndPoliciesSummary: {
-      en: '3 rooms for 4 Christmas nights. Two rooms carry partner rate ID check-in requirements and one has 4 Nightly Upgrade Awards pending review from Fri Dec 18 (unlock BookingVault for details).',
-      'zh-TW': '聖誕假期連住 4 晚共 3 間房。其中兩間需出示專案識別證件，且一間已申請 4 晚升等券將於 12/18 起揭曉（請解鎖預訂保險箱查看詳情）。',
+      en: '3 rooms for 4 Christmas nights. Latest Jul 16 Marriott confirmation still lists a pet fee on Room 1 (remove or confirm before Sun Dec 20 11:59 PM); two rooms carry partner rate ID check-in requirements and one has 4 Nightly Upgrade Awards pending review from Fri Dec 18 (unlock BookingVault for details).',
+      'zh-TW':
+        '聖誕假期連住 4 晚共 3 間房。第一間房最新 7/16 Marriott 確認信仍列有寵物清潔費（請於 12/20 23:59 免費取消期限前移除或確認）；其中兩間需出示專案識別證件，且一間已申請 4 晚升等券將於 12/18 起揭曉（請解鎖預訂保險箱查看詳情）。',
     },
     freeCancelSummary: {
       en: 'Free cancellation until Sun, Dec 20, 2026 at 11:59 PM',
@@ -454,7 +439,12 @@ export const hotelStays: readonly HotelStay[] = [
         roomType: { en: 'Standard, 2 Queen', 'zh-TW': 'Standard, 2 Queen（標準雙皇后床房）' },
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
         assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
-        capacityLabel: { en: '2 Adults, 2 Kids (Pet Registered)', 'zh-TW': '2 大 2 小（含寵物入住登記）' },
+        capacityLabel: { en: '2 Adults, 2 Kids', 'zh-TW': '2 大 2 小' },
+        petPolicyWarning: {
+          en: 'Latest Jul 16 Marriott confirmation still shows a non-refundable pet fee (no updated email found as of Nov 30) — remove or confirm with hotel before Sun, Dec 20 at 11:59 PM.',
+          'zh-TW':
+            '最新 7/16 Marriott 確認信仍列有不可退還寵物清潔費（截至 11/30 無更新信件）——請於 12/20（週日）23:59 免費取消期限前向飯店移除或確認。',
+        },
         rateEligibilityReminder: {
           en: 'Partner rate — unlock BookingVault for required check-in ID reminder.',
           'zh-TW': '企業專案房價——請解鎖預訂保險箱查看入住必備證件提醒。',
@@ -518,8 +508,8 @@ export const hotelStays: readonly HotelStay[] = [
       'zh-TW': '免費自助停車（另設付費代客停車與電動車充電服務）',
     },
     perksAndPoliciesSummary: {
-      en: 'Two ground-floor Cottage Jr Suites with patios & fireplaces plus one Lodge Double room. Verify 2A+2K guest count and partner-rate ID requirement on Room 3.',
-      'zh-TW': '兩間一樓壁爐露台 Cottage Jr Suite ＋ 一間主樓 Lodge Double 雙床房。請確認第三間房 2 大 2 小入住人數與專案證件（詳見預訂保險箱）。',
+      en: 'Two ground-floor Cottage Jr Suites with patios & fireplaces plus one Lodge Double room. Room 3 carries a partner-rate ID check-in requirement (unlock BookingVault for details).',
+      'zh-TW': '兩間一樓壁爐露台 Cottage Jr Suite ＋ 一間主樓 Lodge Double 雙床房。第三間房入住時須出示企業專案識別證件（詳見預訂保險箱）。',
     },
     freeCancelSummary: {
       en: 'Free cancellation until Fri, Dec 25, 2026 at 11:59 PM',
@@ -570,11 +560,7 @@ export const hotelStays: readonly HotelStay[] = [
         roomType: { en: 'Lodge Double, 2 Double Beds', 'zh-TW': 'Lodge Double, 2 Double Beds（主樓雙床客房）' },
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
         assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
-        capacityLabel: { en: '4 Adults (⚠ Verify 2A+2K)', 'zh-TW': '目前登記 4 成人（⚠ 請改為 2大2小）' },
-        capacityWarning: {
-          en: 'Booked as 4 Adults — confirm 2 Adults + 2 Kids guest count.',
-          'zh-TW': '目前訂單登記為 4 位成人——請確認調整為 2 大 2 小。',
-        },
+        capacityLabel: { en: '4 Adults', 'zh-TW': '4 位成人' },
         rateEligibilityReminder: {
           en: 'Partner rate — unlock BookingVault for required check-in ID reminder.',
           'zh-TW': '企業專案房價——請解鎖預訂保險箱查看入住必備證件提醒。',

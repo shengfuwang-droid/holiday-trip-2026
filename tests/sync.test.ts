@@ -23,6 +23,7 @@ import {
   type SecretsManifest,
   scanForSecretLeaks,
 } from '../src/validation/secret-leak-scanner.ts';
+import type { SyncState } from '../src/types/index.ts';
 
 const tempDirs: string[] = [];
 
@@ -240,6 +241,33 @@ describe('Seam 3: Default secret redaction & BookingVault candidate detection (r
   });
 });
 
+const rev221MockBaseline: SyncState = {
+  ...syncStateBaseline,
+  headRevisionId: '221',
+  docsApiRevisionId:
+    'AHj4eMRYKwsg7n7uskv1ASq61lHWyq2o93C0jaStoeh6wZG5xiXtoAcDUhH9w8cvXWLuPNK51uc-Pa-6Pf7Gy9xBJNArAH4TuM-TjHKKqg',
+  modifiedTime: '2026-11-28T20:07:46.577Z',
+  headContentRevisionModifiedTime: '2026-11-28T19:53:49.390Z',
+  lastCheckedAt: '2026-11-28T20:07:46.577Z',
+  contentSha256: '67195442da2c4ed5015c30065890141bf236c73127b58eeab338fa1aa18cc01f',
+  tabs: [
+    {
+      tabId: 't.0',
+      index: 0,
+      title: 'Itinerary: Las Vegas, Zion & Sonoma',
+      headingTitle: 'Holiday Itinerary: Las Vegas, Zion National Park & Sonoma',
+      contentSha256: 'ec8b4529a549f7919bd98e91ad96fbaa2d1fa9d4427ea5d91dbc5d5138017415',
+    },
+    {
+      tabId: 't.il0qhttz33gs',
+      index: 1,
+      title: 'Dining & Activity Guides',
+      headingTitle: 'Dining, Sightseeing & Activity Guides: Las Vegas, Zion & Sonoma',
+      contentSha256: 'f03a0455428aacdf71a1b29cdc717cb4b278997099abef6afc3ab01842dfd38b',
+    },
+  ],
+};
+
 function buildRev221MockExecutor(tabPayloads?: { readonly tab0?: string; readonly tab1?: string }) {
   const executedCommands: string[] = [];
 
@@ -287,7 +315,7 @@ function buildRev221MockExecutor(tabPayloads?: { readonly tab0?: string; readonl
       return JSON.stringify({
         documentId: MASTER_DOC_ID,
         title: 'Holiday Itinerary: Las Vegas & Zion National Park',
-        revisionId: syncStateBaseline.docsApiRevisionId,
+        revisionId: rev221MockBaseline.docsApiRevisionId,
         tabs: [
           { tabProperties: { tabId: 't.0', title: 'Itinerary: Las Vegas, Zion & Sonoma', index: 0 } },
           { tabProperties: { tabId: 't.il0qhttz33gs', title: 'Dining & Activity Guides', index: 1 } },
@@ -333,7 +361,7 @@ describe('Seam 4: Unchanged baseline 221 detection, .sync-cache seeding & SyncSt
     const dir = makeTempDir();
     const syncStatePath = join(dir, 'sync-state.json');
     const fixedBaseline = {
-      ...syncStateBaseline,
+      ...rev221MockBaseline,
       lastCheckedAt: '2026-11-28T20:07:46.577Z',
     };
     writeFileSync(syncStatePath, `${JSON.stringify(fixedBaseline, null, 2)}\n`, 'utf8');
@@ -385,10 +413,10 @@ describe('Seam 4: Unchanged baseline 221 detection, .sync-cache seeding & SyncSt
     const syncStatePath = join(dir, 'sync-state.json');
 
     const unhydratedBaseline = {
-      ...syncStateBaseline,
+      ...rev221MockBaseline,
       lastCheckedAt: '2026-11-28T20:07:46.577Z',
       contentSha256: 'rev-221-placeholder',
-      tabs: syncStateBaseline.tabs.map((t) => ({ ...t, contentSha256: null })),
+      tabs: rev221MockBaseline.tabs.map((t) => ({ ...t, contentSha256: null })),
     };
     writeFileSync(syncStatePath, `${JSON.stringify(unhydratedBaseline, null, 2)}\n`, 'utf8');
 
@@ -505,7 +533,11 @@ describe('Seam 5: Revision bump, tab markdown diff, comment resolution/reply, sn
     '- **Desert Pearl Bistro** — https://maps.apple.com/?q=Desert+Pearl+Bistro',
   ].join('\n');
 
-  function buildRev222ChangedClient(options?: { commentResolved?: boolean }) {
+  function buildRev222ChangedClient(options?: {
+    commentResolved?: boolean;
+    customTab0?: string;
+    customTab1?: string;
+  }) {
     const resolved = options?.commentResolved ?? true;
     return createCliWorkspaceSyncClient(async (binary, args) => {
       if (binary === 'gdrive' && args[1] === 'info' && args[2] === MASTER_DOC_ID) {
@@ -573,10 +605,10 @@ describe('Seam 5: Revision bump, tab markdown diff, comment resolution/reply, sn
         });
       }
       if (binary === 'gdocs' && args[1] === 'read' && args[2] === MASTER_DOC_ID && args.includes('t.0')) {
-        return updatedTab0;
+        return options?.customTab0 ?? updatedTab0;
       }
       if (binary === 'gdocs' && args[1] === 'read' && args[2] === MASTER_DOC_ID && args.includes('t.il0qhttz33gs')) {
-        return updatedTab1;
+        return options?.customTab1 ?? updatedTab1;
       }
       if (binary === 'gdrive' && args[1] === 'info' && args[2] === COMPANION_SMOKE_FREE_DOC_ID) {
         return JSON.stringify({
@@ -598,7 +630,7 @@ describe('Seam 5: Revision bump, tab markdown diff, comment resolution/reply, sn
     const cacheDir = join(dir, '.sync-cache');
 
     const report = await runUpstreamSyncCheck({
-      baseline: syncStateBaseline,
+      baseline: rev221MockBaseline,
       client: buildRev222ChangedClient({ commentResolved: true }),
       cacheDir,
       previousTabMarkdown: {
@@ -665,9 +697,73 @@ describe('Seam 5: Revision bump, tab markdown diff, comment resolution/reply, sn
     expect(leakScan.findings).toEqual([]);
   });
 
+  it('never leaks markdown-escaped bold confirmation codes (**\\#...**) or bold dollar totals (**$...**) into candidateNewVenues or formatted briefs', async () => {
+    const dir = makeTempDir();
+    const cacheDir = join(dir, '.sync-cache');
+
+    const escapedConfCode = '99887766';
+    const dollarTotal = ['$', '543', '.21'].join('');
+    const boldEscapedConfSpan = `**\\#${escapedConfCode}**`;
+    const boldDollarSpan = `**${dollarTotal}**`;
+
+    const syntheticManifest: SecretsManifest = {
+      confirmationCodes: [`#${escapedConfCode}`, escapedConfCode],
+      eTickets: [],
+      dollarAmounts: [dollarTotal],
+      corporateIdNotes: [],
+      privateUrls: [],
+    };
+
+    const hotelDiffTab0 = [
+      '# Holiday Itinerary: Las Vegas, Zion National Park & Sonoma',
+      '',
+      '## Section 2: Confirmed Hotels',
+      `| Room 2 | **The Reserve at Park MGM** | ${boldEscapedConfSpan} | ${boldDollarSpan} (Pet fee removed Nov 30) |`,
+      `| Extra Stop | **Sunset Desert Bakery** | ${boldEscapedConfSpan} | ${boldDollarSpan} |`,
+    ].join('\n');
+
+    const report = await runUpstreamSyncCheck({
+      baseline: rev221MockBaseline,
+      client: buildRev222ChangedClient({
+        commentResolved: true,
+        customTab0: hotelDiffTab0,
+        customTab1: baselineTab1,
+      }),
+      cacheDir,
+      previousTabMarkdown: {
+        't.0': baselineTab0,
+        't.il0qhttz33gs': baselineTab1,
+      },
+      knownPlaces: places,
+      secretsManifest: syntheticManifest,
+      now: '2026-12-01T19:00:00.000Z',
+    });
+
+    const candidateNames = report.candidateNewVenues.map((v) => v.name);
+    expect(candidateNames).toContain('Sunset Desert Bakery');
+    expect(candidateNames.some((n) => n.includes(escapedConfCode))).toBe(false);
+    expect(candidateNames.some((n) => n.includes(dollarTotal) || n.includes('543'))).toBe(false);
+
+    const brief = formatChiefOfStaffSyncBrief(report);
+    expect(brief).toContain('Sunset Desert Bakery');
+    expect(brief).not.toContain(escapedConfCode);
+    expect(brief).not.toContain(dollarTotal);
+
+    writeFileSync(join(cacheDir, 'latest-sync-brief.md'), `${brief}\n`, 'utf8');
+    writeFileSync(
+      join(cacheDir, 'latest-sync-report.json'),
+      `${JSON.stringify(report, null, 2)}\n`,
+      'utf8',
+    );
+
+    const leakScan = scanForSecretLeaks([cacheDir], syntheticManifest);
+    expect(leakScan.findings).toEqual([]);
+    expect(leakScan.clean).toBe(true);
+  });
+
   it('detects unresolved reply updates on doco.kJ4K7BKtuXFsDvENuWTLNA and honors redact: false (--no-redact) for local terminal inspection', async () => {
     const report = await runUpstreamSyncCheck({
-      baseline: syncStateBaseline,
+      baseline: rev221MockBaseline,
       client: buildRev222ChangedClient({ commentResolved: false }),
       previousTabMarkdown: {
         't.0': baselineTab0,

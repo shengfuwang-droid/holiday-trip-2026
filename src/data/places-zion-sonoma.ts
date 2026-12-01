@@ -162,8 +162,9 @@ export const placesZionSonoma: readonly Place[] = [
       'zh-TW': '距離 Zion National Park 南口僅 1.3 英里；沿平坦人行道向北步行 3–4 分鐘即達 Springdale Shuttle Stop 4，嬰兒推車友善且長輩友善（附設付費停車場）。',
     },
     petPolicyNote: {
-      en: 'Pet-friendly room booked for the Tampa family room (nightly non-refundable pet fee included; unlock BookingVault for exact room assignment).',
-      'zh-TW': '已為 Polin & Meiyin 家庭房型加註寵物入住許可（含不可退還寵物清潔費，房號與明細請見預訂保險箱）。',
+      en: "Latest Jul 16 Marriott confirmation still shows a non-refundable pet fee on Polin Wang & Meiyin Chen (Ariel)'s family room (no updated email found as of Nov 30) — remove or confirm with hotel before Sun, Dec 20 at 11:59 PM (unlock BookingVault for confirmation code).",
+      'zh-TW':
+        '最新 7/16 Marriott 確認信仍於 Polin Wang 與 Meiyin Chen (Ariel) 一家的家庭房列有不可退還寵物清潔費（截至 11/30 尚無更新信件）——請於 12/20（週日）23:59 免費取消期限前向飯店移除或確認（訂房代號請見預訂保險箱）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Stay 3 (Dec 23–27)', 'zh-TW': '第三段住宿（12/23–27 聖誕 4 晚）' },
@@ -956,8 +957,8 @@ export const placesZionSonoma: readonly Place[] = [
       'zh-TW': "位於 Historic Sonoma Plaza 以南 1 英里（Broadway / CA-12），包含一樓庭園壁爐小木屋套房與主樓客房；提供免費自助停車（另設付費代客停車含電動車充電），館內 Benicia's Kitchen 每日 07:00–20:00 供應早餐咖啡，嬰兒推車友善且長輩友善。",
     },
     petPolicyNote: {
-      en: 'Confirm 2 Adults + 2 Kids guest count on the Tampa family room (currently booked as 4 Adults) and any pet registration needs.',
-      'zh-TW': '請確認 Polin & Meiyin 家庭房型入住人數設定（2 大 2 小）及是否需加註寵物隨行。',
+      en: 'Dog-friendly resort property (no pet fee attached to the three booked rooms; contact hotel directly if adding a pet prior to check-in).',
+      'zh-TW': '寵物友善渡假飯店（目前三筆訂房皆未加註寵物清潔費；若需攜帶寵物入住請提前聯繫飯店登記）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Stay 4 (Dec 30 – Jan 1)', 'zh-TW': '第六段跨年住宿（12/30–1/1 共 2 晚）' },

@@ -62,6 +62,7 @@ export interface CandidateVenueFinding {
   readonly hasGoogleMapsUrlInDoc: boolean;
   readonly appleMapsHazardDetected: boolean;
   readonly extractedGoogleMapsUrl?: string;
+  readonly linePreview?: string;
 }
 
 export interface VaultCandidateFinding {
@@ -399,12 +400,22 @@ function computeDigestLineDiff(
   return { addedRawLines, removedRedactedLines };
 }
 
+const CANDIDATE_SENSITIVE_SPAN_REGEX =
+  /^[\\#$€£¥+-]|[$€£¥]\s*\d|\\?#[A-Z0-9][A-Z0-9-]{3,}\b|\b(?:conf(?:irmation)?|pnr|booking|reservation|locator|eticket|voucher)\b/i;
+
 function extractCandidateVenuesFromAddedLines(
   addedLines: readonly string[],
   tabId: string,
   sectionHeading: string,
   knownPlaceNamesLower: ReadonlySet<string>,
+  options?: {
+    readonly redact?: boolean;
+    readonly secretsManifest?: SecretsManifest;
+  },
 ): readonly CandidateVenueFinding[] {
+  const redact = options?.redact ?? true;
+  const secretsManifest = options?.secretsManifest;
+  const safeSectionHeading = maybeRedact(sectionHeading, redact, secretsManifest);
   const findings: CandidateVenueFinding[] = [];
   const seenNames = new Set<string>();
 
@@ -454,6 +465,13 @@ function extractCandidateVenuesFromAddedLines(
     }
 
     for (const rawName of candidatesInLine) {
+      if (
+        CANDIDATE_SENSITIVE_SPAN_REGEX.test(rawName) ||
+        detectSensitiveVaultCategories(rawName, { secretsManifest }).length > 0
+      ) {
+        continue;
+      }
+
       const cleaned = rawName.replace(/\s*\([^)]*\)\s*$/, '').trim();
       const lower = cleaned.toLowerCase();
       if (
@@ -461,8 +479,15 @@ function extractCandidateVenuesFromAddedLines(
         genericBoldIgnore.has(lower) ||
         seenNames.has(lower) ||
         knownPlaceNamesLower.has(lower) ||
-        /^\d/.test(cleaned)
+        /^\d/.test(cleaned) ||
+        CANDIDATE_SENSITIVE_SPAN_REGEX.test(cleaned) ||
+        detectSensitiveVaultCategories(cleaned, { secretsManifest }).length > 0
       ) {
+        continue;
+      }
+
+      const safeName = maybeRedact(cleaned, redact, secretsManifest);
+      if (redact && safeName.includes('[REDACTED:')) {
         continue;
       }
 
@@ -479,12 +504,13 @@ function extractCandidateVenuesFromAddedLines(
 
       seenNames.add(lower);
       findings.push({
-        name: cleaned,
+        name: safeName,
         tabId,
-        sectionHeading,
+        sectionHeading: safeSectionHeading,
         hasGoogleMapsUrlInDoc: Boolean(googleMapsMatch),
         appleMapsHazardDetected,
         ...(googleMapsMatch ? { extractedGoogleMapsUrl: googleMapsMatch[0] } : {}),
+        linePreview: maybeRedact(line.trim(), redact, secretsManifest),
       });
     }
   }
@@ -811,6 +837,7 @@ export async function runUpstreamSyncCheck(
         tabId,
         rawSectionHeading,
         knownPlaceNamesLower,
+        { redact, secretsManifest },
       ),
     );
     for (const rawLine of rawLines) {

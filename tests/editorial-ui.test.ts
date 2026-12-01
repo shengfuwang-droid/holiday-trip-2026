@@ -361,6 +361,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(dialogText).toContain('doco.kJ4K7BKtuXFsDvENuWTLNA');
     expect(dialogText).toContain('Zion Canyon Hot Springs');
     expect(dialogText).toContain('2nd Family Vehicle');
+    expect(dialogText).toContain('Remaining Pet Fees');
     expect(dialogText).toContain('2A+2K');
     expect(dialogText).toContain('Jardin');
     expect(dialogText).toContain('Awakening');
