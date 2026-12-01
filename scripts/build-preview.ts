@@ -84,6 +84,8 @@ function renderPrerenderedPreviewMarkup(): PrerenderedDomFragments {
       places,
       vaultEnvelope: encryptedVaultEnvelope,
       initialLocale: 'en',
+      // Static preview always ships the default Full view; hydration then honors a stored 'phone' choice
+      initialUiMode: 'full',
       pwaStatusStore: pwaStore,
     });
 

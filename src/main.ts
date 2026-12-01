@@ -1,6 +1,7 @@
 import './styles/tokens.css';
 import './styles/layout.css';
 import './styles/components.css';
+import './styles/phone-view.css';
 import { encryptedVaultEnvelope, places, tripDataset } from './data/index.ts';
 import { createPwaStatusStore, registerCanyonServiceWorker } from './pwa/index.ts';
 import { mountHolidayTripApp } from './ui/index.ts';

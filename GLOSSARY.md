@@ -43,3 +43,17 @@ _Avoid_: Secret store, password manager, admin panel, private tab
 **SyncState**:
 The recorded upstream snapshot metadata of the read-only Master Google Doc — capturing its revision identifier, last-modified timestamp, unresolved comment anchors, and last verification date — used to detect itinerary edits during daily sync checks.
 _Avoid_: Cache file, lockfile, webhook state
+
+## Presentation & Navigation Modes
+
+**UiMode**:
+The explicit per-device layout chrome mode (`'full' | 'phone'`) persisted under `holiday-trip-ui-mode`, defaulting to `'full'` and switched only via manual user action (`#ui-mode-toggle`) — never automatically by viewport width.
+_Avoid_: Responsive breakpoint, mobile auto-mode, theme, device type
+
+**Full view**:
+The default editorial layout (`UiMode = 'full'`) featuring the sticky top header with top-bar primary tabs (`nav.primary-nav`), wrapped `TravelerGroup` filter chips, and the 7-column Week / Calendar Summary grid on wide screens.
+_Avoid_: Desktop mode, classic view, web view
+
+**Phone view**:
+The opt-in, phone-optimized layout (`UiMode = 'phone'`) featuring a compact single-column header, fixed thumb-reachable bottom tab bar (`nav.bottom-tab-bar`), horizontally scrollable `TravelerGroup` and day-picker rails, stacked `DayPlan` summary list, full-width Google Maps buttons, and a centered `30rem` column on wide screens — with 100% feature parity to Full view.
+_Avoid_: Mobile mode, compact view, mini app, responsive view

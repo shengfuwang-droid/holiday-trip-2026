@@ -1,6 +1,8 @@
 :root {
   /* Sunlit Southwest-to-Sonoma Editorial Paper Surfaces */
   --surface-paper: #faf7f2;
+  --surface-paper-translucent: rgba(250, 247, 242, 0.96);
+  --surface-tabbar-translucent: rgba(250, 247, 242, 0.98);
   --surface-elevated: #ffffff;
   --surface-sandstone: #f3ede2;
   --surface-linen: #eae1d2;
@@ -53,6 +55,7 @@
   --border-subtle: rgba(31, 29, 26, 0.12);
   --border-strong: rgba(31, 29, 26, 0.24);
   --shadow-card: 0 2px 8px rgba(31, 29, 26, 0.05), 0 1px 2px rgba(31, 29, 26, 0.04);
+  --shadow-tabbar: 0 -2px 10px rgba(31, 29, 26, 0.08);
   --shadow-floating: 0 14px 36px rgba(31, 29, 26, 0.16), 0 2px 8px rgba(31, 29, 26, 0.08);
 
   /* Editorial Typography — 100% Local/System Stack (Zero External Network Requests) */

@@ -269,7 +269,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
         className: 'section-kicker',
         text: t(UI_LABELS.travelerGroupFilterLabel, locale),
       }),
-      el('div', { className: 'wrap-rail' }, groupChips),
+      el('div', { className: 'wrap-rail group-chip-rail' }, groupChips),
       el('p', {
         className: 'secondary-copy',
         text: `${t(filtered.group.label, locale)} — ${t(filtered.group.description, locale)}`,

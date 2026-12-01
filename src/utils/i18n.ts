@@ -169,6 +169,38 @@ export const UI_LABELS = {
     en: 'Primary companion views',
     'zh-TW': '主要瀏覽分頁',
   },
+  uiModePhone: {
+    en: 'Phone view',
+    'zh-TW': '手機版',
+  },
+  uiModeFull: {
+    en: 'Full view',
+    'zh-TW': '完整版',
+  },
+  uiModeSwitchToPhoneAria: {
+    en: 'Switch to Phone view',
+    'zh-TW': '切換為手機版',
+  },
+  uiModeSwitchToFullAria: {
+    en: 'Switch to Full view',
+    'zh-TW': '切換為完整版',
+  },
+  itineraryTabShort: {
+    en: 'Plan',
+    'zh-TW': '行程',
+  },
+  flightsAndLodgingTabShort: {
+    en: 'Booking',
+    'zh-TW': '預訂',
+  },
+  guidesTabShort: {
+    en: 'Explore',
+    'zh-TW': '探索',
+  },
+  placesTabShort: {
+    en: 'Places',
+    'zh-TW': '地點',
+  },
   travelerGroupFilterLabel: {
     en: 'Filter by Traveler Group',
     'zh-TW': '依同行組別篩選行程',

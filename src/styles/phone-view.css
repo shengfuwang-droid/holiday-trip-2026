@@ -1,0 +1,193 @@
+/*
+ * Phone view (ticket 06) — opt-in via #ui-mode-toggle, never automatic by viewport width.
+ * Every rule is scoped to .app-shell[data-ui-mode='phone'] so the default Full view is untouched.
+ * Neutral hairlines only (zero colored border accents); reuses tokens.css; >= 1rem text.
+ */
+
+.app-shell[data-ui-mode='phone'] {
+  --phone-column-max: 30rem;
+  /* 0.5rem + ~4.25rem tab + 0.5rem + breathing room (safe-area inset added separately) */
+  --phone-tabbar-height: 5.5rem;
+  width: 100%;
+  max-width: var(--phone-column-max);
+  margin-inline: auto;
+  /* Keep the last content + footer clear of the fixed bottom tab bar */
+  padding-bottom: calc(var(--phone-tabbar-height) + env(safe-area-inset-bottom, 0px));
+  overflow-x: clip;
+}
+
+/* Wide screens: centered phone-width column framed by a neutral hairline */
+@media (min-width: 32rem) {
+  .app-shell[data-ui-mode='phone'] {
+    border-inline: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Compact header: title, EN / 繁體中文, Phone / Full toggle (+ alerts & BookingVault) */
+.app-shell[data-ui-mode='phone'] .site-header {
+  position: static;
+  backdrop-filter: none;
+  background-color: var(--surface-paper);
+}
+
+.app-shell[data-ui-mode='phone'] .header-inner {
+  max-width: none;
+  padding: 0.625rem 0.875rem 0.625rem;
+  gap: 0.5rem;
+}
+
+.app-shell[data-ui-mode='phone'] .brand-kicker {
+  display: none;
+}
+
+.app-shell[data-ui-mode='phone'] .brand-block {
+  flex-basis: 100%;
+}
+
+.app-shell[data-ui-mode='phone'] .brand-title {
+  font-size: 1.125rem;
+}
+
+/* 2 x 2 control grid: EN / 繁體中文 + Phone / Full toggle, then alerts + BookingVault */
+.app-shell[data-ui-mode='phone'] .utility-controls {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-shell[data-ui-mode='phone'] .utility-controls > .btn {
+  min-width: 0;
+  padding-inline: 0.5rem;
+}
+
+/* Offline badge stays visible in the footer status row (#pwa-offline-status) */
+.app-shell[data-ui-mode='phone'] #header-pwa-slot {
+  display: none;
+}
+
+/* Single-column content */
+.app-shell[data-ui-mode='phone'] .main-content,
+.app-shell[data-ui-mode='phone'] .app-main[data-itinerary-view='week'] {
+  max-width: none;
+  padding: 1rem 0.875rem 2rem;
+  gap: 1.125rem;
+}
+
+.app-shell[data-ui-mode='phone'] .footer-inner {
+  max-width: none;
+}
+
+.app-shell[data-ui-mode='phone'] .cards-grid.two-col {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-shell[data-ui-mode='phone'] .view-switch-btn {
+  flex: 1 1 8rem;
+  padding-inline: 0.75rem;
+}
+
+/* Note: .app-shell[data-ui-mode='phone'] .group-chip-rail shares .scroll-rail in layout.css */
+
+/* Week / Calendar Summary: stacked list of DayPlan summaries — no 7-column grid on any width */
+.app-shell[data-ui-mode='phone'] .calendar-weekday-row,
+.app-shell[data-ui-mode='phone'] .calendar-pad-cell {
+  display: none;
+}
+
+.app-shell[data-ui-mode='phone'] .calendar-week-grid,
+.app-shell[data-ui-mode='phone'] .calendar-extended-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  max-width: none;
+}
+
+.app-shell[data-ui-mode='phone'] .day-plan-summary {
+  padding: 1rem;
+}
+
+.app-shell[data-ui-mode='phone'] .day-plan-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.app-shell[data-ui-mode='phone'] .calendar-open-btn,
+.app-shell[data-ui-mode='phone'] .calendar-maps-btn {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+/* Full-width Google Maps buttons */
+.app-shell[data-ui-mode='phone'] .btn-maps {
+  flex: 1 1 100%;
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Fixed, thumb-reachable bottom tab bar (exactly 4 role="tab" buttons) */
+.bottom-tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  max-width: var(--phone-column-max, 30rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-touch);
+  padding: 0.5rem 0.25rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background-color: var(--surface-tabbar-translucent);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-tabbar);
+}
+
+.bottom-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 0;
+  min-height: var(--touch-min);
+  padding: 0.25rem 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.bottom-tab:hover {
+  background-color: var(--surface-sandstone);
+  color: var(--ink-primary);
+}
+
+.bottom-tab[aria-selected='true'] {
+  background-color: var(--surface-espresso);
+  border-color: var(--surface-espresso);
+  color: var(--ink-on-dark);
+}
+
+.bottom-tab-glyph {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.bottom-tab-label {
+  max-width: 100%;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-tab {
+    transition: none;
+  }
+}

@@ -14,7 +14,7 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background-color: rgba(250, 247, 242, 0.96);
+  background-color: var(--surface-paper-translucent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -116,15 +116,18 @@
   }
 }
 
-/* Horizontal Scrollable Strips (TravelerGroup, Leg Jump, Day Picker) */
-.scroll-rail {
+/* Horizontal Scrollable Strips (TravelerGroup in Phone view, Leg Jump, Day Picker) */
+.scroll-rail,
+.app-shell[data-ui-mode='phone'] .group-chip-rail {
   display: flex;
+  flex-wrap: nowrap;
   align-items: stretch;
   gap: var(--gap-touch);
   overflow-x: auto;
   padding: 0.25rem 0.125rem 0.5rem;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 .wrap-rail {

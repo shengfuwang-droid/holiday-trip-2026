@@ -6,7 +6,6 @@ import {
 import type {
   BookingVaultEnvelope,
   Locale,
-  LocalizedText,
   Place,
   TravelerGroupId,
   TripDataset,
@@ -24,16 +23,26 @@ import {
 } from '../utils/index.ts';
 import { createAlertsDrawerDialog } from './alerts-drawer.ts';
 import { el } from './dom.ts';
+import { type MainTabId, renderPrimaryNav } from './primary-nav.ts';
 import { renderBookingsTab } from './tab-bookings.ts';
 import { type GuideFilterState, renderGuidesTab } from './tab-guides.ts';
 import { renderItineraryTab } from './tab-itinerary.ts';
 import { type PlaceDirectoryState, renderPlacesTab } from './tab-places.ts';
+import {
+  type UiMode,
+  getNextUiMode,
+  normalizeUiMode,
+  persistUiMode,
+  readPersistedUiMode,
+  renderUiModeToggle,
+} from './ui-mode.ts';
 import { createVaultModalDialog } from './vault-modal.ts';
 import type { VaultReadContext } from './vault-panel.ts';
 
 export type { ItineraryViewMode } from '../utils/index.ts';
 
-export type MainTabId = 'itinerary' | 'bookings' | 'guides' | 'places';
+export type { MainTabId } from './primary-nav.ts';
+export type { UiMode } from './ui-mode.ts';
 
 export type GuideRegionFilter = 'all' | 'las-vegas' | 'wynn' | 'zion-utah' | 'sonoma-ca';
 
@@ -55,12 +64,15 @@ export interface MountAppOptions {
   readonly vaultEnvelope: BookingVaultEnvelope;
   readonly initialLocale?: Locale;
   readonly initialItineraryView?: ItineraryViewMode;
+  /** Explicit UI mode (e.g. `'full'` for the static pre-render); omitted → per-device stored choice, else `'full'`. */
+  readonly initialUiMode?: UiMode;
   readonly pwaStatusStore?: PwaStatusStore;
 }
 
 export interface HolidayTripAppController {
   readonly getLocale: () => Locale;
   readonly getItineraryViewMode: () => ItineraryViewMode;
+  readonly getUiMode: () => UiMode;
   readonly isVaultUnlocked: () => boolean;
   readonly lockVault: () => void;
   readonly getPwaState: () => PwaConnectivityState;
@@ -117,6 +129,11 @@ export function mountHolidayTripApp(
 
   let locale: Locale = readPersistedLocale(options.initialLocale);
   let activeTab: MainTabId = 'itinerary';
+  // Manual-only UI mode: never auto-switched by viewport width; stored per device, default 'full'
+  let uiMode: UiMode =
+    options.initialUiMode !== undefined
+      ? normalizeUiMode(options.initialUiMode)
+      : readPersistedUiMode();
   // Fresh mounts/reloads always open on the default 'week' (Calendar Summary) home view; in-memory state preserves active view across tabs
   let itineraryViewMode: ItineraryViewMode = normalizeItineraryViewMode(
     options.initialItineraryView,
@@ -170,6 +187,13 @@ export function mountHolidayTripApp(
     locale = locale === 'en' ? 'zh-TW' : 'en';
     persistLocale(locale);
     render();
+  }
+
+  function toggleUiMode(): void {
+    uiMode = getNextUiMode(uiMode);
+    persistUiMode(uiMode);
+    render();
+    root.querySelector<HTMLButtonElement>('#ui-mode-toggle')?.focus({ preventScroll: true });
   }
 
   function setGroup(groupId: TravelerGroupId): void {
@@ -226,6 +250,7 @@ export function mountHolidayTripApp(
     root.dataset['daysReady'] = String(dataset.dayPlans.length);
     root.dataset['locale'] = locale;
     root.dataset['itineraryView'] = itineraryViewMode;
+    root.dataset['uiMode'] = uiMode;
 
     const filtered = filterItineraryByGroup(dataset, selectedGroupId);
 
@@ -272,28 +297,10 @@ export function mountHolidayTripApp(
     });
     vaultBtn.addEventListener('click', () => openVaultModalFn?.(vaultBtn));
 
-    const tabSpecs: readonly { id: MainTabId; label: LocalizedText }[] = [
-      { id: 'itinerary', label: UI_LABELS.itineraryTab },
-      { id: 'bookings', label: UI_LABELS.flightsAndLodgingTab },
-      { id: 'guides', label: UI_LABELS.guidesTab },
-      { id: 'places', label: UI_LABELS.placesTab },
-    ];
+    const uiModeToggle = renderUiModeToggle({ uiMode, locale, onToggle: toggleUiMode });
 
-    const navButtons = tabSpecs.map((spec) => {
-      const btn = el('button', {
-        id: `tab-btn-${spec.id}`,
-        className: 'nav-tab',
-        text: t(spec.label, locale),
-        attrs: {
-          type: 'button',
-          role: 'tab',
-          'aria-selected': String(activeTab === spec.id),
-          'aria-controls': `panel-${spec.id}`,
-        },
-      });
-      btn.addEventListener('click', () => setTab(spec.id));
-      return btn;
-    });
+    // Exactly one 4-tab tablist per mode: top header (Full view) or fixed bottom bar (Phone view)
+    const primaryNav = renderPrimaryNav({ uiMode, locale, activeTab, onSelectTab: setTab });
 
     const headerPwaSlot = el('span', { id: 'header-pwa-slot' });
     const footerPwaRow = el('div', {
@@ -376,21 +383,12 @@ export function mountHolidayTripApp(
           el('div', { className: 'utility-controls' }, [
             headerPwaSlot,
             langBtn,
+            uiModeToggle,
             alertsBtn,
             vaultBtn,
           ]),
         ]),
-        el(
-          'nav',
-          {
-            className: 'primary-nav',
-            attrs: {
-              role: 'tablist',
-              'aria-label': t(UI_LABELS.primaryNavAria, locale),
-            },
-          },
-          navButtons,
-        ),
+        primaryNav.placement === 'header' ? primaryNav.nav : null,
       ]),
     ]);
 
@@ -482,10 +480,11 @@ export function mountHolidayTripApp(
     });
     openVaultModalFn = vaultBundle.open;
 
-    const shell = el('div', { className: 'app-shell' }, [
+    const shell = el('div', { className: 'app-shell', attrs: { 'data-ui-mode': uiMode } }, [
       header,
       main,
       footer,
+      primaryNav.placement === 'bottom' ? primaryNav.nav : null,
       alertsBundle.dialog,
       vaultBundle.dialog,
     ]);
@@ -502,6 +501,7 @@ export function mountHolidayTripApp(
   return {
     getLocale: () => locale,
     getItineraryViewMode: () => itineraryViewMode,
+    getUiMode: () => uiMode,
     isVaultUnlocked: () => unlockedRecords !== null,
     lockVault,
     getPwaState: () => pwaStore.getState(),

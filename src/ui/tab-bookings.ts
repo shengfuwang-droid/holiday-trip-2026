@@ -334,7 +334,7 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
       className: 'section-kicker',
       text: t(UI_LABELS.travelerGroupFilterLabel, locale),
     }),
-    el('div', { className: 'wrap-rail' }, groupChips),
+    el('div', { className: 'wrap-rail group-chip-rail' }, groupChips),
     filtered.groupId === 'all'
       ? el('p', { className: 'secondary-copy', text: t(UI_LABELS.bookingsScopeAll, locale) })
       : el('div', { className: 'card-actions' }, [
