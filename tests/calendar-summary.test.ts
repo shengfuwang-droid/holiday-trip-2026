@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { places, tripDataset } from '../src/data/index.ts';
-import type { DayPlan, Place } from '../src/types/index.ts';
+import type { DayPlan, Place, TravelerGroup } from '../src/types/index.ts';
 import {
   UI_LABELS,
   buildCalendarSummary,
   filterItineraryByGroup,
+  isCouplesOnlyBooking,
+  isCouplesPreTripDay,
   normalizeItineraryViewMode,
   resolveCalendarRegionTone,
   resolveDayAnchorPlace,
+  resolveDayBadgeKind,
   shortenTimeBadge,
 } from '../src/utils/index.ts';
 import { validateStaticTextContent } from '../src/validation/index.ts';
@@ -398,5 +401,113 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
       tone,
     );
     expect(anchor.id).toBe('wynn-encore-las-vegas');
+  });
+
+  it('derives isCouplesPreTripDay and dayBadgeKind cleanly across all 16 DayPlans (couples-only for Dec 19-21, split for Dec 26/28/Jan 2/Feb 22, null otherwise)', () => {
+    const filtered = filterItineraryByGroup(tripDataset, 'all');
+    const summary = buildCalendarSummary({
+      dayPlans: filtered.dayPlans,
+      legs: tripDataset.legs,
+      placesById,
+      groupId: 'all',
+      coreStartDate: tripDataset.coreStartDate,
+    });
+    const allDays = [...summary.weeks.flatMap((w) => w.activeDays), ...summary.extendedReturnDays];
+    expect(allDays.length).toBe(16);
+
+    const couplesDates = tripDataset.dayPlans
+      .filter((d) => isCouplesPreTripDay(d))
+      .map((d) => d.date);
+    expect(couplesDates).toEqual(['2026-12-19', '2026-12-20', '2026-12-21']);
+
+    expect(
+      allDays.filter((d) => d.dayBadgeKind === 'couples-only').map((d) => d.date),
+    ).toEqual(['2026-12-19', '2026-12-20', '2026-12-21']);
+
+    expect(allDays.filter((d) => d.dayBadgeKind === 'split').map((d) => d.date)).toEqual([
+      '2026-12-26',
+      '2026-12-28',
+      '2027-01-02',
+      '2027-02-22',
+    ]);
+
+    expect(allDays.filter((d) => d.dayBadgeKind === null).length).toBe(9);
+
+    for (const day of tripDataset.dayPlans) {
+      const summaryDay = allDays.find((d) => d.date === day.date);
+      expect(summaryDay?.dayBadgeKind).toBe(resolveDayBadgeKind(day));
+    }
+  });
+
+  it('derives isCouplesOnlyBooking from travelerGroups metadata across flights, stays, dining, and custom group definitions', () => {
+    const couplesFlights = tripDataset.flights
+      .filter((flight) =>
+        isCouplesOnlyBooking(
+          tripDataset.travelerGroups,
+          flight.travelerGroups,
+          flight.passengers.map((p) => p.travelerId),
+        ),
+      )
+      .map((flight) => flight.id);
+    expect(couplesFlights).toEqual(['flight-1-as718']);
+
+    const couplesStays = tripDataset.hotelStays
+      .filter(
+        (stay) =>
+          stay.rooms.length > 0 &&
+          stay.rooms.every((room) =>
+            isCouplesOnlyBooking(
+              tripDataset.travelerGroups,
+              room.travelerGroups,
+              room.assignedTravelerIds,
+            ),
+          ),
+      )
+      .map((stay) => stay.id);
+    expect(couplesStays).toEqual(['stay-1-wynn']);
+
+    const couplesDining = tripDataset.diningPlan
+      .filter((meal) =>
+        isCouplesOnlyBooking(
+          tripDataset.travelerGroups,
+          meal.travelerGroups,
+          meal.participantIds,
+        ),
+      )
+      .map((meal) => meal.id);
+    expect(couplesDining).toEqual(['meal-01-sw-steakhouse', 'meal-02-kabuto']);
+
+    // Edge cases: missing group tag, empty travelerIds, mixed party, or missing couples group
+    expect(
+      isCouplesOnlyBooking(tripDataset.travelerGroups, ['all'], ['shengfu', 'wanning']),
+    ).toBe(false);
+    expect(
+      isCouplesOnlyBooking(tripDataset.travelerGroups, ['all', 'couples-dec19-21'], []),
+    ).toBe(false);
+    expect(
+      isCouplesOnlyBooking(
+        tripDataset.travelerGroups,
+        ['all', 'couples-dec19-21'],
+        ['shengfu', 'wanning', 'likuan'],
+      ),
+    ).toBe(false);
+    expect(
+      isCouplesOnlyBooking(
+        tripDataset.travelerGroups.filter((g) => g.id !== 'couples-dec19-21'),
+        ['all', 'couples-dec19-21'],
+        ['shengfu', 'wanning'],
+      ),
+    ).toBe(false);
+
+    // Data-driven check: altering couples-dec19-21 memberIds changes eligibility without hardcoded IDs
+    const customGroups: readonly TravelerGroup[] = tripDataset.travelerGroups.map((g) =>
+      g.id === 'couples-dec19-21' ? { ...g, memberIds: ['polin', 'meiyin'] } : g,
+    );
+    expect(
+      isCouplesOnlyBooking(customGroups, ['all', 'couples-dec19-21'], ['polin', 'meiyin']),
+    ).toBe(true);
+    expect(
+      isCouplesOnlyBooking(customGroups, ['all', 'couples-dec19-21'], ['shengfu', 'wanning']),
+    ).toBe(false);
   });
 });

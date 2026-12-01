@@ -17,7 +17,7 @@ A single time-ordered scheduled event within a `DayPlan` — such as a flight se
 _Avoid_: Activity row, calendar event, slot, itinerary row
 
 **TravelerGroup**:
-One of the four named party slices used to filter schedules for split-group windows: `All (7)` (`'all'`, full seven-person party plus pet context), `Dec 26 Zion (5)` (`'dec26-zion'`, five-person car-free shuttle group), `Dec 26 Antelope (2)` (`'dec26-antelope'`, Shengfu & Amber Page AZ tour), and `SF & Amber 12/19-21 (2)` (`'couples-dec19-21'`, Wynn couples pre-trip).
+One of the four named party slices retained in data-layer metadata (`dataset.travelerGroups`, `filterItineraryByGroup`) to classify split-group windows without exposing a traveler-group filter bar in the UI (superseded `2026-12-01` in favor of always rendering `All (7)` and badging Dec 19–21 as `SF & Amber only` / `僅 SF & Amber`): `All (7)` (`'all'`, full seven-person party plus pet context), `Dec 26 Zion (5)` (`'dec26-zion'`, five-person car-free shuttle group), `Dec 26 Antelope (2)` (`'dec26-antelope'`, Shengfu & Amber Page AZ tour), and `SF & Amber 12/19-21 (2)` (`'couples-dec19-21'`, Wynn couples pre-trip).
 _Avoid_: Role, persona, user profile, team, household filter
 
 ## Venues, Curated Guides & Readiness
@@ -51,9 +51,9 @@ The explicit per-device layout chrome mode (`'full' | 'phone'`) persisted under 
 _Avoid_: Responsive breakpoint, mobile auto-mode, theme, device type
 
 **Full view**:
-The default editorial layout (`UiMode = 'full'`) featuring the top header (static on narrow mobile screens `< 768px`, compact sticky at `>= 768px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), top-bar primary tabs (`nav.primary-nav`), wrapped `TravelerGroup` filter chips, and the 7-column Week / Calendar Summary grid on wide screens.
+The default editorial layout (`UiMode = 'full'`) featuring the top header (static on narrow mobile screens `< 768px`, compact sticky at `>= 768px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), top-bar primary tabs (`nav.primary-nav`), unified `All (7)` itinerary and bookings (with `SF & Amber only` / `僅 SF & Amber` badges on Dec 19–21), and the 7-column Week / Calendar Summary grid on wide screens.
 _Avoid_: Desktop mode, classic view, web view
 
 **Phone view**:
-The opt-in, phone-optimized layout (`UiMode = 'phone'`) featuring a slim static single-row header (`<= 96px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), fixed thumb-reachable bottom tab bar (`nav.bottom-tab-bar`), horizontally scrollable `TravelerGroup` and day-picker rails, stacked `DayPlan` summary list, full-width Google Maps buttons, and a centered `30rem` column on wide screens — with 100% feature parity to Full view.
+The opt-in, phone-optimized layout (`UiMode = 'phone'`) featuring a slim static single-row header (`<= 96px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), fixed thumb-reachable bottom tab bar (`nav.bottom-tab-bar`), horizontally scrollable day-picker and leg-jump rails, unified `All (7)` stacked `DayPlan` summary list (with `SF & Amber only` / `僅 SF & Amber` badges on Dec 19–21), full-width Google Maps buttons, and a centered `30rem` column on wide screens — with 100% feature parity to Full view.
 _Avoid_: Mobile mode, compact view, mini app, responsive view

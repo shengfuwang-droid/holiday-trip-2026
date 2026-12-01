@@ -166,3 +166,10 @@ export function renderPhoneButton(phone: string, locale: Locale): HTMLAnchorElem
     },
   });
 }
+
+export function renderCouplesOnlyBadge(locale: Locale): HTMLSpanElement {
+  return el('span', {
+    className: 'badge badge-amber tabular-nums',
+    text: t(UI_LABELS.sfAmberOnlyBadge, locale),
+  });
+}

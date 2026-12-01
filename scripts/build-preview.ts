@@ -16,7 +16,7 @@ import {
 import { REPO_ROOT } from './env-loader.ts';
 
 export const NOSCRIPT_INTERACTIVE_BANNER_TEXT =
-  'Interactive Mode: Download this file and open in Chrome or Safari to switch days, toggle EN / 繁體中文, filter travelers, and unlock bookings · 互動模式提示：請下載檔案並以 Chrome 或 Safari 開啟，即可切換日期、繁體中文、篩選成員與解鎖訂位代號';
+  'Interactive Mode: Download this file and open in Chrome or Safari to switch days, toggle EN / 繁體中文, browse guides, and unlock bookings · 互動模式提示：請下載檔案並以 Chrome 或 Safari 開啟，即可切換日期、繁體中文、瀏覽美食與景點指南及解鎖訂位代號';
 
 export interface BuildPreviewOptions {
   readonly distDir?: string;

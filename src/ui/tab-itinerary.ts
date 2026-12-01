@@ -5,7 +5,6 @@ import type {
   LocalizedText,
   Place,
   TimelineItem,
-  TravelerGroupId,
   TripDataset,
 } from '../types/index.ts';
 import {
@@ -15,6 +14,7 @@ import {
   buildCalendarSummary,
   formatDayBadge,
   formatLegBadge,
+  resolveDayBadgeKind,
   t,
 } from '../utils/index.ts';
 import { el } from './dom.ts';
@@ -23,6 +23,7 @@ import {
   renderItineraryViewSwitcher,
 } from './itinerary-calendar.ts';
 import {
+  renderCouplesOnlyBadge,
   renderGoogleMapsButton,
   renderOperationalStatusBadge,
   renderPhoneButton,
@@ -45,7 +46,6 @@ export interface ItineraryTabProps {
   readonly selectedDate: string;
   readonly vaultCtx: VaultReadContext;
   readonly onSelectViewMode: (mode: ItineraryViewMode) => void;
-  readonly onSelectGroup: (groupId: TravelerGroupId) => void;
   readonly onSelectDate: (date: string) => void;
   readonly onOpenDayFromCalendar: (date: string) => void;
 }
@@ -206,18 +206,8 @@ function shouldShowSmokeFreeGuideOnDay(day: DayPlan): boolean {
   );
 }
 
-function shouldShowAntelopeBanner(day: DayPlan, groupId: TravelerGroupId): boolean {
-  if (day.date !== '2026-12-26') {
-    return false;
-  }
-  return groupId === 'all' || groupId === 'dec26-antelope';
-}
-
-function shouldShowZionShuttleCard(day: DayPlan, groupId: TravelerGroupId): boolean {
-  if (day.date !== '2026-12-26') {
-    return false;
-  }
-  return groupId === 'all' || groupId === 'dec26-zion';
+function isDec26SplitDay(day: DayPlan): boolean {
+  return day.date === '2026-12-26';
 }
 
 export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
@@ -230,7 +220,6 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     selectedDate,
     vaultCtx,
     onSelectViewMode,
-    onSelectGroup,
     onSelectDate,
     onOpenDayFromCalendar,
   } = props;
@@ -241,44 +230,6 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     locale,
     onSelectViewMode,
   });
-
-  // 1. TravelerGroup Selector Chips
-  const groupChips = dataset.travelerGroups.map((group) => {
-    const active = group.id === filtered.groupId;
-    const chip = el('button', {
-      id: `group-chip-${group.id}`,
-      className: 'chip',
-      text: t(group.shortLabel, locale),
-      attrs: {
-        type: 'button',
-        'aria-pressed': String(active),
-      },
-    });
-    chip.addEventListener('click', () => onSelectGroup(group.id));
-    return chip;
-  });
-
-  const groupSection = el(
-    'section',
-    {
-      className: 'editorial-card sandstone group-filter-panel',
-      attrs: {
-        'aria-label': t(UI_LABELS.travelerGroupFilterLabel, locale),
-        'data-active-group': filtered.groupId,
-      },
-    },
-    [
-      el('p', {
-        className: 'section-kicker',
-        text: t(UI_LABELS.travelerGroupFilterLabel, locale),
-      }),
-      el('div', { className: 'wrap-rail group-chip-rail' }, groupChips),
-      el('p', {
-        className: 'secondary-copy group-filter-desc',
-        text: `${t(filtered.group.label, locale)} — ${t(filtered.group.description, locale)}`,
-      }),
-    ],
-  );
 
   const backToCalendarBtn = el('button', {
     id: 'back-to-calendar',
@@ -299,7 +250,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
         id: 'panel-itinerary',
         attrs: { 'data-itinerary-view': viewMode },
       },
-      [viewSwitcher, groupSection, viewMode === 'day' ? backToCalendarRow : null],
+      [viewSwitcher, viewMode === 'day' ? backToCalendarRow : null],
     );
   }
 
@@ -324,7 +275,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
         id: 'panel-itinerary',
         attrs: { 'data-itinerary-view': 'week' },
       },
-      [viewSwitcher, groupSection, calendarSummaryNode],
+      [viewSwitcher, calendarSummaryNode],
     );
   }
 
@@ -465,7 +416,10 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
       }),
     );
   }
-  if (activeDay.isSplitDay) {
+  const activeDayBadgeKind = resolveDayBadgeKind(activeDay);
+  if (activeDayBadgeKind === 'couples-only') {
+    dayHeaderBadges.push(renderCouplesOnlyBadge(locale));
+  } else if (activeDayBadgeKind === 'split') {
     dayHeaderBadges.push(
       el('span', {
         className: 'badge badge-sage tabular-nums',
@@ -515,12 +469,11 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
   // 5. Prominent Day Hazard & Wayfinding Callouts
   const specialCallouts: HTMLElement[] = [];
 
-  const antelopePlace = placesById.get('antelope-canyon-x-taadidiin-tours');
-  if (antelopePlace && shouldShowAntelopeBanner(activeDay, filtered.groupId)) {
-    specialCallouts.push(renderAntelopeHazardBanner(antelopePlace, locale));
-  }
-
-  if (shouldShowZionShuttleCard(activeDay, filtered.groupId)) {
+  if (isDec26SplitDay(activeDay)) {
+    const antelopePlace = placesById.get('antelope-canyon-x-taadidiin-tours');
+    if (antelopePlace) {
+      specialCallouts.push(renderAntelopeHazardBanner(antelopePlace, locale));
+    }
     specialCallouts.push(
       renderZionShuttleCard(dataset.dec26ZionShuttlePlan, placesById, locale, true),
     );
@@ -630,7 +583,6 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     },
     [
       viewSwitcher,
-      groupSection,
       backToCalendarRow,
       navStrip,
       legBanner,

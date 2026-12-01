@@ -370,29 +370,40 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(menuPanel().hidden).toBe(false);
   });
 
-  it('keeps Week/Day itinerary, TravelerGroup filters, alerts drawer, and Google Maps links identical in Phone view', () => {
+  it('keeps Week/Day itinerary, unified All (7) with SF & Amber only badges, alerts drawer, and Google Maps links identical in Phone view (tickets 06 & 08)', () => {
     localStorage.setItem(UI_MODE_STORAGE_KEY, 'phone');
     const app = mount();
 
-    // Week / Calendar Summary (stacked list in CSS) with Maps actions
+    // Week / Calendar Summary (stacked list in CSS) with Maps actions & ZERO traveler-group filter panels
     expect(app.getItineraryViewMode()).toBe('week');
+    expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
+    expect(root.querySelectorAll('.group-chip-rail').length).toBe(0);
+    expect(root.querySelectorAll('[id^="group-chip-"]').length).toBe(0);
     expect(root.querySelectorAll('[data-day-plan]').length).toBe(16);
     expect(root.querySelectorAll('.day-plan-summary a.btn-maps').length).toBe(16);
+    expect(root.querySelector('[data-day-plan="2026-12-19"]')?.textContent).toContain(
+      'SF & Amber only',
+    );
+    expect(root.querySelector('[data-day-plan="2026-12-20"]')?.textContent).toContain(
+      'SF & Amber only',
+    );
+    expect(root.querySelector('[data-day-plan="2026-12-21"]')?.textContent).toContain(
+      'SF & Amber only',
+    );
+    expect(root.querySelector('[data-day-plan="2026-12-26"]')?.textContent).toContain(
+      '⇄ Split Schedule',
+    );
     expectSafeLinks();
     expectNoCardOverNesting();
 
-    // TravelerGroup chips sit in a horizontally scrollable rail inside .group-filter-panel
-    const groupPanel = root.querySelector<HTMLElement>('.group-filter-panel');
-    expect(groupPanel?.getAttribute('data-active-group')).toBe('all');
-    const chipRail = root.querySelector('.group-chip-rail');
-    expect(chipRail?.querySelectorAll('.chip').length).toBe(4);
-    root.querySelector<HTMLButtonElement>('#group-chip-dec26-zion')?.click();
-    expect(root.querySelector('#group-chip-dec26-zion')?.getAttribute('aria-pressed')).toBe('true');
-    expect(root.querySelector('.group-filter-panel')?.getAttribute('data-active-group')).toBe(
-      'dec26-zion',
+    // Bookings & Transit in Phone view also has zero group filter UI and badges Stay 1 Wynn
+    root.querySelector<HTMLButtonElement>('#tab-btn-bookings')?.click();
+    expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
+    expect(root.querySelectorAll('[id^="bookings-group-"]').length).toBe(0);
+    expect(root.querySelector('[data-hotel-stay="stay-1-wynn"]')?.textContent).toContain(
+      'SF & Amber only',
     );
-    expect(app.getUiMode()).toBe('phone');
-    root.querySelector<HTMLButtonElement>('#group-chip-all')?.click();
+    root.querySelector<HTMLButtonElement>('#tab-btn-itinerary')?.click();
 
     // Drill into Day Details; day pills render in a scroll rail
     root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
@@ -457,17 +468,20 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(JSON.stringify({ ...localStorage })).not.toContain('PNR-PHONE-06A');
   });
 
-  it('scopes phone-view.css to the opt-in mode with token-backed, motion-safe, single-column rules and prevents .btn-maps column-wrap cutoff (tickets 06 & 07)', () => {
+  it('scopes phone-view.css to the opt-in mode with token-backed, motion-safe, single-column rules, zero dead group-filter CSS, and prevents .btn-maps column-wrap cutoff (tickets 06, 07 & 08)', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/phone-view.css'), 'utf8');
     const layoutCss = readFileSync(join(process.cwd(), 'src/styles/layout.css'), 'utf8');
     const componentsCss = readFileSync(join(process.cwd(), 'src/styles/components.css'), 'utf8');
     const mainSource = readFileSync(join(process.cwd(), 'src/main.ts'), 'utf8');
     expect(mainSource).toContain("import './styles/phone-view.css';");
 
-    // Zero raw rgba(...) in phone-view.css or .site-header; shared .scroll-rail in layout.css
+    // Zero raw rgba(...) in phone-view.css or .site-header; zero dead group-filter selectors in layout.css / phone-view.css
     expect(css).not.toContain('rgba(');
     expect(layoutCss).toContain('var(--surface-paper-translucent)');
-    expect(layoutCss).toContain(".app-shell[data-ui-mode='phone'] .group-chip-rail");
+    expect(layoutCss).not.toContain('.group-chip-rail');
+    expect(css).not.toContain('.group-filter-panel');
+    expect(css).not.toContain('.group-filter-desc');
+    expect(css).not.toContain('.group-chip-rail');
 
     // Full view header is static on narrow mobile screens and sticky only at >= 768px
     expect(layoutCss).toMatch(/\.site-header\s*\{[^}]*position:\s*static;/);
@@ -476,20 +490,20 @@ describe('Phone view UI mode (ticket 06)', () => {
     );
     expect(layoutCss).toMatch(/\.site-header-top\s*\{[^}]*flex-wrap:\s*nowrap;/);
 
-    // Collapsible header menu hides cleanly when [hidden] is set; clean class selectors (no #btn-open-alerts or duplicate .btn-secondary); desktop column actions never wrap sideways
+    // Collapsible header menu hides cleanly when [hidden] is set; clean class selectors; semantic .badge-amber uses high-contrast amber tokens; desktop column actions never wrap sideways
     expect(componentsCss).toMatch(/\.header-menu-panel\[hidden\]\s*\{[^}]*display:\s*none;/);
     expect(componentsCss).toContain('.header-menu-panel .btn .count-pill');
     expect(componentsCss).not.toContain('#btn-open-alerts');
     expect(componentsCss).not.toContain('.btn-secondary');
     expect(componentsCss).toMatch(
+      /\.badge-amber\s*\{[^}]*background-color:\s*var\(--tone-amber-bg\);[^}]*color:\s*var\(--tone-amber-ink\);/,
+    );
+    expect(componentsCss).toMatch(
       /\.calendar-week-grid \.day-plan-actions\s*\{[^}]*flex-wrap:\s*nowrap;/,
     );
 
-    // Phone view keeps #header-pwa-slot visible inside the dropdown and scopes compact .group-filter-desc hiding to #panel-itinerary only
+    // Phone view keeps #header-pwa-slot visible inside the dropdown
     expect(css).not.toContain('#header-pwa-slot');
-    expect(css).toMatch(
-      /\.app-shell\[data-ui-mode='phone'\]\s+#panel-itinerary\s+\.group-filter-panel\[data-active-group='all'\]\s+\.group-filter-desc\s*\{[^}]*display:\s*none;/,
-    );
 
     // Ticket 07 regression guard: .day-plan-actions enforces flex-wrap: nowrap and global .btn-maps NEVER sets flex: 1 1 100%
     expect(css).toMatch(

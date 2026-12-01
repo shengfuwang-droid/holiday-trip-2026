@@ -213,10 +213,6 @@ export const UI_LABELS = {
     en: 'Places',
     'zh-TW': '地點',
   },
-  travelerGroupFilterLabel: {
-    en: 'Filter by Traveler Group',
-    'zh-TW': '依同行組別篩選行程',
-  },
   jumpToLegLabel: {
     en: 'Jump to Trip Leg',
     'zh-TW': '快速跳轉行程分段',
@@ -252,6 +248,10 @@ export const UI_LABELS = {
   dayCalloutsTitle: {
     en: 'Key Cutoffs & Operational Notes',
     'zh-TW': '當日重要時限與注意事項',
+  },
+  sfAmberOnlyBadge: {
+    en: 'SF & Amber only',
+    'zh-TW': '僅 SF & Amber',
   },
   splitDayBadge: {
     en: 'Split-Group Day',
@@ -400,14 +400,6 @@ export const UI_LABELS = {
   vaultEligibilityBadge: {
     en: 'Check-In Eligibility ID Reminder',
     'zh-TW': '辦理入住專案證件提醒',
-  },
-  bookingsScopeAll: {
-    en: 'Showing all 6 flights, 4 hotel stays (13 rooms), rental car & transit guides',
-    'zh-TW': '目前顯示全部 6 段航班、4 間下榻飯店（共 13 間客房）、租車與交通指南',
-  },
-  bookingsShowAllBtn: {
-    en: 'Show All Family Bookings (6 Flights · 13 Rooms)',
-    'zh-TW': '顯示全家完整訂單（6 段航班 · 13 間客房）',
   },
   flightsSectionTitle: {
     en: 'Flights (6 Segments)',

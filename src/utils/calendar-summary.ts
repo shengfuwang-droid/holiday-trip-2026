@@ -6,7 +6,9 @@ import type {
   Place,
   PlaceRegion,
   TimelineItem,
+  TravelerGroup,
   TravelerGroupId,
+  TravelerId,
 } from '../types/index.ts';
 import { CALENDAR_WEEKDAY_LABELS, UI_LABELS, formatWeekHeading } from './i18n.ts';
 
@@ -31,6 +33,8 @@ export interface CalendarHighlight {
   readonly label: LocalizedText;
 }
 
+export type CalendarDayBadgeKind = 'couples-only' | 'split' | null;
+
 export interface CalendarDaySummary {
   readonly date: string;
   readonly dayNumber: number;
@@ -39,6 +43,7 @@ export interface CalendarDaySummary {
   readonly shortDateLabel: LocalizedText;
   readonly holidayLabel?: LocalizedText;
   readonly isSplitDay: boolean;
+  readonly dayBadgeKind: CalendarDayBadgeKind;
   readonly isExtendedReturn: boolean;
   readonly regionTone: CalendarRegionTone;
   readonly routeLabel: LocalizedText;
@@ -193,6 +198,36 @@ export function mapPlaceRegionToCalendarTone(region: PlaceRegion): CalendarRegio
     case 'airports':
       return 'bay';
   }
+}
+
+export function isCouplesPreTripDay(day: DayPlan): boolean {
+  return day.travelerGroups.includes('couples-dec19-21');
+}
+
+export function resolveDayBadgeKind(day: DayPlan): CalendarDayBadgeKind {
+  if (isCouplesPreTripDay(day)) {
+    return 'couples-only';
+  }
+  if (day.isSplitDay) {
+    return 'split';
+  }
+  return null;
+}
+
+export function isCouplesOnlyBooking(
+  travelerGroups: readonly TravelerGroup[],
+  itemTravelerGroups: readonly TravelerGroupId[],
+  travelerIds: readonly TravelerId[],
+): boolean {
+  if (!itemTravelerGroups.includes('couples-dec19-21') || travelerIds.length === 0) {
+    return false;
+  }
+  const couplesMembers = travelerGroups.find((g) => g.id === 'couples-dec19-21')?.memberIds;
+  if (!couplesMembers || couplesMembers.length === 0) {
+    return false;
+  }
+  const couplesMemberSet: ReadonlySet<TravelerId> = new Set(couplesMembers);
+  return travelerIds.every((id) => couplesMemberSet.has(id));
 }
 
 function isZionAntelopeSplitDay(day: DayPlan): boolean {
@@ -581,6 +616,7 @@ function buildDaySummary(
     shortDateLabel: formatShortDateWeekday(day.date, isExtendedReturn),
     holidayLabel: day.holidayLabel,
     isSplitDay: day.isSplitDay,
+    dayBadgeKind: resolveDayBadgeKind(day),
     isExtendedReturn,
     regionTone,
     routeLabel: buildConciseRouteLabel(day, groupId),

@@ -5,12 +5,19 @@ import type {
   Locale,
   Place,
   TicketedAttraction,
-  TravelerGroupId,
+  TravelerGroup,
   TripDataset,
 } from '../types/index.ts';
-import { UI_LABELS, type FilteredItineraryView, formatSeatsLabel, t } from '../utils/index.ts';
+import {
+  type FilteredItineraryView,
+  UI_LABELS,
+  formatSeatsLabel,
+  isCouplesOnlyBooking,
+  t,
+} from '../utils/index.ts';
 import { createCopyButton, el } from './dom.ts';
 import {
+  renderCouplesOnlyBadge,
   renderGoogleMapsButton,
   renderOperationalStatusBadge,
   renderPhoneButton,
@@ -25,17 +32,22 @@ export interface BookingsTabProps {
   readonly placesById: ReadonlyMap<string, Place>;
   readonly locale: Locale;
   readonly vaultCtx: VaultReadContext;
-  readonly onSelectGroup: (groupId: TravelerGroupId) => void;
 }
 
 function renderFlightCard(
   flight: FlightSegment,
+  travelerGroups: readonly TravelerGroup[],
   placesById: ReadonlyMap<string, Place>,
   locale: Locale,
   vaultCtx: VaultReadContext,
 ): HTMLElement {
   const originPlace = placesById.get(flight.originPlaceId);
   const destPlace = placesById.get(flight.destinationPlaceId);
+  const couplesOnly = isCouplesOnlyBooking(
+    travelerGroups,
+    flight.travelerGroups,
+    flight.passengers.map((p) => p.travelerId),
+  );
 
   const passengerChips = flight.passengers.map((p) => {
     const seatStr = p.seat ?? t(UI_LABELS.seatUnassigned, locale);
@@ -79,6 +91,7 @@ function renderFlightCard(
           text: `${t(flight.dayOfWeekLabel, locale)} · ${flight.departureTimeLocal} → ${flight.arrivalTimeLocal}`,
         }),
         el('span', { className: 'badge tabular-nums', text: flight.routeLabel }),
+        couplesOnly ? renderCouplesOnlyBadge(locale) : null,
         flight.cabinLabel
           ? el('span', { className: 'badge badge-sage', text: t(flight.cabinLabel, locale) })
           : null,
@@ -109,12 +122,18 @@ function renderFlightCard(
 
 function renderHotelStayCard(
   stay: HotelStay,
+  travelerGroups: readonly TravelerGroup[],
   placesById: ReadonlyMap<string, Place>,
   locale: Locale,
   vaultCtx: VaultReadContext,
 ): HTMLElement {
   const hotelPlace = placesById.get(stay.placeId);
   const jardinPlace = stay.id === 'stay-1-wynn' ? placesById.get('jardin-encore') : undefined;
+  const couplesOnlyStay =
+    stay.rooms.length > 0 &&
+    stay.rooms.every((room) =>
+      isCouplesOnlyBooking(travelerGroups, room.travelerGroups, room.assignedTravelerIds),
+    );
 
   const roomRows = stay.rooms.map((room) =>
     el(
@@ -172,6 +191,7 @@ function renderHotelStayCard(
     [
       el('div', { className: 'badge-row' }, [
         hotelPlace ? renderRegionBadge(hotelPlace, locale) : null,
+        couplesOnlyStay ? renderCouplesOnlyBadge(locale) : null,
         stay.isSmokeFree
           ? el('span', {
               className: 'badge badge-sage',
@@ -215,49 +235,63 @@ function renderHotelStayCard(
 
 function renderDiningReservationRow(
   reservation: DiningReservation,
+  travelerGroups: readonly TravelerGroup[],
   placesById: ReadonlyMap<string, Place>,
   locale: Locale,
   vaultCtx: VaultReadContext,
 ): HTMLElement {
   const venue = placesById.get(reservation.placeId);
-  return el('div', { className: 'divider-item' }, [
-    el('div', { className: 'badge-row' }, [
-      el('span', {
-        className: 'badge badge-time tabular-nums',
-        text: `${t(reservation.dayOfWeekLabel, locale)} · ${reservation.timeLabel}`,
+  const couplesOnly = isCouplesOnlyBooking(
+    travelerGroups,
+    reservation.travelerGroups,
+    reservation.participantIds,
+  );
+  return el(
+    'div',
+    {
+      className: 'divider-item',
+      attrs: { 'data-dining-reservation': reservation.id },
+    },
+    [
+      el('div', { className: 'badge-row' }, [
+        el('span', {
+          className: 'badge badge-time tabular-nums',
+          text: `${t(reservation.dayOfWeekLabel, locale)} · ${reservation.timeLabel}`,
+        }),
+        el('span', {
+          className: reservation.status === 'conflict' ? 'badge badge-closed' : 'badge badge-sage',
+          text: t(reservation.statusBadge, locale),
+        }),
+        couplesOnly ? renderCouplesOnlyBadge(locale) : null,
+        reservation.usesSmokeFreeRoute
+          ? el('span', {
+              className: 'badge badge-sage',
+              text: `🌿 ${t(UI_LABELS.smokeFreeRoute, locale)}`,
+            })
+          : null,
+      ]),
+      el('h4', {
+        className: 'card-title',
+        text: `${venue ? t(venue.name, locale) : reservation.placeId} · ${t(reservation.partyLabel, locale)}`,
       }),
-      el('span', {
-        className: reservation.status === 'conflict' ? 'badge badge-closed' : 'badge badge-sage',
-        text: t(reservation.statusBadge, locale),
-      }),
-      reservation.usesSmokeFreeRoute
-        ? el('span', {
-            className: 'badge badge-sage',
-            text: `🌿 ${t(UI_LABELS.smokeFreeRoute, locale)}`,
+      reservation.cancelCutoffLabel
+        ? el('p', {
+            className: 'meta-line tabular-nums',
+            text: `⏰ ${t(reservation.cancelCutoffLabel, locale)}`,
           })
         : null,
-    ]),
-    el('h4', {
-      className: 'card-title',
-      text: `${venue ? t(venue.name, locale) : reservation.placeId} · ${t(reservation.partyLabel, locale)}`,
-    }),
-    reservation.cancelCutoffLabel
-      ? el('p', {
-          className: 'meta-line tabular-nums',
-          text: `⏰ ${t(reservation.cancelCutoffLabel, locale)}`,
-        })
-      : null,
-    el('p', { className: 'secondary-copy', text: t(reservation.publicNotes, locale) }),
-    venue
-      ? el('div', { className: 'card-actions' }, [
-          renderGoogleMapsButton(venue, locale),
-          venue.phone ? renderPhoneButton(venue.phone, locale) : null,
-        ])
-      : null,
-    reservation.vaultItemId
-      ? renderInlineVaultSection([reservation.vaultItemId], locale, vaultCtx)
-      : null,
-  ]);
+      el('p', { className: 'secondary-copy', text: t(reservation.publicNotes, locale) }),
+      venue
+        ? el('div', { className: 'card-actions' }, [
+            renderGoogleMapsButton(venue, locale),
+            venue.phone ? renderPhoneButton(venue.phone, locale) : null,
+          ])
+        : null,
+      reservation.vaultItemId
+        ? renderInlineVaultSection([reservation.vaultItemId], locale, vaultCtx)
+        : null,
+    ],
+  );
 }
 
 function renderTicketedAttractionCard(
@@ -311,69 +345,22 @@ function renderTicketedAttractionCard(
 }
 
 export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
-  const { dataset, filtered, placesById, locale, vaultCtx, onSelectGroup } = props;
-
-  // Group Filter Bar (allows viewing all 6 flights + 13 rooms or household slice)
-  const groupChips = dataset.travelerGroups.map((group) => {
-    const active = group.id === filtered.groupId;
-    const chip = el('button', {
-      id: `bookings-group-${group.id}`,
-      className: 'chip',
-      text: t(group.shortLabel, locale),
-      attrs: {
-        type: 'button',
-        'aria-pressed': String(active),
-      },
-    });
-    chip.addEventListener('click', () => onSelectGroup(group.id));
-    return chip;
-  });
-
-  const scopeBanner = el(
-    'section',
-    {
-      className: 'editorial-card sandstone group-filter-panel',
-      attrs: { 'data-active-group': filtered.groupId },
-    },
-    [
-      el('p', {
-        className: 'section-kicker',
-        text: t(UI_LABELS.travelerGroupFilterLabel, locale),
-      }),
-      el('div', { className: 'wrap-rail group-chip-rail' }, groupChips),
-      filtered.groupId === 'all'
-        ? el('p', {
-            className: 'secondary-copy group-filter-desc',
-            text: t(UI_LABELS.bookingsScopeAll, locale),
-          })
-        : el('div', { className: 'card-actions' }, [
-            el('p', {
-              className: 'secondary-copy',
-              text: `${t(filtered.group.label, locale)}`,
-            }),
-            (() => {
-              const resetBtn = el('button', {
-                className: 'btn',
-                text: t(UI_LABELS.bookingsShowAllBtn, locale),
-                attrs: { type: 'button' },
-              });
-              resetBtn.addEventListener('click', () => onSelectGroup('all'));
-              return resetBtn;
-            })(),
-          ]),
-    ],
-  );
+  const { dataset, filtered, placesById, locale, vaultCtx } = props;
 
   // Section 1: Flights
   const flightsSection = el('section', { className: 'card-stack', id: 'sec-flights' }, [
     el('h2', { className: 'section-heading', text: t(UI_LABELS.flightsSectionTitle, locale) }),
-    ...filtered.flights.map((flight) => renderFlightCard(flight, placesById, locale, vaultCtx)),
+    ...filtered.flights.map((flight) =>
+      renderFlightCard(flight, dataset.travelerGroups, placesById, locale, vaultCtx),
+    ),
   ]);
 
   // Section 2: Hotels & Room Assignments
   const hotelsSection = el('section', { className: 'card-stack', id: 'sec-hotels' }, [
     el('h2', { className: 'section-heading', text: t(UI_LABELS.hotelsSectionTitle, locale) }),
-    ...filtered.hotelStays.map((stay) => renderHotelStayCard(stay, placesById, locale, vaultCtx)),
+    ...filtered.hotelStays.map((stay) =>
+      renderHotelStayCard(stay, dataset.travelerGroups, placesById, locale, vaultCtx),
+    ),
   ]);
 
   // Section 3: Rental Car, 2nd Vehicle Shortfall, Smoke-Free Tram & Zion Shuttle
@@ -462,7 +449,13 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
           'div',
           { className: 'divider-list' },
           filtered.diningPlan.map((reservation) =>
-            renderDiningReservationRow(reservation, placesById, locale, vaultCtx),
+            renderDiningReservationRow(
+              reservation,
+              dataset.travelerGroups,
+              placesById,
+              locale,
+              vaultCtx,
+            ),
           ),
         ),
       ]),
@@ -470,7 +463,6 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
   );
 
   return el('div', { className: 'view-stack', id: 'panel-bookings' }, [
-    scopeBanner,
     flightsSection,
     hotelsSection,
     transitSection,

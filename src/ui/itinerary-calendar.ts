@@ -8,7 +8,7 @@ import {
   t,
 } from '../utils/index.ts';
 import { el } from './dom.ts';
-import { renderGoogleMapsButton } from './place-badges.ts';
+import { renderCouplesOnlyBadge, renderGoogleMapsButton } from './place-badges.ts';
 
 export interface ItineraryViewSwitcherProps {
   readonly viewMode: ItineraryViewMode;
@@ -76,7 +76,9 @@ export function renderDayPlanSummary(
       }),
     );
   }
-  if (day.isSplitDay) {
+  if (day.dayBadgeKind === 'couples-only') {
+    statusBadges.push(renderCouplesOnlyBadge(locale));
+  } else if (day.dayBadgeKind === 'split') {
     statusBadges.push(
       el('span', {
         className: 'badge badge-sage tabular-nums',

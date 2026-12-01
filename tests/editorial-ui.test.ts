@@ -134,9 +134,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector<HTMLElement>('#header-menu-panel')?.hidden).toBe(true);
   });
 
-  it('Slice 2: renders exactly 4 TravelerGroup filter chips in exact order across both Week Calendar Summary and Day Details, focuses Dec 26 & Dec 19-21 slices cleanly, restores all 16 days on All (7), and falls back to all on stale stored household IDs', () => {
-    // Simulate a browser that previously stored a removed household group ID
-    localStorage.setItem('holiday-trip-group', 'household-mom');
+  it('Slice 2 (Issue 08): removes TravelerGroup filter UI, always renders unified All (7) across all 16 days, marks Dec 19–21 as SF & Amber only (僅 SF & Amber), and preserves Split Schedule & both Dec 26 split guides', () => {
+    // Even if a browser still holds a stale legacy group key, UI always renders unified All (7) with zero filter controls
+    localStorage.setItem('holiday-trip-group', 'couples-dec19-21');
 
     const app = mountHolidayTripApp(root, {
       dataset: tripDataset,
@@ -144,85 +144,77 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       vaultEnvelope: encryptedVaultEnvelope,
     });
 
-    // Gracefully falls back to 'all' and renders all 16 DayPlan summary tiles (including Feb 22, 2027) in default 'week' view
+    // Always renders all 16 DayPlan summary tiles (including Feb 22, 2027) with ZERO traveler-group filter panels/chips
     expect(app.getItineraryViewMode()).toBe('week');
-    expect(root.querySelector('#group-chip-all')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
+    expect(root.querySelectorAll('.group-chip-rail').length).toBe(0);
+    expect(root.querySelectorAll('[id^="group-chip-"]').length).toBe(0);
     expect(root.querySelectorAll('[data-day-plan]').length).toBe(16);
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
 
-    // Exactly 4 filter chips in user's exact order & compact EN labels
-    const groupChipsEn = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('[id^="group-chip-"]'),
-    );
-    expect(groupChipsEn.map((c) => c.id)).toEqual([
-      'group-chip-all',
-      'group-chip-dec26-zion',
-      'group-chip-dec26-antelope',
-      'group-chip-couples-dec19-21',
-    ]);
-    expect(groupChipsEn.map((c) => c.textContent?.trim())).toEqual([
-      'All (7)',
-      'Dec 26 Zion (5)',
-      'Dec 26 Antelope (2)',
-      'SF & Amber 12/19-21 (2)',
-    ]);
+    // Dec 19, Dec 20, Dec 21 Calendar Summary tiles carry warm amber "SF & Amber only" badge instead of Split Schedule
+    for (const couplesDate of ['2026-12-19', '2026-12-20', '2026-12-21']) {
+      const tile = root.querySelector<HTMLElement>(`[data-day-plan="${couplesDate}"]`);
+      expect(tile).not.toBeNull();
+      const couplesBadge = tile?.querySelector<HTMLElement>('.badge.badge-amber.tabular-nums');
+      expect(couplesBadge?.textContent?.trim()).toBe('SF & Amber only');
+      expect(tile?.textContent).not.toContain('Split Schedule');
+    }
 
-    // Toggle to zh-TW -> verify exact compact zh-TW labels on the 4 chips
+    // Dec 26, Dec 28, Jan 2, Feb 22 Calendar Summary tiles preserve "⇄ Split Schedule" and do NOT show "SF & Amber only"
+    for (const splitDate of ['2026-12-26', '2026-12-28', '2027-01-02', '2027-02-22']) {
+      const tile = root.querySelector<HTMLElement>(`[data-day-plan="${splitDate}"]`);
+      expect(tile).not.toBeNull();
+      expect(tile?.textContent).toContain('⇄ Split Schedule');
+      expect(tile?.textContent).not.toContain('SF & Amber only');
+    }
+
+    // Toggle to zh-TW -> verifies "僅 SF & Amber" on Dec 19–21 and "⇄ 分組行程" on Dec 26
+    root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
-    const groupChipsZh = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('[id^="group-chip-"]'),
-    );
-    expect(groupChipsZh.map((c) => c.textContent?.trim())).toEqual([
-      '全部 (7)',
-      'Dec 26 Zion (5)',
-      'Dec 26 Antelope (2)',
-      'SF & Amber 12/19-21 (2)',
-    ]);
+    for (const couplesDate of ['2026-12-19', '2026-12-20', '2026-12-21']) {
+      const tile = root.querySelector<HTMLElement>(`[data-day-plan="${couplesDate}"]`);
+      expect(tile?.textContent).toContain('僅 SF & Amber');
+      expect(tile?.textContent).not.toContain('分組行程');
+    }
+    expect(root.querySelector('[data-day-plan="2026-12-26"]')?.textContent).toContain('⇄ 分組行程');
+    root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
-    // 1. Click Dec 26 Zion (5) in 'week' view -> 1 active DayPlan summary (2026-12-26), hides Antelope tour; drill down to 'day' view for full shuttle steps
-    root.querySelector<HTMLButtonElement>('#group-chip-dec26-zion')?.click();
-    expect(root.querySelectorAll('[data-day-plan]').length).toBe(1);
-    expect(root.querySelector('[data-day-plan="2026-12-26"]')?.textContent).toContain(
-      'Riverside Walk',
-    );
-    expect(root.querySelector('#panel-itinerary')?.textContent).not.toContain(
-      'Antelope Canyon X Hiking Tour',
-    );
-
-    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
+    // Drill down to Dec 19 Day Details -> zero group filter panel, all 16 day pills, SF & Amber only badge + splitSummary preserved
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
     expect(app.getItineraryViewMode()).toBe('day');
-    expect(root.querySelectorAll('.day-pill').length).toBe(1);
+    expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
+    expect(root.querySelectorAll('[id^="group-chip-"]').length).toBe(0);
+    expect(root.querySelectorAll('.day-pill').length).toBe(16);
+    expect(root.querySelector('#day-pill-2026-12-19')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.badge.badge-amber.tabular-nums')?.textContent?.trim()).toBe(
+      'SF & Amber only',
+    );
+    expect(root.textContent).not.toContain('Split-Group Day');
+    expect(root.textContent).toContain('Couples pre-trip arrival for Shengfu & Wanning');
+
+    // Dec 21 Day Details -> carries SF & Amber only badge, preserves Park MGM family reunion splitSummary & smoke-free tram warning
+    root.querySelector<HTMLButtonElement>('#day-pill-2026-12-21')?.click();
+    expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 2');
+    expect(root.querySelector('.badge.badge-amber.tabular-nums')?.textContent?.trim()).toBe(
+      'SF & Amber only',
+    );
+    expect(root.textContent).toContain('all 7 reunite at The Reserve at Park MGM & Momofuku');
+    expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
+    expect(root.textContent).toContain('Vdara');
+
+    // Dec 26 Day Details -> preserves Split-Group Day badge + BOTH Zion Shuttle card AND Antelope Canyon X hazard banner under unified All (7)
+    root.querySelector<HTMLButtonElement>('#day-pill-2026-12-26')?.click();
     expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 3');
+    expect(root.textContent).toContain('⇄ Split-Group Day');
+    expect(root.textContent).not.toContain('SF & Amber only');
     expect(root.textContent).toContain('5:45 PM');
     expect(root.textContent).toContain('4-Step Route & Stop Maps');
     expect(root.textContent).toContain('Springdale Shuttle Stop 4');
-    expect(root.querySelector('#panel-itinerary')?.textContent).not.toContain(
-      'Antelope Canyon X Hiking Tour',
-    );
-
-    // Return to 'week' view and select Dec 26 Antelope (2) -> 'page' regional tone + Antelope Plus Code Google Maps link + AZ/MST time badge
-    root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
-    expect(app.getItineraryViewMode()).toBe('week');
-
-    root.querySelector<HTMLButtonElement>('#group-chip-dec26-antelope')?.click();
-    expect(root.querySelectorAll('[data-day-plan]').length).toBe(1);
-    const antelopeTile = root.querySelector<HTMLElement>('[data-day-plan="2026-12-26"]');
-    expect(antelopeTile?.getAttribute('data-region-tone')).toBe('page');
-    expect(antelopeTile?.textContent).toContain('11:40 AM AZ/MST');
-    expect(antelopeTile?.querySelector<HTMLAnchorElement>('a.btn-maps')?.href).toContain(
-      'RM9R%2BXH',
-    );
-    expect(root.querySelector('#panel-itinerary')?.textContent).not.toContain('Riverside Walk');
-
-    // Drill down to 'day' view on Dec 26 Antelope (2) -> surfaces full Antelope hazard banner & Plus Code
-    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
-    expect(root.querySelectorAll('.day-pill').length).toBe(1);
-    expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.textContent).toContain('AVOID APPLE MAPS');
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
-    expect(root.textContent).not.toContain('4-Step Route & Stop Maps');
 
     const mapLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('a.btn-maps'));
     expect(mapLinks.length).toBeGreaterThan(0);
@@ -231,54 +223,25 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(link.href.toLowerCase()).not.toContain('apple.com');
     }
 
-    // 3. Return to 'week' view and click SF & Amber 12/19-21 (2) -> 3 DayPlan summary tiles across 2 weeks, 0 extended return
-    root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
-    root.querySelector<HTMLButtonElement>('#group-chip-couples-dec19-21')?.click();
-    expect(root.querySelectorAll('[data-day-plan]').length).toBe(3);
-    expect(root.querySelectorAll('.calendar-week-section').length).toBe(2);
-    expect(root.querySelector('[data-extended-return="true"]')).toBeNull();
-
-    // Drill down via #calendar-day-2026-12-21 inside SF & Amber 12/19-21 slice -> surfaces Park MGM <-> ARIA smoke-free route warning & Leg 2 header
-    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-21')?.click();
-    expect(app.getItineraryViewMode()).toBe('day');
-    expect(root.querySelectorAll('.day-pill').length).toBe(3);
-    expect(root.querySelector('#day-pill-2026-12-21')?.getAttribute('aria-pressed')).toBe('true');
-    expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 2');
-    expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
-    expect(root.textContent).toContain('Vdara');
-
-    // 4. Switch back to All (7) -> shows all 16 day pills in 'day' view AND all 16 DayPlan summary tiles in 'week' view
-    root.querySelector<HTMLButtonElement>('#group-chip-all')?.click();
-    expect(root.querySelector('#group-chip-all')?.getAttribute('aria-pressed')).toBe('true');
-    expect(root.querySelectorAll('.day-pill').length).toBe(16);
-    expect(root.querySelector('#day-pill-2027-02-22')).not.toBeNull();
-
+    // Return to Calendar Summary -> all 16 days remain rendered
     root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
     expect(app.getItineraryViewMode()).toBe('week');
     expect(root.querySelectorAll('[data-day-plan]').length).toBe(16);
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (4 group chips, 6 Flights, 4 Hotels / 13 Rooms, Avis 2nd-vehicle alert, Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, SF & Amber only badges strictly on Dec 19–21 couples bookings, Avis 2nd-vehicle alert, Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
       vaultEnvelope: encryptedVaultEnvelope,
     });
 
-    // Switch to Tab 2: Flights, Hotels & Transit (active Leg header hides outside Itinerary)
+    // Switch to Tab 2: Flights, Hotels & Transit (active Leg header hides outside Itinerary; zero group filter controls)
     root.querySelector<HTMLButtonElement>('#tab-btn-bookings')?.click();
     expect(root.querySelector('#header-active-leg')).toBeNull();
-    expect(
-      Array.from(root.querySelectorAll<HTMLButtonElement>('[id^="bookings-group-"]')).map((c) =>
-        c.textContent?.trim(),
-      ),
-    ).toEqual([
-      'All (7)',
-      'Dec 26 Zion (5)',
-      'Dec 26 Antelope (2)',
-      'SF & Amber 12/19-21 (2)',
-    ]);
+    expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
+    expect(root.querySelectorAll('[id^="bookings-group-"]').length).toBe(0);
     expect(root.querySelectorAll('[data-flight-card]').length).toBe(6);
     expect(root.querySelectorAll('[data-hotel-stay]').length).toBe(4);
     expect(root.querySelectorAll('[data-hotel-room]').length).toBe(13);
@@ -287,10 +250,48 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('Confirmed Dining Reservations (14)');
     expect(root.textContent).toContain('Jardin');
 
-    // Toggle zh-TW briefly on Tab 2 to verify 5 人座
+    // SF & Amber only badge appears ONLY on Stay 1 Wynn, AS 718, SW Steakhouse, and KABUTO EDOMAE SUSHI — never on All-7 bookings like Park MGM or Momofuku
+    expect(root.querySelector('[data-flight-card="flight-1-as718"]')?.textContent).toContain(
+      'SF & Amber only',
+    );
+    expect(root.querySelector('[data-flight-card="flight-2-wn4257"]')?.textContent).not.toContain(
+      'SF & Amber only',
+    );
+    expect(root.querySelector('[data-flight-card="flight-3-as613"]')?.textContent).not.toContain(
+      'SF & Amber only',
+    );
+    expect(root.querySelector('[data-hotel-stay="stay-1-wynn"]')?.textContent).toContain(
+      'SF & Amber only',
+    );
+    expect(root.querySelector('[data-hotel-stay="stay-2-park-mgm"]')?.textContent).not.toContain(
+      'SF & Amber only',
+    );
+    expect(
+      root.querySelector('[data-dining-reservation="meal-01-sw-steakhouse"]')?.textContent,
+    ).toContain('SF & Amber only');
+    expect(
+      root.querySelector('[data-dining-reservation="meal-02-kabuto"]')?.textContent,
+    ).toContain('SF & Amber only');
+    expect(
+      root.querySelector('[data-dining-reservation="meal-03-momofuku"]')?.textContent,
+    ).not.toContain('SF & Amber only');
+    expect(root.querySelectorAll('#panel-bookings .badge-amber').length).toBe(4);
+
+    // Toggle zh-TW briefly on Tab 2 to verify 5 人座 & 僅 SF & Amber badges
+    root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
     expect(root.textContent).toContain('5 人座');
     expect(root.textContent).toContain('4 站路線與站點導航');
+    expect(root.querySelector('[data-hotel-stay="stay-1-wynn"]')?.textContent).toContain(
+      '僅 SF & Amber',
+    );
+    expect(root.querySelector('[data-flight-card="flight-1-as718"]')?.textContent).toContain(
+      '僅 SF & Amber',
+    );
+    expect(
+      root.querySelector('[data-dining-reservation="meal-03-momofuku"]')?.textContent,
+    ).not.toContain('僅 SF & Amber');
+    root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
     // Switch to Tab 3: Dining & Activity Guides (68 entries across 8 sections)

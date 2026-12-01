@@ -429,7 +429,8 @@
   color: var(--tone-sage-ink);
 }
 
-.badge-warning {
+.badge-warning,
+.badge-amber {
   background-color: var(--tone-amber-bg);
   color: var(--tone-amber-ink);
 }

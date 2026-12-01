@@ -7,7 +7,6 @@ import type {
   BookingVaultEnvelope,
   Locale,
   Place,
-  TravelerGroupId,
   TripDataset,
   VaultRecord,
 } from '../types/index.ts';
@@ -16,7 +15,6 @@ import {
   UI_LABELS,
   filterItineraryByGroup,
   normalizeItineraryViewMode,
-  normalizeTravelerGroupId,
   safeStorageGetItem,
   safeStorageSetItem,
   t,
@@ -81,7 +79,6 @@ export interface HolidayTripAppController {
 }
 
 const LOCALE_STORAGE_KEY = 'holiday-trip-locale';
-const GROUP_STORAGE_KEY = 'holiday-trip-group';
 const activeRootCleanups = new WeakMap<HTMLElement, () => void>();
 
 function readPersistedLocale(fallback?: Locale): Locale {
@@ -97,19 +94,6 @@ function readPersistedLocale(fallback?: Locale): Locale {
 
 function persistLocale(locale: Locale): void {
   safeStorageSetItem(LOCALE_STORAGE_KEY, locale);
-}
-
-function readPersistedGroup(dataset: TripDataset): TravelerGroupId {
-  const saved = safeStorageGetItem(GROUP_STORAGE_KEY);
-  const normalized = normalizeTravelerGroupId(saved);
-  if (dataset.travelerGroups.some((g) => g.id === normalized)) {
-    return normalized;
-  }
-  return 'all';
-}
-
-function persistGroup(groupId: TravelerGroupId): void {
-  safeStorageSetItem(GROUP_STORAGE_KEY, groupId);
 }
 
 function scrollWindowTopSafe(): void {
@@ -131,6 +115,7 @@ export function mountHolidayTripApp(
   const { dataset, places, vaultEnvelope } = options;
   const pwaStore: PwaStatusStore = options.pwaStatusStore ?? createPwaStatusStore();
   const placesById: ReadonlyMap<string, Place> = new Map(places.map((p) => [p.id, p]));
+  const allItinerary = filterItineraryByGroup(dataset, 'all');
 
   let locale: Locale = readPersistedLocale(options.initialLocale);
   let activeTab: MainTabId = 'itinerary';
@@ -143,10 +128,7 @@ export function mountHolidayTripApp(
   let itineraryViewMode: ItineraryViewMode = normalizeItineraryViewMode(
     options.initialItineraryView,
   );
-  let selectedGroupId: TravelerGroupId = readPersistedGroup(dataset);
-  const initialFiltered = filterItineraryByGroup(dataset, selectedGroupId);
-  let selectedDate: string =
-    initialFiltered.dayPlans[0]?.date ?? dataset.dayPlans[0]?.date ?? '2026-12-19';
+  let selectedDate: string = allItinerary.dayPlans[0]?.date ?? '2026-12-19';
 
   let headerMenuOpen = false;
   let activeHeaderMenu: HeaderMenuHandle | null = null;
@@ -222,16 +204,6 @@ export function mountHolidayTripApp(
     activeHeaderMenu?.trigger.focus({ preventScroll: true });
   }
 
-  function setGroup(groupId: TravelerGroupId): void {
-    selectedGroupId = normalizeTravelerGroupId(groupId);
-    persistGroup(selectedGroupId);
-    const filtered = filterItineraryByGroup(dataset, selectedGroupId);
-    if (!filtered.dayPlans.some((d) => d.date === selectedDate)) {
-      selectedDate = filtered.dayPlans[0]?.date ?? '2026-12-19';
-    }
-    render();
-  }
-
   function setDate(date: string): void {
     selectedDate = date;
     render();
@@ -281,8 +253,6 @@ export function mountHolidayTripApp(
     root.dataset['locale'] = locale;
     root.dataset['itineraryView'] = itineraryViewMode;
     root.dataset['uiMode'] = uiMode;
-
-    const filtered = filterItineraryByGroup(dataset, selectedGroupId);
 
     // Header Dropdown Utility Items
     const langBtn = el('button', {
@@ -407,7 +377,7 @@ export function mountHolidayTripApp(
 
     const activeItineraryDay =
       activeTab === 'itinerary'
-        ? (filtered.dayPlans.find((d) => d.date === selectedDate) ?? filtered.dayPlans[0])
+        ? (allItinerary.dayPlans.find((d) => d.date === selectedDate) ?? allItinerary.dayPlans[0])
         : undefined;
     const activeItineraryLeg = activeItineraryDay
       ? dataset.legs.find((l) => l.id === activeItineraryDay.legId)
@@ -437,25 +407,23 @@ export function mountHolidayTripApp(
     if (activeTab === 'itinerary') {
       activeViewNode = renderItineraryTab({
         dataset,
-        filtered,
+        filtered: allItinerary,
         placesById,
         locale,
         viewMode: itineraryViewMode,
         selectedDate,
         vaultCtx,
         onSelectViewMode: setItineraryViewMode,
-        onSelectGroup: setGroup,
         onSelectDate: setDate,
         onOpenDayFromCalendar: openDayFromCalendar,
       });
     } else if (activeTab === 'bookings') {
       activeViewNode = renderBookingsTab({
         dataset,
-        filtered,
+        filtered: allItinerary,
         placesById,
         locale,
         vaultCtx,
-        onSelectGroup: setGroup,
       });
     } else if (activeTab === 'guides') {
       activeViewNode = renderGuidesTab({

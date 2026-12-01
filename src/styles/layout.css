@@ -120,9 +120,8 @@
   }
 }
 
-/* Horizontal Scrollable Strips (TravelerGroup in Phone view, Leg Jump, Day Picker) */
-.scroll-rail,
-.app-shell[data-ui-mode='phone'] .group-chip-rail {
+/* Horizontal Scrollable Strips (Leg Jump, Day Picker) */
+.scroll-rail {
   display: flex;
   flex-wrap: nowrap;
   align-items: stretch;
