@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { places, tripDataset } from '../src/data/index.ts';
 import type { DayPlan, Place } from '../src/types/index.ts';
 import {
+  UI_LABELS,
   buildCalendarSummary,
   filterItineraryByGroup,
   normalizeItineraryViewMode,
   resolveCalendarRegionTone,
+  resolveDayAnchorPlace,
   shortenTimeBadge,
 } from '../src/utils/index.ts';
 import { validateStaticTextContent } from '../src/validation/index.ts';
@@ -299,5 +301,102 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
     const couplesDec21 = couplesDays.find((d) => d.date === '2026-12-21');
     expect(couplesDec21?.highlights.map((h) => h.label.en).join(' | ')).not.toContain('WN #4257');
     expect(couplesDec21?.highlights.map((h) => h.label.en).join(' | ')).toContain('Momofuku');
+  });
+
+  it('uses day.regionLabel for every DayPlan across every TravelerGroupId except Zion/Antelope split days (Dec 19 displays "Bay Area → Las Vegas, NV")', () => {
+    const dayPlanByDate = new Map(tripDataset.dayPlans.map((d) => [d.date, d]));
+
+    for (const group of tripDataset.travelerGroups) {
+      const filtered = filterItineraryByGroup(tripDataset, group.id);
+      const summary = buildCalendarSummary({
+        dayPlans: filtered.dayPlans,
+        legs: tripDataset.legs,
+        placesById,
+        groupId: filtered.groupId,
+        coreStartDate: tripDataset.coreStartDate,
+      });
+      const summaryDays = [
+        ...summary.weeks.flatMap((w) => w.activeDays),
+        ...summary.extendedReturnDays,
+      ];
+
+      for (const summaryDay of summaryDays) {
+        const sourceDay = dayPlanByDate.get(summaryDay.date);
+        expect(sourceDay).toBeDefined();
+        if (!sourceDay) {
+          continue;
+        }
+        const isZionAntelopeSplit =
+          sourceDay.travelerGroups.includes('dec26-zion') ||
+          sourceDay.travelerGroups.includes('dec26-antelope');
+
+        if (isZionAntelopeSplit) {
+          const expected =
+            group.id === 'dec26-zion'
+              ? UI_LABELS.calendarRouteDec26Zion
+              : group.id === 'dec26-antelope'
+                ? UI_LABELS.calendarRouteDec26Antelope
+                : UI_LABELS.calendarRouteDec26All;
+          expect(summaryDay.routeLabel).toEqual(expected);
+        } else {
+          expect(summaryDay.routeLabel).toEqual(sourceDay.regionLabel);
+        }
+      }
+    }
+
+    // Explicit regression assertions for Sat Dec 19 (isSplitDay: true, couples pre-trip)
+    for (const groupId of ['all', 'couples-dec19-21'] as const) {
+      const filtered = filterItineraryByGroup(tripDataset, groupId);
+      const summary = buildCalendarSummary({
+        dayPlans: filtered.dayPlans,
+        legs: tripDataset.legs,
+        placesById,
+        groupId,
+        coreStartDate: tripDataset.coreStartDate,
+      });
+      const dec19 = summary.weeks.flatMap((w) => w.activeDays).find((d) => d.date === '2026-12-19');
+      expect(dec19?.routeLabel.en).toBe('Bay Area → Las Vegas, NV');
+      expect(dec19?.routeLabel['zh-TW']).toBe('Bay Area → Las Vegas, NV');
+      expect(dec19?.regionTone).toBe('vegas');
+      expect(dec19?.anchorPlace.id).toBe('wynn-encore-las-vegas');
+    }
+  });
+
+  it('does not override tone or anchor Place on single-group split days (e.g., couples-dec19-21 with an airport drive)', () => {
+    const dec19 = tripDataset.dayPlans.find((d) => d.date === '2026-12-19');
+    if (!dec19) {
+      throw new Error('Expected 2026-12-19 DayPlan');
+    }
+    const syntheticAirportDriveDay: DayPlan = {
+      ...dec19,
+      isSplitDay: true,
+      travelerGroups: ['all', 'couples-dec19-21'],
+      items: [
+        {
+          ...dec19.items[0]!,
+          id: 'synth-airport-drive',
+          kind: 'drive',
+          placeId: 'sfo-airport',
+          travelerGroups: ['all', 'couples-dec19-21'],
+        },
+        ...dec19.items,
+      ],
+    };
+
+    const tone = resolveCalendarRegionTone(
+      syntheticAirportDriveDay,
+      undefined,
+      placesById,
+      'couples-dec19-21',
+    );
+    expect(tone).toBe('vegas');
+    const anchor = resolveDayAnchorPlace(
+      syntheticAirportDriveDay,
+      undefined,
+      placesById,
+      'couples-dec19-21',
+      tone,
+    );
+    expect(anchor.id).toBe('wynn-encore-las-vegas');
   });
 });

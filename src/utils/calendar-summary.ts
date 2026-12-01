@@ -195,13 +195,24 @@ export function mapPlaceRegionToCalendarTone(region: PlaceRegion): CalendarRegio
   }
 }
 
+function isZionAntelopeSplitDay(day: DayPlan): boolean {
+  return (
+    day.travelerGroups.includes('dec26-zion') ||
+    day.travelerGroups.includes('dec26-antelope')
+  );
+}
+
+function hasCompetingSplitGroups(day: DayPlan): boolean {
+  return day.isSplitDay && day.travelerGroups.filter((g) => g !== 'all').length >= 2;
+}
+
 export function resolveCalendarRegionTone(
   day: DayPlan,
   leg: Leg | undefined,
   placesById: ReadonlyMap<string, Place>,
   groupId: TravelerGroupId,
 ): CalendarRegionTone {
-  if (day.isSplitDay && groupId !== 'all') {
+  if (hasCompetingSplitGroups(day) && groupId !== 'all') {
     for (const item of day.items) {
       if (
         (item.kind === 'tour' ||
@@ -249,7 +260,7 @@ export function resolveCalendarRegionTone(
 }
 
 function buildConciseRouteLabel(day: DayPlan, groupId: TravelerGroupId): LocalizedText {
-  if (day.isSplitDay) {
+  if (isZionAntelopeSplitDay(day)) {
     if (groupId === 'dec26-zion') {
       return UI_LABELS.calendarRouteDec26Zion;
     }
@@ -476,7 +487,7 @@ export function resolveDayAnchorPlace(
 ): Place {
   const lodgingPlace = day.lodgingPlaceId ? placesById.get(day.lodgingPlaceId) : undefined;
 
-  if (day.isSplitDay && groupId !== 'all') {
+  if (hasCompetingSplitGroups(day) && groupId !== 'all') {
     for (const item of day.items) {
       if (
         (item.kind === 'tour' ||
