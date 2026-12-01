@@ -6,7 +6,7 @@ import { REPO_ROOT } from './env-loader.ts';
 
 export const DEFAULT_GITHUB_REPO_SLUG = 'shengfuwang-droid/holiday-trip-2026';
 export const DEFAULT_GITHUB_PAGES_URL = 'https://shengfuwang-droid.github.io/holiday-trip-2026/';
-export const EXPECTED_PAGES_HTML_TITLE = '<title>Holiday Trip: Vegas · Zion · Sonoma</title>';
+export const EXPECTED_PAGES_HTML_TITLE = '<title>Wang Family Trip 2026</title>';
 export const PAGES_OUT_OF_SYNC_BANNER = 'GITHUB PAGES OUT OF SYNC — run npm run ship';
 
 const SW_CACHE_NAME_REGEX = /\bconst\s+CACHE_NAME\s*=\s*["'](holiday-trip-pwa-v1-[0-9a-f]+)["']/;

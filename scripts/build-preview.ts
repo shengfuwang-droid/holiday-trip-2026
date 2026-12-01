@@ -96,6 +96,7 @@ function renderPrerenderedPreviewMarkup(): PrerenderedDomFragments {
     }
 
     const prerenderedAppHtml = appRoot.outerHTML;
+    controller.destroy();
 
     const noscriptBannerNode = el('noscript', {}, [
       el(

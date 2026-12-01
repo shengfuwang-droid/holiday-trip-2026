@@ -261,8 +261,11 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
   const groupSection = el(
     'section',
     {
-      className: 'editorial-card sandstone',
-      attrs: { 'aria-label': t(UI_LABELS.travelerGroupFilterLabel, locale) },
+      className: 'editorial-card sandstone group-filter-panel',
+      attrs: {
+        'aria-label': t(UI_LABELS.travelerGroupFilterLabel, locale),
+        'data-active-group': filtered.groupId,
+      },
     },
     [
       el('p', {
@@ -271,7 +274,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
       }),
       el('div', { className: 'wrap-rail group-chip-rail' }, groupChips),
       el('p', {
-        className: 'secondary-copy',
+        className: 'secondary-copy group-filter-desc',
         text: `${t(filtered.group.label, locale)} — ${t(filtered.group.description, locale)}`,
       }),
     ],

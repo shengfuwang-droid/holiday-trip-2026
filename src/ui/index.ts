@@ -23,6 +23,7 @@ import {
 } from '../utils/index.ts';
 import { createAlertsDrawerDialog } from './alerts-drawer.ts';
 import { el } from './dom.ts';
+import { type HeaderMenuHandle, createHeaderMenu } from './header-menu.ts';
 import { type MainTabId, renderPrimaryNav } from './primary-nav.ts';
 import { renderBookingsTab } from './tab-bookings.ts';
 import { type GuideFilterState, renderGuidesTab } from './tab-guides.ts';
@@ -76,10 +77,12 @@ export interface HolidayTripAppController {
   readonly isVaultUnlocked: () => boolean;
   readonly lockVault: () => void;
   readonly getPwaState: () => PwaConnectivityState;
+  readonly destroy: () => void;
 }
 
 const LOCALE_STORAGE_KEY = 'holiday-trip-locale';
 const GROUP_STORAGE_KEY = 'holiday-trip-group';
+const activeRootCleanups = new WeakMap<HTMLElement, () => void>();
 
 function readPersistedLocale(fallback?: Locale): Locale {
   if (fallback) {
@@ -123,6 +126,8 @@ export function mountHolidayTripApp(
   root: HTMLElement,
   options: MountAppOptions,
 ): HolidayTripAppController {
+  activeRootCleanups.get(root)?.();
+
   const { dataset, places, vaultEnvelope } = options;
   const pwaStore: PwaStatusStore = options.pwaStatusStore ?? createPwaStatusStore();
   const placesById: ReadonlyMap<string, Place> = new Map(places.map((p) => [p.id, p]));
@@ -142,6 +147,9 @@ export function mountHolidayTripApp(
   const initialFiltered = filterItineraryByGroup(dataset, selectedGroupId);
   let selectedDate: string =
     initialFiltered.dayPlans[0]?.date ?? dataset.dayPlans[0]?.date ?? '2026-12-19';
+
+  let headerMenuOpen = false;
+  let activeHeaderMenu: HeaderMenuHandle | null = null;
 
   const guideState: GuideFilterState = {
     search: '',
@@ -166,6 +174,19 @@ export function mountHolidayTripApp(
   let openVaultModalFn: ((trigger?: HTMLElement | null) => void) | null = null;
   let openAlertsDrawerFn: ((trigger?: HTMLElement | null) => void) | null = null;
 
+  function closeHeaderMenu(): void {
+    headerMenuOpen = false;
+    activeHeaderMenu?.close();
+  }
+
+  function openDialogFromHeaderMenu(
+    openDialog: ((trigger?: HTMLElement | null) => void) | null,
+  ): void {
+    const returnFocusTarget = activeHeaderMenu?.trigger ?? null;
+    closeHeaderMenu();
+    openDialog?.(returnFocusTarget);
+  }
+
   const vaultCtx: VaultReadContext = {
     get isUnlocked(): boolean {
       return unlockedRecords !== null;
@@ -174,26 +195,31 @@ export function mountHolidayTripApp(
       return unlockedRecords ? unlockedRecords[vaultItemId] : undefined;
     },
     onRequestUnlock(trigger: HTMLElement): void {
+      closeHeaderMenu();
       openVaultModalFn?.(trigger);
     },
   };
 
   function lockVault(): void {
+    closeHeaderMenu();
     unlockedRecords = null;
     render();
   }
 
   function toggleLocale(): void {
+    closeHeaderMenu();
     locale = locale === 'en' ? 'zh-TW' : 'en';
     persistLocale(locale);
     render();
+    activeHeaderMenu?.trigger.focus({ preventScroll: true });
   }
 
   function toggleUiMode(): void {
+    closeHeaderMenu();
     uiMode = getNextUiMode(uiMode);
     persistUiMode(uiMode);
     render();
-    root.querySelector<HTMLButtonElement>('#ui-mode-toggle')?.focus({ preventScroll: true });
+    activeHeaderMenu?.trigger.focus({ preventScroll: true });
   }
 
   function setGroup(groupId: TravelerGroupId): void {
@@ -240,11 +266,15 @@ export function mountHolidayTripApp(
   }
 
   function setTab(tab: MainTabId): void {
+    closeHeaderMenu();
     activeTab = tab;
     render();
   }
 
   function render(): void {
+    activeHeaderMenu?.destroy();
+    activeHeaderMenu = null;
+
     document.documentElement.lang = locale;
     root.dataset['placesReady'] = String(places.length);
     root.dataset['daysReady'] = String(dataset.dayPlans.length);
@@ -254,7 +284,7 @@ export function mountHolidayTripApp(
 
     const filtered = filterItineraryByGroup(dataset, selectedGroupId);
 
-    // Header Utility Bar
+    // Header Dropdown Utility Items
     const langBtn = el('button', {
       id: 'btn-lang-toggle',
       className: 'btn',
@@ -265,6 +295,8 @@ export function mountHolidayTripApp(
       },
     });
     langBtn.addEventListener('click', toggleLocale);
+
+    const uiModeToggle = renderUiModeToggle({ uiMode, locale, onToggle: toggleUiMode });
 
     const alertsBtn = el(
       'button',
@@ -281,7 +313,7 @@ export function mountHolidayTripApp(
         el('span', { className: 'count-pill', text: String(openAlertsCount) }),
       ],
     );
-    alertsBtn.addEventListener('click', () => openAlertsDrawerFn?.(alertsBtn));
+    alertsBtn.addEventListener('click', () => openDialogFromHeaderMenu(openAlertsDrawerFn));
 
     const vaultUnlocked = unlockedRecords !== null;
     const vaultBtn = el('button', {
@@ -295,14 +327,15 @@ export function mountHolidayTripApp(
         'aria-haspopup': 'dialog',
       },
     });
-    vaultBtn.addEventListener('click', () => openVaultModalFn?.(vaultBtn));
-
-    const uiModeToggle = renderUiModeToggle({ uiMode, locale, onToggle: toggleUiMode });
+    vaultBtn.addEventListener('click', () => openDialogFromHeaderMenu(openVaultModalFn));
 
     // Exactly one 4-tab tablist per mode: top header (Full view) or fixed bottom bar (Phone view)
     const primaryNav = renderPrimaryNav({ uiMode, locale, activeTab, onSelectTab: setTab });
 
-    const headerPwaSlot = el('span', { id: 'header-pwa-slot' });
+    const headerPwaSlot = el('div', {
+      id: 'header-pwa-slot',
+      className: 'header-menu-pwa-slot',
+    });
     const footerPwaRow = el('div', {
       id: 'pwa-offline-status',
       className: 'footer-status-row',
@@ -318,6 +351,7 @@ export function mountHolidayTripApp(
       footerPwaRow.dataset['pwaState'] = pwaState;
 
       if (pwaState === 'offline-mode') {
+        headerPwaSlot.hidden = false;
         headerPwaSlot.replaceChildren(
           el('span', {
             id: 'header-pwa-badge',
@@ -334,6 +368,7 @@ export function mountHolidayTripApp(
           el('span', { text: t(UI_LABELS.pwaOfflineModeDetail, locale) }),
         );
       } else if (pwaState === 'offline-ready') {
+        headerPwaSlot.hidden = false;
         headerPwaSlot.replaceChildren(
           el('span', {
             id: 'header-pwa-badge',
@@ -350,6 +385,7 @@ export function mountHolidayTripApp(
           el('span', { text: t(UI_LABELS.pwaOfflineReadyDetail, locale) }),
         );
       } else {
+        headerPwaSlot.hidden = true;
         headerPwaSlot.replaceChildren();
         footerPwaRow.hidden = true;
         footerPwaRow.replaceChildren();
@@ -357,6 +393,17 @@ export function mountHolidayTripApp(
     };
     syncPwaNodes();
     syncActivePwaDom = syncPwaNodes;
+
+    const headerMenu = createHeaderMenu({
+      locale,
+      alertCount: openAlertsCount,
+      isOpen: headerMenuOpen,
+      items: [langBtn, uiModeToggle, alertsBtn, vaultBtn, headerPwaSlot],
+      onOpenChange(nextOpen) {
+        headerMenuOpen = nextOpen;
+      },
+    });
+    activeHeaderMenu = headerMenu;
 
     const activeItineraryDay =
       activeTab === 'itinerary'
@@ -368,7 +415,7 @@ export function mountHolidayTripApp(
 
     const header = el('header', { className: 'site-header' }, [
       el('div', { className: 'header-inner' }, [
-        el('div', { className: 'utility-bar' }, [
+        el('div', { className: 'site-header-top' }, [
           el('div', { className: 'brand-block' }, [
             el('p', { className: 'brand-kicker', text: t(UI_LABELS.appKicker, locale) }),
             el('h1', { className: 'brand-title', text: t(UI_LABELS.appTitle, locale) }),
@@ -380,13 +427,7 @@ export function mountHolidayTripApp(
                 })
               : null,
           ]),
-          el('div', { className: 'utility-controls' }, [
-            headerPwaSlot,
-            langBtn,
-            uiModeToggle,
-            alertsBtn,
-            vaultBtn,
-          ]),
+          headerMenu.element,
         ]),
         primaryNav.placement === 'header' ? primaryNav.nav : null,
       ]),
@@ -492,9 +533,26 @@ export function mountHolidayTripApp(
   }
 
   let syncActivePwaDom: (() => void) | null = null;
-  pwaStore.subscribe(() => {
+  const unsubscribePwa = pwaStore.subscribe(() => {
     syncActivePwaDom?.();
   });
+
+  let destroyed = false;
+  function destroy(): void {
+    if (destroyed) {
+      return;
+    }
+    destroyed = true;
+    headerMenuOpen = false;
+    activeHeaderMenu?.destroy();
+    activeHeaderMenu = null;
+    syncActivePwaDom = null;
+    unsubscribePwa();
+    if (activeRootCleanups.get(root) === destroy) {
+      activeRootCleanups.delete(root);
+    }
+  }
+  activeRootCleanups.set(root, destroy);
 
   render();
 
@@ -505,6 +563,7 @@ export function mountHolidayTripApp(
     isVaultUnlocked: () => unlockedRecords !== null,
     lockVault,
     getPwaState: () => pwaStore.getState(),
+    destroy,
   };
 }
 

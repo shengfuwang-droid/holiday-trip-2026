@@ -51,9 +51,9 @@ The explicit per-device layout chrome mode (`'full' | 'phone'`) persisted under 
 _Avoid_: Responsive breakpoint, mobile auto-mode, theme, device type
 
 **Full view**:
-The default editorial layout (`UiMode = 'full'`) featuring the sticky top header with top-bar primary tabs (`nav.primary-nav`), wrapped `TravelerGroup` filter chips, and the 7-column Week / Calendar Summary grid on wide screens.
+The default editorial layout (`UiMode = 'full'`) featuring the top header (static on narrow mobile screens `< 768px`, compact sticky at `>= 768px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), top-bar primary tabs (`nav.primary-nav`), wrapped `TravelerGroup` filter chips, and the 7-column Week / Calendar Summary grid on wide screens.
 _Avoid_: Desktop mode, classic view, web view
 
 **Phone view**:
-The opt-in, phone-optimized layout (`UiMode = 'phone'`) featuring a compact single-column header, fixed thumb-reachable bottom tab bar (`nav.bottom-tab-bar`), horizontally scrollable `TravelerGroup` and day-picker rails, stacked `DayPlan` summary list, full-width Google Maps buttons, and a centered `30rem` column on wide screens — with 100% feature parity to Full view.
+The opt-in, phone-optimized layout (`UiMode = 'phone'`) featuring a slim static single-row header (`<= 96px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), fixed thumb-reachable bottom tab bar (`nav.bottom-tab-bar`), horizontally scrollable `TravelerGroup` and day-picker rails, stacked `DayPlan` summary list, full-width Google Maps buttons, and a centered `30rem` column on wide screens — with 100% feature parity to Full view.
 _Avoid_: Mobile mode, compact view, mini app, responsive view

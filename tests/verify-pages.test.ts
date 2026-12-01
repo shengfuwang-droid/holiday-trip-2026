@@ -36,6 +36,10 @@ afterEach(() => {
 });
 
 describe('GitHub Pages Live Parity Gate (scripts/verify-pages.ts)', () => {
+  it('expects the updated Wang Family Trip 2026 HTML title on live GitHub Pages', () => {
+    expect(EXPECTED_PAGES_HTML_TITLE).toBe('<title>Wang Family Trip 2026</title>');
+  });
+
   it('parses --sha, --sha=<sha>, --json, and -h/--help CLI flags and rejects invalid inputs', () => {
     expect(parseVerifyPagesCliArgs([])).toEqual({
       json: false,

@@ -33,9 +33,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('.itinerary-view-switcher')?.getAttribute('role')).toBe('group');
 
     const h1 = root.querySelector('h1');
-    expect(h1?.textContent).toContain('Holiday Companion');
+    expect(h1?.textContent).toBe('Wang Family Trip 2026');
 
-    // Active Leg context appears in sticky header on Itinerary tab
+    // Active Leg context appears in header on Itinerary tab
     const headerLegEn = root.querySelector('#header-active-leg');
     expect(headerLegEn?.textContent).toContain('Leg 1 · Las Vegas Couples Pre-Trip (Wynn)');
     expect(headerLegEn?.textContent).toContain('Dec 19');
@@ -50,22 +50,45 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'All 115 Places',
     ]);
 
+    // Compact collapsible header menu starts closed with alert count badge
+    const menuTrigger = root.querySelector<HTMLButtonElement>('#btn-header-menu');
+    const menuPanel = root.querySelector<HTMLElement>('#header-menu-panel');
+    expect(menuTrigger).not.toBeNull();
+    expect(menuTrigger?.getAttribute('aria-expanded')).toBe('false');
+    expect(menuTrigger?.getAttribute('aria-controls')).toBe('header-menu-panel');
+    expect(menuTrigger?.hasAttribute('aria-haspopup')).toBe(false);
+    expect(menuTrigger?.textContent).toContain('Menu');
+    expect(menuTrigger?.textContent).toContain('7');
+    expect(menuPanel?.hidden).toBe(true);
+
+    // Open header dropdown menu and inspect utility items
+    menuTrigger?.click();
+    expect(menuTrigger?.getAttribute('aria-expanded')).toBe('true');
+    expect(menuPanel?.hidden).toBe(false);
+
     const alertsBtn = root.querySelector<HTMLButtonElement>('#btn-open-alerts');
     expect(alertsBtn).not.toBeNull();
+    expect(alertsBtn?.closest('#header-menu-panel')).toBe(menuPanel);
     expect(alertsBtn?.textContent).toContain('7');
 
     const vaultBtn = root.querySelector<HTMLButtonElement>('#btn-vault-status');
+    expect(vaultBtn?.closest('#header-menu-panel')).toBe(menuPanel);
     expect(vaultBtn?.textContent).toContain('Unlock');
 
     const langBtn = root.querySelector<HTMLButtonElement>('#btn-lang-toggle');
+    expect(langBtn?.closest('#header-menu-panel')).toBe(menuPanel);
     expect(langBtn?.textContent).toBe('繁體中文');
 
-    // Toggle to zh-TW on default Week / Calendar Summary view
+    // Toggle to zh-TW on default Week / Calendar Summary view -> auto-closes menu & returns focus to #btn-header-menu
     langBtn?.click();
 
     expect(localStorage.getItem('holiday-trip-locale')).toBe('zh-TW');
     expect(document.documentElement.lang).toBe('zh-TW');
-    expect(root.querySelector('h1')?.textContent).toContain('年末家庭旅遊隨身指南');
+    expect(root.querySelector('h1')?.textContent).toBe('Wang Family Trip 2026');
+    expect(root.querySelector('#btn-header-menu')?.getAttribute('aria-expanded')).toBe('false');
+    expect(root.querySelector<HTMLElement>('#header-menu-panel')?.hidden).toBe(true);
+    expect(root.querySelector('#btn-header-menu')?.textContent).toContain('選單');
+    expect(document.activeElement?.id).toBe('btn-header-menu');
     expect(root.querySelector('#header-active-leg')?.textContent).toContain(
       '第一段 · Las Vegas 雙人前導假期 (Wynn)',
     );
@@ -103,10 +126,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
     expect(app.getItineraryViewMode()).toBe('week');
 
-    // Toggle back to EN
+    // Open menu and toggle back to EN
+    root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
     expect(localStorage.getItem('holiday-trip-locale')).toBe('en');
     expect(document.documentElement.lang).toBe('en');
+    expect(root.querySelector<HTMLElement>('#header-menu-panel')?.hidden).toBe(true);
   });
 
   it('Slice 2: renders exactly 4 TravelerGroup filter chips in exact order across both Week Calendar Summary and Day Details, focuses Dec 26 & Dec 19-21 slices cleanly, restores all 16 days on All (7), and falls back to all on stale stored household IDs', () => {

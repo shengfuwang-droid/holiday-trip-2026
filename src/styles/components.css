@@ -90,6 +90,72 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Compact Collapsible Header Dropdown Menu (Shared by Full view & Phone view) */
+.header-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.header-menu-trigger {
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+}
+
+.header-menu-trigger[aria-expanded='true'] {
+  background-color: var(--surface-espresso);
+  border-color: var(--surface-espresso);
+  color: var(--ink-on-dark);
+}
+
+.header-menu-icon {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.header-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 60;
+  width: min(17.5rem, calc(100vw - 1.75rem));
+  max-width: calc(100vw - 1.75rem);
+  padding: 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-menu);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-touch);
+}
+
+.header-menu-panel[hidden] {
+  display: none;
+}
+
+.header-menu-panel > .btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.header-menu-panel .btn .count-pill {
+  margin-left: auto;
+}
+
+.header-menu-pwa-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.header-menu-pwa-slot[hidden] {
+  display: none;
+}
+
 /* Primary Navigation Tabs */
 .nav-tab {
   display: flex;
@@ -102,8 +168,9 @@
   border: 1px solid var(--border-subtle);
   background-color: var(--surface-sandstone);
   color: var(--ink-secondary);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
+  line-height: 1.25;
   text-align: center;
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-editorial);
@@ -611,7 +678,7 @@
 .itinerary-view-switcher {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: var(--gap-touch);
 }
 
@@ -842,6 +909,7 @@
 
   .calendar-week-grid .day-plan-actions {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
   }
 
@@ -849,6 +917,7 @@
   .calendar-week-grid .calendar-maps-btn {
     flex: 0 0 auto;
     width: 100%;
+    max-width: 100%;
     padding-inline: 0.5rem;
   }
 

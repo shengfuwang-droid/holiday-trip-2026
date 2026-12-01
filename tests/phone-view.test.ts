@@ -42,6 +42,29 @@ describe('Phone view UI mode (ticket 06)', () => {
     return root.querySelector<HTMLElement>('.app-shell');
   }
 
+  function menuTrigger(): HTMLButtonElement {
+    const btn = root.querySelector<HTMLButtonElement>('#btn-header-menu');
+    if (!btn) {
+      throw new Error('Missing #btn-header-menu');
+    }
+    return btn;
+  }
+
+  function menuPanel(): HTMLElement {
+    const panel = root.querySelector<HTMLElement>('#header-menu-panel');
+    if (!panel) {
+      throw new Error('Missing #header-menu-panel');
+    }
+    return panel;
+  }
+
+  function openHeaderMenu(): void {
+    const trigger = menuTrigger();
+    if (trigger.getAttribute('aria-expanded') !== 'true') {
+      trigger.click();
+    }
+  }
+
   function toggle(): HTMLButtonElement {
     const btn = root.querySelector<HTMLButtonElement>('#ui-mode-toggle');
     if (!btn) {
@@ -72,12 +95,27 @@ describe('Phone view UI mode (ticket 06)', () => {
     }
   });
 
-  it('defaults to Full view with top tabs, a 48px destination-action toggle (no aria-pressed), and no bottom bar', () => {
+  it('defaults to Full view with Wang Family Trip 2026 title, top tabs, collapsed header menu, and no bottom bar', () => {
     const app = mount();
 
     expect(app.getUiMode()).toBe('full');
     expect(root.dataset['uiMode']).toBe('full');
     expect(shell()?.getAttribute('data-ui-mode')).toBe('full');
+    expect(root.querySelector('h1.brand-title')?.textContent).toBe('Wang Family Trip 2026');
+
+    const trigger = menuTrigger();
+    expect(trigger.getAttribute('type')).toBe('button');
+    expect(trigger.classList.contains('btn')).toBe(true);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.getAttribute('aria-controls')).toBe('header-menu-panel');
+    expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
+    expect(trigger.textContent).toContain('Menu');
+    expect(trigger.textContent).toContain('7');
+    expect(menuPanel().hidden).toBe(true);
+
+    openHeaderMenu();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(menuPanel().hidden).toBe(false);
 
     const btn = toggle();
     expect(btn.hasAttribute('aria-pressed')).toBe(false);
@@ -86,6 +124,7 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(btn.textContent).toContain('Phone view');
     expect(btn.getAttribute('aria-label')).toBe('Switch to Phone view');
     expect(btn.getAttribute('aria-label')).toContain('Phone view');
+    expect(btn.closest('#header-menu-panel')).toBe(menuPanel());
     expect(btn.closest('.site-header')).not.toBeNull();
 
     expect(root.querySelector('.bottom-tab-bar')).toBeNull();
@@ -100,21 +139,27 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(localStorage.getItem(UI_MODE_STORAGE_KEY)).toBeNull();
   });
 
-  it('toggles to Phone view: fixed bottom bar with exactly 4 tabs that navigate, persisted per device', () => {
+  it('toggles to Phone view via header menu: closes menu, focuses #btn-header-menu, renders fixed bottom bar with 4 tabs persisted per device', () => {
     const app = mount();
+    openHeaderMenu();
     toggle().click();
 
     expect(app.getUiMode()).toBe('phone');
     expect(localStorage.getItem(UI_MODE_STORAGE_KEY)).toBe('phone');
     expect(shell()?.getAttribute('data-ui-mode')).toBe('phone');
     expect(root.dataset['uiMode']).toBe('phone');
+    expect(root.querySelector('h1.brand-title')?.textContent).toBe('Wang Family Trip 2026');
+
+    // Menu auto-closes on mode switch and returns focus cleanly to #btn-header-menu
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+    expect(document.activeElement).toBe(menuTrigger());
 
     const btn = toggle();
     expect(btn.hasAttribute('aria-pressed')).toBe(false);
     expect(btn.textContent).toContain('Full view');
     expect(btn.getAttribute('aria-label')).toBe('Switch to Full view');
     expect(btn.getAttribute('aria-label')).toContain('Full view');
-    expect(document.activeElement).toBe(btn);
 
     // Tabs live only in the bottom bar (never duplicated)
     expect(root.querySelector('.site-header [role="tab"]')).toBeNull();
@@ -197,12 +242,17 @@ describe('Phone view UI mode (ticket 06)', () => {
 
   it('toggling back to Full view restores the top tabs, removes the bottom bar, and keeps the active tab', () => {
     const app = mount();
+    openHeaderMenu();
     toggle().click();
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
 
+    openHeaderMenu();
     toggle().click();
     expect(app.getUiMode()).toBe('full');
     expect(localStorage.getItem(UI_MODE_STORAGE_KEY)).toBe('full');
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+    expect(document.activeElement).toBe(menuTrigger());
     expect(toggle().hasAttribute('aria-pressed')).toBe(false);
     expect(toggle().textContent).toContain('Phone view');
     expect(root.querySelector('.bottom-tab-bar')).toBeNull();
@@ -214,15 +264,20 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(root.querySelector('#main-view #panel-guides')).not.toBeNull();
   });
 
-  it('renders Taiwan Mandarin (zh-TW) toggle and bottom-bar labels with English proper names untouched', () => {
+  it('renders Taiwan Mandarin (zh-TW) menu, toggle, and bottom-bar labels with Wang Family Trip 2026 untouched', () => {
     localStorage.setItem('holiday-trip-locale', 'zh-TW');
     mount();
+    expect(root.querySelector('h1.brand-title')?.textContent).toBe('Wang Family Trip 2026');
+    expect(menuTrigger().textContent).toContain('選單');
+    expect(menuTrigger().textContent).toContain('7');
     expect(toggle().hasAttribute('aria-pressed')).toBe(false);
     expect(toggle().textContent).toContain('手機版');
     expect(toggle().getAttribute('aria-label')).toBe('切換為手機版');
 
+    openHeaderMenu();
     toggle().click();
     expect(document.documentElement.lang).toBe('zh-TW');
+    expect(root.querySelector('h1.brand-title')?.textContent).toBe('Wang Family Trip 2026');
     expect(toggle().hasAttribute('aria-pressed')).toBe(false);
     expect(toggle().textContent).toContain('完整版');
     expect(toggle().getAttribute('aria-label')).toBe('切換為完整版');
@@ -241,11 +296,78 @@ describe('Phone view UI mode (ticket 06)', () => {
     ]);
     expect(root.querySelector('.bottom-tab-bar')?.getAttribute('aria-label')).toBe('主要瀏覽分頁');
 
-    // Language toggle still works in Phone view and keeps the mode
+    // Language toggle inside menu still works in Phone view, closes menu, and keeps Phone mode
+    openHeaderMenu();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
     expect(document.documentElement.lang).toBe('en');
     expect(shell()?.getAttribute('data-ui-mode')).toBe('phone');
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+    expect(document.activeElement).toBe(menuTrigger());
     expect(toggle().textContent).toContain('Full view');
+  });
+
+  it('manages header menu open/close, Escape focus return, outside click, tab-switch close, dialog return focus, and destroy() cleanup (ticket 07)', () => {
+    const app = mount({ initialUiMode: 'phone' });
+
+    // Closed by default
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+
+    // Clicking trigger toggles open & closed without losing selected date or view
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-25')?.click();
+    expect(app.getItineraryViewMode()).toBe('day');
+
+    menuTrigger().click();
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('true');
+    expect(menuPanel().hidden).toBe(false);
+    expect(app.getItineraryViewMode()).toBe('day');
+
+    // Clicking non-action area inside panel does NOT dismiss the menu
+    const pwaSlot = root.querySelector<HTMLElement>('#header-pwa-slot');
+    expect(pwaSlot?.closest('#header-menu-panel')).toBe(menuPanel());
+    pwaSlot?.click();
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('true');
+    expect(menuPanel().hidden).toBe(false);
+
+    // Pressing Escape closes menu and returns focus to #btn-header-menu
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+    expect(document.activeElement).toBe(menuTrigger());
+
+    // Clicking outside .header-menu closes menu
+    openHeaderMenu();
+    expect(menuPanel().hidden).toBe(false);
+    root.querySelector<HTMLElement>('#main-view')?.click();
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+
+    // Switching primary tabs closes open menu
+    openHeaderMenu();
+    expect(menuPanel().hidden).toBe(false);
+    root.querySelector<HTMLButtonElement>('#tab-btn-bookings')?.click();
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+
+    // Clicking #btn-open-alerts closes menu first and opens alerts dialog; closing dialog returns focus to #btn-header-menu
+    openHeaderMenu();
+    root.querySelector<HTMLButtonElement>('#btn-open-alerts')?.click();
+    expect(menuTrigger().getAttribute('aria-expanded')).toBe('false');
+    expect(menuPanel().hidden).toBe(true);
+    const alertsDialog = root.querySelector<HTMLDialogElement>('#alerts-dialog');
+    expect(alertsDialog?.open).toBe(true);
+    alertsDialog?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(alertsDialog?.open).toBe(false);
+    expect(document.activeElement).toBe(menuTrigger());
+
+    // destroy() removes document listeners cleanly while menu is open
+    openHeaderMenu();
+    expect(menuPanel().hidden).toBe(false);
+    app.destroy();
+    // After destroy, external document keydown no longer mutates the detached controller
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(menuPanel().hidden).toBe(false);
   });
 
   it('keeps Week/Day itinerary, TravelerGroup filters, alerts drawer, and Google Maps links identical in Phone view', () => {
@@ -259,11 +381,16 @@ describe('Phone view UI mode (ticket 06)', () => {
     expectSafeLinks();
     expectNoCardOverNesting();
 
-    // TravelerGroup chips sit in a horizontally scrollable rail
+    // TravelerGroup chips sit in a horizontally scrollable rail inside .group-filter-panel
+    const groupPanel = root.querySelector<HTMLElement>('.group-filter-panel');
+    expect(groupPanel?.getAttribute('data-active-group')).toBe('all');
     const chipRail = root.querySelector('.group-chip-rail');
     expect(chipRail?.querySelectorAll('.chip').length).toBe(4);
     root.querySelector<HTMLButtonElement>('#group-chip-dec26-zion')?.click();
     expect(root.querySelector('#group-chip-dec26-zion')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.group-filter-panel')?.getAttribute('data-active-group')).toBe(
+      'dec26-zion',
+    );
     expect(app.getUiMode()).toBe('phone');
     root.querySelector<HTMLButtonElement>('#group-chip-all')?.click();
 
@@ -279,12 +406,14 @@ describe('Phone view UI mode (ticket 06)', () => {
     root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
     expect(app.getItineraryViewMode()).toBe('week');
 
-    // Alerts drawer
+    // Alerts drawer via header menu
+    openHeaderMenu();
     root.querySelector<HTMLButtonElement>('#btn-open-alerts')?.click();
+    expect(menuPanel().hidden).toBe(true);
     expect(root.querySelector<HTMLDialogElement>('#alerts-dialog')?.open).toBe(true);
   });
 
-  it('unlocks the BookingVault identically in Phone view', async () => {
+  it('unlocks the BookingVault identically in Phone view via header menu', async () => {
     const testPayload: BookingVaultPayload = {
       schemaVersion: 1,
       generatedAt: '2026-12-01T17:00:00.000Z',
@@ -302,7 +431,9 @@ describe('Phone view UI mode (ticket 06)', () => {
     localStorage.setItem(UI_MODE_STORAGE_KEY, 'phone');
     const app = mount({ vaultEnvelope: envelope });
 
+    openHeaderMenu();
     root.querySelector<HTMLButtonElement>('#btn-vault-status')?.click();
+    expect(menuPanel().hidden).toBe(true);
     const dialog = root.querySelector<HTMLDialogElement>('#vault-dialog');
     expect(dialog?.open).toBe(true);
     const pinInput = root.querySelector<HTMLInputElement>('#vault-pin-input');
@@ -326,9 +457,10 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(JSON.stringify({ ...localStorage })).not.toContain('PNR-PHONE-06A');
   });
 
-  it('scopes phone-view.css to the opt-in mode with token-backed, motion-safe, single-column rules', () => {
+  it('scopes phone-view.css to the opt-in mode with token-backed, motion-safe, single-column rules and prevents .btn-maps column-wrap cutoff (tickets 06 & 07)', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/phone-view.css'), 'utf8');
     const layoutCss = readFileSync(join(process.cwd(), 'src/styles/layout.css'), 'utf8');
+    const componentsCss = readFileSync(join(process.cwd(), 'src/styles/components.css'), 'utf8');
     const mainSource = readFileSync(join(process.cwd(), 'src/main.ts'), 'utf8');
     expect(mainSource).toContain("import './styles/phone-view.css';");
 
@@ -336,6 +468,44 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(css).not.toContain('rgba(');
     expect(layoutCss).toContain('var(--surface-paper-translucent)');
     expect(layoutCss).toContain(".app-shell[data-ui-mode='phone'] .group-chip-rail");
+
+    // Full view header is static on narrow mobile screens and sticky only at >= 768px
+    expect(layoutCss).toMatch(/\.site-header\s*\{[^}]*position:\s*static;/);
+    expect(layoutCss).toMatch(
+      /@media \(min-width:\s*768px\)\s*\{[\s\S]*?\.site-header\s*\{[^}]*position:\s*sticky;/,
+    );
+    expect(layoutCss).toMatch(/\.site-header-top\s*\{[^}]*flex-wrap:\s*nowrap;/);
+
+    // Collapsible header menu hides cleanly when [hidden] is set; clean class selectors (no #btn-open-alerts or duplicate .btn-secondary); desktop column actions never wrap sideways
+    expect(componentsCss).toMatch(/\.header-menu-panel\[hidden\]\s*\{[^}]*display:\s*none;/);
+    expect(componentsCss).toContain('.header-menu-panel .btn .count-pill');
+    expect(componentsCss).not.toContain('#btn-open-alerts');
+    expect(componentsCss).not.toContain('.btn-secondary');
+    expect(componentsCss).toMatch(
+      /\.calendar-week-grid \.day-plan-actions\s*\{[^}]*flex-wrap:\s*nowrap;/,
+    );
+
+    // Phone view keeps #header-pwa-slot visible inside the dropdown and scopes compact .group-filter-desc hiding to #panel-itinerary only
+    expect(css).not.toContain('#header-pwa-slot');
+    expect(css).toMatch(
+      /\.app-shell\[data-ui-mode='phone'\]\s+#panel-itinerary\s+\.group-filter-panel\[data-active-group='all'\]\s+\.group-filter-desc\s*\{[^}]*display:\s*none;/,
+    );
+
+    // Ticket 07 regression guard: .day-plan-actions enforces flex-wrap: nowrap and global .btn-maps NEVER sets flex: 1 1 100%
+    expect(css).toMatch(
+      /\.app-shell\[data-ui-mode='phone'\] \.day-plan-actions\s*\{[^}]*flex-direction:\s*column;[^}]*flex-wrap:\s*nowrap;/,
+    );
+    expect(css).toMatch(
+      /\.app-shell\[data-ui-mode='phone'\] \.day-plan-actions > \.calendar-open-btn,\s*\.app-shell\[data-ui-mode='phone'\] \.day-plan-actions > \.calendar-maps-btn\s*\{[^}]*flex:\s*0 0 auto;/,
+    );
+    expect(css).toMatch(
+      /\.app-shell\[data-ui-mode='phone'\] \.card-actions > \.btn-maps\s*\{[^}]*flex:\s*1 1 100%;/,
+    );
+    const globalPhoneBtnMapsBlock = css.match(
+      /\.app-shell\[data-ui-mode='phone'\] \.btn-maps\s*\{([^}]*)\}/,
+    );
+    expect(globalPhoneBtnMapsBlock).not.toBeNull();
+    expect(globalPhoneBtnMapsBlock?.[1]).not.toMatch(/\bflex\s*:/);
 
     // No viewport-driven auto switching: media queries never toggle the mode itself
     expect(css).not.toMatch(/data-ui-mode='full'/);

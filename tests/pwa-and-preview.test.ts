@@ -98,8 +98,8 @@ describe('Slice 2: Installable Web App Manifest, Crisp Icons & Subpath-Safe inde
     expect(validateStaticTextContent(rawManifest, 'public/manifest.webmanifest')).toEqual([]);
 
     const manifest = JSON.parse(rawManifest) as Record<string, unknown>;
-    expect(String(manifest['name'])).toContain('Holiday Trip: Vegas · Zion · Sonoma');
-    expect(manifest['short_name']).toBe('Holiday Trip');
+    expect(manifest['name']).toBe('Wang Family Trip 2026');
+    expect(manifest['short_name']).toBe('Wang Trip 2026');
     expect(manifest['display']).toBe('standalone');
     expect(String(manifest['theme_color']).toUpperCase()).toBe('#FAF7F2');
     expect(String(manifest['background_color']).toUpperCase()).toBe('#FAF7F2');
@@ -128,6 +128,9 @@ describe('Slice 2: Installable Web App Manifest, Crisp Icons & Subpath-Safe inde
       }
     }
 
+    const svgIcon = readFileSync(resolve(REPO_ROOT, 'public/icons/icon.svg'), 'utf8');
+    expect(svgIcon).toContain('aria-label="Wang Family Trip 2026"');
+
     const appleTouchPath = resolve(REPO_ROOT, 'public/icons/apple-touch-icon.png');
     expect(existsSync(appleTouchPath)).toBe(true);
     expect(readPngDimensions(appleTouchPath)).toEqual({ width: 180, height: 180 });
@@ -138,7 +141,8 @@ describe('Slice 2: Installable Web App Manifest, Crisp Icons & Subpath-Safe inde
     const html = readFileSync(indexPath, 'utf8');
     expect(validateStaticTextContent(html, 'index.html')).toEqual([]);
 
-    expect(html).toContain('Holiday Trip: Vegas · Zion · Sonoma');
+    expect(html).toContain('<title>Wang Family Trip 2026</title>');
+    expect(html).toContain('name="apple-mobile-web-app-title" content="Wang Family Trip 2026"');
     expect(html).toContain('href="./manifest.webmanifest"');
     expect(html).toContain('href="./icons/icon.svg"');
     expect(html).toContain('href="./icons/apple-touch-icon.png"');

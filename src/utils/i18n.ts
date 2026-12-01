@@ -6,12 +6,24 @@ export function t(text: LocalizedText, locale: Locale): string {
 
 export const UI_LABELS = {
   appTitle: {
-    en: 'Holiday Companion · Vegas, Zion & Sonoma',
-    'zh-TW': '年末家庭旅遊隨身指南 · Las Vegas, Zion & Sonoma',
+    en: 'Wang Family Trip 2026',
+    'zh-TW': 'Wang Family Trip 2026',
   },
   appKicker: {
     en: 'WANG · TSENG · CHEN FAMILY FIELD GUIDE',
     'zh-TW': 'WANG · TSENG · CHEN 三代七人同行隨身手冊',
+  },
+  headerMenuLabel: {
+    en: 'Menu',
+    'zh-TW': '選單',
+  },
+  headerMenuAria: {
+    en: 'Menu — language, view mode, alerts & BookingVault',
+    'zh-TW': '選單 — 語言、檢視模式、待辦提醒與預訂保險箱',
+  },
+  headerMenuPanelAria: {
+    en: 'Header menu controls',
+    'zh-TW': '頁首功能選單',
   },
   languageSwitch: {
     en: '繁體中文',

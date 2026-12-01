@@ -329,30 +329,40 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
     return chip;
   });
 
-  const scopeBanner = el('section', { className: 'editorial-card sandstone' }, [
-    el('p', {
-      className: 'section-kicker',
-      text: t(UI_LABELS.travelerGroupFilterLabel, locale),
-    }),
-    el('div', { className: 'wrap-rail group-chip-rail' }, groupChips),
-    filtered.groupId === 'all'
-      ? el('p', { className: 'secondary-copy', text: t(UI_LABELS.bookingsScopeAll, locale) })
-      : el('div', { className: 'card-actions' }, [
-          el('p', {
-            className: 'secondary-copy',
-            text: `${t(filtered.group.label, locale)}`,
-          }),
-          (() => {
-            const resetBtn = el('button', {
-              className: 'btn',
-              text: t(UI_LABELS.bookingsShowAllBtn, locale),
-              attrs: { type: 'button' },
-            });
-            resetBtn.addEventListener('click', () => onSelectGroup('all'));
-            return resetBtn;
-          })(),
-        ]),
-  ]);
+  const scopeBanner = el(
+    'section',
+    {
+      className: 'editorial-card sandstone group-filter-panel',
+      attrs: { 'data-active-group': filtered.groupId },
+    },
+    [
+      el('p', {
+        className: 'section-kicker',
+        text: t(UI_LABELS.travelerGroupFilterLabel, locale),
+      }),
+      el('div', { className: 'wrap-rail group-chip-rail' }, groupChips),
+      filtered.groupId === 'all'
+        ? el('p', {
+            className: 'secondary-copy group-filter-desc',
+            text: t(UI_LABELS.bookingsScopeAll, locale),
+          })
+        : el('div', { className: 'card-actions' }, [
+            el('p', {
+              className: 'secondary-copy',
+              text: `${t(filtered.group.label, locale)}`,
+            }),
+            (() => {
+              const resetBtn = el('button', {
+                className: 'btn',
+                text: t(UI_LABELS.bookingsShowAllBtn, locale),
+                attrs: { type: 'button' },
+              });
+              resetBtn.addEventListener('click', () => onSelectGroup('all'));
+              return resetBtn;
+            })(),
+          ]),
+    ],
+  );
 
   // Section 1: Flights
   const flightsSection = el('section', { className: 'card-stack', id: 'sec-flights' }, [
