@@ -59,9 +59,9 @@ export const placesVegas: readonly Place[] = [
       'zh-TW': '位於 Park MGM 頂層四樓的精品飯店（原 NoMad Las Vegas），於建築西南側設有專屬迎賓車道、大廳與電梯。全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳），嬰兒推車友善且長輩友善。',
     },
     petPolicyNote: {
-      en: "Dog-friendly rooms available. Pet fees on Dec 21–23 Rooms 2 & 3 were removed Nov 30; latest Jul 16 Marriott confirmation still shows a pet fee on Likuan Chen's Dec 21–23 room (no updated email as of Nov 30) — remove or confirm before Thu, Dec 17 at 11:59 PM.",
+      en: 'Dog-friendly rooms available. Pet fees on all 3 Dec 21–23 rooms were removed Nov 30; no pet fee remains on any Park MGM reservation (contact the hotel directly if adding a pet before check-in).',
       'zh-TW':
-        '提供寵物友善房型。12/21–23 第 2、3 間房已於 11/30 移除寵物清潔費；最新 7/16 Marriott 確認信仍於 Likuan Chen 的 12/21–23 客房列有寵物費（截至 11/30 無更新信件），請於 12/17（週四）23:59 免費取消期限前向飯店移除或確認。',
+        '提供寵物友善房型。12/21–23 三間房皆已於 11/30 移除寵物清潔費，The Reserve at Park MGM 所有訂房目前均無寵物清潔費（若需攜帶寵物入住請提前聯繫飯店登記）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: '100% Smoke-Free · Stay 2', 'zh-TW': '全館禁菸 · 第二及第四段飯店' },

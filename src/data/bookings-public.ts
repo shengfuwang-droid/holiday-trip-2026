@@ -292,9 +292,9 @@ export const hotelStays: readonly HotelStay[] = [
       'zh-TW': '提供付費自助停車與代客停車（詳細費率請見預訂保險箱）',
     },
     perksAndPoliciesSummary: {
-      en: "6 room reservations total (3 rooms Dec 21–23 + 3 rooms Dec 27–28). Pet fees removed Nov 30 on Dec 21–23 Rooms 2 & 3; latest Jul 16 Marriott confirmation still lists a pet fee on Likuan Chen's Dec 21–23 room (no updated email as of Nov 30) — remove or confirm before Thu, Dec 17 at 11:59 PM.",
+      en: '6 room reservations total (3 rooms Dec 21–23 + 3 rooms Dec 27–28). Pet fees removed Nov 30 on all 3 Dec 21–23 rooms; no pet fee remains on any Park MGM reservation.',
       'zh-TW':
-        '兩段共 6 筆訂房代號（12/21–23 三間房 ＋ 12/27–28 三間房）。12/21–23 第 2、3 間房已於 11/30 移除寵物清潔費；惟最新 7/16 Marriott 確認信仍於 Likuan Chen 的 12/21–23 客房列有寵物清潔費（截至 11/30 無更新信件）——請於 12/17（週四）23:59 免費取消期限前向飯店移除或確認。',
+        '兩段共 6 筆訂房代號（12/21–23 三間房 ＋ 12/27–28 三間房）。12/21–23 三間房皆已於 11/30 移除寵物清潔費，The Reserve at Park MGM 所有訂房目前均無寵物清潔費。',
     },
     freeCancelSummary: {
       en: 'Free cancel by 11:59 PM on Thu Dec 17 (for Dec 21–23) & Wed Dec 23 (for Dec 27–28)',
@@ -304,7 +304,10 @@ export const hotelStays: readonly HotelStay[] = [
       {
         roomIndex: 1,
         vaultItemId: 'vault-hotel-parkmgm-1',
-        datesLabel: { en: 'Dec 21–23 (2 Nights)', 'zh-TW': '12/21–23（2 晚）' },
+        datesLabel: {
+          en: 'Dec 21–23 (2 Nights · Pet Fee Removed Nov 30)',
+          'zh-TW': '12/21–23（2 晚 · 11/30 已移除寵物費）',
+        },
         checkInDate: '2026-12-21',
         checkOutDate: '2026-12-23',
         nights: 2,
@@ -312,11 +315,6 @@ export const hotelStays: readonly HotelStay[] = [
         assignedTravelerIds: ['likuan'],
         assignedGuestsLabel: { en: 'Likuan Chen', 'zh-TW': 'Likuan Chen' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '可住 2 位成人' },
-        petPolicyWarning: {
-          en: 'Latest Jul 16 Marriott confirmation still shows a non-refundable pet fee (no updated email found as of Nov 30) — remove or confirm with hotel before Thu, Dec 17 at 11:59 PM.',
-          'zh-TW':
-            '最新 7/16 Marriott 確認信仍列有不可退還寵物清潔費（截至 11/30 無更新信件）——請於 12/17（週四）23:59 免費取消期限前向飯店移除或確認。',
-        },
         freeCancelCutoffLabel: { en: 'Thu, Dec 17 at 11:59 PM', 'zh-TW': '12/17（週四）23:59' },
         travelerGroups: ['all'],
       },
