@@ -418,9 +418,9 @@ export const hotelStays: readonly HotelStay[] = [
       'zh-TW': '附設付費平面停車場；往北步行 3–4 分鐘即達免費接駁車 Springdale Shuttle Stop 4',
     },
     perksAndPoliciesSummary: {
-      en: '3 rooms for 4 Christmas nights. Latest Jul 16 Marriott confirmation still lists a pet fee on Room 1 (remove or confirm before Sun Dec 20 11:59 PM); two rooms carry partner rate ID check-in requirements and one has 4 Nightly Upgrade Awards pending review from Fri Dec 18 (unlock BookingVault for details).',
+      en: '3 rooms for 4 Christmas nights. Room 1 pet fee removed Dec 1 — no pet fees remain on any family hotel reservation. Two rooms carry partner rate ID check-in requirements and one has 4 Nightly Upgrade Awards pending review from Fri Dec 18 (unlock BookingVault for details).',
       'zh-TW':
-        '聖誕假期連住 4 晚共 3 間房。第一間房最新 7/16 Marriott 確認信仍列有寵物清潔費（請於 12/20 23:59 免費取消期限前移除或確認）；其中兩間需出示專案識別證件，且一間已申請 4 晚升等券將於 12/18 起揭曉（請解鎖預訂保險箱查看詳情）。',
+        '聖誕假期連住 4 晚共 3 間房。第 1 間房已於 12/1 移除寵物清潔費，全家所有飯店訂房目前已無任何寵物清潔費。其中兩間需出示專案識別證件，且一間已申請 4 晚升等券將於 12/18 起揭曉（請解鎖預訂保險箱查看詳情）。',
     },
     freeCancelSummary: {
       en: 'Free cancellation until Sun, Dec 20, 2026 at 11:59 PM',
@@ -430,7 +430,10 @@ export const hotelStays: readonly HotelStay[] = [
       {
         roomIndex: 1,
         vaultItemId: 'vault-hotel-zion-1',
-        datesLabel: { en: 'Dec 23–27 (4 Nights)', 'zh-TW': '12/23–27（4 晚）' },
+        datesLabel: {
+          en: 'Dec 23–27 (4 Nights · Pet Fee Removed Dec 1)',
+          'zh-TW': '12/23–27（4 晚 · 12/1 已移除寵物費）',
+        },
         checkInDate: '2026-12-23',
         checkOutDate: '2026-12-27',
         nights: 4,
@@ -438,11 +441,6 @@ export const hotelStays: readonly HotelStay[] = [
         assignedTravelerIds: ['polin', 'meiyin', 'enyu', 'pj'],
         assignedGuestsLabel: { en: 'Polin, Meiyin, Enyu & PJ', 'zh-TW': 'Polin, Meiyin, Enyu & PJ' },
         capacityLabel: { en: '2 Adults, 2 Kids', 'zh-TW': '2 大 2 小' },
-        petPolicyWarning: {
-          en: 'Latest Jul 16 Marriott confirmation still shows a non-refundable pet fee (no updated email found as of Nov 30) — remove or confirm with hotel before Sun, Dec 20 at 11:59 PM.',
-          'zh-TW':
-            '最新 7/16 Marriott 確認信仍列有不可退還寵物清潔費（截至 11/30 無更新信件）——請於 12/20（週日）23:59 免費取消期限前向飯店移除或確認。',
-        },
         rateEligibilityReminder: {
           en: 'Partner rate — unlock BookingVault for required check-in ID reminder.',
           'zh-TW': '企業專案房價——請解鎖預訂保險箱查看入住必備證件提醒。',

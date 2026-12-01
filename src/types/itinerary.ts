@@ -297,6 +297,7 @@ export interface TicketedAttraction {
 export type GuideSectionId =
   | 'vegasActivities'
   | 'zionSights'
+  | 'zionDining'
   | 'vegasStripValleyDining'
   | 'vegasKoreanDining'
   | 'wynnGuide'

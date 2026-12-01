@@ -123,9 +123,9 @@ export const petTravelNotes: readonly LocalizedText[] = [
     'zh-TW': 'Antelope Canyon X (Page, AZ) 與 Downtown Container Park (Las Vegas)：嚴禁攜帶寵物入內（僅限合格服務犬）。',
   },
   {
-    en: "Hotels: Pet fees on all 3 Park MGM Dec 21–23 rooms were removed Nov 30; only Polin Wang & Meiyin Chen (Ariel)'s Red Cliffs Lodge Zion Dec 23–27 room still shows a pet fee on the latest Jul 16 Marriott confirmation (remove or confirm with the hotel before Sun, Dec 20 at 11:59 PM).",
+    en: 'Hotels: All hotel pet fees have been removed (Park MGM Dec 21–23 rooms removed Nov 30; Red Cliffs Lodge Zion Room 1 removed Dec 1) — no pet fees remain on any family hotel reservation.',
     'zh-TW':
-      '住宿飯店提醒：The Reserve at Park MGM 12/21–23 三間房皆已於 11/30 移除寵物費；目前僅 Polin Wang 與 Meiyin Chen (Ariel) 一家的 Red Cliffs Lodge Zion 12/23–27 客房在最新 7/16 Marriott 確認信仍列有寵物費，請於 12/20（週日）23:59 前向飯店移除或確認。',
+      '住宿飯店提醒：所有飯店寵物清潔費均已移除（The Reserve at Park MGM 12/21–23 三間房於 11/30 移除；Red Cliffs Lodge Zion 第 1 間房於 12/1 移除），目前全家所有飯店訂房皆無寵物費。',
   },
 ];
 

@@ -38,7 +38,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 115 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 14 dining slots, 7 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 115 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 14 dining slots, 8 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
@@ -66,6 +66,10 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(validation.valid).toBe(true);
     expect(places.length).toBe(115);
     expect(placesById.size).toBe(115);
+    expect(tripDataset.guideSections.length).toBe(8);
+    expect(tripDataset.guideEntries.length).toBe(68);
+    expect(tripDataset.actionAlerts.length).toBe(5);
+    expect(tripDataset.unresolvedComments).toEqual([]);
   });
 
   it('models Park MGM -> ARIA smoke-free route and Dec 26 car-free Zion shuttle plan in both en and zh-TW', () => {
@@ -147,16 +151,17 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 226 (2026-12-01T17:09:54.944Z) with SHA-256 Doc ID and real 64-hex SHA-256 digests', () => {
+  it('records SyncState baseline at headRevisionId 239 (2026-12-01T22:24:33.577Z) with SHA-256 Doc ID, 0 unresolved comments, and real 64-hex SHA-256 digests', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('226');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-01T17:09:54.944Z');
-    expect(syncStateBaseline.unresolvedComments[0]?.id).toBe('doco.kJ4K7BKtuXFsDvENuWTLNA');
+    expect(syncStateBaseline.headRevisionId).toBe('239');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-01T22:24:33.577Z');
+    expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     expect(syncStateBaseline.tabs.length).toBe(2);
+    expect(syncStateBaseline.tabs[1]?.title).toBe('Appendix: Dining & Activity Guides');
     for (const tab of syncStateBaseline.tabs) {
       expect(tab.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     }

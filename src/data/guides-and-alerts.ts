@@ -28,8 +28,21 @@ export const guideSections: readonly GuideSectionMeta[] = [
       'zh-TW': 'Zion National Park 平坦步道與周邊景點',
     },
     intro: {
-      en: 'Gentle paved canyon trails, Junior Ranger badges, Christmas Day scenic drive, and nearby indoor/hot-spring excursions from Red Cliffs Lodge Zion.',
-      'zh-TW': '從 Red Cliffs Lodge Zion 出發的平緩柏油步道、Junior Ranger 體驗、聖誕節景觀公路與溫泉／恐龍博物館指南。',
+      en: 'Gentle paved canyon trails, Junior Ranger badges, Christmas Day scenic drive, confirmed Antelope Canyon X tour, and nearby indoor/hot-spring excursions from Red Cliffs Lodge Zion.',
+      'zh-TW': '從 Red Cliffs Lodge Zion 出發的平緩柏油步道、Junior Ranger 體驗、聖誕節景觀公路、Antelope Canyon X 導覽與溫泉／恐龍博物館指南。',
+    },
+    regionFilter: 'zion-utah',
+  },
+  {
+    id: 'zionDining',
+    tabSectionCode: 'Tab 2 · Sec 2.1',
+    title: {
+      en: 'Zion & Springdale Confirmed Dining & Meal Plan (Dec 23–26)',
+      'zh-TW': 'Zion & Springdale 已排定餐飲與美食計畫（12/23–26）',
+    },
+    intro: {
+      en: "Confirmed Zion-area dinners (Scout Bar & Grill, Spotted Dog Cafe, Red Rock Grill at Zion Lodge), Christmas Eve Town Park BBQ option, and Sat Dec 26 Oscar's Cafe regroup plan with nearby Springdale backups.",
+      'zh-TW': "Zion 與 Springdale 停留期間已訂位餐廳（Scout Bar & Grill、Spotted Dog Cafe、Red Rock Grill）、平安夜 Springdale Town Park 烤肉選項，以及 12/26 晚間 Oscar's Cafe 會合候位與備選指南。",
     },
     regionFilter: 'zion-utah',
   },
@@ -37,12 +50,12 @@ export const guideSections: readonly GuideSectionMeta[] = [
     id: 'vegasStripValleyDining',
     tabSectionCode: 'Tab 2 · Sec 3.1',
     title: {
-      en: 'Las Vegas Strip & Valley Favorites',
-      'zh-TW': 'Las Vegas Strip 與市區家庭美食精選',
+      en: 'Strip & Valley Favorites (Asian, Italian, Japanese, Steakhouses & Brunch)',
+      'zh-TW': 'Las Vegas Strip 與市區美食精選（亞洲料理、義式、日料、牛排與早午餐）',
     },
     intro: {
-      en: 'Taiwanese, Italian, Japanese, classic steakhouses & brunch picks for spontaneous lunches or dinner swaps with 7 guests.',
-      'zh-TW': '涵蓋台式料理、義式分享餐、日本料理、經典牛排與早午餐，適合 7 人彈性聚餐或候補替換。',
+      en: 'Confirmed Las Vegas group meals (Momofuku, 1228 Main, Din Tai Fung & Blossom) alongside Asian, Taiwanese, Italian, Japanese, steakhouse & brunch picks for 7 guests.',
+      'zh-TW': '彙整 Las Vegas 已訂位聚餐（Momofuku、1228 Main、Din Tai Fung、Blossom）以及亞洲、台式、義式、日料、牛排與早午餐精選，適合 7 人彈性安排。',
     },
     regionFilter: 'las-vegas',
   },
@@ -67,8 +80,8 @@ export const guideSections: readonly GuideSectionMeta[] = [
       'zh-TW': 'Wynn 雙人精緻餐飲、Bilt 禮遇與娛樂指南（12/19–20）',
     },
     intro: {
-      en: 'Exclusive couples window before kids arrive (Wynn signature fine dining excludes children under 5). Flags 2026 permanent closures of Jardin & Awakening.',
-      'zh-TW': 'Shengfu & Wanning 專屬雙人時光（Wynn 高級餐廳謝絕未滿 5 歲幼童），並清楚標示 2026 年永久歇業的 Jardin 與《Awakening》。',
+      en: 'Exclusive couples window before kids arrive (Wynn signature fine dining excludes children under 5), including booked SW Steakhouse & KABUTO EDOMAE SUSHI dinners plus 2026 permanent closures of Jardin & Awakening.',
+      'zh-TW': 'Shengfu & Wanning 專屬雙人時光（Wynn 高級餐廳謝絕未滿 5 歲幼童），含已訂位 SW Steakhouse 與 KABUTO EDOMAE SUSHI 晚餐，並清楚標示 2026 年永久歇業的 Jardin 與《Awakening》。',
     },
     regionFilter: 'wynn',
   },
@@ -89,19 +102,38 @@ export const guideSections: readonly GuideSectionMeta[] = [
     id: 'sonomaBackupDining',
     tabSectionCode: 'Tab 2 · Sec 5.2',
     title: {
-      en: "Sonoma Backup Dining & New Year's Day Brunch Picks",
-      'zh-TW': 'Sonoma 備選餐廳與 1/1 元旦早午餐推薦',
+      en: "Sonoma Dining & New Year's Day Brunch Guide",
+      'zh-TW': 'Sonoma 精選餐廳與 1/1 元旦早午餐指南',
     },
     intro: {
-      en: 'Top Fri Jan 1 New Year\'s Day brunch picks (since on-site Wit & Wisdom is closed Jan 1) plus Sonoma Valley & Santa Rosa dinner backups.',
-      'zh-TW': '針對飯店內 Wit & Wisdom 於 1/1 元旦公休所整理的元旦早午餐首選，以及 Historic Sonoma Plaza 與 Santa Rosa 人氣備選餐廳。',
+      en: "Confirmed Sonoma dinners (Wit & Wisdom Dec 30 & El Dorado Kitchen NYE Dec 31), top Fri Jan 1 New Year's Day brunch picks (since Wit & Wisdom is closed Jan 1), and Sonoma Valley / Santa Rosa backups.",
+      'zh-TW': '彙整已訂位 Sonoma 跨年晚餐（12/30 Wit & Wisdom 與 12/31 El Dorado Kitchen）、1/1 元旦早午餐推薦（Wit & Wisdom 元旦公休），以及 Historic Sonoma Plaza 與 Santa Rosa 備選餐廳。',
     },
     regionFilter: 'sonoma-ca',
   },
 ];
 
 export const guideEntries: readonly GuideEntry[] = [
-  // Section 1: Vegas Kids & Group Activities (5)
+  // Section 1: Vegas Kids & Group Activities (6)
+  {
+    id: 'guide-vegas-sphere',
+    sectionId: 'vegasActivities',
+    placeId: 'sphere-las-vegas-wizard-of-oz',
+    categoryLabel: {
+      en: '✓ Booked: Tue, Dec 22 • 2:00 PM · Immersive Show',
+      'zh-TW': '✓ 已預訂：12/22（二）14:00 · 沉浸式演出',
+    },
+    bestForLabel: { en: 'All 7 (Full Family)', 'zh-TW': '全家 7 人同行' },
+    distanceOrHoursLabel: {
+      en: 'Park MGM: ~2.3 mi N (~10 min) · Wynn: ~0.8 mi E · Doors 1:15 PM',
+      'zh-TW': '距 Park MGM 向北約 10 分鐘（Wynn 向東約 5 分鐘）· 13:15 開放入場',
+    },
+    highlights: {
+      en: 'Immersive 16K wraparound screen with 4D seat haptics, wind, mist & scent. STRICT NO LATE SEATING; small clutches/clear bags only (max 6"×6"×2"); strollers checked at Guest Services (unlock BookingVault for seats & order details).',
+      'zh-TW':
+        '16K 球幕搭配 4D 震動座椅、微風、水霧與氣味特效。【嚴格禁止遲到入場】，僅限 6"×6"×2" 隨身小包，嬰兒推車可寄放於 Guest Services（座位與訂位代號請解鎖預訂保險箱）。',
+    },
+  },
   {
     id: 'guide-vegas-shark-reef',
     sectionId: 'vegasActivities',
@@ -185,7 +217,29 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
 
-  // Section 2: Zion National Park & Area Sights (7)
+  // Section 2: Zion National Park & Area Sights (8)
+  {
+    id: 'guide-zion-antelope-x',
+    sectionId: 'zionSights',
+    placeId: 'antelope-canyon-x-taadidiin-tours',
+    categoryLabel: {
+      en: '✓ Booked: Sat, Dec 26 • 11:40 AM · Guided Canyon Tour',
+      'zh-TW': '✓ 已預訂：12/26（六）11:40 · 狹縫峽谷徒步導覽',
+    },
+    bestForLabel: {
+      en: '2 Adults (Shengfu & Wanning)',
+      'zh-TW': '雙人成人組（Shengfu & Wanning）',
+    },
+    distanceOrHoursLabel: {
+      en: '~117 mi E via UT-9 → US-89 (~2.5 hrs each way · Check in 11:20 AM AZ/MST)',
+      'zh-TW': '經 UT-9 → US-89 向東約 2.5 小時車程 · 11:20 報到截止（與 UT 無時差）',
+    },
+    highlights: {
+      en: 'Guided Navajo slot-canyon hike (depart Springdale ~8:15 AM, return ~3:30 PM). Hand-held items only — no bags, tripods, selfie sticks, GoPros, video, or pets. Navigate ONLY via Google Maps Plus Code RM9R+XH Page, Arizona (never Apple Maps); unlock BookingVault for booking code & waiver link.',
+      'zh-TW':
+        '由 Navajo 導遊帶領深入峽谷健行（約 08:15 自 Springdale 出發、15:30 返抵）。僅限手持物品——嚴禁攜帶背包、腳架、自拍棒、GoPro、錄影或寵物。務必以 Google 地圖導航 Plus Code（嚴禁使用 Apple 地圖）；訂位代號與切結書連結請解鎖預訂保險箱。',
+    },
+  },
   {
     id: 'guide-zion-visitor-center',
     sectionId: 'zionSights',
@@ -281,10 +335,9 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '親子區含 14 座礦物湯池與大型溫水家庭池，附毛巾、電子置物櫃與熱水淋浴（Red Cliffs Lodge Zion 櫃檯亦可購票）。',
     },
     dateSuitabilityNote: {
-      en: 'Open Google Doc comment (doco.kJ4K7BKtuXFsDvENuWTLNA) awaiting family vote; call (435) 503-3575 for Dec 24–25 hours.',
-      'zh-TW': '主文件討論串（doco.kJ4K7BKtuXFsDvENuWTLNA）等待家人投票中；前往前請致電確認平安夜／聖誕節時段。',
+      en: 'Call (435) 503-3575 ahead to verify Christmas Eve (Dec 24) & Christmas Day (Dec 25) session hours.',
+      'zh-TW': '前往前請先致電 (435) 503-3575 確認平安夜（12/24）與聖誕節（12/25）營業時間。',
     },
-    unresolvedCommentId: 'doco.kJ4K7BKtuXFsDvENuWTLNA',
   },
   {
     id: 'guide-zion-dinosaur-site',
@@ -306,19 +359,178 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
 
-  // Section 3.1: Vegas Strip & Valley Favorites (15)
+  // Section 2.1: Zion & Springdale Confirmed Dining & Meal Plan (4)
+  {
+    id: 'guide-zion-scout-bar-grill',
+    sectionId: 'zionDining',
+    placeId: 'scout-bar-and-grill',
+    categoryLabel: {
+      en: '✓ Booked: Wed, Dec 23 • 6:00 PM · Arrival Dinner',
+      'zh-TW': '✓ 已訂位：12/23（三）18:00 · 抵達首晚晚餐',
+    },
+    bestForLabel: {
+      en: 'On-Site at Red Cliffs Lodge Zion · 7 Guests',
+      'zh-TW': '下榻飯店一樓直達 · 7 位',
+    },
+    distanceOrHoursLabel: {
+      en: 'Lobby Level (Zero Driving) · Breakfast 7–11 AM & Dinner Nightly',
+      'zh-TW': 'Red Cliffs Lodge Zion 大廳層（免開車）· 另供應每日早餐 07:00–11:00',
+    },
+    priceTier: '$$',
+    highlights: {
+      en: 'Confirmed OpenTable arrival-night dinner right inside the hotel after the Las Vegas → Springdale drive (verified directly with front desk; unlock BookingVault for confirmation code).',
+      'zh-TW':
+        '已確認 7 人 OpenTable 晚餐訂位（已與飯店櫃檯人員再次核實），自 Las Vegas 長途駕車抵達 Springdale 後免再出門輕鬆用餐；訂位代號請見預訂保險箱。',
+    },
+  },
+  {
+    id: 'guide-zion-spotted-dog',
+    sectionId: 'zionDining',
+    placeId: 'spotted-dog-cafe',
+    secondaryPlaceIds: ['springdale-town-park'],
+    categoryLabel: {
+      en: '✓ Booked: Thu, Dec 24 • 5:30 PM · Christmas Eve Dinner',
+      'zh-TW': '✓ 已訂位：12/24（四）17:30 · 平安夜晚餐',
+    },
+    bestForLabel: {
+      en: 'Springdale · 7 Guests (+ Daytime Town Park BBQ)',
+      'zh-TW': 'Springdale · 7 位（午間可搭 Springdale Town Park 烤肉）',
+    },
+    distanceOrHoursLabel: {
+      en: "~0.6 mi N of Red Cliffs Lodge (Flanigan's Resort) · OpenTable",
+      'zh-TW': "距 Red Cliffs Lodge Zion 向北 0.6 英里（Flanigan's Resort）",
+    },
+    priceTier: '$$$',
+    highlights: {
+      en: 'Confirmed Christmas Eve contemporary American bistro dinner for 7. Daytime option: Springdale Town Park walk-up BBQ lunch (11:30 AM–1:30 PM, charcoal grills, sunny tables, heated restrooms & playground — no reservation needed).',
+      'zh-TW':
+        '已確認 7 人平安夜現代美式餐酒館晚餐。白天可自由搭配 Springdale Town Park 戶外向陽野餐烤肉午餐（11:30–13:30，免費炭烤爐、暖氣公廁與兒童遊戲場，免預約）。',
+    },
+  },
+  {
+    id: 'guide-zion-red-rock-grill',
+    sectionId: 'zionDining',
+    placeId: 'red-rock-grill-zion-lodge',
+    categoryLabel: {
+      en: '✓ Booked: Fri, Dec 25 • 6:00 PM · Christmas Day Dinner',
+      'zh-TW': '✓ 已訂位：12/25（五）18:00 · 聖誕節晚餐',
+    },
+    bestForLabel: {
+      en: 'Inside Zion National Park (Zion Lodge) · 7 Guests',
+      'zh-TW': 'Zion National Park 園內山莊 · 7 位',
+    },
+    distanceOrHoursLabel: {
+      en: '1 Zion Lodge (Stop 5 · Sole Open Winter Restaurant Inside Park)',
+      'zh-TW': 'Zion Lodge 二樓（Stop 5 · 冬季園內唯一營業餐廳）',
+    },
+    priceTier: '$$$',
+    highlights: {
+      en: 'Confirmed Christmas Day canyon dinner inside Zion National Park (also the top lunch spot on Sat Dec 26 shuttle day since Castle Dome Café is closed for winter). Note: dining reservation does not grant private-vehicle gate access if Scenic Drive closes to cars.',
+      'zh-TW':
+        '已確認 7 人聖誕節峽谷晚餐（亦為 12/26 免費接駁車日最佳午餐首選，因一樓 Castle Dome Café 冬季歇業）。注意：餐廳訂位不代表私家車可通行管制道路。',
+    },
+  },
+  {
+    id: 'guide-zion-oscars-cafe',
+    sectionId: 'zionDining',
+    placeId: 'oscars-cafe',
+    secondaryPlaceIds: [
+      'wild-thyme-bistro',
+      'zion-canyon-brew-pub',
+      'whiptail-grill',
+      'camp-outpost',
+    ],
+    categoryLabel: {
+      en: 'Planned Walk-In: Sat, Dec 26 ~6:00 PM · Regroup Dinner',
+      'zh-TW': '預計現場候位：12/26（六）約 18:00 · 全家會合晚餐',
+    },
+    bestForLabel: {
+      en: '3-Min Walk from Lodge · Full Group of 7',
+      'zh-TW': '距飯店步行 3 分鐘 · 全家 7 人會合',
+    },
+    distanceOrHoursLabel: {
+      en: '948 Zion Park Blvd, Springdale · Walk-In Only (No Reservations)',
+      'zh-TW': '948 Zion Park Blvd, Springdale · 採現場候位制（不開放訂位）',
+    },
+    priceTier: '$$',
+    highlights: {
+      en: 'Lively Springdale favorite for hearty burgers, Tex-Mex & comfort plates once the Antelope Canyon X and Zion Shuttle groups reunite. Nearby backups: Wild Thyme Bistro, Zion Canyon Brew Pub, Whiptail Grill & Camp Outpost.',
+      'zh-TW':
+        '待 Antelope Canyon X 組與 Zion 免費接駁車組傍晚於飯店會合後，步行 3 分鐘輕鬆享用澎湃漢堡與美墨料理。鄰近備選餐廳：Wild Thyme Bistro、Zion Canyon Brew Pub、Whiptail Grill 與 Camp Outpost Co.。',
+    },
+  },
+
+  // Section 3.1: Vegas Strip & Valley Favorites (18)
   {
     id: 'guide-strip-dtf',
     sectionId: 'vegasStripValleyDining',
     placeId: 'din-tai-fung-aria',
-    categoryLabel: { en: 'Taiwanese · Dumplings & Noodles', 'zh-TW': '台式經典 · 小籠包與牛肉麵' },
+    categoryLabel: {
+      en: '✓ Booked: Tue, Dec 22 • 6:00 PM & Sun, Dec 27 • 6:00 PM (⚠ Overlap w/ Blossom)',
+      'zh-TW': '✓ 已訂位：12/22（二）18:00 & 12/27（日）18:00（⚠ 與 Blossom 撞期）',
+    },
     bestForLabel: { en: 'ARIA Main Lobby · Kids & Seniors', 'zh-TW': 'ARIA Main Lobby 旁 · 老少咸宜' },
     distanceOrHoursLabel: { en: 'ARIA Central Strip · Mon–Sun', 'zh-TW': 'ARIA Resort · 走 Vdara 無菸路線' },
-    ratingLabel: '4.3★ Google',
+    ratingLabel: '4.3★ Google / 4.0★ Yelp',
     priceTier: '$$$',
     highlights: {
       en: 'Glass dumpling-viewing kitchen, high chairs & roomy booths; Kurobuta Xiao Long Bao, braised beef noodle soup & chocolate buns.',
       'zh-TW': '透明櫥窗看師傅現包小籠包，黑豚小籠包、紅燒牛肉麵與巧克力小籠包深受小孩喜愛。',
+    },
+    dateSuitabilityNote: {
+      en: '⚠ Sun Dec 27 6:00 PM overlaps Blossom — cancel unselected booking ≥24 hrs ahead (by Sat Dec 26 at 6:00 PM).',
+      'zh-TW': '⚠ 12/27（日）18:00 與 Blossom 撞期——請於 12/26（週六）18:00 免費取消期限前擇一取消。',
+    },
+  },
+  {
+    id: 'guide-strip-momofuku',
+    sectionId: 'vegasStripValleyDining',
+    placeId: 'momofuku-las-vegas',
+    categoryLabel: {
+      en: '✓ Booked: Mon, Dec 21 • 6:30 PM · Asian-American',
+      'zh-TW': '✓ 已訂位：12/21（一）18:30 · 創意亞美料理',
+    },
+    bestForLabel: {
+      en: 'The Cosmopolitan (Blvd L2) · Welcome Dinner (7)',
+      'zh-TW': 'The Cosmopolitan 二樓 · 全家 7 人迎賓晚餐',
+    },
+    distanceOrHoursLabel: {
+      en: '~8–10 min smoke-free tram/walk from Park MGM · Daily',
+      'zh-TW': '自 Park MGM 搭輕軌至 Crystals 走無菸連通道約 8–10 分鐘',
+    },
+    ratingLabel: '4.4★ Google / 4.1★ Yelp',
+    priceTier: '$$$',
+    highlights: {
+      en: "David Chang's lively group-friendly Strip flagship for all 7 guests on family arrival night. Pork belly buns, ramen, crispy Brussels sprouts & family-style sharing plates (unlock BookingVault for confirmation code).",
+      'zh-TW':
+        '名廚 David Chang 人氣旗艦餐廳，適合 7 人歡聚迎賓晚餐；必點刈包、拉麵、酥脆抱子甘藍與大盤分享料理（訂位代號請見預訂保險箱）。',
+    },
+  },
+  {
+    id: 'guide-strip-blossom',
+    sectionId: 'vegasStripValleyDining',
+    placeId: 'blossom-aria',
+    categoryLabel: {
+      en: '✓ Booked: Sun, Dec 27 • 6:00 PM · ⚠ Overlap w/ Din Tai Fung',
+      'zh-TW': '✓ 已訂位：12/27（日）18:00 · ⚠ 與 Din Tai Fung 撞期',
+    },
+    bestForLabel: {
+      en: 'ARIA (Central Strip) · Cantonese / Peking Duck (7)',
+      'zh-TW': 'ARIA Resort · 精緻粵菜與北京烤鴨（7 位）',
+    },
+    distanceOrHoursLabel: {
+      en: 'ARIA Main Lobby · Use Vdara Smoke-Free Route · 5:00–10:30 PM',
+      'zh-TW': 'ARIA Main Lobby 旁 · 建議走 Vdara 無菸路線',
+    },
+    ratingLabel: '4.1★ Google / 4.2★ Yelp',
+    priceTier: '$$$$',
+    highlights: {
+      en: 'Upscale Cantonese dining room for 7 guests with Peking duck pre-reserved and young kids confirmed welcome (unlock BookingVault for confirmation code).',
+      'zh-TW': '高雅粵菜與中式料理餐廳，已提前預留北京烤鴨並確認歡迎幼童同行（訂位代號請見預訂保險箱）。',
+    },
+    dateSuitabilityNote: {
+      en: '⚠ Overlaps 6:00 PM Din Tai Fung on Sun Dec 27 — cancel unselected booking ≥24 hrs ahead (by Sat Dec 26 at 6:00 PM).',
+      'zh-TW': '⚠ 與 12/27 18:00 Din Tai Fung 時段重疊——請於 12/26（週六）18:00 免費取消期限前擇一取消。',
     },
   },
   {
@@ -491,6 +703,30 @@ export const guideEntries: readonly GuideEntry[] = [
     dateSuitabilityNote: {
       en: 'NO BRUNCH Mon–Wed (unavailable Dec 21–23 & Dec 28; open for brunch Sun Dec 20 & Sun Dec 27).',
       'zh-TW': '週一至週三無早午餐（12/21–23 及 12/28 早午餐不營業；12/20 與 12/27 週日可享早午餐）。',
+    },
+  },
+  {
+    id: 'guide-strip-1228-main',
+    sectionId: 'vegasStripValleyDining',
+    placeId: '1228-main',
+    categoryLabel: {
+      en: '✓ Booked: Tue, Dec 22 • 9:00 AM · Artisan Brunch',
+      'zh-TW': '✓ 已訂位：12/22（二）09:00 · 手工烘焙早午餐',
+    },
+    bestForLabel: {
+      en: 'Downtown Arts District · Full Family Breakfast (7)',
+      'zh-TW': 'Arts District · 全家 7 人早餐',
+    },
+    distanceOrHoursLabel: {
+      en: '1228 S Main St (~10–12 min N of Park MGM) · Step-Free Bakery',
+      'zh-TW': '1228 S Main St（距 Park MGM 北上約 10–12 分鐘）· 無障礙平面',
+    },
+    ratingLabel: '4.7★ Google',
+    priceTier: '$$',
+    highlights: {
+      en: 'Wolfgang Puck group artisan bakery-café ahead of Tuesday afternoon at Sphere. House-laminated croissants, cruffins, sourdough & hearty breakfast plates (unlock BookingVault for confirmation code).',
+      'zh-TW':
+        '名廚 Wolfgang Puck 集團旗下人氣手工烘焙咖啡館，為週二下午前往 Sphere 演出前的絕佳早餐開場；主打現烤可頌、酸種麵包與豐盛早餐盤（訂位代號請見預訂保險箱）。',
     },
   },
   {
@@ -682,18 +918,48 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
 
-  // Section 4: Wynn Couples Dining, Bilt Credits & Show Guide (12 entries covering all Wynn fine dining, Bilt cafes, Spa, and closures)
+  // Section 4: Wynn Couples Dining, Bilt Credits & Show Guide (10 entries: 2 booked + backups, Bilt cafes, Spa & closures)
   {
     id: 'guide-wynn-sw',
     sectionId: 'wynnGuide',
     placeId: 'sw-steakhouse',
-    categoryLabel: { en: 'Confirmed Sat Dec 19 · Fine Steakhouse', 'zh-TW': '12/19 已訂位 · Lake of Dreams 湖畔頂級牛排' },
+    categoryLabel: {
+      en: '✓ Booked: Sat, Dec 19 • 6:00 PM · Fine Steakhouse',
+      'zh-TW': '✓ 已訂位：12/19（六）18:00 · Lake of Dreams 湖畔頂級牛排',
+    },
     bestForLabel: { en: 'Couples Dinner · Lake of Dreams', 'zh-TW': '雙人約會首晚（未滿 5 歲不入場）' },
     distanceOrHoursLabel: { en: 'Wynn · Daily from 5:30 PM', 'zh-TW': 'Wynn · 每日 17:30 起' },
     priceTier: '$$$$',
     highlights: {
       en: 'Certified Kobe & A5 Wagyu, dry-aged prime steaks & chilled seafood towers beside Lake of Dreams.',
       'zh-TW': '認證神戶牛與 A5 和牛、乾式熟成牛排與海鮮塔，伴隨每半小時 Lake of Dreams 水舞秀。',
+    },
+  },
+  {
+    id: 'guide-wynn-kabuto',
+    sectionId: 'wynnGuide',
+    placeId: 'kabuto-edomae-sushi',
+    categoryLabel: {
+      en: '✓ Booked: Sun, Dec 20 • 5:30 PM · Edomae Sushi Omakase',
+      'zh-TW': '✓ 已訂位：12/20（日）17:30 · 江戶前無菜單板前壽司',
+    },
+    bestForLabel: {
+      en: 'Couples Dinner (Shengfu & Wanning) · Chinatown',
+      'zh-TW': '雙人約會晚餐（Shengfu & Wanning）· Chinatown',
+    },
+    distanceOrHoursLabel: {
+      en: '5040 W Spring Mtn #4 (~12–15 min W of Wynn) · Seatings 5:30 & 7:45 PM',
+      'zh-TW': '距 Wynn 向西約 12–15 分鐘車程 · 每晚 17:30／19:45 兩場',
+    },
+    priceTier: '$$$$',
+    highlights: {
+      en: 'Michelin-recommended intimate Edomae sushi bar confirmed for 2 guests at the Sushi Bar for the seasonal holiday omakase (Amex Resy credit eligible; unlock BookingVault for pricing & booking details).',
+      'zh-TW':
+        '米其林指南推薦精品江戶前壽司名店，已確認雙人板前節慶無菜單料理席次（適用 Amex Resy 折抵；費用與訂位代號請解鎖預訂保險箱）。',
+    },
+    dateSuitabilityNote: {
+      en: 'Report food allergies & any changes ≥24 hrs ahead (by Sat, Dec 19 at 5:30 PM PT).',
+      'zh-TW': '請於 12/19（週六）17:30 免費取消期限前 24 小時完成過敏食材通報或異動。',
     },
   },
   {
@@ -902,7 +1168,61 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
 
-  // Section 5.2: Sonoma Backup Dining & New Year's Day Brunch (5 entries covering all backup restaurants)
+  // Section 5.2: Sonoma Dining & New Year's Day Brunch Guide (6 entries: 2 booked + 4 backup/brunch)
+  {
+    id: 'guide-sonoma-wit-and-wisdom',
+    sectionId: 'sonomaBackupDining',
+    placeId: 'wit-and-wisdom-sonoma',
+    categoryLabel: {
+      en: '✓ Booked: Wed, Dec 30 • 6:00 PM · Wine-Country Tavern',
+      'zh-TW': '✓ 已訂位：12/30（三）18:00 · 飯店內柴火餐酒館',
+    },
+    bestForLabel: {
+      en: 'On-Site at The Lodge at Sonoma · 7 Guests',
+      'zh-TW': '下榻飯店內步行即達 · 7 位',
+    },
+    distanceOrHoursLabel: {
+      en: 'The Lodge at Sonoma Resort · Open Dec 30–31 (Closed Jan 1)',
+      'zh-TW': 'The Lodge at Sonoma Resort 內 · 12/30–31 營業（1/1 元旦公休）',
+    },
+    priceTier: '$$$',
+    highlights: {
+      en: "Chef Michael Mina's wine-country hearth tavern right inside our Sonoma resort for arrival night — wood-fired dishes & comfort classics with zero driving (unlock BookingVault for Resy booking details).",
+      'zh-TW':
+        '名廚 Michael Mina 主理之酒鄉柴火餐酒館，就在下榻的 The Lodge at Sonoma Resort 內免再開車外出，享用爐烤佳餚與經典美食（訂位明細請解鎖預訂保險箱）。',
+    },
+    dateSuitabilityNote: {
+      en: "24-hr cancel cutoff Tue Dec 29 at 6:00 PM; CLOSED New Year's Day (Fri Jan 1 — book Layla for brunch).",
+      'zh-TW': '免費取消期限為 12/29 18:00；1/1（週五）元旦公休，元旦早午餐請改訂鄰近 Layla at MacArthur Place。',
+    },
+  },
+  {
+    id: 'guide-sonoma-el-dorado',
+    sectionId: 'sonomaBackupDining',
+    placeId: 'el-dorado-kitchen',
+    categoryLabel: {
+      en: '✓ Booked: Thu, Dec 31 • 5:45 PM · NYE 4-Course Prix-Fixe',
+      'zh-TW': '✓ 已訂位：12/31（四）17:45 · 跨年四道式精選套餐',
+    },
+    bestForLabel: {
+      en: 'Historic Sonoma Plaza (4 Min N) · Full Family (7)',
+      'zh-TW': 'Historic Sonoma Plaza 燈海旁 · 全家 7 人跨年晚餐',
+    },
+    distanceOrHoursLabel: {
+      en: '405 First St W, Sonoma · 48-Hr Cancel Cutoff Tue Dec 29 5:45 PM',
+      'zh-TW': '距飯店向北 4 分鐘車程 · 免費取消期限 12/29 17:45',
+    },
+    priceTier: '$$$',
+    highlights: {
+      en: "Confirmed New Year's Eve 4-course prix-fixe celebration dinner for 7 right on the holiday-lit Sonoma Plaza (unlock BookingVault for confirmation code & per-person pricing).",
+      'zh-TW':
+        '已確認 7 人跨年夜四道式精選套餐訂位，緊鄰點亮節慶燈海的 Historic Sonoma Plaza（訂位代號與每位定價請解鎖預訂保險箱）。',
+    },
+    dateSuitabilityNote: {
+      en: '48-hr free cancellation cutoff: Tue, Dec 29 at 5:45 PM PT.',
+      'zh-TW': '48 小時免費取消期限：12/29（週二）17:45 前。',
+    },
+  },
   {
     id: 'guide-sonoma-layla-brunch',
     sectionId: 'sonomaBackupDining',
@@ -963,56 +1283,9 @@ export const guideEntries: readonly GuideEntry[] = [
   },
 ];
 
-export const unresolvedComments: readonly UnresolvedDocComment[] = [
-  {
-    id: 'doco.kJ4K7BKtuXFsDvENuWTLNA',
-    anchorId: 'kix.qhebhdh2xe4n',
-    tabId: 't.il0qhttz33gs',
-    sectionTitle: {
-      en: 'Tab 2 · Section 2: Zion National Park & Area Sights',
-      'zh-TW': 'Tab 2 · Sec 2: Zion National Park & Area Sights',
-    },
-    quotedText: 'Zion Canyon Hot Springs',
-    placeId: 'zion-canyon-hot-springs',
-    authorName: 'Shengfu Wang',
-    createdTime: '2026-11-28T20:07:46.488Z',
-    resolved: false,
-    taggedMembersLabel: {
-      en: 'Likuan Chen, Meiyin Chen (Ariel) & Polin Wang',
-      'zh-TW': 'Likuan Chen, Meiyin Chen (Ariel) & Polin Wang',
-    },
-    summary: {
-      en: 'Open family vote tagged by Shengfu on whether to visit Zion Canyon Hot Springs in La Verkin (Family Access ages 3+ has 14 mineral pools + warm freshwater pool; call (435) 503-3575 to verify Dec 24–25 holiday hours).',
-      'zh-TW': 'Shengfu 於主文件標註 Likuan Chen、Meiyin Chen (Ariel) 與 Polin Wang 徵詢家人意見：是否於停留期間前往 La Verkin 的 Zion Canyon Hot Springs（滿 3 歲可進親子溫泉區；若前往請先致電 (435) 503-3575 確認平安夜／聖誕節營業時間）。',
-    },
-    vaultItemId: 'vault-note-master-gdoc',
-  },
-];
+export const unresolvedComments: readonly UnresolvedDocComment[] = [];
 
 export const actionAlerts: readonly ActionAlert[] = [
-  {
-    id: 'alert-01-park-mgm-pet-and-guests',
-    sortDeadlineIso: '2026-12-20T23:59:00-07:00',
-    deadlineLabel: {
-      en: 'By Sun, Dec 20 at 11:59 PM MT',
-      'zh-TW': '免費取消期限：12/20（週日）23:59 前',
-    },
-    category: 'mismatch',
-    priority: 'critical',
-    status: 'open',
-    title: {
-      en: 'Remaining Pet Fee: Red Cliffs Lodge Zion (Dec 20)',
-      'zh-TW': '尚待處理寵物清潔費：Red Cliffs Lodge Zion（12/20 前）',
-    },
-    summary: {
-      en: "Latest Jul 16 Marriott confirmation still shows a non-refundable pet fee on Polin Wang & Meiyin Chen (Ariel)'s Red Cliffs Lodge Zion Dec 23–27 room (free cancel by Sun, Dec 20 at 11:59 PM) — remove or confirm with the hotel. (Pet fees on all 3 The Reserve at Park MGM Dec 21–23 rooms were removed Nov 30, so Park MGM is no longer outstanding.) Unlock BookingVault for the exact room confirmation number.",
-      'zh-TW':
-        '最新 7/16 Marriott 確認信仍於 Polin Wang 與 Meiyin Chen (Ariel) 一家的 Red Cliffs Lodge Zion 12/23–27 客房列有不可退還寵物清潔費（免費取消期限至 12/20 週日 23:59），請向飯店移除或確認。（The Reserve at Park MGM 12/21–23 三間房皆已於 11/30 移除寵物費，Park MGM 已無待辦事項。）訂房代號請見預訂保險箱。',
-    },
-    placeIds: ['red-cliffs-lodge-zion'],
-    travelerGroups: ['all'],
-    vaultItemIds: ['vault-hotel-zion-1'],
-  },
   {
     id: 'alert-02-second-vehicle-flights-nua-id',
     sortDeadlineIso: '2026-12-18T09:00:00-08:00',
@@ -1099,29 +1372,6 @@ export const actionAlerts: readonly ActionAlert[] = [
     placeIds: ['antelope-canyon-x-taadidiin-tours'],
     travelerGroups: ['all', 'dec26-antelope'],
     vaultItemIds: ['vault-tour-antelope-x'],
-  },
-  {
-    id: 'alert-05-zion-hot-springs-open-comment',
-    sortDeadlineIso: '2026-12-24T10:00:00-07:00',
-    deadlineLabel: {
-      en: 'Before Thu, Dec 24 (Zion Stay)',
-      'zh-TW': '12/24（週四）Zion National Park 停留期間前決定',
-    },
-    category: 'doc-comment',
-    priority: 'medium',
-    status: 'open',
-    title: {
-      en: 'Unresolved Google Doc Comment: Zion Canyon Hot Springs Family Vote',
-      'zh-TW': '主文件待決留言（doco.kJ4K7BKtuXFsDvENuWTLNA）：Zion Canyon Hot Springs 投票',
-    },
-    summary: {
-      en: 'Comment doco.kJ4K7BKtuXFsDvENuWTLNA on Tab 2 Section 2 tags Likuan Chen, Meiyin Chen (Ariel) & Polin Wang to decide whether to visit Zion Canyon Hot Springs (ages 3+ Family Access; call (435) 503-3575 to confirm Dec 24–25 holiday hours).',
-      'zh-TW': '主文件分頁二留言（doco.kJ4K7BKtuXFsDvENuWTLNA）標註 Likuan Chen、Meiyin Chen (Ariel) 與 Polin Wang 討論是否造訪 La Verkin 的 Zion Canyon Hot Springs（滿 3 歲可泡親子區；出發前請電洽確認聖誕假期時段）。',
-    },
-    placeIds: ['zion-canyon-hot-springs'],
-    travelerGroups: ['all'],
-    vaultItemIds: ['vault-note-master-gdoc'],
-    unresolvedCommentId: 'doco.kJ4K7BKtuXFsDvENuWTLNA',
   },
   {
     id: 'alert-06-dec27-aria-dinner-double-booking',
@@ -1239,8 +1489,8 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
     sortDateIso: '2026-12-20T23:59:00-07:00',
     cutoffLabel: { en: 'Sun, Dec 20 at 11:59 PM MT', 'zh-TW': '12/20（週日）23:59' },
     summary: {
-      en: 'Red Cliffs Lodge Zion (3 rooms, Dec 23–27) free cancel & remove/confirm remaining Room 1 pet fee',
-      'zh-TW': 'Red Cliffs Lodge Zion 飯店（12/23–27 三間房）免費取消期限與第 1 間房寵物費移除／確認',
+      en: 'Red Cliffs Lodge Zion (3 rooms, Dec 23–27) free cancellation deadline (Room 1 pet fee removed Dec 1)',
+      'zh-TW': 'Red Cliffs Lodge Zion 飯店（12/23–27 三間房）免費取消期限（第 1 間房寵物費已於 12/1 移除）',
     },
     placeId: 'red-cliffs-lodge-zion',
     vaultItemIds: ['vault-hotel-zion-1', 'vault-hotel-zion-2', 'vault-hotel-zion-3'],

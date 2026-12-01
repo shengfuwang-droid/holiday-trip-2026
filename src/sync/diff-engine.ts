@@ -766,9 +766,20 @@ export async function runUpstreamSyncCheck(
             }))
           : baseline.tabs;
 
+      const effectiveTabHashes = new Map<string, string>();
+      for (const tab of updatedTabs) {
+        if (tab.contentSha256 && SHA256_HEX_REGEX.test(tab.contentSha256)) {
+          effectiveTabHashes.set(tab.tabId, tab.contentSha256);
+        }
+      }
+      const recomputedCombinedSha256 =
+        updatedTabs.length > 0 && effectiveTabHashes.size === updatedTabs.length
+          ? computeCombinedContentSha256(updatedTabs, effectiveTabHashes)
+          : baseline.contentSha256;
+
       const updatedContentSha256 =
-        liveTabHashes.size > 0
-          ? computeCombinedContentSha256(liveMeta.tabs, liveTabHashes)
+        recomputedCombinedSha256 !== baseline.contentSha256
+          ? recomputedCombinedSha256
           : baseline.contentSha256;
 
       const updatedState: SyncState = {

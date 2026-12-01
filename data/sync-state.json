@@ -2,38 +2,27 @@
   "schemaVersion": 1,
   "docId": "sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2",
   "title": "Holiday Itinerary: Las Vegas & Zion National Park",
-  "headRevisionId": "226",
-  "docsApiRevisionId": "AHj4eMQG8VX0HNCgDeSPF8dAi461BPwz8qz83l_DHFLXRa4k3mtxSqKba3nFk4b_Ms6r-vuAWR6IaxsK305Wp9R9WA47wQGzizk52vzT0g",
-  "modifiedTime": "2026-12-01T17:09:54.944Z",
-  "headContentRevisionModifiedTime": "2026-12-01T17:09:54.824Z",
+  "headRevisionId": "239",
+  "docsApiRevisionId": "AHj4eMRqkAss31fyfipgcr40IRDMtf9Z46Pi1vFKlFXNvFTEDg6RwTfPWS-rBJZ7g9GaxJiP3zCoAVWoJomruLyjUi_3oJ3QtAYYkBUnBQ",
+  "modifiedTime": "2026-12-01T22:24:33.577Z",
+  "headContentRevisionModifiedTime": "2026-12-01T22:24:33.517Z",
   "tabs": [
     {
       "tabId": "t.0",
       "index": 0,
       "title": "Itinerary: Las Vegas, Zion & Sonoma",
       "headingTitle": "Holiday Itinerary: Las Vegas, Zion National Park & Sonoma",
-      "contentSha256": "3f6fdea3024680dd94f893da72abdc2fc48f41acd0353a40085844f978ef3b06"
+      "contentSha256": "e8df4421664562b8547825484b7c6277a5315dac188daa57338b5872bd5d239f"
     },
     {
       "tabId": "t.il0qhttz33gs",
       "index": 1,
-      "title": "Dining & Activity Guides",
-      "headingTitle": "Dining, Sightseeing & Activity Guides: Las Vegas, Zion & Sonoma",
-      "contentSha256": "f03a0455428aacdf71a1b29cdc717cb4b278997099abef6afc3ab01842dfd38b"
+      "title": "Appendix: Dining & Activity Guides",
+      "headingTitle": "Appendix — Dining, Sightseeing & Activity Guides: Las Vegas, Zion & Sonoma",
+      "contentSha256": "bbc22b08180cb824e354f54f899989aaad314cf4a6f6ca3827deae7f87f4ad33"
     }
   ],
-  "unresolvedComments": [
-    {
-      "id": "doco.kJ4K7BKtuXFsDvENuWTLNA",
-      "anchorId": "kix.qhebhdh2xe4n",
-      "tabId": "t.il0qhttz33gs",
-      "quotedText": "Zion Canyon Hot Springs",
-      "author": "Shengfu Wang",
-      "createdTime": "2026-11-28T20:07:46.488Z",
-      "resolved": false,
-      "repliesCount": 0
-    }
-  ],
+  "unresolvedComments": [],
   "companionDocs": [
     {
       "docId": "sha256:15e15c8b6fdc7598161b419abfe3dcabcdfa077636a3bc2ef2cc5adfa0b8ad87",
@@ -44,6 +33,6 @@
     }
   ],
   "syncActiveUntil": "2027-01-03T23:59:59-08:00",
-  "lastCheckedAt": "2026-12-01T17:33:55.720Z",
-  "contentSha256": "d5f638c93198f53e5303d26428c2c14ea6d0075a936a182c907791155e3e3e09"
+  "lastCheckedAt": "2026-12-01T23:08:47.103Z",
+  "contentSha256": "2029bbb205a5db74dc021fa9cffb779830dc299f1d63daacae1cb43f49bb93b2"
 }

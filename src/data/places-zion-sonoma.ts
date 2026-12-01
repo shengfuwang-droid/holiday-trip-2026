@@ -162,9 +162,9 @@ export const placesZionSonoma: readonly Place[] = [
       'zh-TW': '距離 Zion National Park 南口僅 1.3 英里；沿平坦人行道向北步行 3–4 分鐘即達 Springdale Shuttle Stop 4，嬰兒推車友善且長輩友善（附設付費停車場）。',
     },
     petPolicyNote: {
-      en: "Latest Jul 16 Marriott confirmation still shows a non-refundable pet fee on Polin Wang & Meiyin Chen (Ariel)'s family room (no updated email found as of Nov 30) — remove or confirm with hotel before Sun, Dec 20 at 11:59 PM (unlock BookingVault for confirmation code).",
+      en: 'Dog-friendly rooms available. Room 1 pet fee removed Dec 1; no pet fees remain on any family hotel reservation (contact the hotel directly if adding a pet before check-in).',
       'zh-TW':
-        '最新 7/16 Marriott 確認信仍於 Polin Wang 與 Meiyin Chen (Ariel) 一家的家庭房列有不可退還寵物清潔費（截至 11/30 尚無更新信件）——請於 12/20（週日）23:59 免費取消期限前向飯店移除或確認（訂房代號請見預訂保險箱）。',
+        '提供寵物友善房型。第 1 間房寵物清潔費已於 12/1 移除，全家所有飯店訂房目前已無任何寵物清潔費（若需攜帶寵物入住請提前聯繫飯店登記）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Stay 3 (Dec 23–27)', 'zh-TW': '第三段住宿（12/23–27 聖誕 4 晚）' },
@@ -574,10 +574,10 @@ export const placesZionSonoma: readonly Place[] = [
       'zh-TW': '溫泉園區內禁止攜帶寵物。',
     },
     operationalStatus: 'holiday-schedule-warning',
-    statusBadge: { en: 'Open Family Vote · Verify Dec 24–25 Hours', 'zh-TW': '家人投票討論中 · 請確認聖誕連假時段' },
+    statusBadge: { en: 'Verify Dec 24–25 Holiday Hours', 'zh-TW': '請電洽確認聖誕連假時段' },
     statusSummary: {
-      en: 'Regular hours daily 10:00 AM – 11:00 PM (call (435) 503-3575 to confirm Christmas Eve Dec 24 / Christmas Day Dec 25 session hours; passes also sold at Red Cliffs Lodge front desk). Active open Google Doc comment (doco.kJ4K7BKtuXFsDvENuWTLNA) awaiting family vote.',
-      'zh-TW': '常規每日 10:00–23:00 營業（12/24 平安夜與 12/25 聖誕節場次請先致電 (435) 503-3575 確認；Red Cliffs Lodge Zion 櫃檯亦可購票）。目前主文件有未解決討論串（doco.kJ4K7BKtuXFsDvENuWTLNA）等待家人投票決定是否前往。',
+      en: 'Regular hours daily 10:00 AM – 11:00 PM (call (435) 503-3575 to confirm Christmas Eve Dec 24 / Christmas Day Dec 25 session hours; passes also sold at Red Cliffs Lodge front desk).',
+      'zh-TW': '常規每日 10:00–23:00 營業（12/24 平安夜與 12/25 聖誕節場次請先致電 (435) 503-3575 確認；Red Cliffs Lodge Zion 櫃檯亦可購票）。',
     },
     websiteUrl: 'https://www.zioncanyonhotsprings.com/',
     phone: '(435) 503-3575',

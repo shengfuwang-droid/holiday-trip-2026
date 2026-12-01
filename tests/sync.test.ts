@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -266,6 +267,18 @@ const rev221MockBaseline: SyncState = {
       contentSha256: 'f03a0455428aacdf71a1b29cdc717cb4b278997099abef6afc3ab01842dfd38b',
     },
   ],
+  unresolvedComments: [
+    {
+      id: 'doco.kJ4K7BKtuXFsDvENuWTLNA',
+      anchorId: 'kix.qhebhdh2xe4n',
+      tabId: 't.il0qhttz33gs',
+      quotedText: 'Zion Canyon Hot Springs',
+      author: 'Shengfu Wang',
+      createdTime: '2026-11-28T20:07:46.488Z',
+      resolved: false,
+      repliesCount: 0,
+    },
+  ],
 };
 
 function buildRev221MockExecutor(tabPayloads?: { readonly tab0?: string; readonly tab1?: string }) {
@@ -499,6 +512,46 @@ describe('Seam 4: Unchanged baseline 221 detection, .sync-cache seeding & SyncSt
       true,
     );
     expect(scanForSecretLeaks([cacheDir]).clean).toBe(true);
+  });
+
+  it('recomputes stale combined contentSha256 from current tab digests on UNCHANGED runs even when tabs already have valid hashes and no tab fetch occurs', async () => {
+    const dir = makeTempDir();
+    const syncStatePath = join(dir, 'sync-state.json');
+
+    const staleCombinedHash = '0'.repeat(64);
+    const expectedCombinedHash = createHash('sha256')
+      .update(
+        rev221MockBaseline.tabs.map((t) => `${t.tabId}:${t.contentSha256 ?? ''}`).join('\n'),
+        'utf8',
+      )
+      .digest('hex');
+    expect(expectedCombinedHash).not.toBe(staleCombinedHash);
+
+    const baselineWithStaleCombined: SyncState = {
+      ...rev221MockBaseline,
+      contentSha256: staleCombinedHash,
+      lastCheckedAt: '2026-11-28T20:07:46.577Z',
+    };
+    writeFileSync(syncStatePath, `${JSON.stringify(baselineWithStaleCombined, null, 2)}\n`, 'utf8');
+
+    const { executor } = buildRev221MockExecutor();
+    const report = await runUpstreamSyncCheck({
+      baseline: baselineWithStaleCombined,
+      client: createCliWorkspaceSyncClient(executor),
+      syncStatePath,
+      dryRun: false,
+      now: '2026-11-29T18:00:00.000Z',
+    });
+
+    expect(report.status).toBe('UNCHANGED');
+    expect(report.updatedSyncStateTimestamp).toBe(true);
+
+    const persisted = JSON.parse(readFileSync(syncStatePath, 'utf8')) as {
+      contentSha256: string;
+      lastCheckedAt: string;
+    };
+    expect(persisted.contentSha256).toBe(expectedCombinedHash);
+    expect(persisted.lastCheckedAt).toBe('2026-11-29T18:00:00.000Z');
   });
 });
 

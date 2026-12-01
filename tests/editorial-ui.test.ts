@@ -58,7 +58,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(menuTrigger?.getAttribute('aria-controls')).toBe('header-menu-panel');
     expect(menuTrigger?.hasAttribute('aria-haspopup')).toBe(false);
     expect(menuTrigger?.textContent).toContain('Menu');
-    expect(menuTrigger?.textContent).toContain('7');
+    expect(menuTrigger?.textContent).toContain('5');
     expect(menuPanel?.hidden).toBe(true);
 
     // Open header dropdown menu and inspect utility items
@@ -69,7 +69,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     const alertsBtn = root.querySelector<HTMLButtonElement>('#btn-open-alerts');
     expect(alertsBtn).not.toBeNull();
     expect(alertsBtn?.closest('#header-menu-panel')).toBe(menuPanel);
-    expect(alertsBtn?.textContent).toContain('7');
+    expect(alertsBtn?.textContent).toContain('5');
 
     const vaultBtn = root.querySelector<HTMLButtonElement>('#btn-vault-status');
     expect(vaultBtn?.closest('#header-menu-panel')).toBe(menuPanel);
@@ -293,16 +293,16 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('4 站路線與站點導航');
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
-    // Switch to Tab 3: Dining & Activity Guides
+    // Switch to Tab 3: Dining & Activity Guides (68 entries across 8 sections)
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(56);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(68);
     expect(root.textContent).toContain('Permanently Closed');
     expect(root.textContent).toContain('12:00 PM');
     expect(root.textContent).toContain('3:00 PM');
 
-    // Region filter: Wynn Couples narrows to Wynn section (9 entries)
+    // Region filter: Wynn Couples narrows to Wynn section (10 entries incl. booked SW Steakhouse & KABUTO)
     root.querySelector<HTMLButtonElement>('#guide-region-wynn')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(9);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(10);
 
     // Category filter inside Wynn: Spa narrows to The Spa at Wynn & Encore (1 entry), Show narrows to Awakening (1 entry)
     root.querySelector<HTMLButtonElement>('#guide-cat-spa')?.click();
@@ -315,20 +315,31 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#guide-cat-winery')?.click();
     expect(root.querySelectorAll('[data-guide-card]').length).toBe(3);
 
-    // Reset via Clear -> restores all 56 entries
+    // Reset via Clear -> restores all 68 entries
     root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(56);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(68);
 
-    // Open on Holiday filter -> shows only verified 'open' venues (41), excluding Jardin, Awakening & TrainTown
+    // Section filter: Zion & Springdale Confirmed Dining & Meal Plan (Sec 2.1 -> 4 entries)
+    root.querySelector<HTMLButtonElement>('#guide-sec-zionDining')?.click();
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(4);
+    const zionDiningText = root.querySelector('#panel-guides')?.textContent ?? '';
+    expect(zionDiningText).toContain('Scout Bar and Grill');
+    expect(zionDiningText).toContain('Spotted Dog Cafe');
+    expect(zionDiningText).toContain('Red Rock Grill');
+    expect(zionDiningText).toContain("Oscar's Cafe");
+
+    // Reset via Clear -> Open on Holiday filter shows only verified 'open' venues (51), excluding Jardin, Awakening & TrainTown
+    root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
     root.querySelector<HTMLButtonElement>('#guide-tag-open-on-holiday')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(41);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(51);
     const guidesPanelText = root.querySelector('#panel-guides')?.textContent ?? '';
     expect(guidesPanelText).not.toContain('Permanently Closed');
     expect(guidesPanelText).not.toContain('Closed for Winter');
 
-    // Verify zh-TW localized section kicker (分頁二 · 第 1 節) and 節慶照常營業 chip
+    // Verify zh-TW localized section kicker (分頁二 · 第 1 節 & 第 2.1 節) and 節慶照常營業 chip
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
     expect(root.textContent).toContain('分頁二 · 第 1 節');
+    expect(root.textContent).toContain('分頁二 · 第 2.1 節');
     expect(root.querySelector('#guide-tag-open-on-holiday')?.textContent).toContain('節慶照常營業');
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
@@ -366,7 +377,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
   });
 
-  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing chronological cutoffs, Dec 27 Blossom vs Din Tai Fung conflict, 2nd vehicle & pet mismatches, 2026 closures, and unresolved comment doco.kJ4K7BKtuXFsDvENuWTLNA', () => {
+  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 5 open alerts, chronological cutoffs, Dec 27 Blossom vs Din Tai Fung conflict, 2nd vehicle logistics, and 2026 closures (with resolved pet fees & doc comment cleared)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -383,11 +394,11 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     const dialogText = dialog?.textContent ?? '';
     expect(dialogText).toContain('Blossom');
     expect(dialogText).toContain('Din Tai Fung');
-    expect(dialogText).toContain('doco.kJ4K7BKtuXFsDvENuWTLNA');
+    expect(dialogText).not.toContain('doco.kJ4K7BKtuXFsDvENuWTLNA');
+    expect(dialogText).not.toContain('Remaining Pet Fee');
     expect(dialogText).toContain('Zion Canyon Hot Springs');
     expect(dialogText).toContain('2nd Family Vehicle');
-    expect(dialogText).toContain('Remaining Pet Fee: Red Cliffs Lodge Zion');
-    expect(dialogText).toContain('Park MGM is no longer outstanding');
+    expect(dialogText).toContain('Room 1 pet fee removed Dec 1');
     expect(dialogText).toContain('Jardin');
     expect(dialogText).toContain('Awakening');
     expect(dialogText).toContain('Castle Dome Café');
@@ -675,7 +686,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(alertsText).toContain('免費取消期限');
     expect(alertsText).toContain('Antelope Canyon X');
     expect(alertsText).toContain('Zion Canyon Hot Springs');
-    expect(alertsText).toContain('Likuan Chen');
+    expect(alertsText).toContain('Shengfu');
+    expect(alertsText).toContain('Blossom');
+    expect(alertsText).toContain('Din Tai Fung');
     for (const banned of bannedProperNames) {
       expect(alertsText).not.toContain(banned);
     }

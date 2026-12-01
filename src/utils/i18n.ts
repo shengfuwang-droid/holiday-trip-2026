@@ -478,8 +478,8 @@ export const UI_LABELS = {
     'zh-TW': '清除',
   },
   allGuideSections: {
-    en: 'All 7 Sections',
-    'zh-TW': '全部 7 大主題',
+    en: 'All 8 Sections',
+    'zh-TW': '全部 8 大主題',
   },
   guideRegionAll: {
     en: 'All Regions',
@@ -706,8 +706,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 221 · Baseline 2026-11-28) · 115/115 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 221 · 基準日 2026-11-28）· 全部 115 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 239 · Synced 2026-12-01) · 115/115 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 239 · 同步日 2026-12-01）· 全部 115 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',

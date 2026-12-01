@@ -208,6 +208,7 @@ const VALID_TRAVELER_GROUP_ID_SET: ReadonlySet<string> = new Set(
 const REQUIRED_GUIDE_SECTIONS: readonly GuideSectionId[] = [
   'vegasActivities',
   'zionSights',
+  'zionDining',
   'vegasStripValleyDining',
   'vegasKoreanDining',
   'wynnGuide',
@@ -747,17 +748,12 @@ export function validateDataset(
       }
     }
 
-    // 7 Guide Sections populated
+    // 8 Guide Sections populated
     for (const secId of REQUIRED_GUIDE_SECTIONS) {
       const count = dataset.guideEntries.filter((g) => g.sectionId === secId).length;
       if (count === 0) {
         errors.push(`Guide section "${secId}" has 0 GuideEntry records.`);
       }
-    }
-
-    // Unresolved comment doco.kJ4K7BKtuXFsDvENuWTLNA
-    if (!commentIds.has('doco.kJ4K7BKtuXFsDvENuWTLNA')) {
-      errors.push('Missing unresolved Google Doc comment "doco.kJ4K7BKtuXFsDvENuWTLNA".');
     }
 
     // Specific 2026-11-28 Venue Findings checks

@@ -633,8 +633,8 @@ export const dayPlans: readonly DayPlan[] = [
         'zh-TW': '【重要提醒】Zion Canyon Visitor Center 明日 12/25 聖誕節休館——請務必於今日帶孩童領取 Junior Ranger 手冊！',
       },
       {
-        en: 'Open Family Vote (doco.kJ4K7BKtuXFsDvENuWTLNA): If visiting Zion Canyon Hot Springs, call (435) 503-3575 to verify Christmas Eve hours.',
-        'zh-TW': '待決討論（doco.kJ4K7BKtuXFsDvENuWTLNA）：若想去 Zion Canyon Hot Springs，請先致電 (435) 503-3575 確認平安夜營業時間。',
+        en: 'Optional Zion Canyon Hot Springs Soak: Call (435) 503-3575 ahead to verify Christmas Eve hours (Family Access ages 3+ has 14 mineral pools + warm freshwater pool).',
+        'zh-TW': '彈性泡湯推薦（Zion Canyon Hot Springs）：若計劃前往，請先致電 (435) 503-3575 確認平安夜營業時間（親子區滿 3 歲可入場，含 14 座礦物湯池與溫水家庭池）。',
       },
     ],
     items: [

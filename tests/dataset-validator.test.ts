@@ -413,4 +413,46 @@ describe('validateDataset seam', () => {
       ),
     ).toBe(true);
   });
+
+  it('permits empty unresolvedComments when all comments are resolved, while rejecting dangling unresolvedCommentId references', () => {
+    const place = makeValidPlace();
+    const cleanDataset: TripDataset = {
+      ...makeMinimalDataset(),
+      unresolvedComments: [],
+    };
+    const cleanRes = validateDataset(cleanDataset, [place], {
+      expectedPlaceCount: 1,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: false,
+    });
+    expect(cleanRes.valid).toBe(true);
+
+    const danglingDataset: TripDataset = {
+      ...makeMinimalDataset(),
+      unresolvedComments: [],
+      guideEntries: [
+        {
+          id: 'guide-dangling-comment',
+          sectionId: 'zionDining',
+          placeId: 'sample-hotel',
+          categoryLabel: { en: 'Dining', 'zh-TW': '餐廳' },
+          bestForLabel: { en: 'All', 'zh-TW': '全家' },
+          distanceOrHoursLabel: { en: 'Daily', 'zh-TW': '每日' },
+          highlights: { en: 'Sample', 'zh-TW': '範例' },
+          unresolvedCommentId: 'doco.RESOLVED_ID',
+        },
+      ],
+    };
+    const danglingRes = validateDataset(danglingDataset, [place], {
+      expectedPlaceCount: 1,
+      knownVaultItemIds: new Set(['vault-sample-1']),
+      enforceFullTripInvariants: false,
+    });
+    expect(danglingRes.valid).toBe(false);
+    expect(
+      danglingRes.errors.some((e) =>
+        e.includes('GuideEntry(guide-dangling-comment) references unknown unresolvedCommentId "doco.RESOLVED_ID"'),
+      ),
+    ).toBe(true);
+  });
 });
