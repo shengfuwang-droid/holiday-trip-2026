@@ -110,6 +110,12 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .app-main[data-itinerary-view='week'] {
+    max-width: var(--container-calendar-max);
+  }
+}
+
 /* Horizontal Scrollable Strips (TravelerGroup, Leg Jump, Day Picker) */
 .scroll-rail {
   display: flex;

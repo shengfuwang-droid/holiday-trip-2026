@@ -20,12 +20,17 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root = el;
   });
 
-  it('Slice 1: renders header utility bar + 4 primary tabs and toggles EN <-> 繁體中文 (zh-TW) persisted in localStorage', () => {
-    mountHolidayTripApp(root, {
+  it('Slice 1: renders header utility bar + 4 primary tabs + default Week / Calendar Summary view and toggles EN <-> 繁體中文 (zh-TW) persisted in localStorage', () => {
+    const app = mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
       vaultEnvelope: encryptedVaultEnvelope,
     });
+
+    expect(app.getItineraryViewMode()).toBe('week');
+    expect(root.querySelector('#itinerary-view-week')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('#itinerary-view-day')?.getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector('.itinerary-view-switcher')?.getAttribute('role')).toBe('group');
 
     const h1 = root.querySelector('h1');
     expect(h1?.textContent).toContain('Holiday Companion');
@@ -35,6 +40,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(headerLegEn?.textContent).toContain('Leg 1 · Las Vegas Couples Pre-Trip (Wynn)');
     expect(headerLegEn?.textContent).toContain('Dec 19');
 
+    // Strictly 4 [role="tab"] elements (view switcher uses role="group", never role="tab")
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
     expect(tabs.length).toBe(4);
     expect(tabs.map((t) => t.textContent?.trim())).toEqual([
@@ -54,7 +60,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     const langBtn = root.querySelector<HTMLButtonElement>('#btn-lang-toggle');
     expect(langBtn?.textContent).toBe('繁體中文');
 
-    // Toggle to zh-TW
+    // Toggle to zh-TW on default Week / Calendar Summary view
     langBtn?.click();
 
     expect(localStorage.getItem('holiday-trip-locale')).toBe('zh-TW');
@@ -63,9 +69,11 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#header-active-leg')?.textContent).toContain(
       '第一段 · Las Vegas 雙人前導假期 (Wynn)',
     );
-    expect(root.textContent).toContain('第 1 段');
-    expect(root.textContent).toContain('第 1 天');
-    expect(root.querySelector('nav[aria-label="日期導覽"]')).not.toBeNull();
+    expect(root.querySelector('#itinerary-view-week')?.textContent).toBe('行事曆總覽');
+    expect(root.querySelector('#itinerary-view-day')?.textContent).toBe('每日詳情');
+    expect(root.textContent).toContain('第 1 週：12/19');
+    expect(root.textContent).toContain('第 2 週：12/20 – 12/26');
+    expect(root.textContent).toContain('第 3 週：12/27 – 1/2');
 
     const zhTabs = Array.from(root.querySelectorAll('[role="tab"]')).map((t) =>
       t.textContent?.trim(),
@@ -77,12 +85,23 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       '全部地點導航',
     ]);
 
-    // Verify authentic Taiwanese terminology + English proper names appear in rendered view
+    // Verify authentic Taiwanese terminology + English proper names appear in rendered Week view
     expect(root.textContent).toContain('飯店');
     expect(root.textContent).toContain('導航');
+    expect(root.textContent).toContain('分組行程');
     expect(root.textContent).toContain('Wynn & Encore Las Vegas');
     expect(root.textContent).toContain('SW Steakhouse');
     expect(root.textContent).not.toContain('永利');
+
+    // Drill down to Day Details in zh-TW -> verifies 第 1 段, 第 1 天, 日期導覽 & ← 行事曆總覽, then return to week view
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
+    expect(app.getItineraryViewMode()).toBe('day');
+    expect(root.textContent).toContain('第 1 段');
+    expect(root.textContent).toContain('第 1 天');
+    expect(root.querySelector('nav[aria-label="日期導覽"]')).not.toBeNull();
+    expect(root.querySelector('#back-to-calendar')?.textContent).toBe('← 行事曆總覽');
+    root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
+    expect(app.getItineraryViewMode()).toBe('week');
 
     // Toggle back to EN
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
@@ -90,20 +109,21 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(document.documentElement.lang).toBe('en');
   });
 
-  it('Slice 2: renders exactly 4 TravelerGroup filter chips in exact order, focuses Dec 26 & Dec 19-21 slices cleanly, restores all 16 days on All (7), and falls back to all on stale stored household IDs', () => {
+  it('Slice 2: renders exactly 4 TravelerGroup filter chips in exact order across both Week Calendar Summary and Day Details, focuses Dec 26 & Dec 19-21 slices cleanly, restores all 16 days on All (7), and falls back to all on stale stored household IDs', () => {
     // Simulate a browser that previously stored a removed household group ID
     localStorage.setItem('holiday-trip-group', 'household-mom');
 
-    mountHolidayTripApp(root, {
+    const app = mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
       vaultEnvelope: encryptedVaultEnvelope,
     });
 
-    // Gracefully falls back to 'all' and renders all 16 day pills (including Feb 22, 2027)
+    // Gracefully falls back to 'all' and renders all 16 DayPlan summary tiles (including Feb 22, 2027) in default 'week' view
+    expect(app.getItineraryViewMode()).toBe('week');
     expect(root.querySelector('#group-chip-all')?.getAttribute('aria-pressed')).toBe('true');
-    expect(root.querySelectorAll('.day-pill').length).toBe(16);
-    expect(root.querySelector('#day-pill-2027-02-22')).not.toBeNull();
+    expect(root.querySelectorAll('[data-day-plan]').length).toBe(16);
+    expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
 
     // Exactly 4 filter chips in user's exact order & compact EN labels
     const groupChipsEn = Array.from(
@@ -135,18 +155,44 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     ]);
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
-    // 1. Click Dec 26 Zion (5) -> focuses 2026-12-26 cleanly, shows car-free shuttle + 5:45 PM Stop 9 warning, hides Antelope tour
+    // 1. Click Dec 26 Zion (5) in 'week' view -> 1 active DayPlan summary (2026-12-26), hides Antelope tour; drill down to 'day' view for full shuttle steps
     root.querySelector<HTMLButtonElement>('#group-chip-dec26-zion')?.click();
+    expect(root.querySelectorAll('[data-day-plan]').length).toBe(1);
+    expect(root.querySelector('[data-day-plan="2026-12-26"]')?.textContent).toContain(
+      'Riverside Walk',
+    );
+    expect(root.querySelector('#panel-itinerary')?.textContent).not.toContain(
+      'Antelope Canyon X Hiking Tour',
+    );
+
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
+    expect(app.getItineraryViewMode()).toBe('day');
     expect(root.querySelectorAll('.day-pill').length).toBe(1);
     expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 3');
     expect(root.textContent).toContain('5:45 PM');
     expect(root.textContent).toContain('4-Step Route & Stop Maps');
     expect(root.textContent).toContain('Springdale Shuttle Stop 4');
-    expect(root.textContent).not.toContain('Antelope Canyon X Hiking Tour');
+    expect(root.querySelector('#panel-itinerary')?.textContent).not.toContain(
+      'Antelope Canyon X Hiking Tour',
+    );
 
-    // 2. Click Dec 26 Antelope (2) -> focuses 2026-12-26 cleanly, shows Apple Maps hazard + Plus Code RM9R+XH Page, Arizona + HTTPS Google Maps link
+    // Return to 'week' view and select Dec 26 Antelope (2) -> 'page' regional tone + Antelope Plus Code Google Maps link + AZ/MST time badge
+    root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
+    expect(app.getItineraryViewMode()).toBe('week');
+
     root.querySelector<HTMLButtonElement>('#group-chip-dec26-antelope')?.click();
+    expect(root.querySelectorAll('[data-day-plan]').length).toBe(1);
+    const antelopeTile = root.querySelector<HTMLElement>('[data-day-plan="2026-12-26"]');
+    expect(antelopeTile?.getAttribute('data-region-tone')).toBe('page');
+    expect(antelopeTile?.textContent).toContain('11:40 AM AZ/MST');
+    expect(antelopeTile?.querySelector<HTMLAnchorElement>('a.btn-maps')?.href).toContain(
+      'RM9R%2BXH',
+    );
+    expect(root.querySelector('#panel-itinerary')?.textContent).not.toContain('Riverside Walk');
+
+    // Drill down to 'day' view on Dec 26 Antelope (2) -> surfaces full Antelope hazard banner & Plus Code
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
     expect(root.querySelectorAll('.day-pill').length).toBe(1);
     expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.textContent).toContain('AVOID APPLE MAPS');
@@ -160,23 +206,32 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(link.href.toLowerCase()).not.toContain('apple.com');
     }
 
-    // 3. Click SF & Amber 12/19-21 (2) -> focuses 2026-12-19..2026-12-21 cleanly (3 day pills, starting on 2026-12-19)
+    // 3. Return to 'week' view and click SF & Amber 12/19-21 (2) -> 3 DayPlan summary tiles across 2 weeks, 0 extended return
+    root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
     root.querySelector<HTMLButtonElement>('#group-chip-couples-dec19-21')?.click();
-    const couplesDayPills = root.querySelectorAll('.day-pill');
-    expect(couplesDayPills.length).toBe(3);
-    expect(root.querySelector('#day-pill-2026-12-19')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelectorAll('[data-day-plan]').length).toBe(3);
+    expect(root.querySelectorAll('.calendar-week-section').length).toBe(2);
+    expect(root.querySelector('[data-extended-return="true"]')).toBeNull();
 
-    // Jump to Dec 21 inside SF & Amber 12/19-21 slice -> surfaces Park MGM <-> ARIA smoke-free route warning & Leg 2 header
-    root.querySelector<HTMLButtonElement>('#day-pill-2026-12-21')?.click();
+    // Drill down via #calendar-day-2026-12-21 inside SF & Amber 12/19-21 slice -> surfaces Park MGM <-> ARIA smoke-free route warning & Leg 2 header
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-21')?.click();
+    expect(app.getItineraryViewMode()).toBe('day');
+    expect(root.querySelectorAll('.day-pill').length).toBe(3);
+    expect(root.querySelector('#day-pill-2026-12-21')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 2');
     expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
     expect(root.textContent).toContain('Vdara');
 
-    // 4. Switch back to All (7) -> shows all 16 days cleanly (including Feb 22, 2027 STARLUX JX 011 return day)
+    // 4. Switch back to All (7) -> shows all 16 day pills in 'day' view AND all 16 DayPlan summary tiles in 'week' view
     root.querySelector<HTMLButtonElement>('#group-chip-all')?.click();
     expect(root.querySelector('#group-chip-all')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.querySelectorAll('.day-pill').length).toBe(16);
     expect(root.querySelector('#day-pill-2027-02-22')).not.toBeNull();
+
+    root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
+    expect(app.getItineraryViewMode()).toBe('week');
+    expect(root.querySelectorAll('[data-day-plan]').length).toBe(16);
+    expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
   it('Slice 3: renders Tab 2 (4 group chips, 6 Flights, 4 Hotels / 13 Rooms, Avis 2nd-vehicle alert, Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
@@ -405,7 +460,13 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('WYNN-SYNTH-901');
     expect(root.textContent).toContain(sampleTotal);
 
-    // Enforce CODING_STANDARDS.md §1: max 2 visible card levels (zero .sub-panel inside .sub-panel)
+    // Zero card over-nesting in Week / Calendar Summary view
+    expect(root.querySelectorAll('.sub-panel .sub-panel').length).toBe(0);
+    expect(root.querySelectorAll('.editorial-card .editorial-card').length).toBe(0);
+
+    // Drill down to Dec 19 Day Details -> reveals inline lodging & flight vault records with max 2 card levels
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
+    expect(app.getItineraryViewMode()).toBe('day');
     expect(root.querySelectorAll('.sub-panel .sub-panel').length).toBe(0);
     expect(root.querySelectorAll('.editorial-card .editorial-card').length).toBe(0);
     expect(root.querySelectorAll('.lodging-vault-inline').length).toBeGreaterThan(0);
@@ -431,7 +492,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.innerHTML).not.toContain('WYNN-SYNTH-901');
   });
 
-  it('Slice 6: translates all tabs, alerts drawer, and unlocked BookingVault into authentic Taiwan Mandarin (zh-TW) and traps Tab focus inside open dialogs', async () => {
+  it('Slice 6: translates all tabs, Week Calendar Summary, Day Details, alerts drawer, and unlocked BookingVault into authentic Taiwan Mandarin (zh-TW) and traps Tab focus inside open dialogs', async () => {
     const testPayload: BookingVaultPayload = {
       schemaVersion: 1,
       generatedAt: '2026-11-28T20:07:46.577Z',
@@ -461,6 +522,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       vaultEnvelope: testEnvelope,
       initialLocale: 'zh-TW',
     });
+
+    expect(root.textContent).toContain('行事曆總覽');
+    expect(root.textContent).toContain('每日詳情');
 
     // Open vault dialog & test Tab focus wrap inside dialog
     root.querySelector<HTMLButtonElement>('#btn-vault-status')?.click();
@@ -498,8 +562,8 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('租車');
     expect(root.textContent).toContain('導航');
 
-    // Jump to Dec 26 in zh-TW -> verifies 接駁車 & Plus Code
-    root.querySelector<HTMLButtonElement>('#btn-jump-dec26')?.click();
+    // Drill down to Dec 26 Day Details in zh-TW -> verifies 接駁車 & Plus Code
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
     expect(root.textContent).toContain('接駁車');
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
 
@@ -534,12 +598,21 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       '百樂宮',
     ];
 
-    // Tab 1 (Itinerary): zh-TW UI chrome + English person/venue names
+    // Tab 1 (Itinerary — Week Calendar Summary + Day Details): zh-TW UI chrome + English person/venue names
     expect(root.textContent).toContain('每日行程');
+    expect(root.textContent).toContain('行事曆總覽');
     expect(root.textContent).toContain('飯店');
-    expect(root.textContent).toContain('Shengfu Wang');
     expect(root.textContent).toContain('Likuan Chen');
     expect(root.textContent).toContain('Wynn & Encore Las Vegas');
+    for (const banned of bannedProperNames) {
+      expect(root.textContent).not.toContain(banned);
+    }
+
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
+    expect(root.textContent).toContain('Shengfu Wang');
+    for (const banned of bannedProperNames) {
+      expect(root.textContent).not.toContain(banned);
+    }
 
     // Tab 2 (Bookings & Transit): English airlines, hotels, restaurants + zh-TW operational labels
     root.querySelector<HTMLButtonElement>('#tab-btn-bookings')?.click();
@@ -580,6 +653,138 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     for (const banned of bannedProperNames) {
       expect(alertsText).not.toContain(banned);
     }
+  });
+
+  it('Slice 8 (Issue 05): renders Sun–Sat 7-slot week grids with Dec 13–18 padding cells, concise 2–4 line DayPlan summary tiles, verified Google Maps links on all 16 days, top-of-view drill-down focus, session-only view state (always week on reload), and empty-day back button', () => {
+    const app = mountHolidayTripApp(root, {
+      dataset: tripDataset,
+      places,
+      vaultEnvelope: encryptedVaultEnvelope,
+    });
+
+    const main = root.querySelector<HTMLElement>('#main-view');
+    expect(main?.classList.contains('app-main')).toBe(true);
+    expect(main?.getAttribute('data-itinerary-view')).toBe('week');
+
+    // 3 Sun–Sat core week sections + 1 separated Extended Return section
+    const coreWeekSections = Array.from(
+      root.querySelectorAll<HTMLElement>('.calendar-week-section:not(.calendar-extended-section)'),
+    );
+    expect(coreWeekSections.length).toBe(3);
+    for (const sec of coreWeekSections) {
+      expect(sec.querySelectorAll('.calendar-week-grid > *').length).toBe(7);
+      expect(
+        Array.from(sec.querySelectorAll('.calendar-weekday-label')).map((s) => s.textContent),
+      ).toEqual(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+    }
+
+    // Week 1 has 6 padding cells (Dec 13..Dec 18) + Sat Dec 19 active DayPlan summary
+    expect(coreWeekSections[0]?.querySelectorAll('.calendar-pad-cell').length).toBe(6);
+    expect(
+      Array.from(coreWeekSections[0]?.querySelectorAll('.calendar-pad-cell') ?? []).map((n) =>
+        n.getAttribute('data-pad-date'),
+      ),
+    ).toEqual([
+      '2026-12-13',
+      '2026-12-14',
+      '2026-12-15',
+      '2026-12-16',
+      '2026-12-17',
+      '2026-12-18',
+    ]);
+    expect(coreWeekSections[0]?.querySelectorAll('[data-day-plan]').length).toBe(1);
+    expect(coreWeekSections[1]?.querySelectorAll('[data-day-plan]').length).toBe(7);
+    expect(coreWeekSections[2]?.querySelectorAll('[data-day-plan]').length).toBe(7);
+
+    const extSection = root.querySelector<HTMLElement>('.calendar-extended-section');
+    expect(extSection).not.toBeNull();
+    expect(extSection?.querySelector('[data-day-plan="2027-02-22"]')).not.toBeNull();
+    expect(extSection?.textContent).toContain('STARLUX JX 011');
+
+    // Strict card nesting & concise 2–4 line invariants: max 2 visible card levels, zero nested cards, zero Leg/Day meta clutter, zero inline hazardNote bloat, and tabular-nums on all summary badges
+    expect(root.querySelectorAll('.editorial-card .editorial-card').length).toBe(0);
+    expect(root.querySelectorAll('.sub-panel .sub-panel').length).toBe(0);
+    expect(root.querySelectorAll('.day-plan-summary .editorial-card').length).toBe(0);
+    expect(root.querySelectorAll('.day-plan-summary .sub-panel').length).toBe(0);
+    expect(root.querySelector('[data-day-plan="2026-12-19"]')?.textContent).not.toContain(
+      'Leg 1 · Day 1',
+    );
+    expect(root.querySelector('[data-day-plan="2026-12-26"]')?.textContent).not.toContain(
+      'RM9R+XH Page, Arizona',
+    );
+    const summaryBadges = Array.from(
+      root.querySelectorAll<HTMLElement>('.day-plan-summary .badge'),
+    );
+    expect(summaryBadges.length).toBeGreaterThanOrEqual(2);
+    for (const badge of summaryBadges) {
+      expect(badge.classList.contains('tabular-nums')).toBe(true);
+    }
+
+    // Every single one of the 16 DayPlan summary tiles exposes a verified Google Maps link with target="_blank" rel="noopener noreferrer"
+    const dayPlanTiles = Array.from(root.querySelectorAll<HTMLElement>('[data-day-plan]'));
+    expect(dayPlanTiles.length).toBe(16);
+    for (const tile of dayPlanTiles) {
+      const date = tile.getAttribute('data-day-plan') ?? '';
+      expect(tile.querySelector(`#calendar-day-${date}`)).not.toBeNull();
+      const mapAnchor = tile.querySelector<HTMLAnchorElement>('a.btn-maps');
+      expect(mapAnchor).not.toBeNull();
+      expect(mapAnchor?.href.startsWith('https://www.google.com/maps/')).toBe(true);
+      expect(mapAnchor?.getAttribute('target')).toBe('_blank');
+      expect(mapAnchor?.getAttribute('rel')).toBe('noopener noreferrer');
+    }
+
+    // Drill down to Christmas Day (2026-12-25) -> switches to Day Details, highlights #day-pill-2026-12-25, focuses #back-to-calendar at top of Day Details
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-25')?.click();
+    expect(app.getItineraryViewMode()).toBe('day');
+    expect(root.querySelector('#main-view')?.getAttribute('data-itinerary-view')).toBe('day');
+    expect(root.querySelector('#itinerary-view-day')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('#day-pill-2026-12-25')?.getAttribute('aria-pressed')).toBe('true');
+    expect(document.activeElement?.id).toBe('back-to-calendar');
+    expect(root.textContent).toContain('Red Rock Grill at Zion Lodge');
+
+    // Switching primary tabs within the same session preserves 'day' view in memory, without writing to localStorage
+    root.querySelector<HTMLButtonElement>('#tab-btn-bookings')?.click();
+    root.querySelector<HTMLButtonElement>('#tab-btn-itinerary')?.click();
+    expect(app.getItineraryViewMode()).toBe('day');
+    expect(localStorage.getItem('holiday-trip-itinerary-view')).toBeNull();
+
+    // Fresh reload / remount ALWAYS starts back on 'week' (Calendar Summary)
+    const reloadedApp = mountHolidayTripApp(root, {
+      dataset: tripDataset,
+      places,
+      vaultEnvelope: encryptedVaultEnvelope,
+    });
+    expect(reloadedApp.getItineraryViewMode()).toBe('week');
+
+    // Drill down & return via #back-to-calendar -> switches back to 'week' and restores focus to #calendar-day-2026-12-25
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-25')?.click();
+    expect(reloadedApp.getItineraryViewMode()).toBe('day');
+    root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
+    expect(reloadedApp.getItineraryViewMode()).toBe('week');
+    expect(root.querySelector('#main-view')?.getAttribute('data-itinerary-view')).toBe('week');
+    expect(document.activeElement?.id).toBe('calendar-day-2026-12-25');
+
+    // Toggle to zh-TW -> verifies 日..六 weekday headers
+    root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
+    const firstWeekZhHeaders = Array.from(
+      root
+        .querySelector('.calendar-week-section')
+        ?.querySelectorAll('.calendar-weekday-label') ?? [],
+    ).map((s) => s.textContent);
+    expect(firstWeekZhHeaders).toEqual(['日', '一', '二', '三', '四', '五', '六']);
+
+    // Empty dayPlans in 'day' mode still renders #back-to-calendar so user is never stranded
+    const emptyApp = mountHolidayTripApp(root, {
+      dataset: { ...tripDataset, dayPlans: [] },
+      places,
+      vaultEnvelope: encryptedVaultEnvelope,
+      initialItineraryView: 'day',
+    });
+    expect(emptyApp.getItineraryViewMode()).toBe('day');
+    const emptyBackBtn = root.querySelector<HTMLButtonElement>('#back-to-calendar');
+    expect(emptyBackBtn).not.toBeNull();
+    emptyBackBtn?.click();
+    expect(emptyApp.getItineraryViewMode()).toBe('week');
   });
 });
 

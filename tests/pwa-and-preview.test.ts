@@ -517,6 +517,12 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
       throw new Error('Expected pre-rendered #app root');
     }
     expect(appRoot.querySelectorAll('.app-shell').length).toBe(1);
+    expect(appRoot.getAttribute('data-itinerary-view')).toBe('week');
+    expect(appRoot.querySelectorAll('[data-day-plan]').length).toBe(16);
+    expect(appRoot.textContent).toContain('Week 1: Dec 19');
+    expect(appRoot.textContent).toContain('Week 2: Dec 20 – Dec 26');
+    expect(appRoot.textContent).toContain('Week 3: Dec 27 – Jan 2');
+    expect(appRoot.textContent).toContain('Extended Return');
 
     const store = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
     try {
@@ -528,10 +534,32 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
         pwaStatusStore: store,
       });
       expect(controller.isVaultUnlocked()).toBe(false);
+      expect(controller.getItineraryViewMode()).toBe('week');
       expect(appRoot.querySelectorAll('.app-shell').length).toBe(1);
       expect(appRoot.querySelectorAll('.site-header').length).toBe(1);
       expect(appRoot.querySelectorAll('.site-footer').length).toBe(1);
       expect(appRoot.querySelectorAll('dialog').length).toBe(2);
+      expect(appRoot.querySelectorAll('[data-day-plan]').length).toBe(16);
+
+      // Verify every DayPlan summary tile in Week / Calendar Summary has a verified Google Maps link + drill-down button
+      for (const day of tripDataset.dayPlans) {
+        const summaryTile = appRoot.querySelector<HTMLElement>(`[data-day-plan="${day.date}"]`);
+        expect(summaryTile).not.toBeNull();
+        const openBtn = appRoot.querySelector<HTMLButtonElement>(`#calendar-day-${day.date}`);
+        expect(openBtn).not.toBeNull();
+        const tileMapLink = summaryTile?.querySelector<HTMLAnchorElement>('a.btn-maps');
+        expect(tileMapLink).not.toBeNull();
+        expect(
+          tileMapLink?.href.startsWith('https://www.google.com/maps/') ||
+            tileMapLink?.href.startsWith('https://maps.google.com/'),
+        ).toBe(true);
+        expect(tileMapLink?.getAttribute('target')).toBe('_blank');
+        expect(tileMapLink?.getAttribute('rel')).toBe('noopener noreferrer');
+      }
+
+      // Drill down via #calendar-day-2026-12-19 into Day Details and verify all 16 #day-pill-${date} controls + #back-to-calendar
+      appRoot.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
+      expect(controller.getItineraryViewMode()).toBe('day');
 
       for (const day of tripDataset.dayPlans) {
         const dayBtn = appRoot.querySelector<HTMLButtonElement>(`#day-pill-${day.date}`);
@@ -551,6 +579,9 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
           expect(link.getAttribute('rel')).toBe('noopener noreferrer');
         }
       }
+
+      appRoot.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
+      expect(controller.getItineraryViewMode()).toBe('week');
     } finally {
       store.dispose();
     }
@@ -729,15 +760,26 @@ describe('Slice 6: Sandboxed <iframe sandbox="allow-scripts"> Hardening Seam', (
       // Clipboard fallback never throws when navigator.clipboard.writeText rejects
       await expect(copyToClipboard('RM9R+XH Page, Arizona')).resolves.toBeTypeOf('boolean');
 
-      // Switch across all 4 tabs and verify every <a href="..."> has target="_blank" and rel="noopener noreferrer"
-      for (const tabId of ['itinerary', 'bookings', 'guides', 'places'] as const) {
-        root.querySelector<HTMLButtonElement>(`#tab-btn-${tabId}`)?.click();
+      // Switch across all 4 tabs (including both Week Calendar Summary & Day Details) and verify every <a href="..."> has target="_blank" and rel="noopener noreferrer"
+      const assertSafeExternalAnchors = (): void => {
         const anchors = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href]'));
         expect(anchors.length).toBeGreaterThan(0);
         for (const anchor of anchors) {
           expect(anchor.getAttribute('target')).toBe('_blank');
           expect(anchor.getAttribute('rel')).toBe('noopener noreferrer');
         }
+      };
+
+      assertSafeExternalAnchors();
+      root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
+      expect(app2.getItineraryViewMode()).toBe('day');
+      assertSafeExternalAnchors();
+      root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
+      expect(app2.getItineraryViewMode()).toBe('week');
+
+      for (const tabId of ['itinerary', 'bookings', 'guides', 'places'] as const) {
+        root.querySelector<HTMLButtonElement>(`#tab-btn-${tabId}`)?.click();
+        assertSafeExternalAnchors();
       }
     } finally {
       store.dispose();

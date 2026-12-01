@@ -13,8 +13,10 @@ import type {
   VaultRecord,
 } from '../types/index.ts';
 import {
+  type ItineraryViewMode,
   UI_LABELS,
   filterItineraryByGroup,
+  normalizeItineraryViewMode,
   normalizeTravelerGroupId,
   safeStorageGetItem,
   safeStorageSetItem,
@@ -28,6 +30,8 @@ import { renderItineraryTab } from './tab-itinerary.ts';
 import { type PlaceDirectoryState, renderPlacesTab } from './tab-places.ts';
 import { createVaultModalDialog } from './vault-modal.ts';
 import type { VaultReadContext } from './vault-panel.ts';
+
+export type { ItineraryViewMode } from '../utils/index.ts';
 
 export type MainTabId = 'itinerary' | 'bookings' | 'guides' | 'places';
 
@@ -50,11 +54,13 @@ export interface MountAppOptions {
   readonly places: readonly Place[];
   readonly vaultEnvelope: BookingVaultEnvelope;
   readonly initialLocale?: Locale;
+  readonly initialItineraryView?: ItineraryViewMode;
   readonly pwaStatusStore?: PwaStatusStore;
 }
 
 export interface HolidayTripAppController {
   readonly getLocale: () => Locale;
+  readonly getItineraryViewMode: () => ItineraryViewMode;
   readonly isVaultUnlocked: () => boolean;
   readonly lockVault: () => void;
   readonly getPwaState: () => PwaConnectivityState;
@@ -91,6 +97,16 @@ function persistGroup(groupId: TravelerGroupId): void {
   safeStorageSetItem(GROUP_STORAGE_KEY, groupId);
 }
 
+function scrollWindowTopSafe(): void {
+  try {
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  } catch {
+    // Ignore in non-scrolling test environments
+  }
+}
+
 export function mountHolidayTripApp(
   root: HTMLElement,
   options: MountAppOptions,
@@ -101,6 +117,10 @@ export function mountHolidayTripApp(
 
   let locale: Locale = readPersistedLocale(options.initialLocale);
   let activeTab: MainTabId = 'itinerary';
+  // Fresh mounts/reloads always open on the default 'week' (Calendar Summary) home view; in-memory state preserves active view across tabs
+  let itineraryViewMode: ItineraryViewMode = normalizeItineraryViewMode(
+    options.initialItineraryView,
+  );
   let selectedGroupId: TravelerGroupId = readPersistedGroup(dataset);
   const initialFiltered = filterItineraryByGroup(dataset, selectedGroupId);
   let selectedDate: string =
@@ -167,6 +187,34 @@ export function mountHolidayTripApp(
     render();
   }
 
+  function setItineraryViewMode(mode: ItineraryViewMode): void {
+    const previous = itineraryViewMode;
+    itineraryViewMode = mode;
+    render();
+    if (previous === 'day' && mode === 'week') {
+      const openDayBtn = root.querySelector<HTMLButtonElement>(`#calendar-day-${selectedDate}`);
+      openDayBtn?.focus({ preventScroll: true });
+    }
+  }
+
+  function openDayFromCalendar(date: string): void {
+    selectedDate = date;
+    itineraryViewMode = 'day';
+    render();
+    scrollWindowTopSafe();
+    const activeDayPill = root.querySelector<HTMLElement>(`#day-pill-${date}`);
+    try {
+      if (activeDayPill && typeof activeDayPill.scrollIntoView === 'function') {
+        activeDayPill.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    } catch {
+      // Ignore in non-scrolling test environments
+    }
+    scrollWindowTopSafe();
+    const backBtn = root.querySelector<HTMLButtonElement>('#back-to-calendar');
+    backBtn?.focus({ preventScroll: true });
+  }
+
   function setTab(tab: MainTabId): void {
     activeTab = tab;
     render();
@@ -177,6 +225,7 @@ export function mountHolidayTripApp(
     root.dataset['placesReady'] = String(places.length);
     root.dataset['daysReady'] = String(dataset.dayPlans.length);
     root.dataset['locale'] = locale;
+    root.dataset['itineraryView'] = itineraryViewMode;
 
     const filtered = filterItineraryByGroup(dataset, selectedGroupId);
 
@@ -352,10 +401,13 @@ export function mountHolidayTripApp(
         filtered,
         placesById,
         locale,
+        viewMode: itineraryViewMode,
         selectedDate,
         vaultCtx,
+        onSelectViewMode: setItineraryViewMode,
         onSelectGroup: setGroup,
         onSelectDate: setDate,
+        onOpenDayFromCalendar: openDayFromCalendar,
       });
     } else if (activeTab === 'bookings') {
       activeViewNode = renderBookingsTab({
@@ -389,8 +441,12 @@ export function mountHolidayTripApp(
       'main',
       {
         id: 'main-view',
-        className: 'main-content',
-        attrs: { role: 'tabpanel', 'aria-labelledby': `tab-btn-${activeTab}` },
+        className: 'main-content app-main',
+        attrs: {
+          role: 'tabpanel',
+          'aria-labelledby': `tab-btn-${activeTab}`,
+          'data-itinerary-view': activeTab === 'itinerary' ? itineraryViewMode : undefined,
+        },
       },
       [activeViewNode],
     );
@@ -445,6 +501,7 @@ export function mountHolidayTripApp(
 
   return {
     getLocale: () => locale,
+    getItineraryViewMode: () => itineraryViewMode,
     isVaultUnlocked: () => unlockedRecords !== null,
     lockVault,
     getPwaState: () => pwaStore.getState(),

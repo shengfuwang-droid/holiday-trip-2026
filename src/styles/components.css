@@ -607,3 +607,254 @@
   gap: var(--gap-touch);
 }
 
+/* Itinerary View Mode Switcher (role="group", >= 48px touch targets, >= 8px gap) */
+.itinerary-view-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-touch);
+}
+
+.view-switch-btn {
+  flex: 1 1 10.5rem;
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-sandstone);
+  border-color: var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+.view-switch-btn:hover {
+  background-color: var(--surface-linen);
+  color: var(--ink-primary);
+}
+
+.view-switch-btn[aria-pressed='true'] {
+  background-color: var(--surface-espresso);
+  border-color: var(--surface-espresso);
+  color: var(--ink-on-dark);
+}
+
+@media (min-width: 640px) {
+  .view-switch-btn {
+    flex: 0 1 auto;
+    padding-inline: 1.25rem;
+  }
+}
+
+/* Week / Calendar Summary View (Plain week wrapper -> 1-level .day-plan-summary) */
+.calendar-summary-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.calendar-week-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.calendar-week-header {
+  padding-top: 0.125rem;
+}
+
+.calendar-weekday-row {
+  display: none;
+}
+
+.calendar-week-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+.calendar-extended-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+/* Omit blank non-trip padding cells on mobile & tablet (< 1024px) */
+.calendar-pad-cell {
+  display: none;
+}
+
+.day-plan-summary {
+  min-width: 0;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.day-plan-summary[data-selected='true'] {
+  border-color: var(--border-strong);
+}
+
+.day-plan-summary[data-region-tone='vegas'] {
+  background-color: var(--wash-vegas);
+}
+
+.day-plan-summary[data-region-tone='zion'] {
+  background-color: var(--wash-zion);
+}
+
+.day-plan-summary[data-region-tone='page'] {
+  background-color: var(--wash-page);
+}
+
+.day-plan-summary[data-region-tone='sonoma'] {
+  background-color: var(--wash-sonoma);
+}
+
+.day-plan-summary[data-region-tone='bay'] {
+  background-color: var(--wash-bay);
+}
+
+.day-plan-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.day-plan-date {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.day-plan-route {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.day-plan-lodging {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.calendar-highlights {
+  list-style: none;
+  padding: 0.5rem 0 0;
+  margin: 0;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.calendar-highlight-item {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.calendar-highlight-time {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.calendar-highlight-sep {
+  color: var(--ink-muted);
+}
+
+.day-plan-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-touch);
+}
+
+.calendar-open-btn,
+.calendar-maps-btn {
+  flex: 1 1 9.5rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .calendar-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .calendar-weekday-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.625rem;
+    padding: 0 0.125rem;
+  }
+
+  .calendar-weekday-label {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+    text-align: center;
+  }
+
+  .calendar-week-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.625rem;
+    align-items: stretch;
+  }
+
+  .calendar-pad-cell {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: 9rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--border-subtle);
+    background-color: rgba(243, 237, 226, 0.45);
+    color: var(--ink-muted);
+  }
+
+  .calendar-pad-date {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .calendar-week-grid .day-plan-summary {
+    padding: 0.875rem;
+  }
+
+  .calendar-week-grid .day-plan-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-week-grid .calendar-open-btn,
+  .calendar-week-grid .calendar-maps-btn {
+    flex: 0 0 auto;
+    width: 100%;
+    padding-inline: 0.5rem;
+  }
+
+  .calendar-extended-grid {
+    max-width: 34rem;
+  }
+}
+
+

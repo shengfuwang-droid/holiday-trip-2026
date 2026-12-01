@@ -123,16 +123,28 @@ export function renderPlaceTagBadges(place: Place, locale: Locale): HTMLElement[
   return badges;
 }
 
+export interface GoogleMapsButtonOptions {
+  readonly compact?: boolean;
+  readonly extraClassName?: string;
+}
+
 export function renderGoogleMapsButton(
   place: Place,
   locale: Locale,
   customLabel?: string,
+  options?: GoogleMapsButtonOptions,
 ): HTMLAnchorElement {
   const label =
     customLabel ?? `📍 ${t(UI_LABELS.openGoogleMaps, locale)} · ${t(place.name, locale)}`;
-  const shortVisible = customLabel ?? `📍 ${t(UI_LABELS.openGoogleMaps, locale)}`;
+  const defaultVisible = options?.compact
+    ? `📍 ${t(UI_LABELS.calendarMapsShort, locale)}`
+    : `📍 ${t(UI_LABELS.openGoogleMaps, locale)}`;
+  const shortVisible = customLabel ?? defaultVisible;
+  const className = options?.extraClassName
+    ? `btn btn-maps ${options.extraClassName}`
+    : 'btn btn-maps';
   return el('a', {
-    className: 'btn btn-maps',
+    className,
     text: shortVisible,
     attrs: {
       href: place.googleMapsUrl,

@@ -681,7 +681,101 @@ export const UI_LABELS = {
     en: 'Zero-Signal / Airplane Mode — Serving Cached Schedule & Local Vault',
     'zh-TW': '無訊號離線模式啟動中 — 正讀取本機快取行程與離線保險箱',
   },
+  calendarSummaryView: {
+    en: 'Calendar Summary',
+    'zh-TW': '行事曆總覽',
+  },
+  dayDetailsView: {
+    en: 'Day Details',
+    'zh-TW': '每日詳情',
+  },
+  backToCalendar: {
+    en: '← Calendar Summary',
+    'zh-TW': '← 行事曆總覽',
+  },
+  itineraryViewSwitcherAria: {
+    en: 'Itinerary view mode',
+    'zh-TW': '切換行事曆總覽或每日詳情檢視',
+  },
+  calendarSectionAria: {
+    en: 'Trip calendar summary by week',
+    'zh-TW': '依週次排列之行事曆總覽',
+  },
+  openDayDetailsBtn: {
+    en: 'Day Details →',
+    'zh-TW': '每日詳情 →',
+  },
+  calendarMapsShort: {
+    en: 'Google Maps',
+    'zh-TW': '導航',
+  },
+  calendarHotelPrefix: {
+    en: 'Hotel',
+    'zh-TW': '飯店',
+  },
+  calendarStayPrefix: {
+    en: 'Stay',
+    'zh-TW': '住宿',
+  },
+  calendarSplitBadge: {
+    en: 'Split Schedule',
+    'zh-TW': '分組行程',
+  },
+  calendarExtendedHeading: {
+    en: 'Extended Return · Feb 2027',
+    'zh-TW': '延伸返程航班 · 2027 年 2 月',
+  },
+  calendarRouteDec26Zion: {
+    en: 'Zion National Park, UT · Car-Free Shuttle',
+    'zh-TW': 'Zion National Park, UT · 免開車免費接駁車',
+  },
+  calendarRouteDec26Antelope: {
+    en: 'Springdale, UT ↔ Page, AZ (Antelope Canyon X)',
+    'zh-TW': 'Springdale, UT ↔ Page, AZ (Antelope Canyon X)',
+  },
+  calendarRouteDec26All: {
+    en: 'Page, AZ & Zion National Park, UT',
+    'zh-TW': 'Page, AZ & Zion National Park, UT（分組行程 · 免費接駁車）',
+  },
+  weekdaySun: {
+    en: 'Sun',
+    'zh-TW': '日',
+  },
+  weekdayMon: {
+    en: 'Mon',
+    'zh-TW': '一',
+  },
+  weekdayTue: {
+    en: 'Tue',
+    'zh-TW': '二',
+  },
+  weekdayWed: {
+    en: 'Wed',
+    'zh-TW': '三',
+  },
+  weekdayThu: {
+    en: 'Thu',
+    'zh-TW': '四',
+  },
+  weekdayFri: {
+    en: 'Fri',
+    'zh-TW': '五',
+  },
+  weekdaySat: {
+    en: 'Sat',
+    'zh-TW': '六',
+  },
 } as const satisfies Record<string, LocalizedText>;
+
+export const CALENDAR_WEEKDAY_LABELS: readonly LocalizedText[] = [
+  UI_LABELS.weekdaySun,
+  UI_LABELS.weekdayMon,
+  UI_LABELS.weekdayTue,
+  UI_LABELS.weekdayWed,
+  UI_LABELS.weekdayThu,
+  UI_LABELS.weekdayFri,
+  UI_LABELS.weekdaySat,
+];
 
 const ZH_TAB_NUMERALS: Readonly<Record<string, string>> = {
   '1': '一',
@@ -699,6 +793,10 @@ export function formatDayBadge(dayNumber: number, locale: Locale): string {
   return locale === 'zh-TW' ? `第 ${dayNumber} 天` : `Day ${dayNumber}`;
 }
 
+export function formatWeekHeading(weekNumber: number, rangeText: string, locale: Locale): string {
+  return locale === 'zh-TW' ? `第 ${weekNumber} 週：${rangeText}` : `Week ${weekNumber}: ${rangeText}`;
+}
+
 export function formatSeatsLabel(seats: number, locale: Locale): string {
   return `${seats} ${t(UI_LABELS.seatsSuffix, locale)}`;
 }
@@ -714,3 +812,4 @@ export function formatGuideTabSectionCode(code: string, locale: Locale): string 
   const tabZh = ZH_TAB_NUMERALS[match[1]] ?? match[1];
   return `分頁${tabZh} · 第 ${match[2]} 節`;
 }
+

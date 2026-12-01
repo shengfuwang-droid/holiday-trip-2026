@@ -42,6 +42,13 @@
   --region-bay-bg: #e4ecef;
   --region-bay-ink: #214552;
 
+  /* Sunlit Calendar Card Surface Washes (>13:1 ink contrast, zero colored borders) */
+  --wash-vegas: #fcf6ee;
+  --wash-zion: #fdf4ef;
+  --wash-page: #fcf4e7;
+  --wash-sonoma: #f3f8f5;
+  --wash-bay: #f3f7f9;
+
   /* Neutral Hairlines & Subtle Tactile Elevation */
   --border-subtle: rgba(31, 29, 26, 0.12);
   --border-strong: rgba(31, 29, 26, 0.24);
@@ -65,6 +72,7 @@
   --radius-lg: 1rem;
   --radius-pill: 999px;
   --container-max: 58rem;
+  --container-calendar-max: 88rem;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

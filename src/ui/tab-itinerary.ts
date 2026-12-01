@@ -9,13 +9,19 @@ import type {
   TripDataset,
 } from '../types/index.ts';
 import {
-  UI_LABELS,
   type FilteredItineraryView,
+  type ItineraryViewMode,
+  UI_LABELS,
+  buildCalendarSummary,
   formatDayBadge,
   formatLegBadge,
   t,
 } from '../utils/index.ts';
 import { el } from './dom.ts';
+import {
+  renderCalendarSummaryView,
+  renderItineraryViewSwitcher,
+} from './itinerary-calendar.ts';
 import {
   renderGoogleMapsButton,
   renderOperationalStatusBadge,
@@ -35,10 +41,13 @@ export interface ItineraryTabProps {
   readonly filtered: FilteredItineraryView;
   readonly placesById: ReadonlyMap<string, Place>;
   readonly locale: Locale;
+  readonly viewMode: ItineraryViewMode;
   readonly selectedDate: string;
   readonly vaultCtx: VaultReadContext;
+  readonly onSelectViewMode: (mode: ItineraryViewMode) => void;
   readonly onSelectGroup: (groupId: TravelerGroupId) => void;
   readonly onSelectDate: (date: string) => void;
+  readonly onOpenDayFromCalendar: (date: string) => void;
 }
 
 function renderBookingStatusBadge(status: BookingStatus, locale: Locale): HTMLElement {
@@ -217,11 +226,21 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     filtered,
     placesById,
     locale,
+    viewMode,
     selectedDate,
     vaultCtx,
+    onSelectViewMode,
     onSelectGroup,
     onSelectDate,
+    onOpenDayFromCalendar,
   } = props;
+
+  // 0. View Mode Switcher (Calendar Summary vs. Day Details)
+  const viewSwitcher = renderItineraryViewSwitcher({
+    viewMode,
+    locale,
+    onSelectViewMode,
+  });
 
   // 1. TravelerGroup Selector Chips
   const groupChips = dataset.travelerGroups.map((group) => {
@@ -258,10 +277,52 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     ],
   );
 
+  const backToCalendarBtn = el('button', {
+    id: 'back-to-calendar',
+    className: 'btn',
+    text: t(UI_LABELS.backToCalendar, locale),
+    attrs: { type: 'button' },
+  });
+  backToCalendarBtn.addEventListener('click', () => onSelectViewMode('week'));
+  const backToCalendarRow = el('div', { className: 'card-actions' }, [backToCalendarBtn]);
+
   const dayPlans = filtered.dayPlans;
   const activeDay = dayPlans.find((d) => d.date === selectedDate) ?? dayPlans[0];
   if (!activeDay) {
-    return el('div', { className: 'view-stack' }, [groupSection]);
+    return el(
+      'div',
+      {
+        className: 'view-stack',
+        id: 'panel-itinerary',
+        attrs: { 'data-itinerary-view': viewMode },
+      },
+      [viewSwitcher, groupSection, viewMode === 'day' ? backToCalendarRow : null],
+    );
+  }
+
+  if (viewMode === 'week') {
+    const summary = buildCalendarSummary({
+      dayPlans,
+      legs: dataset.legs,
+      placesById,
+      groupId: filtered.groupId,
+      coreStartDate: dataset.coreStartDate,
+    });
+    const calendarSummaryNode = renderCalendarSummaryView({
+      summary,
+      locale,
+      selectedDate: activeDay.date,
+      onOpenDayDetails: onOpenDayFromCalendar,
+    });
+    return el(
+      'div',
+      {
+        className: 'view-stack',
+        id: 'panel-itinerary',
+        attrs: { 'data-itinerary-view': 'week' },
+      },
+      [viewSwitcher, groupSection, calendarSummaryNode],
+    );
   }
 
   const legMap = new Map(dataset.legs.map((l) => [l.id, l]));
@@ -396,7 +457,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
   if (activeDay.holidayLabel) {
     dayHeaderBadges.push(
       el('span', {
-        className: 'badge badge-warning',
+        className: 'badge badge-warning tabular-nums',
         text: `★ ${t(activeDay.holidayLabel, locale)}`,
       }),
     );
@@ -404,7 +465,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
   if (activeDay.isSplitDay) {
     dayHeaderBadges.push(
       el('span', {
-        className: 'badge badge-sage',
+        className: 'badge badge-sage tabular-nums',
         text: `⇄ ${t(UI_LABELS.splitDayBadge, locale)}`,
       }),
     );
@@ -436,7 +497,11 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
 
   const dayMasthead = el('section', { className: 'editorial-card' }, [
     el('div', { className: 'badge-row' }, dayHeaderBadges),
-    el('h3', { className: 'section-heading tabular-nums', text: t(activeDay.dateLabel, locale) }),
+    el('h3', {
+      id: 'day-masthead-heading',
+      className: 'section-heading tabular-nums',
+      text: t(activeDay.dateLabel, locale),
+    }),
     el('p', { className: 'secondary-copy', text: t(activeDay.regionLabel, locale) }),
     activeDay.splitSummary
       ? el('p', { className: 'body-copy', text: t(activeDay.splitSummary, locale) })
@@ -553,13 +618,23 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
         ])
       : null;
 
-  return el('div', { className: 'view-stack', id: 'panel-itinerary' }, [
-    groupSection,
-    navStrip,
-    legBanner,
-    dayMasthead,
-    ...specialCallouts,
-    ...periodSections,
-    dayPager,
-  ]);
+  return el(
+    'div',
+    {
+      className: 'view-stack',
+      id: 'panel-itinerary',
+      attrs: { 'data-itinerary-view': 'day' },
+    },
+    [
+      viewSwitcher,
+      groupSection,
+      backToCalendarRow,
+      navStrip,
+      legBanner,
+      dayMasthead,
+      ...specialCallouts,
+      ...periodSections,
+      dayPager,
+    ],
+  );
 }
