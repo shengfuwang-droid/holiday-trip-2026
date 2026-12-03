@@ -1,3 +1,5 @@
+export const DEFAULT_SW_UPDATE_CHECK_INTERVAL_MS = 30_000;
+
 export type PwaConnectivityState = 'online' | 'offline-ready' | 'offline-mode';
 
 export interface PwaStatusStoreOptions {
@@ -10,6 +12,7 @@ export interface PwaStatusStore {
   readonly markOfflineReady: () => void;
   readonly syncNavigatorOnlineState: (isOnline?: boolean) => void;
   readonly subscribe: (listener: (state: PwaConnectivityState) => void) => () => void;
+  readonly onDispose: (cleanup: () => void) => () => void;
   readonly dispose: () => void;
 }
 
@@ -31,6 +34,12 @@ export interface MinimalSwRegistrationLike {
   readonly installing?: MinimalServiceWorkerLike | null;
   readonly waiting?: MinimalServiceWorkerLike | null;
   addEventListener?: (type: string, listener: () => void) => void;
+  update?: () => Promise<void | MinimalSwRegistrationLike>;
+}
+
+export interface MinimalSwRegisterOptions {
+  readonly scope?: string;
+  readonly updateViaCache?: 'imports' | 'all' | 'none';
 }
 
 export interface MinimalSwContainerLike {
@@ -38,9 +47,33 @@ export interface MinimalSwContainerLike {
   readonly ready?: Promise<MinimalSwRegistrationLike>;
   register: (
     scriptURL: string,
-    options?: { readonly scope?: string },
+    options?: MinimalSwRegisterOptions,
   ) => Promise<MinimalSwRegistrationLike>;
-  addEventListener?: (type: string, listener: (event: MessageEvent) => void) => void;
+  addEventListener?: (
+    type: 'message' | 'controllerchange',
+    listener: (event: Event) => void,
+  ) => void;
+  removeEventListener?: (
+    type: 'message' | 'controllerchange',
+    listener: (event: Event) => void,
+  ) => void;
+}
+
+export interface MinimalDialogLike {
+  addEventListener: (
+    type: 'close',
+    listener: () => void,
+    options?: { readonly once?: boolean },
+  ) => void;
+  removeEventListener?: (type: 'close', listener: () => void) => void;
+}
+
+export interface MinimalDocumentLike {
+  readonly visibilityState: string;
+  addEventListener: (type: 'visibilitychange', listener: () => void) => void;
+  removeEventListener: (type: 'visibilitychange', listener: () => void) => void;
+  querySelector?: (selectors: string) => unknown;
+  querySelectorAll?: (selectors: string) => Iterable<MinimalDialogLike>;
 }
 
 export interface RegisterSwOverrides {
@@ -48,6 +81,11 @@ export interface RegisterSwOverrides {
   readonly origin?: string;
   readonly standalonePreview?: boolean;
   readonly serviceWorkerContainer?: MinimalSwContainerLike | null;
+  readonly canAutoReload?: () => boolean;
+  readonly onReload?: () => void;
+  readonly updateCheckIntervalMs?: number;
+  readonly now?: () => number;
+  readonly documentRef?: MinimalDocumentLike | null;
 }
 
 declare global {
@@ -86,6 +124,27 @@ function safeGetServiceWorkerContainer(): MinimalSwContainerLike | null {
     // Accessing navigator.serviceWorker throws SecurityError in <iframe sandbox="allow-scripts">
   }
   return null;
+}
+
+function safeGetDocument(): MinimalDocumentLike | null {
+  try {
+    if (typeof document !== 'undefined') {
+      return document;
+    }
+  } catch {
+    // Non-DOM or restricted sandbox context
+  }
+  return null;
+}
+
+function defaultOnReload(): void {
+  try {
+    if (typeof window !== 'undefined' && typeof window.location?.reload === 'function') {
+      window.location.reload();
+    }
+  } catch {
+    // Safely ignore reload failures in restricted sandbox contexts
+  }
 }
 
 function safeGetLocationProtocol(): string | undefined {
@@ -131,7 +190,9 @@ export function shouldRegisterServiceWorker(env?: ServiceWorkerEnvironmentCheck)
 export function createPwaStatusStore(options?: PwaStatusStoreOptions): PwaStatusStore {
   let isOnline = options?.initialOnline ?? detectNavigatorOnline();
   let isCachedReady = options?.initialCachedReady ?? isStandalonePreviewFlagged();
+  let disposed = false;
   const listeners = new Set<(state: PwaConnectivityState) => void>();
+  const disposeCallbacks = new Set<() => void>();
 
   const computeState = (): PwaConnectivityState => {
     if (!isOnline) {
@@ -190,12 +251,30 @@ export function createPwaStatusStore(options?: PwaStatusStoreOptions): PwaStatus
         listeners.delete(listener);
       };
     },
+    onDispose(cleanup: () => void): () => void {
+      if (disposed) {
+        cleanup();
+        return () => {};
+      }
+      disposeCallbacks.add(cleanup);
+      return () => {
+        disposeCallbacks.delete(cleanup);
+      };
+    },
     dispose(): void {
+      if (disposed) {
+        return;
+      }
+      disposed = true;
       listeners.clear();
       if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
         window.removeEventListener('online', handleOnline);
         window.removeEventListener('offline', handleOffline);
       }
+      for (const cleanup of disposeCallbacks) {
+        cleanup();
+      }
+      disposeCallbacks.clear();
     },
   };
 }
@@ -216,6 +295,144 @@ function observeWorkerActivation(
       onActivated();
     }
   });
+}
+
+interface DeferredReloadController {
+  readonly requestReload: () => void;
+  readonly flushPendingReload: () => boolean;
+  readonly dispose: () => void;
+}
+
+function createDeferredReloadController(options: {
+  readonly docRef: MinimalDocumentLike | null;
+  readonly canAutoReload: () => boolean;
+  readonly onReload: () => void;
+}): DeferredReloadController {
+  let hasReloaded = false;
+  let pendingReload = false;
+  let isDisposed = false;
+  const dialogCloseCleanups = new Map<MinimalDialogLike, () => void>();
+
+  const clearDialogCloseListeners = (): void => {
+    for (const [dialog, detach] of dialogCloseCleanups) {
+      detach();
+      dialogCloseCleanups.delete(dialog);
+    }
+  };
+
+  const attachOpenDialogCloseListeners = (): void => {
+    if (!options.docRef?.querySelectorAll) {
+      return;
+    }
+    for (const dialog of options.docRef.querySelectorAll('dialog[open]')) {
+      if (dialogCloseCleanups.has(dialog)) {
+        continue;
+      }
+      const onDialogClose = (): void => {
+        dialogCloseCleanups.delete(dialog);
+        requestReload();
+      };
+      dialog.addEventListener('close', onDialogClose, { once: true });
+      dialogCloseCleanups.set(dialog, () => {
+        dialog.removeEventListener?.('close', onDialogClose);
+      });
+    }
+  };
+
+  const performReload = (): void => {
+    hasReloaded = true;
+    pendingReload = false;
+    clearDialogCloseListeners();
+    options.onReload();
+  };
+
+  const requestReload = (): void => {
+    if (hasReloaded || isDisposed) {
+      return;
+    }
+    if (options.canAutoReload()) {
+      performReload();
+      return;
+    }
+    pendingReload = true;
+    attachOpenDialogCloseListeners();
+  };
+
+  const flushPendingReload = (): boolean => {
+    if (!pendingReload || hasReloaded || isDisposed) {
+      return false;
+    }
+    if (options.canAutoReload()) {
+      performReload();
+      return true;
+    }
+    attachOpenDialogCloseListeners();
+    return false;
+  };
+
+  const dispose = (): void => {
+    isDisposed = true;
+    pendingReload = false;
+    clearDialogCloseListeners();
+  };
+
+  return { requestReload, flushPendingReload, dispose };
+}
+
+interface ThrottledUpdatePoller {
+  readonly setRegistration: (registration: MinimalSwRegistrationLike) => void;
+  readonly triggerCheck: (force: boolean) => void;
+  readonly dispose: () => void;
+}
+
+function createThrottledUpdatePoller(options: {
+  readonly store: PwaStatusStore;
+  readonly intervalMs: number;
+  readonly now: () => number;
+}): ThrottledUpdatePoller {
+  let isDisposed = false;
+  let lastUpdateCheckAt: number | null = null;
+  let activeRegistration: MinimalSwRegistrationLike | null = null;
+
+  return {
+    setRegistration(registration: MinimalSwRegistrationLike): void {
+      if (!isDisposed) {
+        activeRegistration = registration;
+      }
+    },
+    triggerCheck(force: boolean): void {
+      if (isDisposed || options.store.getState() === 'offline-mode') {
+        return;
+      }
+      const updateFn = activeRegistration?.update;
+      if (typeof updateFn !== 'function') {
+        return;
+      }
+      const currentTime = options.now();
+      if (
+        !force &&
+        lastUpdateCheckAt !== null &&
+        currentTime - lastUpdateCheckAt < options.intervalMs
+      ) {
+        return;
+      }
+      lastUpdateCheckAt = currentTime;
+      try {
+        const maybePromise = updateFn.call(activeRegistration);
+        if (maybePromise && typeof maybePromise.catch === 'function') {
+          void maybePromise.catch(() => {
+            // Safely swallow offline/transient SW update check rejections
+          });
+        }
+      } catch {
+        // Safely swallow synchronous update() errors in restricted webviews
+      }
+    },
+    dispose(): void {
+      isDisposed = true;
+      activeRegistration = null;
+    },
+  };
 }
 
 export async function registerCanyonServiceWorker(
@@ -242,15 +459,101 @@ export async function registerCanyonServiceWorker(
     return false;
   }
 
+  const docRef: MinimalDocumentLike | null =
+    overrides?.documentRef !== undefined ? overrides.documentRef : safeGetDocument();
+  const canAutoReload =
+    overrides?.canAutoReload ??
+    (() => (docRef?.querySelector ? docRef.querySelector('dialog[open]') === null : true));
+  const onReload = overrides?.onReload ?? defaultOnReload;
+  const updateCheckIntervalMs =
+    overrides?.updateCheckIntervalMs ?? DEFAULT_SW_UPDATE_CHECK_INTERVAL_MS;
+  const now = overrides?.now ?? (() => Date.now());
+
+  const reloadController = createDeferredReloadController({
+    docRef,
+    canAutoReload,
+    onReload,
+  });
+  const updatePoller = createThrottledUpdatePoller({
+    store,
+    intervalMs: updateCheckIntervalMs,
+    now,
+  });
+
+  let hasController = Boolean(swContainer.controller);
+  let isDisposed = false;
+  let hasAttachedSwListeners = false;
+  let hasAttachedVisibility = false;
+
+  const handleSwMessage = (event: Event): void => {
+    if (isDisposed || !('data' in event)) {
+      return;
+    }
+    const payload: unknown = event.data;
+    if (isPlainRecord(payload) && payload['type'] === 'HOLIDAY_PWA_OFFLINE_READY') {
+      store.markOfflineReady();
+    }
+  };
+
+  const handleControllerChange = (): void => {
+    if (isDisposed) {
+      return;
+    }
+    if (!hasController) {
+      hasController = true;
+      return;
+    }
+    reloadController.requestReload();
+  };
+
+  const handleVisibilityChange = (): void => {
+    if (isDisposed || docRef?.visibilityState !== 'visible') {
+      return;
+    }
+    if (reloadController.flushPendingReload()) {
+      return;
+    }
+    updatePoller.triggerCheck(false);
+  };
+
+  const cleanup = (): void => {
+    if (isDisposed) {
+      return;
+    }
+    isDisposed = true;
+    reloadController.dispose();
+    updatePoller.dispose();
+    if (hasAttachedSwListeners) {
+      swContainer.removeEventListener?.('message', handleSwMessage);
+      swContainer.removeEventListener?.('controllerchange', handleControllerChange);
+      hasAttachedSwListeners = false;
+    }
+    if (hasAttachedVisibility && docRef) {
+      docRef.removeEventListener('visibilitychange', handleVisibilityChange);
+      hasAttachedVisibility = false;
+    }
+  };
+
+  const unregisterDispose = store.onDispose(cleanup);
+  if (isDisposed) {
+    return false;
+  }
+
   try {
-    swContainer.addEventListener?.('message', (event: MessageEvent) => {
-      const payload: unknown = event.data;
-      if (isPlainRecord(payload) && payload['type'] === 'HOLIDAY_PWA_OFFLINE_READY') {
-        store.markOfflineReady();
-      }
+    swContainer.addEventListener?.('message', handleSwMessage);
+    swContainer.addEventListener?.('controllerchange', handleControllerChange);
+    hasAttachedSwListeners = true;
+
+    const registration = await swContainer.register('./sw.js', {
+      scope: './',
+      updateViaCache: 'none',
     });
 
-    const registration = await swContainer.register('./sw.js', { scope: './' });
+    if (isDisposed) {
+      return false;
+    }
+
+    updatePoller.setRegistration(registration);
 
     if (registration.active) {
       store.markOfflineReady();
@@ -278,9 +581,18 @@ export async function registerCanyonServiceWorker(
         });
     }
 
+    updatePoller.triggerCheck(true);
+
+    if (docRef) {
+      docRef.addEventListener('visibilitychange', handleVisibilityChange);
+      hasAttachedVisibility = true;
+    }
+
     return true;
   } catch {
     // Safely swallow SecurityError on restricted webviews / iframe sandboxes
+    unregisterDispose();
+    cleanup();
     return false;
   }
 }

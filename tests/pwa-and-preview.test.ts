@@ -802,3 +802,516 @@ describe('Slice 6: Sandboxed <iframe sandbox="allow-scripts"> Hardening Seam', (
     }
   });
 });
+
+import vm from 'node:vm';
+import type {
+  MinimalDocumentLike,
+  MinimalSwContainerLike,
+  MinimalSwRegisterOptions,
+} from '../src/pwa/index.ts';
+
+function createMockSwContainer(options?: {
+  readonly initialController?: { readonly state?: string } | null;
+  readonly onUpdate?: () => Promise<void>;
+}) {
+  const listeners: Record<'message' | 'controllerchange', Set<(event: Event) => void>> = {
+    message: new Set(),
+    controllerchange: new Set(),
+  };
+  let registerCall: {
+    readonly scriptUrl: string;
+    readonly opts?: MinimalSwRegisterOptions;
+  } | null = null;
+  let updateCallCount = 0;
+
+  const container: MinimalSwContainerLike = {
+    controller: options?.initialController ?? null,
+    register: async (scriptUrl: string, opts?: MinimalSwRegisterOptions) => {
+      registerCall = { scriptUrl, opts };
+      return {
+        active: { state: 'activated' },
+        update: async () => {
+          updateCallCount += 1;
+          if (options?.onUpdate) {
+            await options.onUpdate();
+          }
+        },
+      };
+    },
+    addEventListener: (type, listener) => {
+      listeners[type].add(listener);
+    },
+    removeEventListener: (type, listener) => {
+      listeners[type].delete(listener);
+    },
+  };
+
+  return {
+    container,
+    getRegisterCall: () => registerCall,
+    getUpdateCallCount: () => updateCallCount,
+    getListenerCount: (type: 'message' | 'controllerchange') => listeners[type].size,
+    emit: (type: 'message' | 'controllerchange', event?: Event) => {
+      const ev = event ?? new Event(type);
+      for (const listener of Array.from(listeners[type])) {
+        listener(ev);
+      }
+    },
+  };
+}
+
+function createMockDocument(initialVisibility: 'visible' | 'hidden' = 'visible') {
+  let visibilityState: 'visible' | 'hidden' = initialVisibility;
+  const visibilityListeners = new Set<() => void>();
+
+  const doc: MinimalDocumentLike = {
+    get visibilityState() {
+      return visibilityState;
+    },
+    addEventListener: (_type, listener) => {
+      visibilityListeners.add(listener);
+    },
+    removeEventListener: (_type, listener) => {
+      visibilityListeners.delete(listener);
+    },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  };
+
+  return {
+    doc,
+    setVisibilityState: (next: 'visible' | 'hidden') => {
+      visibilityState = next;
+    },
+    getVisibilityListenerCount: () => visibilityListeners.size,
+    emitVisibilityChange: () => {
+      for (const listener of Array.from(visibilityListeners)) {
+        listener();
+      }
+    },
+  };
+}
+
+describe('Issue 09: Fast PWA Update Freshness (Network-First Navigation, updateViaCache, Safe Auto-Reload)', () => {
+  it('generates sw.js with NAV_NETWORK_TIMEOUT_MS = 2000, network-first navigation with canyon precache fallback, and cache-first static assets', async () => {
+    const tempDist = mkdtempSync(join(tmpdir(), 'holiday-sw-fresh-'));
+    try {
+      mkdirSync(join(tempDist, 'assets'), { recursive: true });
+      mkdirSync(join(tempDist, 'icons'), { recursive: true });
+      writeFileSync(join(tempDist, 'index.html'), '<!doctype html><html>old-shell</html>', 'utf8');
+      writeFileSync(join(tempDist, 'manifest.webmanifest'), '{"name":"Holiday Trip"}', 'utf8');
+      writeFileSync(join(tempDist, 'icons/icon.svg'), '<svg></svg>', 'utf8');
+      writeFileSync(join(tempDist, 'assets/index-AbC123.js'), 'console.log("cached-js");', 'utf8');
+
+      const generated = generateServiceWorkerForDist(tempDist);
+      const swSource = readFileSync(generated.swPath, 'utf8');
+
+      expect(swSource).toContain('const NAV_NETWORK_TIMEOUT_MS = 2000;');
+      expect(swSource).toContain("cache: 'no-cache'");
+      expect(swSource).toContain("cache: 'reload'");
+      expect(swSource).toContain('self.skipWaiting()');
+      expect(swSource).toContain('self.clients.claim()');
+
+      // Navigation network-first block must execute BEFORE static cache-first exactMatch lookup
+      const navigateIdx = swSource.indexOf("if (event.request.mode === 'navigate')");
+      const staticCacheFirstIdx = swSource.indexOf(
+        'const exactMatch = await cache.match(event.request, { ignoreSearch: true });',
+      );
+      expect(navigateIdx).toBeGreaterThan(-1);
+      expect(staticCacheFirstIdx).toBeGreaterThan(navigateIdx);
+
+      // Execute the generated sw.js fetch handler in a sandboxed VM context
+      const scope = 'https://shengfuwang-droid.github.io/holiday-trip-2026/';
+      const indexUrl = `${scope}index.html`;
+      const jsUrl = `${scope}assets/index-AbC123.js`;
+
+      const cacheEntries = new Map<string, Response>([
+        [indexUrl, new Response('<html>cached-shell</html>', { status: 200, headers: { 'content-type': 'text/html' } })],
+        [scope, new Response('<html>cached-shell</html>', { status: 200, headers: { 'content-type': 'text/html' } })],
+        [jsUrl, new Response('console.log("cached-js");', { status: 200, headers: { 'content-type': 'application/javascript' } })],
+      ]);
+
+      const mockCache = {
+        match: async (req: string | { readonly url: string }) => {
+          const key = typeof req === 'string' ? req : req.url;
+          const hit = cacheEntries.get(key);
+          return hit ? hit.clone() : undefined;
+        },
+        put: async (req: string | { readonly url: string }, res: Response) => {
+          const key = typeof req === 'string' ? req : req.url;
+          cacheEntries.set(key, res);
+        },
+      };
+
+      let fetchCalls: Array<{ readonly url: string; readonly cache?: string }> = [];
+      let nextFetchImpl: (url: string, init?: RequestInit) => Promise<Response> = async () =>
+        new Response('<html>fresh-network-shell</html>', {
+          status: 200,
+          headers: { 'content-type': 'text/html; charset=utf-8' },
+        });
+      let recordedTimeoutMs: number | null = null;
+      let clearTimeoutCount = 0;
+      let forceImmediateTimeout = false;
+
+      const swListeners = new Map<string, (event: unknown) => void>();
+      const swGlobal: Record<string, unknown> = {
+        URL,
+        AbortController,
+        setTimeout: (fn: () => void, ms: number) => {
+          recordedTimeoutMs = ms;
+          if (forceImmediateTimeout) {
+            return setTimeout(fn, 5);
+          }
+          return setTimeout(fn, ms);
+        },
+        clearTimeout: (id: ReturnType<typeof setTimeout>) => {
+          clearTimeoutCount += 1;
+          clearTimeout(id);
+        },
+        location: new URL(`${scope}sw.js`),
+        registration: { scope },
+        clients: {
+          claim: async () => {},
+          matchAll: async () => [],
+        },
+        skipWaiting: async () => {},
+        caches: {
+          open: async () => mockCache,
+          keys: async () => [generated.cacheName],
+          delete: async () => true,
+          has: async () => true,
+        },
+        fetch: async (input: string | { readonly url: string }, init?: RequestInit) => {
+          const url = typeof input === 'string' ? input : input.url;
+          fetchCalls.push({ url, cache: init?.cache });
+          return nextFetchImpl(url, init);
+        },
+        addEventListener: (type: string, handler: (event: unknown) => void) => {
+          swListeners.set(type, handler);
+        },
+      };
+      swGlobal['self'] = swGlobal;
+
+      vm.runInNewContext(swSource, swGlobal);
+      const fetchHandler = swListeners.get('fetch');
+      expect(fetchHandler).toBeDefined();
+
+      const invokeFetch = async (request: {
+        readonly url: string;
+        readonly method: string;
+        readonly mode: string;
+      }): Promise<Response> => {
+        let respondedPromise: Promise<Response> | null = null;
+        fetchHandler?.({
+          request,
+          respondWith: (promise: Promise<Response>) => {
+            respondedPromise = promise;
+          },
+        });
+        expect(respondedPromise).not.toBeNull();
+        return await respondedPromise!;
+      };
+
+      // 1) Online navigation: fetches network-first with cache: 'no-cache', returns fresh HTML, updates cache
+      const onlineNavRes = await invokeFetch({ url: scope, method: 'GET', mode: 'navigate' });
+      expect(await onlineNavRes.text()).toBe('<html>fresh-network-shell</html>');
+      expect(fetchCalls).toEqual([{ url: indexUrl, cache: 'no-cache' }]);
+      expect(recordedTimeoutMs).toBe(2000);
+      expect(clearTimeoutCount).toBe(1);
+      expect(await (await mockCache.match(indexUrl))?.text()).toBe(
+        '<html>fresh-network-shell</html>',
+      );
+      expect(await (await mockCache.match(scope))?.text()).toBe(
+        '<html>fresh-network-shell</html>',
+      );
+
+      // 2) Offline / failed navigation (zero-signal Zion Canyon): falls back immediately to precached shell
+      fetchCalls = [];
+      nextFetchImpl = async () => {
+        throw new Error('Network unreachable in Zion Canyon');
+      };
+      const offlineNavRes = await invokeFetch({ url: scope, method: 'GET', mode: 'navigate' });
+      expect(await offlineNavRes.text()).toBe('<html>fresh-network-shell</html>');
+      expect(fetchCalls).toEqual([{ url: indexUrl, cache: 'no-cache' }]);
+      expect(clearTimeoutCount).toBe(2);
+
+      // 3) Slow hanging cellular signal (canyon timeout): AbortController aborts after timeout and falls back to precache
+      fetchCalls = [];
+      forceImmediateTimeout = true;
+      nextFetchImpl = async (_url, init) =>
+        await new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            reject(new DOMException('Navigation timed out', 'AbortError'));
+          });
+        });
+      const timedOutNavRes = await invokeFetch({ url: scope, method: 'GET', mode: 'navigate' });
+      expect(await timedOutNavRes.text()).toBe('<html>fresh-network-shell</html>');
+      expect(recordedTimeoutMs).toBe(2000);
+      expect(clearTimeoutCount).toBe(3);
+      forceImmediateTimeout = false;
+
+      // 4) Non-OK navigation response (e.g. 503): falls back to precached shell
+      fetchCalls = [];
+      nextFetchImpl = async () => new Response('Service Unavailable', { status: 503 });
+      const errNavRes = await invokeFetch({ url: scope, method: 'GET', mode: 'navigate' });
+      expect(await errNavRes.text()).toBe('<html>fresh-network-shell</html>');
+
+      // 5) Non-navigation static asset: strictly cache-first (zero network fetch)
+      fetchCalls = [];
+      const staticAssetRes = await invokeFetch({ url: jsUrl, method: 'GET', mode: 'cors' });
+      expect(await staticAssetRes.text()).toBe('console.log("cached-js");');
+      expect(fetchCalls).toEqual([]);
+    } finally {
+      rmSync(tempDist, { recursive: true, force: true });
+    }
+  });
+
+  it('registers ./sw.js with updateViaCache: none, polls registration.update() on startup and throttled visibilitychange, skips when offline, and cleans up on dispose()', async () => {
+    const store = createPwaStatusStore({ initialOnline: true, initialCachedReady: false });
+    let currentTime = 1_000;
+    let shouldRejectUpdate = false;
+    const mockDoc = createMockDocument('visible');
+
+    const mockSw = createMockSwContainer({
+      initialController: { state: 'activated' },
+      onUpdate: async () => {
+        if (shouldRejectUpdate) {
+          throw new Error('Offline update check failure');
+        }
+      },
+    });
+
+    try {
+      const ok = await registerCanyonServiceWorker(store, {
+        protocol: 'https:',
+        origin: 'https://shengfuwang-droid.github.io',
+        standalonePreview: false,
+        serviceWorkerContainer: mockSw.container,
+        documentRef: mockDoc.doc,
+        updateCheckIntervalMs: 30_000,
+        now: () => currentTime,
+        onReload: () => {},
+      });
+
+      expect(ok).toBe(true);
+      expect(mockSw.getRegisterCall()).toEqual({
+        scriptUrl: './sw.js',
+        opts: { scope: './', updateViaCache: 'none' },
+      });
+      // Initial update() triggered on registration
+      expect(mockSw.getUpdateCallCount()).toBe(1);
+
+      // Within throttle window (< 30s) -> skipped
+      currentTime += 15_000;
+      mockDoc.emitVisibilityChange();
+      expect(mockSw.getUpdateCallCount()).toBe(1);
+
+      // Hidden tab after throttle window -> skipped
+      currentTime += 20_000;
+      mockDoc.setVisibilityState('hidden');
+      mockDoc.emitVisibilityChange();
+      expect(mockSw.getUpdateCallCount()).toBe(1);
+
+      // Visible tab after >= 30s -> update() triggered again
+      mockDoc.setVisibilityState('visible');
+      mockDoc.emitVisibilityChange();
+      expect(mockSw.getUpdateCallCount()).toBe(2);
+
+      // Offline mode -> skipped even after >= 30s
+      store.syncNavigatorOnlineState(false);
+      currentTime += 60_000;
+      mockDoc.emitVisibilityChange();
+      expect(mockSw.getUpdateCallCount()).toBe(2);
+
+      // Back online with rejected update() -> safely swallowed
+      store.syncNavigatorOnlineState(true);
+      shouldRejectUpdate = true;
+      mockDoc.emitVisibilityChange();
+      expect(mockSw.getUpdateCallCount()).toBe(3);
+
+      // Dispose detaches all listeners cleanly
+      expect(mockDoc.getVisibilityListenerCount()).toBe(1);
+      expect(mockSw.getListenerCount('controllerchange')).toBe(1);
+      expect(mockSw.getListenerCount('message')).toBe(1);
+      store.dispose();
+      expect(mockDoc.getVisibilityListenerCount()).toBe(0);
+      expect(mockSw.getListenerCount('controllerchange')).toBe(0);
+      expect(mockSw.getListenerCount('message')).toBe(0);
+    } finally {
+      store.dispose();
+    }
+  });
+
+  it('never reloads on first install (controller: null) or standalone preview, reloads once on upgrade controllerchange, and defers reload until an open <dialog open> closes', async () => {
+    // 1) Standalone preview: never registers or reloads
+    const previewStore = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
+    const previewSw = createMockSwContainer({ initialController: { state: 'activated' } });
+    let previewReloads = 0;
+    try {
+      const registered = await registerCanyonServiceWorker(previewStore, {
+        protocol: 'https:',
+        origin: 'https://shengfuwang-droid.github.io',
+        standalonePreview: true,
+        serviceWorkerContainer: previewSw.container,
+        onReload: () => {
+          previewReloads += 1;
+        },
+      });
+      expect(registered).toBe(false);
+      expect(previewSw.getRegisterCall()).toBeNull();
+      previewSw.emit('controllerchange');
+      expect(previewReloads).toBe(0);
+    } finally {
+      previewStore.dispose();
+    }
+
+    // 2) Long-lived first-visit tab (controller === null initially): 1st controllerchange does NOT reload; 2nd (subsequent upgrade) DOES reload once
+    const firstInstallStore = createPwaStatusStore({ initialOnline: true, initialCachedReady: false });
+    const firstInstallSw = createMockSwContainer({ initialController: null });
+    let firstInstallReloads = 0;
+    try {
+      await registerCanyonServiceWorker(firstInstallStore, {
+        protocol: 'https:',
+        origin: 'https://shengfuwang-droid.github.io',
+        standalonePreview: false,
+        serviceWorkerContainer: firstInstallSw.container,
+        documentRef: null,
+        onReload: () => {
+          firstInstallReloads += 1;
+        },
+      });
+      firstInstallSw.emit('controllerchange');
+      expect(firstInstallReloads).toBe(0);
+      firstInstallSw.emit('controllerchange');
+      expect(firstInstallReloads).toBe(1);
+      firstInstallSw.emit('controllerchange');
+      expect(firstInstallReloads).toBe(1);
+    } finally {
+      firstInstallStore.dispose();
+    }
+
+    // 3) Upgrade (controller already present): reloads exactly ONCE even if controllerchange fires twice
+    const upgradeStore = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
+    const upgradeSw = createMockSwContainer({ initialController: { state: 'activated' } });
+    let upgradeReloads = 0;
+    try {
+      await registerCanyonServiceWorker(upgradeStore, {
+        protocol: 'https:',
+        origin: 'https://shengfuwang-droid.github.io',
+        standalonePreview: false,
+        serviceWorkerContainer: upgradeSw.container,
+        documentRef: null,
+        onReload: () => {
+          upgradeReloads += 1;
+        },
+      });
+      upgradeSw.emit('controllerchange');
+      upgradeSw.emit('controllerchange');
+      expect(upgradeReloads).toBe(1);
+    } finally {
+      upgradeStore.dispose();
+    }
+
+    // 4) Deferred reload when <dialog open> is displayed in happy-dom: fires cleanly once dialog closes
+    document.body.innerHTML = '<dialog id="vault-pin-dialog" open></dialog>';
+    const dialog = document.getElementById('vault-pin-dialog');
+    expect(dialog).not.toBeNull();
+    const dialogStore = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
+    const dialogSw = createMockSwContainer({ initialController: { state: 'activated' } });
+    let deferredReloads = 0;
+    try {
+      await registerCanyonServiceWorker(dialogStore, {
+        protocol: 'https:',
+        origin: 'https://shengfuwang-droid.github.io',
+        standalonePreview: false,
+        serviceWorkerContainer: dialogSw.container,
+        onReload: () => {
+          deferredReloads += 1;
+        },
+      });
+
+      // Dialog is open -> default canAutoReload() returns false -> reload deferred
+      dialogSw.emit('controllerchange');
+      expect(deferredReloads).toBe(0);
+
+      // Closing the dialog removes [open] and dispatches 'close' -> deferred reload runs exactly once
+      dialog?.removeAttribute('open');
+      dialog?.dispatchEvent(new Event('close'));
+      expect(deferredReloads).toBe(1);
+
+      // Subsequent close / controllerchange never re-triggers reload
+      dialog?.dispatchEvent(new Event('close'));
+      dialogSw.emit('controllerchange');
+      expect(deferredReloads).toBe(1);
+    } finally {
+      dialogStore.dispose();
+      document.body.innerHTML = '';
+    }
+  });
+
+  it('returns false with zero listeners or register() calls when invoked with an already-disposed store, and never fires deferred reload when backgrounding to hidden', async () => {
+    // 1) Already-disposed store: attaches zero listeners and never calls register()
+    const disposedStore = createPwaStatusStore({ initialOnline: true, initialCachedReady: false });
+    disposedStore.dispose();
+    const disposedSw = createMockSwContainer({ initialController: { state: 'activated' } });
+    const disposedDoc = createMockDocument('visible');
+
+    const didRegisterDisposed = await registerCanyonServiceWorker(disposedStore, {
+      protocol: 'https:',
+      origin: 'https://shengfuwang-droid.github.io',
+      standalonePreview: false,
+      serviceWorkerContainer: disposedSw.container,
+      documentRef: disposedDoc.doc,
+      onReload: () => {},
+    });
+    expect(didRegisterDisposed).toBe(false);
+    expect(disposedSw.getRegisterCall()).toBeNull();
+    expect(disposedSw.getListenerCount('message')).toBe(0);
+    expect(disposedSw.getListenerCount('controllerchange')).toBe(0);
+    expect(disposedDoc.getVisibilityListenerCount()).toBe(0);
+
+    // 2) Deferred reload does NOT fire when visibilityState transitions to 'hidden', and fires once back to 'visible'
+    const visStore = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
+    const visSw = createMockSwContainer({ initialController: { state: 'activated' } });
+    const visDoc = createMockDocument('visible');
+    let allowReload = false;
+    let visReloads = 0;
+
+    try {
+      const ok = await registerCanyonServiceWorker(visStore, {
+        protocol: 'https:',
+        origin: 'https://shengfuwang-droid.github.io',
+        standalonePreview: false,
+        serviceWorkerContainer: visSw.container,
+        documentRef: visDoc.doc,
+        canAutoReload: () => allowReload,
+        onReload: () => {
+          visReloads += 1;
+        },
+      });
+      expect(ok).toBe(true);
+
+      // Trigger upgrade while blocked -> reload is deferred
+      visSw.emit('controllerchange');
+      expect(visReloads).toBe(0);
+
+      // Even if reload is now allowed, backgrounding to 'hidden' must NOT trigger reload
+      allowReload = true;
+      visDoc.setVisibilityState('hidden');
+      visDoc.emitVisibilityChange();
+      expect(visReloads).toBe(0);
+
+      // Returning to 'visible' flushes the deferred reload exactly once
+      visDoc.setVisibilityState('visible');
+      visDoc.emitVisibilityChange();
+      expect(visReloads).toBe(1);
+
+      // Subsequent visibility transitions never reload again
+      visDoc.emitVisibilityChange();
+      expect(visReloads).toBe(1);
+    } finally {
+      visStore.dispose();
+    }
+  });
+});
+
