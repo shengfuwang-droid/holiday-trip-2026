@@ -5,7 +5,7 @@ import {
   flights,
   hotelStays,
   parkMgmAriaSmokeFreeRoute,
-  rentalCar,
+  rentalCars,
   ticketedAttractions,
 } from './bookings-public.ts';
 import { dayPlans } from './day-plans.ts';
@@ -44,7 +44,7 @@ export const tripDataset: TripDataset = {
   dayPlans,
   flights,
   hotelStays,
-  rentalCar,
+  rentalCars,
   dec26ZionShuttlePlan,
   parkMgmAriaSmokeFreeRoute,
   diningPlan,

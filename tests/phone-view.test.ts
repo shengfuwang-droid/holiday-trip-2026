@@ -110,7 +110,7 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(trigger.getAttribute('aria-controls')).toBe('header-menu-panel');
     expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
     expect(trigger.textContent).toContain('Menu');
-    expect(trigger.textContent).toContain('5');
+    expect(trigger.textContent).toContain('4');
     expect(menuPanel().hidden).toBe(true);
 
     openHeaderMenu();
@@ -269,7 +269,7 @@ describe('Phone view UI mode (ticket 06)', () => {
     mount();
     expect(root.querySelector('h1.brand-title')?.textContent).toBe('Wang Family Trip 2026');
     expect(menuTrigger().textContent).toContain('選單');
-    expect(menuTrigger().textContent).toContain('5');
+    expect(menuTrigger().textContent).toContain('4');
     expect(toggle().hasAttribute('aria-pressed')).toBe(false);
     expect(toggle().textContent).toContain('手機版');
     expect(toggle().getAttribute('aria-label')).toBe('切換為手機版');

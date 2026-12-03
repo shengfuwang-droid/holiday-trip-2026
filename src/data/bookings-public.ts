@@ -568,55 +568,99 @@ export const hotelStays: readonly HotelStay[] = [
   },
 ];
 
-export const rentalCar: RentalCarSummary = {
-  id: 'rental-avis-las',
-  provider: 'Avis',
-  placeId: 'mccarran-rent-a-car-center-avis',
-  driverId: 'shengfu',
-  vehicleLabel: {
-    en: 'Chevrolet Equinox or similar (Compact SUV · Automatic · Unlimited Mileage · Smoke-Free)',
-    'zh-TW': 'Chevrolet Equinox 或同級中型休旅租車（自排 · 不限里程 · 車內禁菸）',
-  },
-  seats: 5,
-  zionTunnelWidthNote: {
-    en: 'Width 74.9" — comfortably under the 7\'10" Zion–Mt. Carmel Tunnel limit (no tunnel escort permit needed).',
-    'zh-TW': '車寬 74.9 英吋，低於 Zion–Mt. Carmel Tunnel 7 呎 10 吋寬度上限，無須申請隧道護送通行證即可自駕穿越。',
-  },
-  pickUpDate: '2026-12-19',
-  pickUpTimeLabel: { en: 'Sat, Dec 19 at 10:00 AM', 'zh-TW': '12/19（週六）10:00 取車' },
-  pickUpNote: {
-    en: 'McCarran Rent A Car Center (7135 Gilespie St) after 8:40 AM AS 718 arrival; attach flight AS 718 to reservation.',
-    'zh-TW': 'AS 718 班機 08:40 抵達後搭機場免費接駁車前往 McCarran Rent A Car Center（7135 Gilespie St）取車；請預先登錄航班編號。',
-  },
-  dropOffDate: '2026-12-28',
-  dropOffTimeLabel: {
-    en: 'Mon, Dec 28 target ~8:15–8:30 AM (booked until 12:00 PM)',
-    'zh-TW': '12/28（週一）目標 08:15–08:30 還車（訂單保留至 12:00）',
-  },
-  dropOffNote: {
-    en: 'Return early by ~8:15–8:30 AM to ride shuttle to LAS Terminal 3 for 10:16 AM AS 613 flight.',
-    'zh-TW': '請於 08:15–08:30 提早還車，以便搭接駁車前往 LAS Terminal 3 報到 10:16 起飛的 AS 613 班機。',
-  },
-  requirements: [
-    {
-      en: "Bring physical driver's license and physical credit card for security deposit hold.",
-      'zh-TW': '請攜帶實體駕照與實體信用卡以供刷卡預授權押金。',
+export const rentalCars: readonly RentalCarSummary[] = [
+  {
+    id: 'rental-avis-las',
+    provider: 'Avis',
+    placeId: 'mccarran-rent-a-car-center-avis',
+    driverId: 'shengfu',
+    vehicleLabel: {
+      en: 'Chevrolet Equinox or similar (Compact SUV · Automatic · Unlimited Mileage · Smoke-Free)',
+      'zh-TW': 'Chevrolet Equinox 或同級中型休旅租車（自排 · 不限里程 · 車內禁菸）',
     },
-    {
-      en: 'Verify credit card CDW & personal auto liability coverage (zero optional Avis counter coverage selected).',
-      'zh-TW': '訂單未加購櫃檯保險——出發前請確認信用卡車體險（CDW）與個人汽車責任險承保範圍。',
+    seats: 5,
+    zionTunnelWidthNote: {
+      en: 'Width 74.9" — comfortably under the 7\'10" Zion–Mt. Carmel Tunnel limit (no tunnel escort permit needed).',
+      'zh-TW': '車寬 74.9 英吋，低於 Zion–Mt. Carmel Tunnel 7 呎 10 吋寬度上限，無須申請隧道護送通行證即可自駕穿越。',
     },
-  ],
-  secondVehicleShortfall: {
-    required: true,
-    windowLabel: { en: 'Mon, Dec 21 – Mon, Dec 28, 2026', 'zh-TW': '2026/12/21（一）– 12/28（一）' },
-    summary: {
-      en: 'CAPACITY SHORTFALL: The Avis Chevrolet Equinox seats 5 passengers, whereas all 7 family members travel together Dec 21–28 (Vegas group outings & Las Vegas ↔ Springdale Zion road trip). Coordinate a 2nd family vehicle starting Fri Dec 18.',
-      'zh-TW': '【座位不足提醒】Avis Chevrolet Equinox 僅有 5 個座位，但 12/21–28 期間共有 7 位家人同行（包含 Las Vegas 市區接送及往返 Springdale / Zion National Park 長途自駕），請於 12/18 起確認第二輛家庭租車安排。',
+    pickUpDate: '2026-12-19',
+    pickUpTimeLabel: { en: 'Sat, Dec 19 at 10:00 AM', 'zh-TW': '12/19（週六）10:00 取車' },
+    pickUpNote: {
+      en: 'McCarran Rent A Car Center (7135 Gilespie St) after 8:40 AM AS 718 arrival; attach flight AS 718 to reservation.',
+      'zh-TW': 'AS 718 班機 08:40 抵達後搭機場免費接駁車前往 McCarran Rent A Car Center（7135 Gilespie St）取車；請預先登錄航班編號。',
     },
+    dropOffDate: '2026-12-28',
+    dropOffTimeLabel: {
+      en: 'Mon, Dec 28 target ~8:15–8:30 AM (booked until 12:00 PM)',
+      'zh-TW': '12/28（週一）目標 08:15–08:30 還車（訂單保留至 12:00）',
+    },
+    dropOffNote: {
+      en: 'Return early by ~8:15–8:30 AM to ride shuttle to LAS Terminal 3 for 10:16 AM AS 613 flight.',
+      'zh-TW': '請於 08:15–08:30 提早還車，以便搭接駁車前往 LAS Terminal 3 報到 10:16 起飛的 AS 613 班機。',
+    },
+    requirements: [
+      {
+        en: "Bring physical driver's license and physical credit card for security deposit hold.",
+        'zh-TW': '請攜帶實體駕照與實體信用卡以供刷卡預授權押金。',
+      },
+      {
+        en: 'Verify credit card CDW & personal auto liability coverage (zero optional Avis counter coverage selected).',
+        'zh-TW': '訂單未加購櫃檯保險——出發前請確認信用卡車體險（CDW）與個人汽車責任險承保範圍。',
+      },
+    ],
+    secondVehicleShortfall: {
+      required: false,
+      windowLabel: {
+        en: 'Mon, Dec 21 – Mon, Dec 28, 2026 · 2nd Family Vehicle Confirmed',
+        'zh-TW': '2026/12/21（一）– 12/28（一）· 第 2 輛家庭租車已確認',
+      },
+      summary: {
+        en: "2ND VEHICLE CONFIRMED: Polin Wang's Avis Cadillac CT5 (5 seats, Dec 21–28) joins Shengfu Wang's 5-seat Avis Chevrolet Equinox, giving all 7 family members comfortable seating across Las Vegas outings and the Zion road trip.",
+        'zh-TW':
+          '【第 2 輛家庭租車已確認】Polin Wang 已確認預訂 12/21–28 的 Avis Cadillac CT5（5 人座），搭配 Shengfu Wang 的 5 人座 Avis Chevrolet Equinox，全家 7 人於 Las Vegas 與 Zion National Park 自駕行程座位充裕。',
+      },
+    },
+    vaultItemId: 'vault-car-avis-las',
   },
-  vaultItemId: 'vault-car-avis-las',
-};
+  {
+    id: 'rental-avis-las-2',
+    provider: 'Avis',
+    placeId: 'mccarran-rent-a-car-center-avis',
+    driverId: 'polin',
+    vehicleLabel: {
+      en: 'Cadillac CT5 or Similar (2nd Family Vehicle · Automatic · Unlimited Mileage · 100% Smoke-Free)',
+      'zh-TW': 'Cadillac CT5 或同級（第 2 輛家庭租車 · 自排 · 不限里程 · 100% 車內禁菸）',
+    },
+    seats: 5,
+    pickUpDate: '2026-12-21',
+    pickUpTimeLabel: { en: 'Mon, Dec 21, 2026 · 5:00 PM', 'zh-TW': '2026/12/21（週一）17:00 取車' },
+    pickUpNote: {
+      en: 'McCarran Rent A Car Center (7135 Gilespie St, LAS) after WN #4257 lands at 4:15 PM at LAS Terminal 1.',
+      'zh-TW': 'WN #4257 班機 16:15 降落 LAS Terminal 1 後，搭乘免費租車中心接駁車前往 McCarran Rent A Car Center（7135 Gilespie St）取車。',
+    },
+    dropOffDate: '2026-12-28',
+    dropOffTimeLabel: { en: 'Mon, Dec 28, 2026 · 9:00 AM', 'zh-TW': '2026/12/28（週一）09:00 還車' },
+    dropOffNote: {
+      en: 'Return at McCarran Rent A Car Center before riding shuttle to LAS Terminal 3 for 11:00 AM UA 1924 departure.',
+      'zh-TW': '於 McCarran Rent A Car Center 還車後搭接駁車前往 LAS Terminal 3，銜接 11:00 起飛的 UA 1924 班機。',
+    },
+    requirements: [
+      {
+        en: "Bring physical driver's license and physical credit card for security deposit hold (unlock BookingVault for deposit details).",
+        'zh-TW': '取車須出示實體駕照與實體信用卡以供刷卡預授權押金（押金金額請見預訂保險箱）。',
+      },
+      {
+        en: 'Prepaid reservation — tiered cancellation fee applies (higher fee within 24 hrs of pick-up; full forfeiture on no-show; unlock BookingVault for exact fee schedule).',
+        'zh-TW': '此筆為預付租車訂單——取消須依取車前 24 小時門檻收取手續費（逾時未取將全額沒收；詳細費率與訂位代號請解鎖預訂保險箱）。',
+      },
+      {
+        en: 'Verify credit card CDW & personal auto liability coverage (zero optional Avis counter protections selected).',
+        'zh-TW': '訂單未加購櫃檯保險——出發前請確認信用卡車體險（CDW）與個人汽車責任險承保範圍。',
+      },
+    ],
+    vaultItemId: 'vault-car-avis-las-2',
+  },
+];
 
 export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
   id: 'dec26-car-free-zion-shuttle-plan',
@@ -643,10 +687,6 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
     {
       en: 'Fold strollers before boarding to load onto the exterior shuttle rack.',
       'zh-TW': '上車前請先將嬰兒推車摺疊，固定於接駁車車頭外側專用置放架。',
-    },
-    {
-      en: "NO pets allowed on shuttles — Pa'rus Trail (from Visitor Center) is the sole pet-permitted trail in Zion.",
-      'zh-TW': "免費接駁車嚴禁攜帶寵物——園內僅遊客中心旁的 Pa'rus Trail 允許繫繩溜寵。",
     },
     {
       en: 'Castle Dome Café is CLOSED for winter — eat lunch upstairs at Red Rock Grill inside Zion Lodge (Stop 5) or pack picnic sandwiches.',
@@ -1132,55 +1172,20 @@ export const diningPlan: readonly DiningReservation[] = [
     partyLabel: { en: '7 Guests (5A, 2K)', 'zh-TW': '全家 7 位（5 大 2 小）' },
     participantIds: ['shengfu', 'wanning', 'polin', 'meiyin', 'likuan', 'enyu', 'pj'],
     travelerGroups: ['all'],
-    status: 'conflict',
-    statusBadge: { en: '⚠ 6:00 PM Overlap vs. Din Tai Fung', 'zh-TW': '⚠ 18:00 與 Din Tai Fung 撞期（待擇一）' },
+    status: 'confirmed',
+    statusBadge: { en: 'Confirmed · Peking Duck Pre-Reserved', 'zh-TW': '已確認訂位 · 已預留北京烤鴨' },
     platform: 'SevenRooms',
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
-    conflictPartnerId: 'meal-12-dtf-dec27',
-    cancelCutoffLabel: {
-      en: 'Cancel unselected table by Sat, Dec 26 at 6:00 PM',
-      'zh-TW': '免費取消期限：12/26（週六）18:00 前取消未選餐廳',
-    },
     publicNotes: {
-      en: 'Peking duck pre-reserved; kids confirmed allowed. Use Vdara → ARIA Main Lobby smoke-free route. Overlaps 6:00 PM Din Tai Fung — awaiting Ariel\'s decision before Sat Dec 26 6:00 PM.',
-      'zh-TW': '已預留招牌烤鴨且確認歡迎孩童入座；可走 Vdara → ARIA Main Lobby 無菸路線。與同時段 Din Tai Fung 重疊，請於 12/26 18:00 前由 Meiyin Chen (Ariel) 拍板擇一。',
+      en: 'Peking duck pre-reserved; kids confirmed allowed. Business/Resort Casual; earns MGM Rewards. Follow the Park MGM → Vdara → ARIA Main Lobby smoke-free route.',
+      'zh-TW': '已預留招牌北京烤鴨且確認歡迎孩童入座，可累積 MGM Rewards 點數；請遵循「Park MGM → 電車坐到底經 Vdara → ARIA Main Lobby 正門」無菸路線前往。訂位代號請見保險箱。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-blossom-dec27',
   },
   {
-    id: 'meal-12-dtf-dec27',
-    chronologicalOrder: 12,
-    date: '2026-12-27',
-    dayOfWeekLabel: { en: 'Sun, Dec 27', 'zh-TW': '12/27（週日）' },
-    mealType: 'Dinner',
-    mealTypeLabel: { en: 'Dinner', 'zh-TW': '晚餐' },
-    timeLabel: '6:00 PM PT',
-    placeId: 'din-tai-fung-aria',
-    backupPlaceIds: [],
-    partySize: 7,
-    partyLabel: { en: '7 Guests (5A, 2K)', 'zh-TW': '全家 7 位（5 大 2 小）' },
-    participantIds: ['shengfu', 'wanning', 'polin', 'meiyin', 'likuan', 'enyu', 'pj'],
-    travelerGroups: ['all'],
-    status: 'conflict',
-    statusBadge: { en: '⚠ 6:00 PM Overlap vs. Blossom', 'zh-TW': '⚠ 18:00 與 Blossom 撞期（且與 12/22 重複）' },
-    platform: 'SevenRooms',
-    bookedUnderLabel: { en: 'Meiyin Chen (Ariel)', 'zh-TW': 'Meiyin Chen (Ariel)' },
-    conflictPartnerId: 'meal-11-blossom-dec27',
-    cancelCutoffLabel: {
-      en: 'Cancel unselected table by Sat, Dec 26 at 6:00 PM',
-      'zh-TW': '免費取消期限：12/26（週六）18:00 前取消未選餐廳',
-    },
-    publicNotes: {
-      en: '15-min hold, 2-hr window. Overlaps 6:00 PM Blossom and duplicates Tue Dec 22 Din Tai Fung dinner — cancel unselected table ≥24 hrs ahead.',
-      'zh-TW': '保留 15 分鐘、用餐限時 2 小時。與同時段 Blossom 撞期且與 12/22 Din Tai Fung 晚餐重複，請於 24 小時前（12/26 18:00）取消未選訂位代號。',
-    },
-    usesSmokeFreeRoute: true,
-    vaultItemId: 'vault-meal-dtf-dec27',
-  },
-  {
     id: 'meal-13-wit-and-wisdom',
-    chronologicalOrder: 13,
+    chronologicalOrder: 12,
     date: '2026-12-30',
     dayOfWeekLabel: { en: 'Wed, Dec 30', 'zh-TW': '12/30（週三）' },
     mealType: 'Dinner',
@@ -1208,7 +1213,7 @@ export const diningPlan: readonly DiningReservation[] = [
   },
   {
     id: 'meal-14-el-dorado-kitchen',
-    chronologicalOrder: 14,
+    chronologicalOrder: 13,
     date: '2026-12-31',
     dayOfWeekLabel: { en: 'Thu, Dec 31', 'zh-TW': '12/31（週四）' },
     holidayLabel: { en: "New Year's Eve", 'zh-TW': '跨年夜' },

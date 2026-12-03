@@ -265,8 +265,8 @@ export const dayPlans: readonly DayPlan[] = [
         'zh-TW': '09:00 異動期限：週二 1228 Main 早餐如需調整請於 24 小時前通知。',
       },
       {
-        en: '2nd Vehicle Needed: Coordinate 2nd vehicle alongside 5-seat Avis Equinox for 7-traveler transfers.',
-        'zh-TW': '第二輛車提醒：5 人座 Chevrolet Equinox 座位不足，請確認第二輛家庭租車就緒以接送 7 位家人。',
+        en: "2nd Family Vehicle Confirmed (5:00 PM): Polin Wang picks up the prepaid Avis Cadillac CT5 at McCarran Rent A Car Center after WN #4257 lands at 4:15 PM (bring physical driver's license & credit card).",
+        'zh-TW': '第 2 輛家庭租車已確認（17:00 取車）：WN #4257 班機 16:15 抵達後，由 Polin Wang 前往 McCarran Rent A Car Center 領取預付 Avis Cadillac CT5（請備妥實體駕照與信用卡）。',
       },
     ],
     items: [
@@ -338,6 +338,27 @@ export const dayPlans: readonly DayPlan[] = [
           'vault-hotel-parkmgm-2',
           'vault-hotel-parkmgm-3',
         ],
+      },
+      {
+        id: 'ti-2026-12-21-avis-cadillac-pickup',
+        date: '2026-12-21',
+        period: 'afternoon',
+        timeLabel: { en: '5:00 PM', 'zh-TW': '17:00' },
+        startTime24h: '17:00',
+        kind: 'rental-car',
+        title: {
+          en: '2nd Rental Car Pick-Up: Avis Cadillac CT5 (Polin Wang)',
+          'zh-TW': '第 2 輛租車取車：Avis Cadillac CT5 (Polin Wang)',
+        },
+        summary: {
+          en: "McCarran Rent A Car Center (7135 Gilespie St, LAS) after WN #4257 lands at 4:15 PM. Prepaid Cadillac CT5 or similar (5 seats, auto, unlimited mileage, 100% smoke-free); bring physical driver's license & physical credit card for deposit hold.",
+          'zh-TW': 'WN #4257 班機 16:15 抵達後，搭免費接駁車至 McCarran Rent A Car Center（7135 Gilespie St）領取預付 Cadillac CT5 或同級車（5 人座、自排、不限里程、全車禁菸）；取車須攜帶實體駕照與實體信用卡。訂位代號請見保險箱。',
+        },
+        placeId: 'mccarran-rent-a-car-center-avis',
+        travelerGroups: ['all'],
+        participantIds: ZION_FIVE_IDS,
+        bookingStatus: 'confirmed',
+        vaultItemIds: ['vault-car-avis-las-2'],
       },
       {
         id: 'ti-2026-12-21-momofuku',
@@ -851,10 +872,6 @@ export const dayPlans: readonly DayPlan[] = [
         en: 'ZION SHUTTLE NOTES: Castle Dome Café is closed for winter (dine at Red Rock Grill upstairs); Stop 5 bridge to Lower Emerald Pool is reopened; last bus down from Stop 9 is 5:45 PM sharp!',
         'zh-TW': '【園區接駁車提醒】Castle Dome Café 冬季歇業，午餐請至 Zion Lodge 二樓 Red Rock Grill；Stop 5 通往 Lower Emerald Pool 行人橋已重新開放；Stop 9 末班下山接駁車為 17:45！',
       },
-      {
-        en: '6:00 PM CUTOFF: Cancel the unselected Sun Dec 27 6:00 PM ARIA dinner booking (Blossom vs. Din Tai Fung).',
-        'zh-TW': '18:00 免費取消期限：請於今晚 18:00 前取消明日 12/27 ARIA 未選定的重疊晚餐訂位（Blossom 或 Din Tai Fung 擇一）。',
-      },
     ],
     items: [
       {
@@ -891,8 +908,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '[Zion Shuttle 組] Stop 4 上車 → Stop 1 Visitor Center → Stop 9 The Riverside Walk',
         },
         summary: {
-          en: 'Walk 3 min north to Springdale Stop 4 → ride free town shuttle to Visitor Center (Junior Ranger swear-in) → ride Zion Canyon Line to Stop 9 for flat paved 2.2-mi Riverside Walk (strollers on exterior rack; no pets).',
-          'zh-TW': '自飯店步行 3 分鐘至 Stop 4 搭免費接駁車 → Stop 1 Zion Canyon Visitor Center（Junior Ranger 徽章認證）→ 轉乘峽谷線直達 Stop 9 走平坦 The Riverside Walk（推車摺疊放車外架；禁帶寵物）。',
+          en: 'Walk 3 min north to Springdale Stop 4 → ride free town shuttle to Visitor Center (Junior Ranger swear-in) → ride Zion Canyon Line to Stop 9 for flat paved 2.2-mi Riverside Walk (strollers on exterior rack).',
+          'zh-TW': '自飯店步行 3 分鐘至 Stop 4 搭免費接駁車 → Stop 1 Zion Canyon Visitor Center（Junior Ranger 徽章認證）→ 轉乘峽谷線直達 Stop 9 走平坦 The Riverside Walk（推車摺疊放車外架）。',
         },
         placeId: 'springdale-shuttle-stop-4',
         relatedPlaceIds: [
@@ -1010,12 +1027,12 @@ export const dayPlans: readonly DayPlan[] = [
     ],
     callouts: [
       {
-        en: '⚠ 6:00 PM DINNER OVERLAP: Blossom (Peking duck reserved) vs. Din Tai Fung — ensure unselected booking was canceled ≥24 hrs ahead.',
-        'zh-TW': '⚠ 18:00 晚餐重複訂位提醒：Blossom（已預留烤鴨）與 Din Tai Fung 撞期，請確認已於 24 小時前取消未選餐廳。',
-      },
-      {
         en: 'Time Zone Gain: Gain 1 hour driving from Utah (MT) back into Nevada (PT).',
         'zh-TW': '時區紅利：由 Utah (MT) 開回 Nevada (PT) 撥慢 1 小時（當日多出 1 小時彈性時間）。',
+      },
+      {
+        en: 'ARIA Smoke-Free Route for 6:00 PM Blossom: Ride ARIA Express Tram to Bellagio/Vdara terminus (DO NOT exit at ARIA station) → walk through Vdara Lobby → enter ARIA Main Lobby front doors.',
+        'zh-TW': '18:00 Blossom 無菸路線：搭免費電車坐到底至 Bellagio／Vdara 站（千萬不要在中間 ARIA 站下車）→ 穿過 Vdara 大廳 → 由 ARIA Main Lobby 正門進入。',
       },
     ],
     items: [
@@ -1074,47 +1091,20 @@ export const dayPlans: readonly DayPlan[] = [
         startTime24h: '18:00',
         kind: 'dining',
         title: {
-          en: 'Option A · Blossom at ARIA (Peking Duck Pre-Reserved · 7 Guests)',
-          'zh-TW': '晚餐選項 A · Blossom at ARIA（已預留招牌烤鴨 · 7 位）',
+          en: 'Dinner: Blossom at ARIA (Peking Duck Pre-Reserved · 7 Guests)',
+          'zh-TW': '晚餐：Blossom at ARIA（已預留招牌北京烤鴨 · 7 位）',
         },
         summary: {
-          en: 'Booked under Shengfu; kids confirmed welcome. Follow Vdara → ARIA Main Lobby smoke-free route. Overlaps Option B Din Tai Fung (resolve by Sat Dec 26 6:00 PM).',
-          'zh-TW': 'Shengfu 名下訂位並已預留招牌烤鴨；請走 Vdara → ARIA Main Lobby 無菸路線。與選項 B Din Tai Fung 重疊（12/26 18:00 前擇一）。',
+          en: 'Confirmed SevenRooms dinner booked under Shengfu; Peking duck pre-reserved and kids confirmed welcome. Follow the Vdara → ARIA Main Lobby smoke-free route.',
+          'zh-TW': '已確認 SevenRooms 全家 7 人晚餐訂位（Shengfu 名下），已預留招牌北京烤鴨並確認歡迎孩童；請走 Vdara → ARIA Main Lobby 無菸路線。訂位代號請見保險箱。',
         },
         placeId: 'blossom-aria',
         relatedPlaceIds: ['aria-express-tram-park-mgm', 'aria-express-tram-bellagio'],
         travelerGroups: FULL_FAMILY_GROUPS,
         participantIds: FULL_FAMILY_IDS,
-        bookingStatus: 'conflict',
-        conflictPartnerTimelineId: 'ti-2026-12-27-dtf',
-        badges: [
-          { en: '⚠ 6 PM Overlap', 'zh-TW': '⚠ 18:00 撞期擇一' },
-          { en: 'Smoke-Free Route via Vdara', 'zh-TW': 'Vdara 轉乘無菸路線' },
-        ],
+        bookingStatus: 'confirmed',
+        badges: [{ en: 'Smoke-Free Route via Vdara', 'zh-TW': 'Vdara 轉乘無菸路線' }],
         vaultItemIds: ['vault-meal-blossom-dec27'],
-      },
-      {
-        id: 'ti-2026-12-27-dtf',
-        date: '2026-12-27',
-        period: 'evening',
-        timeLabel: { en: '6:00 PM PT', 'zh-TW': '18:00 PT' },
-        startTime24h: '18:00',
-        kind: 'dining',
-        title: {
-          en: 'Option B · Din Tai Fung at ARIA (7 Guests)',
-          'zh-TW': '晚餐選項 B · Din Tai Fung at ARIA（7 位）',
-        },
-        summary: {
-          en: 'Booked under Meiyin/Ariel (duplicates Tue Dec 22 DTF). Overlaps Option A Blossom — cancel unselected booking ≥24 hrs ahead.',
-          'zh-TW': 'Meiyin Chen (Ariel) 名下訂位（與 12/22 Din Tai Fung 晚餐重複）。與選項 A Blossom 重疊，請於 24 小時前取消未選餐廳。',
-        },
-        placeId: 'din-tai-fung-aria',
-        travelerGroups: FULL_FAMILY_GROUPS,
-        participantIds: FULL_FAMILY_IDS,
-        bookingStatus: 'conflict',
-        conflictPartnerTimelineId: 'ti-2026-12-27-blossom',
-        badges: [{ en: '⚠ 6 PM Overlap', 'zh-TW': '⚠ 18:00 撞期擇一' }],
-        vaultItemIds: ['vault-meal-dtf-dec27'],
       },
     ],
   },
@@ -1143,8 +1133,8 @@ export const dayPlans: readonly DayPlan[] = [
     lodgingVaultItemIds: [],
     callouts: [
       {
-        en: 'Target ~8:15–8:30 AM Avis drop-off at Rent-A-Car Center to allow shuttle transfer to LAS Terminal 3 before 10:16 AM AS 613.',
-        'zh-TW': '請鎖定 08:15–08:30 抵達 McCarran Rent A Car Center 還車，預留充裕接駁車時間前往 LAS Terminal 3 報到 10:16 班機。',
+        en: "Two Morning Avis Returns (McCarran Rent A Car Center): Shengfu Wang drops off the Chevrolet Equinox ~8:15–8:30 AM (before 10:16 AM AS 613); Polin Wang drops off the Cadillac CT5 at 9:00 AM (before 11:00 AM UA 1924) — both ride free shuttle to LAS Terminal 3.",
+        'zh-TW': '今早兩輛 Avis 租車分批歸還（McCarran Rent A Car Center）：Shengfu Wang 約 08:15–08:30 歸還 Chevrolet Equinox（銜接 10:16 AS 613）；Polin Wang 09:00 歸還 Cadillac CT5（銜接 11:00 UA 1924），皆轉搭免費接駁車前往 LAS Terminal 3。',
       },
     ],
     items: [
@@ -1181,18 +1171,39 @@ export const dayPlans: readonly DayPlan[] = [
         startTime24h: '08:15',
         kind: 'rental-car',
         title: {
-          en: 'Return Rental Car: Avis McCarran Rent A Car Center',
-          'zh-TW': '歸還租車：Avis McCarran Rent A Car Center',
+          en: "Return Shengfu Wang's Avis Chevrolet Equinox (LAS)",
+          'zh-TW': '歸還 Shengfu Wang 的 Avis Chevrolet Equinox 租車 (LAS)',
         },
         summary: {
-          en: '7135 Gilespie St • Follow Car Rental Return signs and board free shuttle to Terminal 3.',
-          'zh-TW': '於 7135 Gilespie St 完成還車手續後，轉乘免費接駁車前往 LAS Terminal 3。',
+          en: '7135 Gilespie St • Follow Car Rental Return signs and board free shuttle to LAS Terminal 3 for 10:16 AM AS 613.',
+          'zh-TW': '於 McCarran Rent A Car Center（7135 Gilespie St）完成還車後，轉乘免費接駁車前往 LAS Terminal 3 報到 10:16 AS 613。',
         },
         placeId: 'mccarran-rent-a-car-center-avis',
         travelerGroups: ['all'],
         participantIds: COUPLE_IDS,
         bookingStatus: 'confirmed',
         vaultItemIds: ['vault-car-avis-las'],
+      },
+      {
+        id: 'ti-2026-12-28-avis-cadillac-return',
+        date: '2026-12-28',
+        period: 'morning',
+        timeLabel: { en: '9:00 AM', 'zh-TW': '09:00' },
+        startTime24h: '09:00',
+        kind: 'rental-car',
+        title: {
+          en: "Return Polin Wang's Avis Cadillac CT5 (LAS)",
+          'zh-TW': '歸還 Polin Wang 的 Avis Cadillac CT5 租車 (LAS)',
+        },
+        summary: {
+          en: '7135 Gilespie St • Return 2nd family rental car at McCarran Rent A Car Center and ride free shuttle to LAS Terminal 3 for 11:00 AM UA 1924.',
+          'zh-TW': '於 McCarran Rent A Car Center（7135 Gilespie St）歸還第 2 輛家庭租車後，搭乘免費接駁車前往 LAS Terminal 3 銜接 11:00 UA 1924。訂位代號請見保險箱。',
+        },
+        placeId: 'mccarran-rent-a-car-center-avis',
+        travelerGroups: ['all'],
+        participantIds: ZION_FIVE_IDS,
+        bookingStatus: 'confirmed',
+        vaultItemIds: ['vault-car-avis-las-2'],
       },
       {
         id: 'ti-2026-12-28-as613',

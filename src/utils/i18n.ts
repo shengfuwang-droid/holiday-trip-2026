@@ -410,12 +410,16 @@ export const UI_LABELS = {
     'zh-TW': '下榻飯店與分房明細（4 段住宿 · 共 13 間房）',
   },
   transitSectionTitle: {
-    en: 'Rental Car, Smoke-Free Tram & Zion Shuttle',
-    'zh-TW': '租車資訊、Las Vegas 無菸路線與 Zion 接駁車',
+    en: 'Rental Cars (2), Smoke-Free Tram & Zion Shuttle',
+    'zh-TW': '租車資訊（2 輛）、Las Vegas 無菸路線與 Zion 接駁車',
+  },
+  rentalCarDriverLabel: {
+    en: 'Driver',
+    'zh-TW': '駕駛人',
   },
   diningAndTicketsSectionTitle: {
-    en: 'Confirmed Dining Reservations (14) & Ticketed Attractions (2)',
-    'zh-TW': '已排定餐廳訂位（14 筆）與門票活動（2 項）',
+    en: 'Confirmed Dining Reservations (13) & Ticketed Attractions (2)',
+    'zh-TW': '已排定餐廳訂位（13 筆）與門票活動（2 項）',
   },
   originAirportMaps: {
     en: 'Origin Airport Maps',
@@ -698,8 +702,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 239 · Synced 2026-12-01) · 115/115 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 239 · 同步日 2026-12-01）· 全部 115 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 242 · Synced 2026-12-03) · 115/115 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 242 · 同步日 2026-12-03）· 全部 115 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',

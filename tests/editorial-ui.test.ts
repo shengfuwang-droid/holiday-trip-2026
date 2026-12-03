@@ -58,7 +58,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(menuTrigger?.getAttribute('aria-controls')).toBe('header-menu-panel');
     expect(menuTrigger?.hasAttribute('aria-haspopup')).toBe(false);
     expect(menuTrigger?.textContent).toContain('Menu');
-    expect(menuTrigger?.textContent).toContain('5');
+    expect(menuTrigger?.textContent).toContain('4');
     expect(menuPanel?.hidden).toBe(true);
 
     // Open header dropdown menu and inspect utility items
@@ -69,7 +69,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     const alertsBtn = root.querySelector<HTMLButtonElement>('#btn-open-alerts');
     expect(alertsBtn).not.toBeNull();
     expect(alertsBtn?.closest('#header-menu-panel')).toBe(menuPanel);
-    expect(alertsBtn?.textContent).toContain('5');
+    expect(alertsBtn?.textContent).toContain('4');
 
     const vaultBtn = root.querySelector<HTMLButtonElement>('#btn-vault-status');
     expect(vaultBtn?.closest('#header-menu-panel')).toBe(menuPanel);
@@ -194,15 +194,27 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).not.toContain('Split-Group Day');
     expect(root.textContent).toContain('Couples pre-trip arrival for Shengfu & Wanning');
 
-    // Dec 21 Day Details -> carries SF & Amber only badge, preserves Park MGM family reunion splitSummary & smoke-free tram warning
+    // Dec 21 Day Details -> carries SF & Amber only badge, shows Polin Wang's 5:00 PM Avis Cadillac CT5 pickup, Park MGM family reunion splitSummary & smoke-free tram warning
     root.querySelector<HTMLButtonElement>('#day-pill-2026-12-21')?.click();
     expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 2');
     expect(root.querySelector('.badge.badge-amber.tabular-nums')?.textContent?.trim()).toBe(
       'SF & Amber only',
     );
+    expect(root.textContent).toContain('2nd Rental Car Pick-Up: Avis Cadillac CT5 (Polin Wang)');
+    expect(root.textContent).toContain('5:00 PM');
     expect(root.textContent).toContain('all 7 reunite at The Reserve at Park MGM & Momofuku');
     expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
     expect(root.textContent).toContain('Vdara');
+
+    // Dec 27 Day Details -> Blossom at ARIA confirmed with zero Din Tai Fung overlap
+    root.querySelector<HTMLButtonElement>('#day-pill-2026-12-27')?.click();
+    expect(root.textContent).toContain('Dinner: Blossom at ARIA (Peking Duck Pre-Reserved');
+    expect(root.textContent).not.toContain('DINNER OVERLAP');
+
+    // Dec 28 Day Details -> both Avis rental returns render (Shengfu's Equinox + Polin's Cadillac CT5)
+    root.querySelector<HTMLButtonElement>('#day-pill-2026-12-28')?.click();
+    expect(root.textContent).toContain("Return Shengfu Wang's Avis Chevrolet Equinox (LAS)");
+    expect(root.textContent).toContain("Return Polin Wang's Avis Cadillac CT5 (LAS)");
 
     // Dec 26 Day Details -> preserves Split-Group Day badge + BOTH Zion Shuttle card AND Antelope Canyon X hazard banner under unified All (7)
     root.querySelector<HTMLButtonElement>('#day-pill-2026-12-26')?.click();
@@ -230,7 +242,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, SF & Amber only badges strictly on Dec 19–21 couples bookings, Avis 2nd-vehicle alert, Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings, 13 Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -245,9 +257,28 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelectorAll('[data-flight-card]').length).toBe(6);
     expect(root.querySelectorAll('[data-hotel-stay]').length).toBe(4);
     expect(root.querySelectorAll('[data-hotel-room]').length).toBe(13);
-    expect(root.textContent).toContain('CAPACITY SHORTFALL');
+    expect(root.querySelectorAll('[data-rental-car]').length).toBe(2);
+    expect(root.querySelector('[data-rental-car="rental-avis-las"]')?.textContent).toContain(
+      'Shengfu Wang',
+    );
+    expect(root.querySelector('[data-rental-car="rental-avis-las"]')?.textContent).toContain(
+      '2ND VEHICLE CONFIRMED',
+    );
+    expect(
+      root.querySelector('[data-rental-car="rental-avis-las"] .callout-banner.hazard'),
+    ).toBeNull();
+    expect(
+      root.querySelector('[data-rental-car="rental-avis-las"] .callout-banner.sage'),
+    ).not.toBeNull();
+    expect(root.querySelector('[data-rental-car="rental-avis-las-2"]')?.textContent).toContain(
+      'Polin Wang',
+    );
+    expect(root.querySelector('[data-rental-car="rental-avis-las-2"]')?.textContent).toContain(
+      'Cadillac CT5',
+    );
+    expect(root.textContent).not.toContain('CAPACITY SHORTFALL');
     expect(root.textContent).toContain('5 Seats');
-    expect(root.textContent).toContain('Confirmed Dining Reservations (14)');
+    expect(root.textContent).toContain('Confirmed Dining Reservations (13)');
     expect(root.textContent).toContain('Jardin');
 
     // SF & Amber only badge appears ONLY on Stay 1 Wynn, AS 718, SW Steakhouse, and KABUTO EDOMAE SUSHI — never on All-7 bookings like Park MGM or Momofuku
@@ -277,10 +308,11 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     ).not.toContain('SF & Amber only');
     expect(root.querySelectorAll('#panel-bookings .badge-amber').length).toBe(4);
 
-    // Toggle zh-TW briefly on Tab 2 to verify 5 人座 & 僅 SF & Amber badges
+    // Toggle zh-TW briefly on Tab 2 to verify 5 人座, 駕駛人 & 僅 SF & Amber badges
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
     expect(root.textContent).toContain('5 人座');
+    expect(root.textContent).toContain('駕駛人: Polin Wang');
     expect(root.textContent).toContain('4 站路線與站點導航');
     expect(root.querySelector('[data-hotel-stay="stay-1-wynn"]')?.textContent).toContain(
       '僅 SF & Amber',
@@ -378,7 +410,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
   });
 
-  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 5 open alerts, chronological cutoffs, Dec 27 Blossom vs Din Tai Fung conflict, 2nd vehicle logistics, and 2026 closures (with resolved pet fees & doc comment cleared)', () => {
+  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 4 open alerts, chronological cutoffs (incl. Dec 20 5 PM prepaid Avis 24-hr tier cutoff), 2nd car confirmed note, and 2026 closures (with resolved pet fees, doc comment & Dec 27 overlap cleared)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -393,12 +425,13 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(dialog?.open).toBe(true);
 
     const dialogText = dialog?.textContent ?? '';
-    expect(dialogText).toContain('Blossom');
-    expect(dialogText).toContain('Din Tai Fung');
     expect(dialogText).not.toContain('doco.kJ4K7BKtuXFsDvENuWTLNA');
     expect(dialogText).not.toContain('Remaining Pet Fee');
+    expect(dialogText).not.toContain('ARIA Dinner Overlap');
     expect(dialogText).toContain('Zion Canyon Hot Springs');
-    expect(dialogText).toContain('2nd Family Vehicle');
+    expect(dialogText).toContain('2nd Car Confirmed');
+    expect(dialogText).toContain('Sun, Dec 20 at 5:00 PM PT');
+    expect(dialogText).toContain('Avis Cadillac CT5');
     expect(dialogText).toContain('Room 1 pet fee removed Dec 1');
     expect(dialogText).toContain('Jardin');
     expect(dialogText).toContain('Awakening');
@@ -688,8 +721,8 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(alertsText).toContain('Antelope Canyon X');
     expect(alertsText).toContain('Zion Canyon Hot Springs');
     expect(alertsText).toContain('Shengfu');
-    expect(alertsText).toContain('Blossom');
-    expect(alertsText).toContain('Din Tai Fung');
+    expect(alertsText).toContain('Polin Wang');
+    expect(alertsText).toContain('Avis Cadillac CT5');
     for (const banned of bannedProperNames) {
       expect(alertsText).not.toContain(banned);
     }

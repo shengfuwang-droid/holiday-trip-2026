@@ -280,14 +280,14 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'zionSights',
     placeId: 'parus-trail-south-entrance',
     categoryLabel: { en: 'Sunny Paved Multi-Use Trail', 'zh-TW': '向陽平坦河谷景觀步道' },
-    bestForLabel: { en: 'Seniors, Strollers & Leashed Pets', 'zh-TW': '長輩、推車與唯一寵物友善步道' },
+    bestForLabel: { en: 'Seniors & Strollers', 'zh-TW': '長輩友善與嬰兒推車友善' },
     distanceOrHoursLabel: {
       en: 'Starts at Visitor Center (1.3 mi N of hotel) · 3.5 mi RT · Open 24/7',
       'zh-TW': 'Zion Canyon Visitor Center 旁起點（免搭接駁車）· 來回 3.5 英里 · 全天候開放',
     },
     highlights: {
-      en: 'Wide sunny paved trail with Virgin River bridges and Watchman views — the ONLY trail in Zion NP open to pets.',
-      'zh-TW': '日照充足、橫跨多座 Virgin River 溪橋並仰望 The Watchman 岩峰——為 Zion National Park 內唯一可帶寵物散步之步道。',
+      en: 'Wide sunny paved multi-use trail with Virgin River bridges and open Watchman views; wheelchair- and stroller-friendly.',
+      'zh-TW': '日照充足、橫跨多座 Virgin River 溪橋並仰望 The Watchman 岩峰的平坦柏油步道，輪椅與嬰兒推車友善。',
     },
   },
   {
@@ -310,14 +310,14 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'zionSights',
     placeId: 'zion-mt-carmel-highway-checkerboard-mesa',
     categoryLabel: { en: 'Historic Tunnel Scenic Drive', 'zh-TW': '百年隧道與砂岩景觀公路' },
-    bestForLabel: { en: 'Seniors, Kids & Car Pets · Christmas Pick', 'zh-TW': '長輩幼童免健行 · 聖誕節自駕首選' },
+    bestForLabel: { en: 'Seniors & Kids · Christmas Pick', 'zh-TW': '長輩幼童免健行 · 聖誕節自駕首選' },
     distanceOrHoursLabel: {
       en: '~30 min each way on UT-9 E · Open to cars year-round',
       'zh-TW': 'UT-9 E 單程約 30 分鐘 · 全年開放私家車通行',
     },
     highlights: {
       en: 'Red-rock switchbacks, 1.1-mi 1930 tunnel (Equinox needs no escort), bighorn sheep & Checkerboard Mesa pullout (skip unfenced Canyon Overlook Trail with young kids).',
-      'zh-TW': '穿越赤色砂岩髮夾彎與 1.1 英里歷史山洞直達 Checkerboard Mesa 觀景台（寵物可隨車；請避開無護欄懸崖步道）。',
+      'zh-TW': '穿越赤色砂岩髮夾彎與 1.1 英里歷史山洞直達 Checkerboard Mesa 觀景台，幾乎免步行（請避開無護欄懸崖步道）。',
     },
   },
   {
@@ -466,8 +466,8 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'vegasStripValleyDining',
     placeId: 'din-tai-fung-aria',
     categoryLabel: {
-      en: '✓ Booked: Tue, Dec 22 • 6:00 PM & Sun, Dec 27 • 6:00 PM (⚠ Overlap w/ Blossom)',
-      'zh-TW': '✓ 已訂位：12/22（二）18:00 & 12/27（日）18:00（⚠ 與 Blossom 撞期）',
+      en: '✓ Booked: Tue, Dec 22 • 6:00 PM',
+      'zh-TW': '✓ 已訂位：12/22（二）18:00',
     },
     bestForLabel: { en: 'ARIA Main Lobby · Kids & Seniors', 'zh-TW': 'ARIA Main Lobby 旁 · 老少咸宜' },
     distanceOrHoursLabel: { en: 'ARIA Central Strip · Mon–Sun', 'zh-TW': 'ARIA Resort · 走 Vdara 無菸路線' },
@@ -476,10 +476,6 @@ export const guideEntries: readonly GuideEntry[] = [
     highlights: {
       en: 'Glass dumpling-viewing kitchen, high chairs & roomy booths; Kurobuta Xiao Long Bao, braised beef noodle soup & chocolate buns.',
       'zh-TW': '透明櫥窗看師傅現包小籠包，黑豚小籠包、紅燒牛肉麵與巧克力小籠包深受小孩喜愛。',
-    },
-    dateSuitabilityNote: {
-      en: '⚠ Sun Dec 27 6:00 PM overlaps Blossom — cancel unselected booking ≥24 hrs ahead (by Sat Dec 26 at 6:00 PM).',
-      'zh-TW': '⚠ 12/27（日）18:00 與 Blossom 撞期——請於 12/26（週六）18:00 免費取消期限前擇一取消。',
     },
   },
   {
@@ -511,8 +507,8 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'vegasStripValleyDining',
     placeId: 'blossom-aria',
     categoryLabel: {
-      en: '✓ Booked: Sun, Dec 27 • 6:00 PM · ⚠ Overlap w/ Din Tai Fung',
-      'zh-TW': '✓ 已訂位：12/27（日）18:00 · ⚠ 與 Din Tai Fung 撞期',
+      en: '✓ Booked: Sun, Dec 27 • 6:00 PM · Peking Duck Pre-Reserved',
+      'zh-TW': '✓ 已訂位：12/27（日）18:00 · 已預留北京烤鴨',
     },
     bestForLabel: {
       en: 'ARIA (Central Strip) · Cantonese / Peking Duck (7)',
@@ -527,10 +523,6 @@ export const guideEntries: readonly GuideEntry[] = [
     highlights: {
       en: 'Upscale Cantonese dining room for 7 guests with Peking duck pre-reserved and young kids confirmed welcome (unlock BookingVault for confirmation code).',
       'zh-TW': '高雅粵菜與中式料理餐廳，已提前預留北京烤鴨並確認歡迎幼童同行（訂位代號請見預訂保險箱）。',
-    },
-    dateSuitabilityNote: {
-      en: '⚠ Overlaps 6:00 PM Din Tai Fung on Sun Dec 27 — cancel unselected booking ≥24 hrs ahead (by Sat Dec 26 at 6:00 PM).',
-      'zh-TW': '⚠ 與 12/27 18:00 Din Tai Fung 時段重疊——請於 12/26（週六）18:00 免費取消期限前擇一取消。',
     },
   },
   {
@@ -1297,12 +1289,12 @@ export const actionAlerts: readonly ActionAlert[] = [
     priority: 'critical',
     status: 'open',
     title: {
-      en: '2nd Family Vehicle (5 vs. 7 Seats), Flights, Avis & Zion Upgrade Check',
-      'zh-TW': '第二輛家庭租車（5 座 vs 7 人）、航班選位、Avis 險種與 Red Cliffs Lodge Zion 升等確認',
+      en: 'Flights, Avis Rentals (2nd Car Confirmed) & Zion Upgrade Check',
+      'zh-TW': '航班選位、兩輛 Avis 租車（第 2 輛已確認）與 Red Cliffs Lodge Zion 升等確認',
     },
     summary: {
-      en: 'Coordinate a 2nd family vehicle for Dec 21–28 (Avis Chevrolet Equinox seats 5 only vs. 7 travelers); attach AS 718 to Avis & verify card/auto insurance; re-confirm AS 718/AS 613 seats 19A/19B and assign seats on UA 1924 & UA 742; check Red Cliffs Lodge 4 Nightly Upgrade Awards status; pack partner-rate check-in ID (details in BookingVault).',
-      'zh-TW': '12/21–28 共 7 位家人同行但 Avis Chevrolet Equinox 僅 5 座，請協調第二輛家庭租車；將航班 AS 718 加入租車單並確認車險；重新確認 Alaska Airlines 19A/19B 座位並為 United Airlines UA 1924／UA 742 選位；查詢 Red Cliffs Lodge Zion 4 晚套房升等券結果；隨身備妥入住專案證件（詳見預訂保險箱）。',
+      en: "2nd family vehicle confirmed (Polin Wang's prepaid Avis Cadillac CT5, Dec 21–28, joining Shengfu's Equinox). Attach AS 718 to Shengfu's Avis booking & verify card/auto coverage and physical driver's licenses + credit cards for both Avis rentals; re-confirm AS 718/AS 613 seats 19A/19B and assign seats on UA 1924 & UA 742; check Red Cliffs Lodge 4 Nightly Upgrade Awards status; pack partner-rate check-in ID (details in BookingVault).",
+      'zh-TW': '第 2 輛家庭租車已確認（Polin Wang 預付 Avis Cadillac CT5，12/21–28，搭配 Shengfu 的 Chevrolet Equinox）。請將航班 AS 718 登錄至 Shengfu 的 Avis 訂單，並確認兩輛租車皆備妥實體駕照、實體信用卡與個人／信用卡車險；重新確認 Alaska Airlines 19A/19B 座位並為 United Airlines UA 1924／UA 742 選位；查詢 Red Cliffs Lodge Zion 4 晚套房升等券結果；隨身備妥入住專案證件（詳見預訂保險箱）。',
     },
     placeIds: [
       'mccarran-rent-a-car-center-avis',
@@ -1313,6 +1305,7 @@ export const actionAlerts: readonly ActionAlert[] = [
     travelerGroups: ['all', 'couples-dec19-21'],
     vaultItemIds: [
       'vault-car-avis-las',
+      'vault-car-avis-las-2',
       'vault-flight-as718',
       'vault-flight-as613',
       'vault-flight-ua1924',
@@ -1372,28 +1365,6 @@ export const actionAlerts: readonly ActionAlert[] = [
     placeIds: ['antelope-canyon-x-taadidiin-tours'],
     travelerGroups: ['all', 'dec26-antelope'],
     vaultItemIds: ['vault-tour-antelope-x'],
-  },
-  {
-    id: 'alert-06-dec27-aria-dinner-double-booking',
-    sortDeadlineIso: '2026-12-26T18:00:00-08:00',
-    deadlineLabel: {
-      en: 'Before Sat, Dec 26 at 6:00 PM PT',
-      'zh-TW': '免費取消期限：12/26（週六）18:00 前',
-    },
-    category: 'conflict',
-    priority: 'critical',
-    status: 'open',
-    title: {
-      en: 'Resolve Sun, Dec 27 (6:00 PM) ARIA Dinner Overlap: Blossom vs. Din Tai Fung',
-      'zh-TW': '解決 12/27（週日）18:00 ARIA 晚餐撞期：Blossom 烤鴨 vs. Din Tai Fung',
-    },
-    summary: {
-      en: 'Blossom (booked under Shengfu, Peking duck pre-reserved) overlaps Din Tai Fung (booked under Meiyin/Ariel, duplicating Tue Dec 22 DTF). Once Ariel chooses, cancel the unselected booking ≥24 hrs ahead by Sat Dec 26 at 6:00 PM.',
-      'zh-TW': '12/27 晚間 18:00 同時訂有 Blossom（已預留北京烤鴨）與 Din Tai Fung（與 12/22 晚餐重複）。請由 Ariel 決定保留哪一間，並務必於 12/26（週六）18:00 免費取消期限前取消另一筆訂位代號。',
-    },
-    placeIds: ['blossom-aria', 'din-tai-fung-aria'],
-    travelerGroups: ['all'],
-    vaultItemIds: ['vault-meal-blossom-dec27', 'vault-meal-dtf-dec27'],
   },
   {
     id: 'alert-07-sonoma-cutoffs-and-jan1-brunch',
@@ -1456,11 +1427,11 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
     sortDateIso: '2026-12-18T09:00:00-08:00',
     cutoffLabel: { en: 'Starting Fri, Dec 18', 'zh-TW': '12/18（週五）起' },
     summary: {
-      en: 'Red Cliffs Lodge Nightly Upgrade Awards window opens; re-confirm AS seats; coordinate 2nd vehicle',
-      'zh-TW': 'Red Cliffs Lodge Zion 升等券審核啟動；確認 Alaska Airlines 座位與第二輛家庭租車',
+      en: 'Red Cliffs Lodge Nightly Upgrade Awards window opens; re-confirm AS seats & Avis coverage (2nd family vehicle confirmed Dec 21–28)',
+      'zh-TW': 'Red Cliffs Lodge Zion 升等券審核啟動；確認 Alaska Airlines 座位與 Avis 車險（第 2 輛家庭租車已確認 12/21–28）',
     },
     placeId: 'red-cliffs-lodge-zion',
-    vaultItemIds: ['vault-hotel-zion-2', 'vault-car-avis-las', 'vault-flight-as718'],
+    vaultItemIds: ['vault-hotel-zion-2', 'vault-car-avis-las', 'vault-car-avis-las-2', 'vault-flight-as718'],
   },
   {
     id: 'cutoff-04-kabuto',
@@ -1472,6 +1443,17 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
     },
     placeId: 'kabuto-edomae-sushi',
     vaultItemIds: ['vault-meal-kabuto'],
+  },
+  {
+    id: 'cutoff-04b-avis-cadillac-24h',
+    sortDateIso: '2026-12-20T17:00:00-08:00',
+    cutoffLabel: { en: 'Sun, Dec 20 at 5:00 PM PT', 'zh-TW': '12/20（週日）17:00' },
+    summary: {
+      en: "Polin Wang's prepaid Avis Cadillac CT5 (2nd family vehicle) switches to higher <24-hr cancellation fee tier (unlock BookingVault for exact fee schedule)",
+      'zh-TW': 'Polin Wang 的預付 Avis Cadillac CT5（第 2 輛家庭租車）於取車前 24 小時起改採較高取消手續費級距（詳細費率請解鎖預訂保險箱）',
+    },
+    placeId: 'mccarran-rent-a-car-center-avis',
+    vaultItemIds: ['vault-car-avis-las-2'],
   },
   {
     id: 'cutoff-05-momofuku',
@@ -1546,17 +1528,6 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
       'vault-hotel-sonoma-2',
       'vault-hotel-sonoma-3',
     ],
-  },
-  {
-    id: 'cutoff-11-aria-dec27-overlap',
-    sortDateIso: '2026-12-26T18:00:00-08:00',
-    cutoffLabel: { en: 'Sat, Dec 26 at 6:00 PM PT', 'zh-TW': '12/26（週六）18:00' },
-    summary: {
-      en: 'Cancel unselected Sun Dec 27 6:00 PM ARIA dinner (Blossom vs. Din Tai Fung)',
-      'zh-TW': '取消 12/27 ARIA 未選定的重疊晚餐（Blossom 或 Din Tai Fung 擇一）',
-    },
-    placeId: 'blossom-aria',
-    vaultItemIds: ['vault-meal-blossom-dec27', 'vault-meal-dtf-dec27'],
   },
   {
     id: 'cutoff-12-el-dorado-nye',

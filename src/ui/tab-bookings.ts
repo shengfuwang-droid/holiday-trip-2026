@@ -4,8 +4,10 @@ import type {
   HotelStay,
   Locale,
   Place,
+  RentalCarSummary,
   TicketedAttraction,
   TravelerGroup,
+  TravelerMember,
   TripDataset,
 } from '../types/index.ts';
 import {
@@ -344,6 +346,88 @@ function renderTicketedAttractionCard(
   ]);
 }
 
+function renderRentalCarCard(
+  car: RentalCarSummary,
+  travelers: readonly TravelerMember[],
+  placesById: ReadonlyMap<string, Place>,
+  locale: Locale,
+  vaultCtx: VaultReadContext,
+): HTMLElement {
+  const avisPlace = placesById.get(car.placeId);
+  const driver = travelers.find((tr) => tr.id === car.driverId);
+  const driverName = driver ? t(driver.name, locale) : car.driverId;
+
+  const shortfall = car.secondVehicleShortfall;
+  const shortfallBanner = shortfall
+    ? el(
+        'div',
+        { className: shortfall.required ? 'callout-banner hazard' : 'callout-banner sage' },
+        [
+          el('p', {
+            className: 'callout-kicker tabular-nums',
+            text: `${shortfall.required ? '⚠' : '✓'} ${t(shortfall.windowLabel, locale)}`,
+          }),
+          el('p', {
+            className: 'body-copy',
+            text: t(shortfall.summary, locale),
+          }),
+        ],
+      )
+    : null;
+
+  return el(
+    'article',
+    {
+      className: 'editorial-card',
+      attrs: { 'data-rental-car': car.id },
+    },
+    [
+      el('div', { className: 'badge-row' }, [
+        avisPlace ? renderRegionBadge(avisPlace, locale) : null,
+        el('span', {
+          className: 'badge tabular-nums',
+          text: `${car.provider} · ${formatSeatsLabel(car.seats, locale)}`,
+        }),
+        el('span', {
+          className: 'badge badge-sage',
+          text: `👤 ${t(UI_LABELS.rentalCarDriverLabel, locale)}: ${driverName}`,
+        }),
+      ]),
+      el('h3', {
+        className: 'card-title',
+        text: `🚙 ${t(UI_LABELS.carRental, locale)}: ${t(car.vehicleLabel, locale)}`,
+      }),
+      shortfallBanner,
+      el('p', {
+        className: 'secondary-copy tabular-nums',
+        text: `🔑 ${t(car.pickUpTimeLabel, locale)} — ${t(car.pickUpNote, locale)}`,
+      }),
+      el('p', {
+        className: 'secondary-copy tabular-nums',
+        text: `🏁 ${t(car.dropOffTimeLabel, locale)} — ${t(car.dropOffNote, locale)}`,
+      }),
+      car.zionTunnelWidthNote
+        ? el('p', {
+            className: 'secondary-copy',
+            text: `⛰ ${t(car.zionTunnelWidthNote, locale)}`,
+          })
+        : null,
+      el(
+        'ul',
+        { className: 'secondary-copy' },
+        car.requirements.map((req) => el('li', { text: t(req, locale) })),
+      ),
+      avisPlace
+        ? el('div', { className: 'card-actions' }, [
+            renderGoogleMapsButton(avisPlace, locale),
+            avisPlace.phone ? renderPhoneButton(avisPlace.phone, locale) : null,
+          ])
+        : null,
+      renderInlineVaultSection([car.vaultItemId], locale, vaultCtx),
+    ],
+  );
+}
+
 export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
   const { dataset, filtered, placesById, locale, vaultCtx } = props;
 
@@ -363,57 +447,10 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
     ),
   ]);
 
-  // Section 3: Rental Car, 2nd Vehicle Shortfall, Smoke-Free Tram & Zion Shuttle
-  const car = dataset.rentalCar;
-  const avisPlace = placesById.get(car.placeId);
-
-  const carCard = el('article', { className: 'editorial-card' }, [
-    el('div', { className: 'badge-row' }, [
-      avisPlace ? renderRegionBadge(avisPlace, locale) : null,
-      el('span', {
-        className: 'badge tabular-nums',
-        text: `${car.provider} · ${formatSeatsLabel(car.seats, locale)}`,
-      }),
-    ]),
-    el('h3', {
-      className: 'card-title',
-      text: `🚙 ${t(UI_LABELS.carRental, locale)}: ${t(car.vehicleLabel, locale)}`,
-    }),
-    el('div', { className: 'callout-banner hazard' }, [
-      el('p', {
-        className: 'callout-kicker tabular-nums',
-        text: `⚠ ${t(car.secondVehicleShortfall.windowLabel, locale)}`,
-      }),
-      el('p', {
-        className: 'body-copy',
-        text: t(car.secondVehicleShortfall.summary, locale),
-      }),
-    ]),
-    el('p', {
-      className: 'secondary-copy tabular-nums',
-      text: `🔑 ${t(car.pickUpTimeLabel, locale)} — ${t(car.pickUpNote, locale)}`,
-    }),
-    el('p', {
-      className: 'secondary-copy tabular-nums',
-      text: `🏁 ${t(car.dropOffTimeLabel, locale)} — ${t(car.dropOffNote, locale)}`,
-    }),
-    el('p', {
-      className: 'secondary-copy',
-      text: `⛰ ${t(car.zionTunnelWidthNote, locale)}`,
-    }),
-    el(
-      'ul',
-      { className: 'secondary-copy' },
-      car.requirements.map((req) => el('li', { text: t(req, locale) })),
-    ),
-    avisPlace
-      ? el('div', { className: 'card-actions' }, [
-          renderGoogleMapsButton(avisPlace, locale),
-          avisPlace.phone ? renderPhoneButton(avisPlace.phone, locale) : null,
-        ])
-      : null,
-    renderInlineVaultSection([car.vaultItemId], locale, vaultCtx),
-  ]);
+  // Section 3: Rental Cars, Smoke-Free Tram & Zion Shuttle
+  const carCards = dataset.rentalCars.map((car) =>
+    renderRentalCarCard(car, dataset.travelers, placesById, locale, vaultCtx),
+  );
 
   const petCard = el('article', { className: 'editorial-card sandstone' }, [
     el('h3', { className: 'card-title', text: `🐾 ${t(UI_LABELS.petTravelHeading, locale)}` }),
@@ -426,7 +463,7 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
 
   const transitSection = el('section', { className: 'card-stack', id: 'sec-transit' }, [
     el('h2', { className: 'section-heading', text: t(UI_LABELS.transitSectionTitle, locale) }),
-    carCard,
+    ...carCards,
     renderSmokeFreeRouteCard(dataset.parkMgmAriaSmokeFreeRoute, placesById, locale, false),
     renderZionShuttleCard(dataset.dec26ZionShuttlePlan, placesById, locale, false),
     petCard,

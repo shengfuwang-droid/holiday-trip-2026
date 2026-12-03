@@ -47,8 +47,8 @@ export const travelers: readonly TravelerMember[] = [
       'zh-TW': '2026年12月21日 – 2027年1月2日',
     },
     accessibilityNotes: {
-      en: 'Flies TPA → LAS Mon Dec 21 (WN #4257), LAS → SFO Mon Dec 28 (UA 1924), and SFO → TPA Sat Jan 2 (UA 742); leads Dec 26 Zion shuttle day.',
-      'zh-TW': '搭乘 12/21 WN #4257（TPA → LAS）、12/28 UA 1924（LAS → SFO）及 1/2 UA 742（SFO → TPA）；12/26 帶領五人組搭乘 Zion 免費接駁車遊園。',
+      en: 'Flies TPA → LAS Mon Dec 21 (WN #4257), drives 2nd family rental car (Avis Cadillac CT5, Dec 21 5:00 PM – Dec 28 9:00 AM), flies LAS → SFO Mon Dec 28 (UA 1924) and SFO → TPA Sat Jan 2 (UA 742); leads Dec 26 Zion shuttle day.',
+      'zh-TW': '搭乘 12/21 WN #4257（TPA → LAS），駕駛第 2 輛家庭租車 Avis Cadillac CT5（12/21 17:00 – 12/28 09:00），續搭 12/28 UA 1924（LAS → SFO）及 1/2 UA 742（SFO → TPA）；12/26 帶領五人組搭乘 Zion 免費接駁車遊園。',
     },
   },
   {
@@ -62,8 +62,8 @@ export const travelers: readonly TravelerMember[] = [
       'zh-TW': '2026年12月21日 – 2027年1月2日',
     },
     accessibilityNotes: {
-      en: 'Holds ARIA Din Tai Fung bookings; deciding Sun Dec 27 6:00 PM dinner choice (Blossom Peking duck vs. Din Tai Fung).',
-      'zh-TW': 'ARIA Din Tai Fung 訂位人；待拍板決定 12/27（週日）18:00 晚餐選擇（Blossom 北京烤鴨或 Din Tai Fung）。',
+      en: 'Holds Tue Dec 22 ARIA Din Tai Fung booking; travels with Polin, Likuan Chen, Enyu & PJ on WN #4257, UA 1924, and Dec 26 Zion shuttle day.',
+      'zh-TW': '12/22（週二）ARIA Din Tai Fung 訂位人；與 Polin、Likuan Chen、Enyu 及 PJ 同行搭乘 WN #4257、UA 1924 與 12/26 Zion 免費接駁車日。',
     },
   },
   {
@@ -225,8 +225,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all', 'couples-dec19-21'],
     highlights: {
-      en: 'Tampa family & Likuan Chen land on WN #4257, Momofuku welcome dinner, 1228 Main artisan breakfast, The Wizard of Oz at Sphere (2:00 PM), and ARIA Din Tai Fung via indoor smoke-free route.',
-      'zh-TW': 'Polin & Meiyin 一家與 Likuan Chen 搭 WN #4257 抵達會合、Momofuku Las Vegas 迎賓晚餐、1228 Main 烘焙早餐、The Wizard of Oz at Sphere 沉浸式演出，以及循無菸路線享用 ARIA Din Tai Fung。',
+      en: "Tampa family & Likuan Chen land on WN #4257, Polin Wang picks up 2nd Avis Cadillac CT5 (5:00 PM), Momofuku welcome dinner, 1228 Main artisan breakfast, The Wizard of Oz at Sphere (2:00 PM), and ARIA Din Tai Fung via indoor smoke-free route.",
+      'zh-TW': 'Polin & Meiyin 一家與 Likuan Chen 搭 WN #4257 抵達會合並於 17:00 領取第 2 輛 Avis Cadillac CT5、Momofuku Las Vegas 迎賓晚餐、1228 Main 烘焙早餐、The Wizard of Oz at Sphere 沉浸式演出，以及循無菸路線享用 ARIA Din Tai Fung。',
     },
   },
   {
@@ -271,8 +271,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all'],
     highlights: {
-      en: 'Scenic return drive gaining 1 hour into Pacific Time, optional St. George Dinosaur Site stop, and ARIA 6:00 PM celebration dinner (Blossom Peking duck vs. Din Tai Fung — resolve by Dec 26).',
-      'zh-TW': '由 Springdale 開車返回 Las Vegas（跨時區賺回 1 小時）、可順遊 St. George Dinosaur Discovery Site，晚間於 ARIA 享用 18:00 晚餐（Blossom 烤鴨或 Din Tai Fung，12/26 前擇一）。',
+      en: 'Scenic return drive gaining 1 hour into Pacific Time, optional St. George Dinosaur Site stop, and confirmed ARIA 6:00 PM celebration dinner at Blossom (Peking duck pre-reserved) via Vdara smoke-free route.',
+      'zh-TW': '由 Springdale 開車返回 Las Vegas（跨時區賺回 1 小時）、可順遊 St. George Dinosaur Discovery Site，晚間循 Vdara 無菸路線於 ARIA Blossom 享用 18:00 北京烤鴨團圓晚餐。',
     },
   },
   {
@@ -294,8 +294,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all'],
     highlights: {
-      en: 'Early Avis SUV drop-off, AS 613 & UA 1924 morning flights LAS → SFO arriving ~45 min apart, laundry, rest & repacking before Sonoma.',
-      'zh-TW': '清晨歸還 Avis 租車，搭乘 AS 613 與 UA 1924 班機先後抵達 SFO，返家休息洗衣並整理 Sonoma 跨年行囊。',
+      en: "Morning Avis drop-offs (Shengfu's Equinox ~8:15 AM & Polin's Cadillac CT5 9:00 AM), AS 613 & UA 1924 morning flights LAS → SFO arriving ~45 min apart, laundry, rest & repacking before Sonoma.",
+      'zh-TW': '上午依序歸還兩輛 Avis 租車（Shengfu 的 Chevrolet Equinox 約 08:15、Polin 的 Cadillac CT5 09:00），搭乘 AS 613 與 UA 1924 班機先後抵達 SFO，返家休息洗衣並整理 Sonoma 跨年行囊。',
     },
   },
   {

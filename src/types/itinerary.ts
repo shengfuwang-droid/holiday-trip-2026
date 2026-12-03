@@ -187,7 +187,7 @@ export interface RentalCarSummary {
   readonly driverId: TravelerId;
   readonly vehicleLabel: LocalizedText;
   readonly seats: number;
-  readonly zionTunnelWidthNote: LocalizedText;
+  readonly zionTunnelWidthNote?: LocalizedText;
   readonly pickUpDate: string;
   readonly pickUpTimeLabel: LocalizedText;
   readonly pickUpNote: LocalizedText;
@@ -195,7 +195,7 @@ export interface RentalCarSummary {
   readonly dropOffTimeLabel: LocalizedText;
   readonly dropOffNote: LocalizedText;
   readonly requirements: readonly LocalizedText[];
-  readonly secondVehicleShortfall: {
+  readonly secondVehicleShortfall?: {
     readonly required: boolean;
     readonly windowLabel: LocalizedText;
     readonly summary: LocalizedText;
@@ -393,7 +393,7 @@ export interface TripDataset {
   readonly dayPlans: readonly DayPlan[];
   readonly flights: readonly FlightSegment[];
   readonly hotelStays: readonly HotelStay[];
-  readonly rentalCar: RentalCarSummary;
+  readonly rentalCars: readonly RentalCarSummary[];
   readonly dec26ZionShuttlePlan: CarFreeShuttlePlan;
   readonly parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide;
   readonly diningPlan: readonly DiningReservation[];

@@ -511,9 +511,23 @@ export function validateDataset(
     }
   }
 
-  // Rental Car
-  checkPlaceRef(dataset.rentalCar.placeId, 'rentalCar.placeId');
-  checkVaultRef(dataset.rentalCar.vaultItemId, 'rentalCar.vaultItemId');
+  // Rental Cars
+  if (dataset.rentalCars.length === 0) {
+    errors.push('Expected at least 1 RentalCarSummary in dataset.rentalCars.');
+  }
+  const travelerIdSet = new Set(dataset.travelers.map((tr) => tr.id));
+  const rentalCarIds = new Set<string>();
+  for (const car of dataset.rentalCars) {
+    if (rentalCarIds.has(car.id)) {
+      errors.push(`Duplicate RentalCarSummary ID: "${car.id}".`);
+    }
+    rentalCarIds.add(car.id);
+    if (travelerIdSet.size > 0 && !travelerIdSet.has(car.driverId)) {
+      errors.push(`RentalCarSummary(${car.id}) references unknown driverId "${car.driverId}".`);
+    }
+    checkPlaceRef(car.placeId, `RentalCarSummary(${car.id}).placeId`);
+    checkVaultRef(car.vaultItemId, `RentalCarSummary(${car.id}).vaultItemId`);
+  }
 
   // Dec 26 Shuttle Plan
   for (const step of dataset.dec26ZionShuttlePlan.steps) {
@@ -709,9 +723,14 @@ export function validateDataset(
       errors.push(`Expected 13 total HotelRoomAssignments across 4 stays, found ${totalRooms}.`);
     }
 
-    // 14 Dining Reservations
-    if (dataset.diningPlan.length !== 14) {
-      errors.push(`Expected 14 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
+    // 2 Confirmed Family Rental Cars
+    if (dataset.rentalCars.length < 2) {
+      errors.push(`Expected at least 2 RentalCarSummary entries, found ${dataset.rentalCars.length}.`);
+    }
+
+    // 13 Dining Reservations
+    if (dataset.diningPlan.length !== 13) {
+      errors.push(`Expected 13 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
     }
 
     // 2 Ticketed Attractions

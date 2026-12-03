@@ -429,7 +429,7 @@ export const placesZionSonoma: readonly Place[] = [
       'zh-TW': '【Zion National Park 唯一寵物友善步道】可繫繩攜帶寵物同行散步！',
     },
     operationalStatus: 'open',
-    statusBadge: { en: 'Sole Pet-Friendly Zion Trail', 'zh-TW': '園內唯一可帶寵物平坦步道' },
+    statusBadge: { en: 'Sunny Flat Paved Trail', 'zh-TW': '向陽平坦柏油步道' },
     statusSummary: {
       en: 'Open 24/7 year-round including Christmas Day and shuttle days, with open views of The Watchman and Virgin River bridges.',
       'zh-TW': '全年全天候開放（聖誕節與接駁車管制日皆可步行進入），沿途飽覽 The Watchman 赤色岩峰與 Virgin River 溪流橋景。',

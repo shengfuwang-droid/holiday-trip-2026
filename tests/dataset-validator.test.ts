@@ -109,28 +109,30 @@ function makeMinimalDataset(placeId = 'sample-hotel'): TripDataset {
     ],
     flights: [],
     hotelStays: [],
-    rentalCar: {
-      id: 'rental-avis',
-      provider: 'Avis',
-      placeId,
-      driverId: 'shengfu',
-      vehicleLabel: { en: 'Compact SUV', 'zh-TW': '中型休旅租車' },
-      seats: 5,
-      zionTunnelWidthNote: { en: 'Fits tunnel', 'zh-TW': '符合隧道寬度限制' },
-      pickUpDate: '2026-12-19',
-      pickUpTimeLabel: { en: '10:00 AM', 'zh-TW': '上午 10:00' },
-      pickUpNote: { en: 'Airport center', 'zh-TW': '機場租車中心取車' },
-      dropOffDate: '2026-12-28',
-      dropOffTimeLabel: { en: '8:15 AM', 'zh-TW': '上午 8:15' },
-      dropOffNote: { en: 'Early return', 'zh-TW': '提早還車搭乘接駁車' },
-      requirements: [],
-      secondVehicleShortfall: {
-        required: true,
-        windowLabel: { en: 'Dec 21–28', 'zh-TW': '12月21日–28日' },
-        summary: { en: 'Need 2nd vehicle', 'zh-TW': '需安排第二輛家庭租車' },
+    rentalCars: [
+      {
+        id: 'rental-avis',
+        provider: 'Avis',
+        placeId,
+        driverId: 'shengfu',
+        vehicleLabel: { en: 'Compact SUV', 'zh-TW': '中型休旅租車' },
+        seats: 5,
+        zionTunnelWidthNote: { en: 'Fits tunnel', 'zh-TW': '符合隧道寬度限制' },
+        pickUpDate: '2026-12-19',
+        pickUpTimeLabel: { en: '10:00 AM', 'zh-TW': '上午 10:00' },
+        pickUpNote: { en: 'Airport center', 'zh-TW': '機場租車中心取車' },
+        dropOffDate: '2026-12-28',
+        dropOffTimeLabel: { en: '8:15 AM', 'zh-TW': '上午 8:15' },
+        dropOffNote: { en: 'Early return', 'zh-TW': '提早還車搭乘接駁車' },
+        requirements: [],
+        secondVehicleShortfall: {
+          required: false,
+          windowLabel: { en: 'Dec 21–28', 'zh-TW': '12月21日–28日' },
+          summary: { en: '2nd vehicle confirmed', 'zh-TW': '已確認第二輛家庭租車' },
+        },
+        vaultItemId: 'vault-sample-1',
       },
-      vaultItemId: 'vault-sample-1',
-    },
+    ],
     dec26ZionShuttlePlan: {
       id: 'zion-shuttle',
       date: '2026-12-26',
@@ -454,5 +456,36 @@ describe('validateDataset seam', () => {
         e.includes('GuideEntry(guide-dangling-comment) references unknown unresolvedCommentId "doco.RESOLVED_ID"'),
       ),
     ).toBe(true);
+  });
+
+  it('rejects empty rentalCars arrays and duplicate rentalCar IDs', () => {
+    const place = makeValidPlace();
+    const emptyCarsRes = validateDataset(
+      { ...makeMinimalDataset(), rentalCars: [] },
+      [place],
+      {
+        expectedPlaceCount: 1,
+        knownVaultItemIds: new Set(['vault-sample-1']),
+        enforceFullTripInvariants: false,
+      },
+    );
+    expect(emptyCarsRes.valid).toBe(false);
+    expect(emptyCarsRes.errors.some((e) => e.includes('Expected at least 1 RentalCarSummary'))).toBe(
+      true,
+    );
+
+    const base = makeMinimalDataset();
+    const firstCar = base.rentalCars[0]!;
+    const dupCarsRes = validateDataset(
+      { ...base, rentalCars: [firstCar, { ...firstCar }] },
+      [place],
+      {
+        expectedPlaceCount: 1,
+        knownVaultItemIds: new Set(['vault-sample-1']),
+        enforceFullTripInvariants: false,
+      },
+    );
+    expect(dupCarsRes.valid).toBe(false);
+    expect(dupCarsRes.errors.some((e) => e.includes('Duplicate RentalCarSummary ID'))).toBe(true);
   });
 });
