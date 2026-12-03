@@ -72,7 +72,16 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(tripDataset.diningPlan.length).toBe(13);
     expect(tripDataset.guideSections.length).toBe(8);
     expect(tripDataset.guideEntries.length).toBe(68);
-    expect(tripDataset.actionAlerts.length).toBe(4);
+    expect(tripDataset.actionAlerts.length).toBe(3);
+    expect(tripDataset.actionAlerts.map((a) => a.id)).toEqual([
+      'alert-02-second-vehicle-flights-nua-id',
+      'alert-03-kabuto-allergy-and-wynn-credits',
+      'alert-04-antelope-waivers-and-navigation',
+    ]);
+    expect(tripDataset.chronologicalCutoffs.length).toBe(12);
+    expect(
+      tripDataset.chronologicalCutoffs.some((c) => c.id === 'cutoff-03-zion-nua-window'),
+    ).toBe(false);
     expect(tripDataset.unresolvedComments).toEqual([]);
   });
 

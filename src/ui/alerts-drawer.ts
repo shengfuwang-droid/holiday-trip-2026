@@ -139,7 +139,7 @@ export function createAlertsDrawerDialog(props: AlertsDrawerProps): AlertsDialog
         { className: 'divider-list' },
         sortedCutoffs.map((cutoff) => {
           const place = cutoff.placeId ? placesById.get(cutoff.placeId) : undefined;
-          return el('div', { className: 'divider-item' }, [
+          return el('div', { className: 'divider-item', attrs: { 'data-cutoff-id': cutoff.id } }, [
             el('div', { className: 'badge-row' }, [
               el('span', {
                 className: 'badge badge-time tabular-nums',
@@ -169,18 +169,24 @@ export function createAlertsDrawerDialog(props: AlertsDrawerProps): AlertsDialog
         'div',
         { className: 'divider-list' },
         restrictedVenues.map((venue) =>
-          el('div', { className: 'divider-item' }, [
-            el('div', { className: 'badge-row' }, [
-              renderRegionBadge(venue, locale),
-              renderOperationalStatusBadge(venue, locale),
-            ]),
-            el('h4', { className: 'card-title', text: t(venue.name, locale) }),
-            el('p', {
-              className: 'secondary-copy tabular-nums',
-              text: t(venue.statusSummary, locale),
-            }),
-            el('div', { className: 'card-actions' }, [renderGoogleMapsButton(venue, locale)]),
-          ]),
+          el(
+            'div',
+            { className: 'divider-item', attrs: { 'data-closure-place': venue.id } },
+            [
+              el('div', { className: 'badge-row' }, [
+                renderRegionBadge(venue, locale),
+                renderOperationalStatusBadge(venue, locale),
+              ]),
+              el('h4', { className: 'card-title', text: t(venue.name, locale) }),
+              el('p', {
+                className: 'secondary-copy tabular-nums',
+                text: t(venue.statusSummary, locale),
+              }),
+              venue.operationalStatus !== 'permanently-closed'
+                ? el('div', { className: 'card-actions' }, [renderGoogleMapsButton(venue, locale)])
+                : null,
+            ],
+          ),
         ),
       ),
     ]),

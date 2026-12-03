@@ -58,7 +58,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(menuTrigger?.getAttribute('aria-controls')).toBe('header-menu-panel');
     expect(menuTrigger?.hasAttribute('aria-haspopup')).toBe(false);
     expect(menuTrigger?.textContent).toContain('Menu');
-    expect(menuTrigger?.textContent).toContain('4');
+    expect(menuTrigger?.textContent).toContain('3');
     expect(menuPanel?.hidden).toBe(true);
 
     // Open header dropdown menu and inspect utility items
@@ -69,7 +69,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     const alertsBtn = root.querySelector<HTMLButtonElement>('#btn-open-alerts');
     expect(alertsBtn).not.toBeNull();
     expect(alertsBtn?.closest('#header-menu-panel')).toBe(menuPanel);
-    expect(alertsBtn?.textContent).toContain('4');
+    expect(alertsBtn?.textContent).toContain('3');
 
     const vaultBtn = root.querySelector<HTMLButtonElement>('#btn-vault-status');
     expect(vaultBtn?.closest('#header-menu-panel')).toBe(menuPanel);
@@ -410,7 +410,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
   });
 
-  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 4 open alerts, chronological cutoffs (incl. Dec 20 5 PM prepaid Avis 24-hr tier cutoff), 2nd car confirmed note, and 2026 closures (with resolved pet fees, doc comment & Dec 27 overlap cleared)', () => {
+  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 3 high-consequence open alerts, 12 chronological cutoffs (omitting alert-07 & cutoff-03), and 2026 closures without Google Maps buttons on permanently-closed venues', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -424,18 +424,60 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(dialog).not.toBeNull();
     expect(dialog?.open).toBe(true);
 
+    // Strictly 3 high-consequence open ActionAlerts (alert-07 removed)
+    const alertCards = Array.from(dialog?.querySelectorAll<HTMLElement>('article.editorial-card') ?? []);
+    expect(alertCards.map((card) => card.id)).toEqual([
+      'alert-02-second-vehicle-flights-nua-id',
+      'alert-03-kabuto-allergy-and-wynn-credits',
+      'alert-04-antelope-waivers-and-navigation',
+    ]);
+    expect(dialog?.querySelector('#alert-07-sonoma-cutoffs-and-jan1-brunch')).toBeNull();
+
+    // alert-02 has zero driving Maps buttons (packing physical IDs/cards & online UA seats)
+    const alert02 = dialog?.querySelector<HTMLElement>('#alert-02-second-vehicle-flights-nua-id');
+    expect(alert02?.textContent).toContain('Pack Physical Licenses/Cards, Partner Check-In ID & Assign UA Seats');
+    expect(alert02?.querySelectorAll('a.btn-maps').length).toBe(0);
+
+    // alert-03 links only KABUTO EDOMAE SUSHI — zero Jardin/Awakening/Tableau/Terrace Pointe navigate buttons
+    const alert03 = dialog?.querySelector<HTMLElement>('#alert-03-kabuto-allergy-and-wynn-credits');
+    expect(alert03?.textContent).toContain('KABUTO EDOMAE SUSHI Allergy Notice & 24-Hr Cancel Cutoff');
+    const alert03MapButtons = Array.from(alert03?.querySelectorAll<HTMLAnchorElement>('a.btn-maps') ?? []);
+    expect(alert03MapButtons.length).toBe(1);
+    expect(alert03MapButtons[0]?.textContent).toContain('KABUTO EDOMAE SUSHI');
+    const allAlertMapText = alertCards
+      .flatMap((c) => Array.from(c.querySelectorAll('a.btn-maps')).map((a) => a.textContent ?? ''))
+      .join(' ');
+    expect(allAlertMapText).not.toContain('Jardin');
+    expect(allAlertMapText).not.toContain('Awakening');
+
+    // Strictly 12 real chronological cutoffs (cutoff-03 non-cutoff removed)
+    const cutoffRows = Array.from(dialog?.querySelectorAll<HTMLElement>('[data-cutoff-id]') ?? []);
+    expect(cutoffRows.length).toBe(12);
+    expect(dialog?.querySelector('[data-cutoff-id="cutoff-03-zion-nua-window"]')).toBeNull();
+
     const dialogText = dialog?.textContent ?? '';
     expect(dialogText).not.toContain('doco.kJ4K7BKtuXFsDvENuWTLNA');
     expect(dialogText).not.toContain('Remaining Pet Fee');
     expect(dialogText).not.toContain('ARIA Dinner Overlap');
     expect(dialogText).toContain('Zion Canyon Hot Springs');
-    expect(dialogText).toContain('2nd Car Confirmed');
     expect(dialogText).toContain('Sun, Dec 20 at 5:00 PM PT');
     expect(dialogText).toContain('Avis Cadillac CT5');
     expect(dialogText).toContain('Room 1 pet fee removed Dec 1');
     expect(dialogText).toContain('Jardin');
     expect(dialogText).toContain('Awakening');
     expect(dialogText).toContain('Castle Dome Café');
+
+    // Permanently-closed venues render their warning text WITHOUT a Google Maps navigate button
+    for (const closedId of ['jardin-encore', 'awakening-wynn-theater']) {
+      const closedRow = dialog?.querySelector<HTMLElement>(`[data-closure-place="${closedId}"]`);
+      expect(closedRow).not.toBeNull();
+      expect(closedRow?.querySelectorAll('a.btn-maps').length).toBe(0);
+    }
+    // Non-permanently-closed restricted venues (e.g. holiday-schedule-warning) retain their Maps button
+    const hotSpringsRow = dialog?.querySelector<HTMLElement>(
+      '[data-closure-place="zion-canyon-hot-springs"]',
+    );
+    expect(hotSpringsRow?.querySelectorAll('a.btn-maps').length).toBe(1);
 
     // Escape closes the dialog cleanly
     dialog?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

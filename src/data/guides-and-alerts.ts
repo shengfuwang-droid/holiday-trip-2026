@@ -1282,32 +1282,26 @@ export const actionAlerts: readonly ActionAlert[] = [
     id: 'alert-02-second-vehicle-flights-nua-id',
     sortDeadlineIso: '2026-12-18T09:00:00-08:00',
     deadlineLabel: {
-      en: 'Starting Fri, Dec 18, 2026',
-      'zh-TW': '12/18（週五）起確認',
+      en: 'Before Departure · Fri, Dec 18, 2026',
+      'zh-TW': '出發前（2026/12/18 週五前）',
     },
     category: 'logistics',
     priority: 'critical',
     status: 'open',
     title: {
-      en: 'Flights, Avis Rentals (2nd Car Confirmed) & Zion Upgrade Check',
-      'zh-TW': '航班選位、兩輛 Avis 租車（第 2 輛已確認）與 Red Cliffs Lodge Zion 升等確認',
+      en: 'Pack Physical Licenses/Cards, Partner Check-In ID & Assign UA Seats',
+      'zh-TW': '備妥實體駕照信用卡、飯店專案證件與 UA 選位',
     },
     summary: {
-      en: "2nd family vehicle confirmed (Polin Wang's prepaid Avis Cadillac CT5, Dec 21–28, joining Shengfu's Equinox). Attach AS 718 to Shengfu's Avis booking & verify card/auto coverage and physical driver's licenses + credit cards for both Avis rentals; re-confirm AS 718/AS 613 seats 19A/19B and assign seats on UA 1924 & UA 742; check Red Cliffs Lodge 4 Nightly Upgrade Awards status; pack partner-rate check-in ID (details in BookingVault).",
-      'zh-TW': '第 2 輛家庭租車已確認（Polin Wang 預付 Avis Cadillac CT5，12/21–28，搭配 Shengfu 的 Chevrolet Equinox）。請將航班 AS 718 登錄至 Shengfu 的 Avis 訂單，並確認兩輛租車皆備妥實體駕照、實體信用卡與個人／信用卡車險；重新確認 Alaska Airlines 19A/19B 座位並為 United Airlines UA 1924／UA 742 選位；查詢 Red Cliffs Lodge Zion 4 晚套房升等券結果；隨身備妥入住專案證件（詳見預訂保險箱）。',
+      en: "Pack physical driver's licenses + physical credit cards for both Shengfu Wang & Polin Wang (required at the Avis LAS counter to avoid rental denial); pack partner-rate check-in ID for Red Cliffs Lodge Zion & The Lodge at Sonoma Resort (required at check-in to keep the partner rate; details in BookingVault); assign seats on United Airlines UA 1924 & UA 742 so the family isn't split up.",
+      'zh-TW':
+        'Shengfu Wang 與 Polin Wang 皆須隨身攜帶實體駕照與實體信用卡（於 Avis LAS 租車櫃檯取車必備，避免遭拒取車）；隨身備妥 Red Cliffs Lodge Zion 與 The Lodge at Sonoma Resort 企業專案入住證件（辦理入住時須出示以維持專案房價，詳見預訂保險箱）；提前為 United Airlines UA 1924 與 UA 742 選位，避免家人在機上座位分散。',
     },
-    placeIds: [
-      'mccarran-rent-a-car-center-avis',
-      'red-cliffs-lodge-zion',
-      'sfo-airport',
-      'harry-reid-international-airport-las',
-    ],
+    placeIds: [],
     travelerGroups: ['all', 'couples-dec19-21'],
     vaultItemIds: [
       'vault-car-avis-las',
       'vault-car-avis-las-2',
-      'vault-flight-as718',
-      'vault-flight-as613',
       'vault-flight-ua1924',
       'vault-flight-ua742',
       'vault-hotel-zion-1',
@@ -1326,23 +1320,17 @@ export const actionAlerts: readonly ActionAlert[] = [
     priority: 'high',
     status: 'open',
     title: {
-      en: 'Kabuto Allergy / Cancel Cutoff & Wynn Bilt Breakfast/Spa Reservations',
-      'zh-TW': 'KABUTO EDOMAE SUSHI 過敏通報／免費取消期限 & Wynn Bilt 早餐水療預約',
+      en: 'KABUTO EDOMAE SUSHI Allergy Notice & 24-Hr Cancel Cutoff',
+      'zh-TW': 'KABUTO EDOMAE SUSHI 過敏食材通報與 24 小時免費取消期限',
     },
     summary: {
-      en: 'Report any food allergies to Kabuto ≥24 hrs before Sunday\'s 5:30 PM omakase (free cancel cutoff Sat Dec 19 at 5:30 PM). Also reserve Tableau & Terrace Pointe Café for Wynn Bilt breakfast credits (Jardin & Awakening are permanently closed).',
-      'zh-TW': '請於週六 17:30 免費取消期限前向 KABUTO EDOMAE SUSHI 回報是否有過敏食材；並提前預約 Wynn 的 Tableau、Terrace Pointe Café 早餐與 The Spa at Wynn / Encore 以善用 Bilt 折抵禮遇（Jardin 與 Awakening 已永久歇業）。',
+      en: "Report any food allergies to KABUTO EDOMAE SUSHI at least 24 hours before Sunday's 5:30 PM omakase (late cancellations after Sat, Dec 19 at 5:30 PM PT incur a cancellation fee).",
+      'zh-TW':
+        '請於週日 17:30 無菜單料理用餐前至少 24 小時向 KABUTO EDOMAE SUSHI 通報任何過敏食材（超過 12/19（週六）17:30 PT 免費取消期限後取消將收取取消費用）。',
     },
-    placeIds: [
-      'kabuto-edomae-sushi',
-      'tableau-wynn',
-      'terrace-pointe-cafe-wynn',
-      'the-spa-at-wynn-and-encore',
-      'jardin-encore',
-      'awakening-wynn-theater',
-    ],
+    placeIds: ['kabuto-edomae-sushi'],
     travelerGroups: ['all', 'couples-dec19-21'],
-    vaultItemIds: ['vault-meal-kabuto', 'vault-hotel-wynn-1'],
+    vaultItemIds: ['vault-meal-kabuto'],
   },
   {
     id: 'alert-04-antelope-waivers-and-navigation',
@@ -1365,33 +1353,6 @@ export const actionAlerts: readonly ActionAlert[] = [
     placeIds: ['antelope-canyon-x-taadidiin-tours'],
     travelerGroups: ['all', 'dec26-antelope'],
     vaultItemIds: ['vault-tour-antelope-x'],
-  },
-  {
-    id: 'alert-07-sonoma-cutoffs-and-jan1-brunch',
-    sortDeadlineIso: '2026-12-29T17:45:00-08:00',
-    deadlineLabel: {
-      en: 'Before Tue, Dec 29 at 5:45 PM PT',
-      'zh-TW': '免費取消期限：12/29（週二）17:45 前',
-    },
-    category: 'open-meal',
-    priority: 'medium',
-    status: 'open',
-    title: {
-      en: "Sonoma Dining Cutoffs & Unbooked Fri, Jan 1 New Year's Day Brunch",
-      'zh-TW': 'Sonoma 跨年餐廳取消期限 & 預約 1/1 元旦早午餐（Layla at MacArthur Place）',
-    },
-    summary: {
-      en: 'El Dorado Kitchen NYE 48-hr cancel cutoff is Tue Dec 29 at 5:45 PM (Wit & Wisdom Dec 30 cutoff is Tue Dec 29 at 6:00 PM). Since Wit & Wisdom is CLOSED Fri Jan 1, consider booking Layla at MacArthur Place on OpenTable for New Year\'s Day brunch.',
-      'zh-TW': '12/29 17:45 為跨年夜 El Dorado Kitchen 48 小時免費取消期限（18:00 為 Wit & Wisdom 期限）。因下榻飯店內 Wit & Wisdom 於 1/1 元旦公休，建議提前於 OpenTable 預訂鄰近的 Layla at MacArthur Place 享用元旦早午餐。',
-    },
-    placeIds: [
-      'el-dorado-kitchen',
-      'wit-and-wisdom-sonoma',
-      'layla-at-macarthur-place',
-      'basque-boulangerie-cafe',
-    ],
-    travelerGroups: ['all'],
-    vaultItemIds: ['vault-meal-el-dorado-kitchen', 'vault-meal-wit-and-wisdom'],
   },
 ];
 
@@ -1421,17 +1382,6 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
       'vault-hotel-parkmgm-2',
       'vault-hotel-parkmgm-3',
     ],
-  },
-  {
-    id: 'cutoff-03-zion-nua-window',
-    sortDateIso: '2026-12-18T09:00:00-08:00',
-    cutoffLabel: { en: 'Starting Fri, Dec 18', 'zh-TW': '12/18（週五）起' },
-    summary: {
-      en: 'Red Cliffs Lodge Nightly Upgrade Awards window opens; re-confirm AS seats & Avis coverage (2nd family vehicle confirmed Dec 21–28)',
-      'zh-TW': 'Red Cliffs Lodge Zion 升等券審核啟動；確認 Alaska Airlines 座位與 Avis 車險（第 2 輛家庭租車已確認 12/21–28）',
-    },
-    placeId: 'red-cliffs-lodge-zion',
-    vaultItemIds: ['vault-hotel-zion-2', 'vault-car-avis-las', 'vault-car-avis-las-2', 'vault-flight-as718'],
   },
   {
     id: 'cutoff-04-kabuto',
