@@ -4,6 +4,15 @@ Related pages: [Wiki Index](./index.md) • [Daily Sync Protocol](./daily-sync-p
 
 Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus `2026-11-29` Option B Google Drive single-file HTML publication milestones and `2026-11-30` active dual-target GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`) + Google Drive (`Holiday_Trip_Companion.html`) delivery and 4-step parity verification milestones.
 
+## 2026-12-03 — Consequence-Only To-Do Alerts, Cutoffs & Closed-Venue Maps Cleanup (`shengfuwang-droid/holiday-trip-2026@2086cfc`)
+
+- **Executed On:** `2026-12-03` (`12:26-08:00` Pacific Time / `2026-12-03T20:26Z` UTC), building on `shengfuwang-droid/holiday-trip-2026@852f2c0` (Master Doc baseline unchanged at `rev 242`, zero upstream `mutate` calls).
+- **Alerts, Cutoffs & Closed-Venue Cleanup (`shengfuwang-droid/holiday-trip-2026@2086cfc`, [User Preferences](./user-preferences.md)):**
+  - Pruned `actionAlerts` in `src/data/guides-and-alerts.ts` from `4` to `3` consequence-only To-Dos: removed optional `alert-07-sonoma-cutoffs-and-jan1-brunch`, tightened `alert-02-second-vehicle-flights-nua-id` to physical licenses/cards for both `Shengfu Wang` & `Polin Wang`, partner-rate check-in ID for `Red Cliffs Lodge Zion` (`vault-hotel-zion-1`, `vault-hotel-zion-2`) & `The Lodge at Sonoma Resort` (`vault-hotel-sonoma-3`), and `United Airlines UA 1924`/`UA 742` seat assignment (`placeIds: []`), tightened `alert-03-kabuto-allergy-and-wynn-credits` strictly to `KABUTO EDOMAE SUSHI` 24-hr allergy notice & cancel cutoff (`placeIds: ['kabuto-edomae-sushi']`, `vaultItemIds: ['vault-meal-kabuto']`), and kept `alert-04-antelope-waivers-and-navigation` intact.
+  - Pruned `chronologicalCutoffs` from `13` to `12` real cancellation/fee-tier/waiver deadlines by removing non-cutoff `cutoff-03-zion-nua-window`.
+  - Updated `src/ui/alerts-drawer.ts` so `closuresSection` omits `renderGoogleMapsButton` when `venue.operationalStatus === 'permanently-closed'` (`Jardin` and `Awakening`), while keeping all `115/115` `Place` records at 100% HTTPS Google Maps coverage.
+- **Verification:** Passed full `npm run check` (`134/134` Vitest tests across `12` test files, `115/115` HTTPS Google Maps, `1882` validated bilingual `en` + `zh-TW` fields, `0` secret leaks across `129` scanned files) and shipped end-to-end via the full 4-step `npm run ship`.
+
 ## 2026-12-03 — Fast PWA Update Freshness (`Ticket 09`, `shengfuwang-droid/holiday-trip-2026@dbb8d75`)
 
 - **Executed On:** `2026-12-03` (`12:13-08:00` Pacific Time / `2026-12-03T20:13Z` UTC), building on `shengfuwang-droid/holiday-trip-2026@a7815dd` (Master Doc baseline unchanged at `rev 242`, zero upstream `mutate` calls).
