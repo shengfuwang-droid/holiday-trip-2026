@@ -5,3 +5,5 @@ export * from './workspace-client.ts';
 export * from './diff-engine.ts';
 export * from './brief-formatter.ts';
 export * from './cli-options.ts';
+export * from './sentinel.ts';
+

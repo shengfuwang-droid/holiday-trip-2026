@@ -8,7 +8,9 @@ import {
   evaluateSyncCadence,
   formatCadenceBrief,
   formatChiefOfStaffSyncBrief,
+  formatSentinelBrief,
   parseSyncCliArgs,
+  runSentinelPoll,
   runUpstreamSyncCheck,
 } from '../src/sync/index.ts';
 import type { SyncState } from '../src/types/index.ts';
@@ -127,17 +129,18 @@ function printHelp(): void {
       'Strictly read-only daily Master Google Doc sync check (through 2027-01-03).',
       '',
       'Options:',
+      '  --sentinel              Clean-tree-safe 3-state cron sentinel poll (STOP_CRON_TRIP_COMPLETED | NOOP_UNCHANGED | INGEST_AND_SHIP)',
       '  --dry-run               Poll upstream read-only without updating data/sync-state.json',
       '  --json                  Emit structured JSON report to stdout',
       '  --check-cadence         Evaluate Pacific day rollover, 18h staleness & 2027-01-03 horizon without polling',
       '  --redact                Redact confirmation codes, eTickets, rates & private URLs (default)',
-      '  --no-redact             Disable redaction in local terminal inspection (blocked in CI)',
-      '  --update-timestamp      Update lastCheckedAt when upstream is UNCHANGED (default)',
+      '  --no-redact             Disable redaction in local terminal inspection (blocked in CI and with --sentinel)',
+      '  --update-timestamp      Update lastCheckedAt when upstream is UNCHANGED (default; forbidden with --sentinel)',
       '  --no-update-timestamp   Do not update lastCheckedAt when upstream is UNCHANGED',
       '  --max-age-hours <N>     Cadence freshness window in hours (default: 18)',
       '  --now <ISO>             Override evaluation timestamp (ISO-8601)',
       '  --skip-gates            Skip automatic npm run validate + npm run build on CHANGED',
-      '  --publish-drive         Execute npm run ship after sync check (requires clean git status when origin is configured)',
+      '  --publish-drive         Execute npm run ship after sync check (requires clean git status; forbidden with --sentinel)',
       '  -h, --help              Show this help message',
     ].join('\n'),
   );
@@ -168,6 +171,25 @@ async function main(): Promise<void> {
 
   const secretsManifest = loadOptionalLocalSecretsManifest();
   const client = createCliWorkspaceSyncClient();
+
+  if (cliArgs.sentinel) {
+    const sentinelReport = await runSentinelPoll({
+      baseline,
+      client,
+      cacheDir,
+      knownPlaces: places,
+      secretsManifest,
+      dryRun: cliArgs.dryRun,
+      now: cliArgs.now ?? new Date(),
+      cadenceOptions: { maxAgeHours: cliArgs.maxAgeHours },
+    });
+    if (cliArgs.json) {
+      console.log(JSON.stringify(sentinelReport, null, 2));
+    } else {
+      console.log(formatSentinelBrief(sentinelReport));
+    }
+    return;
+  }
 
   const report = await runUpstreamSyncCheck({
     baseline,

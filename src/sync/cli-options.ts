@@ -2,6 +2,7 @@ export interface ParsedSyncCliArgs {
   readonly json: boolean;
   readonly dryRun: boolean;
   readonly checkCadenceOnly: boolean;
+  readonly sentinel: boolean;
   readonly redact: boolean;
   readonly updateTimestamp: boolean;
   readonly skipGates: boolean;
@@ -10,6 +11,8 @@ export interface ParsedSyncCliArgs {
   readonly maxAgeHours: number;
   readonly now?: string;
 }
+
+export type SyncCliOptions = ParsedSyncCliArgs;
 
 export interface ParseSyncCliContext {
   readonly ciEnv?: boolean;
@@ -22,6 +25,7 @@ export function parseSyncCliArgs(
   let json = false;
   let dryRun = false;
   let checkCadenceOnly = false;
+  let sentinel = false;
   let redact = true;
   let updateTimestamp = true;
   let skipGates = false;
@@ -29,6 +33,10 @@ export function parseSyncCliArgs(
   let help = false;
   let maxAgeHours = 18;
   let now: string | undefined;
+
+  let explicitNoRedact = false;
+  let explicitUnredacted = false;
+  let explicitUpdateTimestamp = false;
 
   const isCi = context?.ciEnv ?? process.env['GITHUB_ACTIONS'] === 'true';
 
@@ -53,6 +61,10 @@ export function parseSyncCliArgs(
       checkCadenceOnly = true;
       continue;
     }
+    if (arg === '--sentinel') {
+      sentinel = true;
+      continue;
+    }
     if (arg === '--redact') {
       redact = true;
       continue;
@@ -61,10 +73,16 @@ export function parseSyncCliArgs(
       if (isCi) {
         throw new Error('--no-redact is forbidden in CI environments; secret redaction must remain active.');
       }
+      explicitNoRedact = true;
       redact = false;
       continue;
     }
+    if (arg === '--unredacted') {
+      explicitUnredacted = true;
+      continue;
+    }
     if (arg === '--update-timestamp') {
+      explicitUpdateTimestamp = true;
       updateTimestamp = true;
       continue;
     }
@@ -105,10 +123,34 @@ export function parseSyncCliArgs(
     throw new Error(`Unknown flag "${arg}". Pass --help for supported options.`);
   }
 
+  if (sentinel) {
+    if (publishDrive) {
+      throw new Error(
+        '--sentinel cannot be combined with --publish-drive; sentinel polls are strictly read-only and must complete semantic ingestion before running npm run ship.',
+      );
+    }
+    if (explicitNoRedact || explicitUnredacted || !redact) {
+      throw new Error(
+        '--sentinel cannot be combined with --no-redact or --unredacted; sentinel polls must keep secret redaction active.',
+      );
+    }
+    if (explicitUpdateTimestamp) {
+      throw new Error(
+        '--sentinel cannot be combined with --update-timestamp; sentinel polls must never mutate data/sync-state.json.',
+      );
+    }
+    updateTimestamp = false;
+    skipGates = true;
+    redact = true;
+  } else if (explicitUnredacted) {
+    throw new Error('Unknown flag "--unredacted". Pass --help for supported options.');
+  }
+
   return {
     json,
     dryRun,
     checkCadenceOnly,
+    sentinel,
     redact,
     updateTimestamp,
     skipGates,

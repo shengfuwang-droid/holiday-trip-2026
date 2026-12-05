@@ -15,6 +15,7 @@
     "validate": "tsc --noEmit && tsx scripts/validate.ts",
     "check": "tsc --noEmit && npm test && npm run build && npm run build:preview && npm run validate -- --require-dist --require-preview",
     "sync": "tsx scripts/sync-check.ts",
+    "sync:sentinel": "tsx scripts/sync-check.ts --sentinel --json",
     "publish:drive": "tsx scripts/publish-drive.ts",
     "verify:drive": "tsx scripts/publish-drive.ts --verify-only",
     "verify:pages": "tsx scripts/verify-pages.ts",
