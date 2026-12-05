@@ -537,7 +537,7 @@ function computeCommentDiffs(
         changeType: 'resolved',
         tabId: baseComment.tabId,
         quotedText: maybeRedact(baseComment.quotedText, redact, secretsManifest),
-        author: baseComment.author,
+        author: maybeRedact(baseComment.author, redact, secretsManifest),
         previousRepliesCount: baseComment.repliesCount,
         currentRepliesCount: baseComment.repliesCount,
         resolved: true,
@@ -548,7 +548,7 @@ function computeCommentDiffs(
     const tabId = live.tabIdGuess ?? baseComment.tabId;
     const latestReply = live.replies[live.replies.length - 1];
     const latestReplySummary = latestReply
-      ? `${latestReply.author}: ${maybeRedact(latestReply.content || latestReply.action || '(status update)', redact, secretsManifest)}`
+      ? `${maybeRedact(latestReply.author, redact, secretsManifest)}: ${maybeRedact(latestReply.content || latestReply.action || '(status update)', redact, secretsManifest)}`
       : undefined;
 
     if (!baseComment.resolved && live.resolved) {
@@ -557,7 +557,7 @@ function computeCommentDiffs(
         changeType: 'resolved',
         tabId,
         quotedText: maybeRedact(live.quotedText || baseComment.quotedText, redact, secretsManifest),
-        author: live.author || baseComment.author,
+        author: maybeRedact(live.author || baseComment.author, redact, secretsManifest),
         previousRepliesCount: baseComment.repliesCount,
         currentRepliesCount: live.replies.length,
         resolved: true,
@@ -569,7 +569,7 @@ function computeCommentDiffs(
         changeType: 'replied',
         tabId,
         quotedText: maybeRedact(live.quotedText || baseComment.quotedText, redact, secretsManifest),
-        author: live.author || baseComment.author,
+        author: maybeRedact(live.author || baseComment.author, redact, secretsManifest),
         previousRepliesCount: baseComment.repliesCount,
         currentRepliesCount: live.replies.length,
         resolved: live.resolved,
@@ -586,14 +586,14 @@ function computeCommentDiffs(
     if (!live.resolved || live.createdTime > baseline.modifiedTime) {
       const latestReply = live.replies[live.replies.length - 1];
       const latestReplySummary = latestReply
-        ? `${latestReply.author}: ${maybeRedact(latestReply.content, redact, secretsManifest)}`
+        ? `${maybeRedact(latestReply.author, redact, secretsManifest)}: ${maybeRedact(latestReply.content, redact, secretsManifest)}`
         : undefined;
       diffs.push({
         commentId: live.id,
         changeType: live.resolved ? 'resolved' : 'added',
         tabId: live.tabIdGuess ?? 't.0',
         quotedText: maybeRedact(live.quotedText, redact, secretsManifest),
-        author: live.author,
+        author: maybeRedact(live.author, redact, secretsManifest),
         previousRepliesCount: 0,
         currentRepliesCount: live.replies.length,
         resolved: live.resolved,
@@ -666,7 +666,15 @@ export async function runUpstreamSyncCheck(
   const baselineTabIds = baseline.tabs.map((t) => `${t.tabId}:${t.title}`).join('|');
   const liveTabIds = liveMeta.tabs.map((t) => `${t.tabId}:${t.title}`).join('|');
   if (baselineTabIds !== liveTabIds) {
-    driftReasons.push(`Master Doc tab list/titles changed (${baselineTabIds} -> ${liveTabIds})`);
+    const safeBaselineTabIds = baseline.tabs
+      .map((t) => `${t.tabId}:${maybeRedact(t.title, redact, secretsManifest)}`)
+      .join('|');
+    const safeLiveTabIds = liveMeta.tabs
+      .map((t) => `${t.tabId}:${maybeRedact(t.title, redact, secretsManifest)}`)
+      .join('|');
+    driftReasons.push(
+      `Master Doc tab list/titles changed (${safeBaselineTabIds} -> ${safeLiveTabIds})`,
+    );
   }
 
   // Comment diff check
@@ -691,7 +699,7 @@ export async function runUpstreamSyncCheck(
     ) {
       companionDocDiffs.push({
         docId: baseComp.docId,
-        title: liveComp.title || baseComp.title,
+        title: maybeRedact(liveComp.title || baseComp.title, redact, secretsManifest),
         previousHeadRevisionId: baseComp.headRevisionId,
         currentHeadRevisionId: liveComp.headRevisionId,
         previousModifiedTime: baseComp.modifiedTime,
@@ -894,7 +902,7 @@ export async function runUpstreamSyncCheck(
         : undefined;
 
     let snapshotPath: string | undefined;
-    if (cacheDir) {
+    if (cacheDir && !dryRun) {
       snapshotPath = writeTabSnapshotToCache(
         cacheDir,
         liveMeta.headRevisionId,
@@ -1108,7 +1116,7 @@ export async function runUpstreamSyncCheck(
 
     tabDiffs.push({
       tabId: liveTab.tabId,
-      title: liveTab.title,
+      title: maybeRedact(liveTab.title, redact, secretsManifest),
       changeType,
       contentSha256: tabHash,
       ...(snapshotPath ? { snapshotPath } : {}),

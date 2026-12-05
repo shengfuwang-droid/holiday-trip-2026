@@ -124,6 +124,11 @@ export function parseSyncCliArgs(
   }
 
   if (sentinel) {
+    if (checkCadenceOnly) {
+      throw new Error(
+        '--sentinel cannot be combined with --check-cadence; sentinel mode already evaluates cadence before polling.',
+      );
+    }
     if (publishDrive) {
       throw new Error(
         '--sentinel cannot be combined with --publish-drive; sentinel polls are strictly read-only and must complete semantic ingestion before running npm run ship.',

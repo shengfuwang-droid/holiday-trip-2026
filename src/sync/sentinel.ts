@@ -110,7 +110,7 @@ export async function runSentinelPoll(
     ];
     if (syncReport.cadence.crossedPacificCalendarDay) {
       nextSteps.push(
-        'Optional daily parity check: run read-only `npm run verify:drive` and `npm run verify:pages` and alert the user only if parity fails.',
+        'Optional daily parity check (run at most once daily on the designated morning Pacific tick at `16:00Z` / `08:00 PT` while `cadence.crossedPacificCalendarDay === true`, not on every 2-hour tick): run read-only `npm run verify:drive -- --json` and `npm run verify:pages -- --json` and alert the user only if parity fails.',
       );
     }
 
@@ -130,9 +130,10 @@ export async function runSentinelPoll(
     };
   }
 
-  // Upstream CHANGED: persist redacted brief & report to gitignored .sync-cache/ while keeping
-  // data/sync-state.json untouched until semantic ingestion completes.
-  if (cacheDir) {
+  // Upstream CHANGED: persist redacted brief & report to gitignored .sync-cache/ unless dryRun is active,
+  // while keeping data/sync-state.json untouched until semantic ingestion completes.
+  const cacheWritten = Boolean(cacheDir && !dryRun);
+  if (cacheDir && !dryRun) {
     mkdirSync(cacheDir, { recursive: true });
     const redactedBrief = formatChiefOfStaffSyncBrief(syncReport);
     writeFileSync(resolve(cacheDir, 'latest-sync-brief.md'), `${redactedBrief}\n`, 'utf8');
@@ -148,6 +149,14 @@ export async function runSentinelPoll(
       ? syncReport.driftReasons.join('; ')
       : `rev ${syncReport.baselineHeadRevisionId} -> rev ${syncReport.liveHeadRevisionId}`;
 
+  const summary = cacheWritten
+    ? `Upstream drift detected (${driftSummary}); redacted diff written to .sync-cache/ — proceed with semantic ingestion and 4-step npm run ship.`
+    : `Upstream drift detected (${driftSummary}); ${dryRun ? 'dry-run mode skipped .sync-cache/ writes' : 'cacheDir omitted so .sync-cache/ writes were skipped'} — re-run without --dry-run (with cacheDir) to persist redacted diffs before semantic ingestion and 4-step npm run ship.`;
+
+  const inspectStep = cacheWritten
+    ? 'Inspect `.sync-cache/latest-sync-brief.md`, `.sync-cache/latest-sync-report.json`, and strictly read-only upstream tabs (`gdocs readonly` / `gdrive readonly` ONLY).'
+    : 'Inspect the redacted `syncReport` output above (no `.sync-cache/` files were written while `dryRun` is enabled or `cacheDir` is omitted) and strictly read-only upstream tabs (`gdocs readonly` / `gdrive readonly` ONLY).';
+
   return {
     mode: 'sentinel',
     action: 'INGEST_AND_SHIP',
@@ -159,10 +168,10 @@ export async function runSentinelPoll(
     checkedAt: syncReport.checkedAt,
     cadence: syncReport.cadence,
     syncReport,
-    summary: `Upstream drift detected (${driftSummary}); redacted diff written to .sync-cache/ — proceed with semantic ingestion and 4-step npm run ship.`,
+    summary,
     nextSteps: [
       'Confirm `git status --porcelain` is clean before editing (abort and alert the user if unexpected local edits exist).',
-      'Inspect `.sync-cache/latest-sync-brief.md`, `.sync-cache/latest-sync-report.json`, and strictly read-only upstream tabs (`gdocs readonly` / `gdrive readonly` ONLY).',
+      inspectStep,
       'Follow `docs/sentinel-runbook.md` (12-step ingestion checklist covering verified HTTPS Google Maps URLs, Taiwan Mandarin `zh-TW` with English proper names, `BookingVault` re-encryption, `data/sync-state.json`, and `wiki/` updates).',
       'Run `npm run check`, commit cleanly on `main`, execute 4-step `npm run ship`, and sync the `Holiday_Trip_Companion.html` chat preview artifact.',
     ],
