@@ -20,6 +20,7 @@ import {
   PARTNER_RATE_PHRASE,
   PRIVATE_BOOKING_URL_REGEX,
   RESTRICTED_DOC_ID_SHA256_SET,
+  RESY_NEWSLETTER_CLICK,
   SEVENROOMS_DIRECT,
   WAIVER_PARAM,
   WAIVER_URL_REGEX,
@@ -46,6 +47,7 @@ const BARE_GMAIL_HOST_GLOBAL = new RegExp(escapeRegExp(GMAIL_HOST), 'gi');
 const BARE_KEEP_HOST_GLOBAL = new RegExp(escapeRegExp(KEEP_HOST), 'gi');
 const BARE_SEVENROOMS_GLOBAL = new RegExp(escapeRegExp(SEVENROOMS_DIRECT), 'gi');
 const BARE_OPENTABLE_GLOBAL = new RegExp(escapeRegExp(OPENTABLE_SHORT), 'gi');
+const BARE_RESY_NEWSLETTER_GLOBAL = new RegExp(escapeRegExp(RESY_NEWSLETTER_CLICK), 'gi');
 
 const PARTNER_RATE_GLOBAL = new RegExp(escapeRegExp(PARTNER_RATE_PHRASE), 'gi');
 const CORP_ID_GLOBAL = new RegExp(escapeRegExp(CORP_ID_PHRASE), 'gi');
@@ -59,9 +61,9 @@ const LABELED_DOLLAR_GLOBAL =
   /(\b(?:Rate|Total|Fee|Cost|Deposit|房價|總計)\s*[:=]?\s*)\$\d[\d,]*(?:\.\d{2})?\b/gi;
 
 const LABELED_CONFIRMATION_GLOBAL =
-  /(\b(?:Confirmation|Conf\.?|Reservation|Booking|Record\s+Locator|Locator|PNR|Voucher|訂位代號|訂房代號)(?:\s*(?:#|No\.?|Number|Code|ID))?\s*[:#-]?\s*)\\?#?(?!(?:REDACTED|AS|WN|UA|AA|DL|JX)\b)[A-Z0-9][A-Z0-9-]{3,19}\b/gi;
+  /(\b(?:Ticket\s+Conf\.?|Confirmation|Conf\.?|Reservation|Booking|Record\s+Locator|Locator|PNR|Voucher|訂位代號|訂房代號)(?:\s*(?:\\?#|No\.?|Number|Code|ID))?\s*[:#-]?\s*|\bOrder\s*(?:\\?#|No\.?|Number|Code|ID)\s*[:#-]?\s*)\\?#?(?:\*{1,2})?(?!(?:REDACTED|AS|WN|UA|AA|DL|JX)\b)[A-Z0-9][A-Z0-9-]{3,19}\b(?:\*{1,2})?/gi;
 
-const HASH_PREF_CONFIRMATION_GLOBAL = /\\?#[A-Z0-9][A-Z0-9-]{4,19}\b/g;
+const HASH_PREF_CONFIRMATION_GLOBAL = /\\?#(?:\*{1,2})?[A-Z0-9][A-Z0-9-]{4,19}\b(?:\*{1,2})?/g;
 
 const STANDALONE_PNR_GLOBAL = /(?<![+\-./=%])\b([A-Z0-9]{6})\b(?![+\-./=%])/g;
 const FLIGHT_DESIGNATOR_REGEX = /^(?:AS|WN|UA|AA|DL|B6|JX|BR|CI|SQ|NH|JL|CX)\d{3,4}$/;
@@ -132,7 +134,8 @@ export function detectSensitiveVaultCategories(
   }
   if (
     input.toLowerCase().includes(SEVENROOMS_DIRECT) ||
-    input.toLowerCase().includes(OPENTABLE_SHORT)
+    input.toLowerCase().includes(OPENTABLE_SHORT) ||
+    input.toLowerCase().includes(RESY_NEWSLETTER_CLICK)
   ) {
     categories.add('private-booking-url');
   }
@@ -198,6 +201,7 @@ export function redactSensitiveSyncText(
   out = out.replace(BARE_KEEP_HOST_GLOBAL, '[REDACTED:PRIVATE_URL]');
   out = out.replace(BARE_SEVENROOMS_GLOBAL, '[REDACTED:PRIVATE_URL]');
   out = out.replace(BARE_OPENTABLE_GLOBAL, '[REDACTED:PRIVATE_URL]');
+  out = out.replace(BARE_RESY_NEWSLETTER_GLOBAL, '[REDACTED:PRIVATE_URL]');
   out = out.replace(GMAIL_MENTION_OR_EMAIL_GLOBAL, '[REDACTED:EMAIL]');
   out = out.replace(BARE_GMAIL_DOMAIN_GLOBAL, '[REDACTED:EMAIL]');
   out = out.replace(CANDIDATE_DRIVE_ID_GLOBAL, (candidate) => {

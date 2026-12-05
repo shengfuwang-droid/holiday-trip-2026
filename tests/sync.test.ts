@@ -240,6 +240,31 @@ describe('Seam 3: Default secret redaction & BookingVault candidate detection (r
     expect(leakScan.clean).toBe(true);
     expect(leakScan.findings).toEqual([]);
   });
+
+  it('redacts truncated Resy click tracking URLs and AMC-style Order # / bold Ticket Conf # codes structurally without leaking', () => {
+    const resyClickUrl = `http://${['newsletter.resy.com', 'ls', 'click'].join('/')}?upn=u001.syntheticTokenEditedBy1Char`;
+    const rawLine = [
+      `| **Dune: Part Three** | AMC Town Square 18 | **Order \\#9988776655** / Ticket Conf \\#**0199887766** |`,
+      `| **Wit & Wisdom** | [Manage Resy](${resyClickUrl}) | Order food ahead at 5040 W Spring Mountain Rd #4 |`,
+    ].join('\n');
+
+    const categories = detectSensitiveVaultCategories(rawLine);
+    expect(categories).toContain('confirmation-code');
+    expect(categories).toContain('private-booking-url');
+
+    const redacted = redactSensitiveSyncText(rawLine);
+    expect(redacted).not.toContain('9988776655');
+    expect(redacted).not.toContain('0199887766');
+    expect(redacted).not.toContain(['newsletter.resy.com', 'ls', 'click'].join('/'));
+    expect(redacted).not.toContain('syntheticTokenEditedBy1Char');
+    expect(redacted).toContain('Order food ahead at 5040 W Spring Mountain Rd #4');
+
+    const dir = makeTempDir();
+    writeFileSync(join(dir, 'sync-brief.md'), redacted, 'utf8');
+    const leakScan = scanForSecretLeaks([dir]);
+    expect(leakScan.clean).toBe(true);
+    expect(leakScan.findings).toEqual([]);
+  });
 });
 
 const rev221MockBaseline: SyncState = {

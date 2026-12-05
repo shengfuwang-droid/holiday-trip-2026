@@ -309,7 +309,7 @@ export function validateDataset(
   options?: ValidateDatasetOptions,
 ): ValidationResult {
   const errors: string[] = [];
-  const expectedPlaceCount = options?.expectedPlaceCount ?? 115;
+  const expectedPlaceCount = options?.expectedPlaceCount ?? 118;
   const enforceFullTrip = options?.enforceFullTripInvariants ?? true;
   const knownVaultItemIds = options?.knownVaultItemIds;
 
@@ -728,15 +728,15 @@ export function validateDataset(
       errors.push(`Expected at least 2 RentalCarSummary entries, found ${dataset.rentalCars.length}.`);
     }
 
-    // 13 Dining Reservations
-    if (dataset.diningPlan.length !== 13) {
-      errors.push(`Expected 13 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
+    // 14 Dining Reservations
+    if (dataset.diningPlan.length !== 14) {
+      errors.push(`Expected 14 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
     }
 
-    // 2 Ticketed Attractions
-    if (dataset.ticketedAttractions.length !== 2) {
+    // 4 Ticketed Attractions
+    if (dataset.ticketedAttractions.length !== 4) {
       errors.push(
-        `Expected 2 ticketedAttractions (Sphere & Antelope Canyon X), found ${dataset.ticketedAttractions.length}.`,
+        `Expected 4 ticketedAttractions (Dune: Part Three, Avengers: Doomsday, Sphere & Antelope Canyon X), found ${dataset.ticketedAttractions.length}.`,
       );
     }
 

@@ -202,8 +202,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all', 'couples-dec19-21'],
     highlights: {
-      en: 'AS 718 arrival, Avis SUV pickup, Wynn Bilt breakfast & Five-Star spa credits, SW Steakhouse lakeside dinner, and Kabuto Edomae Sushi holiday omakase.',
-      'zh-TW': 'AS 718 早班機抵達、Avis 取車、享用 Wynn Bilt 早餐與五星水療禮遇、SW Steakhouse 湖畔晚餐及 Kabuto Edomae Sushi 板前饗宴。',
+      en: 'AS 718 arrival, Avis SUV pickup, Wynn Bilt breakfast & Five-Star spa credits, SW Steakhouse lakeside dinner, Dune: Part Three at AMC Town Square 18 (Sun Dec 20), and Kabuto Edomae Sushi holiday omakase.',
+      'zh-TW': 'AS 718 早班機抵達、Avis 取車、享用 Wynn Bilt 早餐與五星水療禮遇、SW Steakhouse 湖畔晚餐、AMC Town Square 18《Dune: Part Three》電影（12/20 週日）及 Kabuto Edomae Sushi 板前饗宴。',
     },
   },
   {
@@ -225,8 +225,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all', 'couples-dec19-21'],
     highlights: {
-      en: "Tampa family & Likuan Chen land on WN #4257, Polin Wang picks up 2nd Avis Cadillac CT5 (5:00 PM), Momofuku welcome dinner, 1228 Main artisan breakfast, The Wizard of Oz at Sphere (2:00 PM), and ARIA Din Tai Fung via indoor smoke-free route.",
-      'zh-TW': 'Polin & Meiyin 一家與 Likuan Chen 搭 WN #4257 抵達會合並於 17:00 領取第 2 輛 Avis Cadillac CT5、Momofuku Las Vegas 迎賓晚餐、1228 Main 烘焙早餐、The Wizard of Oz at Sphere 沉浸式演出，以及循無菸路線享用 ARIA Din Tai Fung。',
+      en: "Avengers: Doomsday at Cinemark Century Orleans 18 (Mon Dec 21, Shengfu & Wanning), Tampa family & Likuan Chen land on WN #4257, Polin Wang picks up 2nd Avis Cadillac CT5 (5:00 PM), Momofuku welcome dinner, 1228 Main artisan breakfast, The Wizard of Oz at Sphere (2:00 PM), and ARIA Din Tai Fung via indoor smoke-free route.",
+      'zh-TW': 'Shengfu & Wanning 12/21 午場觀賞 Cinemark Century Orleans 18《Avengers: Doomsday》、Polin & Meiyin 一家與 Likuan Chen 搭 WN #4257 抵達會合並於 17:00 領取第 2 輛 Avis Cadillac CT5、Momofuku Las Vegas 迎賓晚餐、1228 Main 烘焙早餐、The Wizard of Oz at Sphere 沉浸式演出，以及循無菸路線享用 ARIA Din Tai Fung。',
     },
   },
   {
@@ -294,8 +294,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all'],
     highlights: {
-      en: "Morning Avis drop-offs (Shengfu's Equinox ~8:15 AM & Polin's Cadillac CT5 9:00 AM), AS 613 & UA 1924 morning flights LAS → SFO arriving ~45 min apart, laundry, rest & repacking before Sonoma.",
-      'zh-TW': '上午依序歸還兩輛 Avis 租車（Shengfu 的 Chevrolet Equinox 約 08:15、Polin 的 Cadillac CT5 09:00），搭乘 AS 613 與 UA 1924 班機先後抵達 SFO，返家休息洗衣並整理 Sonoma 跨年行囊。',
+      en: "Morning Avis drop-offs (Shengfu's Equinox ~8:15 AM & Polin's Cadillac CT5 9:00 AM), AS 613 & UA 1924 morning flights LAS → SFO arriving ~45 min apart, 6:00 PM family dinner at Enka Japanese Izakaya in Sunnyvale (Mon Dec 28), plus laundry, rest & repacking before Sonoma.",
+      'zh-TW': '上午依序歸還兩輛 Avis 租車（Shengfu 的 Chevrolet Equinox 約 08:15、Polin 的 Cadillac CT5 09:00），搭乘 AS 613 與 UA 1924 班機先後抵達 SFO，12/28 晚間 18:00 於 Sunnyvale 享用 Enka Japanese Izakaya 全家晚餐，翌日休整洗衣並整理 Sonoma 跨年行囊。',
     },
   },
   {

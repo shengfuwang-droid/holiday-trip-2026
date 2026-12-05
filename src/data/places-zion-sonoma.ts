@@ -1,6 +1,7 @@
 import type { Place } from '../types/index.ts';
 
 const SUB_SFO = { en: 'San Francisco, CA', 'zh-TW': 'San Francisco, CA' } as const;
+const SUB_SUNNYVALE = { en: 'Sunnyvale, CA (Bay Area)', 'zh-TW': 'Sunnyvale, CA (Bay Area)' } as const;
 const SUB_TPA = { en: 'Tampa, FL', 'zh-TW': 'Tampa, FL' } as const;
 const SUB_TPE = { en: 'Dayuan, Taoyuan, Taiwan', 'zh-TW': 'Dayuan, Taoyuan, Taiwan' } as const;
 const SUB_PAGE = { en: 'Page, AZ (Navajo Nation)', 'zh-TW': 'Page, AZ (Navajo Nation)' } as const;
@@ -106,6 +107,44 @@ export const placesZionSonoma: readonly Place[] = [
     sourceTabs: ['t.0'],
     tags: ['senior-friendly', 'indoor'],
     vaultRefIds: ['vault-flight-jx011'],
+  },
+  {
+    id: 'enka-japanese-izakaya',
+    name: {
+      en: 'Enka Japanese Izakaya',
+      'zh-TW': 'Enka Japanese Izakaya',
+    },
+    category: 'dining',
+    region: 'airports',
+    subArea: SUB_SUNNYVALE,
+    address: '500 Lawrence Expy Ste 100a, Sunnyvale, CA 94085',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Enka+Japanese+Izakaya+500+Lawrence+Expy+Ste+100a+Sunnyvale+CA+94085',
+    accessAndStrollerNote: {
+      en: '100% smoke-free ground-level strip-mall restaurant with free on-site surface parking lot; step-free entry. Note for seniors: cozy dim interior lighting and dark menus (consider phone flashlight or reading glasses).',
+      'zh-TW': '位於一樓平面商場內、附設免費平面停車場，100% 室內禁菸且無階梯動線，嬰兒推車友善且長輩友善。提醒長輩：室內燈光較柔和昏暗且菜單為深色設計，建議攜帶老花眼鏡或善用手機照明。',
+    },
+    operationalStatus: 'open',
+    statusBadge: {
+      en: 'Confirmed Dinner (Mon Dec 28 · 6:00 PM)',
+      'zh-TW': '已確認訂位（12/28 週一 18:00）',
+    },
+    statusSummary: {
+      en: 'Verified open Mon & Wed–Thu 11:00 AM–2:30 PM & 5:30–9:30 PM, Tue Closed, Fri–Sat 5:30–10:30 PM, Sun 5:30–8:30 PM. Confirmed Mon Dec 28 6:00 PM dinner for 7 guests via Reserve with Google (strict 5-min reservation grace period — call (669) 249-7021 if delayed). Unlock BookingVault for confirmation link.',
+      'zh-TW': '營業時間：週一及週三至週四 11:00–14:30、17:30–21:30；週二公休；週五至週六 17:30–22:30；週日 17:30–20:30。已透過 Reserve with Google 確認 12/28（週一）18:00 全家 7 人晚餐訂位（訂位僅保留 5 分鐘，延誤請致電 (669) 249-7021）。詳情請見預訂保險箱。',
+    },
+    websiteUrl: 'https://www.enkajapaneseizakayasunnyvale.com/',
+    phone: '(669) 249-7021',
+    sourceTabs: ['t.0'],
+    tags: [
+      'smoke-free',
+      'stroller-friendly',
+      'senior-friendly',
+      'kid-friendly',
+      'indoor',
+      'reservation-required',
+    ],
+    vaultRefIds: ['vault-meal-enka-izakaya'],
   },
   {
     id: 'antelope-canyon-x-taadidiin-tours',

@@ -298,18 +298,31 @@ function renderDiningReservationRow(
 
 function renderTicketedAttractionCard(
   attr: TicketedAttraction,
+  travelerGroups: readonly TravelerGroup[],
   placesById: ReadonlyMap<string, Place>,
   locale: Locale,
   vaultCtx: VaultReadContext,
 ): HTMLElement {
   const venue = placesById.get(attr.placeId);
   const plusCode = venue?.plusCode;
+  const couplesOnly = isCouplesOnlyBooking(
+    travelerGroups,
+    attr.travelerGroups,
+    attr.participantIds,
+  );
 
-  return el('article', { className: 'editorial-card' }, [
-    el('div', { className: 'badge-row' }, [
-      venue ? renderRegionBadge(venue, locale) : null,
-      el('span', { className: 'badge tabular-nums', text: t(attr.partyLabel, locale) }),
-    ]),
+  return el(
+    'article',
+    {
+      className: 'editorial-card',
+      attrs: { 'data-ticketed-attraction': attr.id },
+    },
+    [
+      el('div', { className: 'badge-row' }, [
+        venue ? renderRegionBadge(venue, locale) : null,
+        couplesOnly ? renderCouplesOnlyBadge(locale) : null,
+        el('span', { className: 'badge tabular-nums', text: t(attr.partyLabel, locale) }),
+      ]),
     el('h4', { className: 'card-title', text: `🎟️ ${t(attr.eventTitle, locale)}` }),
     el('p', { className: 'secondary-copy tabular-nums', text: t(attr.timingSummary, locale) }),
     el('div', { className: 'callout-banner hazard' }, [
@@ -479,7 +492,7 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
         text: t(UI_LABELS.diningAndTicketsSectionTitle, locale),
       }),
       ...filtered.ticketedAttractions.map((attr) =>
-        renderTicketedAttractionCard(attr, placesById, locale, vaultCtx),
+        renderTicketedAttractionCard(attr, dataset.travelerGroups, placesById, locale, vaultCtx),
       ),
       el('article', { className: 'editorial-card' }, [
         el(

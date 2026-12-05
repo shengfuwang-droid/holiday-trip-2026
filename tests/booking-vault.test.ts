@@ -161,7 +161,7 @@ describe('BookingVault WebCrypto seam (encryptVault / unlockVault)', () => {
       ? await unlockVault(encryptedVaultEnvelope, activePin)
       : null;
     if (nativeProdUnlocked) {
-      expect(Object.keys(nativeProdUnlocked.records).length).toBe(35);
+      expect(Object.keys(nativeProdUnlocked.records).length).toBe(38);
     }
 
     const longPasscode =
@@ -190,7 +190,7 @@ describe('BookingVault WebCrypto seam (encryptVault / unlockVault)', () => {
       if (activePin && nativeProdUnlocked) {
         const fallbackProdUnlocked = await unlockVault(encryptedVaultEnvelope, activePin);
         expect(fallbackProdUnlocked).toEqual(nativeProdUnlocked);
-        expect(Object.keys(fallbackProdUnlocked.records).length).toBe(35);
+        expect(Object.keys(fallbackProdUnlocked.records).length).toBe(38);
         await expect(unlockVault(tamperedProd, activePin)).rejects.toBeInstanceOf(VaultAuthError);
       }
 

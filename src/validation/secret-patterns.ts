@@ -8,6 +8,7 @@ export const CORP_ID_PHRASE = ['corporate', 'ID'].join(' ');
 export const PARTNER_RATE_PHRASE = ['Google', 'Global', 'Partner', 'Rate'].join(' ');
 export const SEVENROOMS_DIRECT = ['sevenrooms.com', 'direct', 'manage-reservation'].join('/');
 export const OPENTABLE_SHORT = ['opentable.com', 'l', ''].join('/');
+export const RESY_NEWSLETTER_CLICK = ['newsletter.resy.com', 'ls', 'click'].join('/');
 export const GDOCS_DOC_PREFIX = ['docs.google.com', 'document', 'd', ''].join('/');
 export const GDRIVE_FILE_PREFIX = ['drive.google.com', 'file', 'd', ''].join('/');
 export const GDRIVE_OPEN_PREFIX = ['drive.google.com', 'open?id='].join('/');
@@ -37,7 +38,7 @@ export const WAIVER_URL_REGEX = new RegExp(
   'i',
 );
 export const PRIVATE_BOOKING_URL_REGEX = new RegExp(
-  `https?://[^\\s"'<>)*]*(?:${escapeRegExp(SEVENROOMS_DIRECT)}|${escapeRegExp(OPENTABLE_SHORT)})[^\\s"'<>)*]*`,
+  `https?://[^\\s"'<>)*]*(?:${escapeRegExp(SEVENROOMS_DIRECT)}|${escapeRegExp(OPENTABLE_SHORT)}|${escapeRegExp(RESY_NEWSLETTER_CLICK)})[^\\s"'<>)*]*`,
   'i',
 );
 export const GOOGLE_DOC_URL_REGEX = new RegExp(

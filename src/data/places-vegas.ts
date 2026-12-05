@@ -1652,4 +1652,66 @@ export const placesVegas: readonly Place[] = [
     sourceTabs: ['t.il0qhttz33gs'],
     tags: ['indoor', 'reservation-required'],
   },
+  {
+    id: 'amc-town-square-18',
+    name: {
+      en: 'AMC Town Square 18',
+      'zh-TW': 'AMC Town Square 18',
+    },
+    category: 'show',
+    region: 'las-vegas',
+    subArea: SUB_SOUTH_STRIP,
+    address: '6587 Las Vegas Blvd South, Las Vegas, NV 89119',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=AMC+Town+Square+18+6587+Las+Vegas+Blvd+South+Las+Vegas+NV+89119',
+    accessAndStrollerNote: {
+      en: 'Located in open-air, non-casino, smoke-free Town Square Las Vegas (~15 min south of Wynn); free self-parking garages/lots and wheelchair-accessible auditoriums.',
+      'zh-TW': '位於無賭場、無菸的戶外購物廣場 Town Square Las Vegas（距 Wynn 向南約 15 分鐘車程）；提供免費自助停車與無障礙輪椅動線，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: {
+      en: 'Confirmed Movie (Sun Dec 20 · 1:30 PM)',
+      'zh-TW': '已購票電影（12/20 週日 13:30）',
+    },
+    statusSummary: {
+      en: 'Verified open. Confirmed tickets for Dune: Part Three (Sun Dec 20 at 1:30 PM, 2 Adults — Shengfu & Wanning, Auditorium 2 Seats E9–E10). Allow 25–30 min of previews after printed showtime; refundable before printed showtime. Unlock BookingVault for confirmation codes.',
+      'zh-TW': '已確認正常營業。已預訂 12/20（週日）13:30《Dune: Part Three》（2 位成人 Shengfu & Wanning，第 2 廳座位 E9–E10）。票面場次後約有 25–30 分鐘預告片；票面開演前可申請退票。訂位代號請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://www.amctheatres.com/movie-theatres/las-vegas/amc-town-square-18',
+    phone: '(702) 362-7283',
+    sourceTabs: ['t.0'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'indoor', 'reservation-required'],
+    vaultRefIds: ['vault-show-dune-part-three'],
+  },
+  {
+    id: 'cinemark-century-orleans-18',
+    name: {
+      en: 'Cinemark Century Orleans 18 and XD',
+      'zh-TW': 'Cinemark Century Orleans 18 and XD',
+    },
+    category: 'show',
+    region: 'las-vegas',
+    subArea: SUB_SOUTH_STRIP,
+    address: '4500 West Tropicana Avenue, Las Vegas, NV 89103',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Cinemark+Century+Orleans+18+and+XD+4500+West+Tropicana+Ave+Las+Vegas+NV+89103',
+    accessAndStrollerNote: {
+      en: 'Inside The Orleans Hotel & Casino (~15 min SW of Wynn); free self-parking, escalator/elevator access to the 2nd-floor theater concourse, and Luxury Lounger electric recliners. Note: ground-level casino floor permits smoking, while movie auditoriums are smoke-free.',
+      'zh-TW': '位於 The Orleans Hotel & Casino 內（距 Wynn 西南約 15 分鐘車程）；提供免費自助停車、電梯／手扶梯直達二樓影城，影廳配備 Luxury Lounger 電動躺椅。提醒：一樓賭場區允許吸菸，影廳內部為禁菸空間。',
+    },
+    operationalStatus: 'open',
+    statusBadge: {
+      en: 'Confirmed Movie (Mon Dec 21 · 12:40 PM)',
+      'zh-TW': '已購票電影（12/21 週一 12:40）',
+    },
+    statusSummary: {
+      en: 'Verified open. Confirmed tickets for Avengers: Doomsday (Mon Dec 21 at 12:40 PM, 2 Adults — Shengfu & Wanning, Standard Format Luxury Lounger Auditorium 15 Seats G8–G9). Refundable via Cinemark Purchases page. Unlock BookingVault for confirmation code.',
+      'zh-TW': '已確認正常營業。已預訂 12/21（週一）12:40《Avengers: Doomsday》（2 位成人 Shengfu & Wanning，Standard Format Luxury Lounger 第 15 廳座位 G8–G9）。可透過 Cinemark Purchases 頁面退票。訂位代號請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://www.cinemark.com/theatres/nv-las-vegas/cinemark-century-orleans-18-and-xd',
+    phone: '(702) 889-1220',
+    sourceTabs: ['t.0'],
+    tags: ['senior-friendly', 'indoor', 'reservation-required'],
+    vaultRefIds: ['vault-show-avengers-doomsday'],
+  },
 ];

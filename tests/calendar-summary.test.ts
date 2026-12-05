@@ -477,6 +477,17 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
       .map((meal) => meal.id);
     expect(couplesDining).toEqual(['meal-01-sw-steakhouse', 'meal-02-kabuto']);
 
+    const couplesTicketed = tripDataset.ticketedAttractions
+      .filter((attr) =>
+        isCouplesOnlyBooking(
+          tripDataset.travelerGroups,
+          attr.travelerGroups,
+          attr.participantIds,
+        ),
+      )
+      .map((attr) => attr.id);
+    expect(couplesTicketed).toEqual(['show-dune-part-three', 'show-avengers-doomsday']);
+
     // Edge cases: missing group tag, empty travelerIds, mixed party, or missing couples group
     expect(
       isCouplesOnlyBooking(tripDataset.travelerGroups, ['all'], ['shengfu', 'wanning']),

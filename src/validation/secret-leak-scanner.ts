@@ -16,6 +16,7 @@ import {
   KEEP_URL_REGEX,
   OPENTABLE_SHORT,
   PARTNER_RATE_PHRASE,
+  RESY_NEWSLETTER_CLICK,
   SEVENROOMS_DIRECT,
   VAULT_PIN_ASSIGNMENT_REGEX,
   WAIVER_PARAM,
@@ -405,7 +406,8 @@ export function scanForSecretLeaks(
     if (
       !isDocProse &&
       (content.toLowerCase().includes(SEVENROOMS_DIRECT) ||
-        content.toLowerCase().includes(OPENTABLE_SHORT))
+        content.toLowerCase().includes(OPENTABLE_SHORT) ||
+        content.toLowerCase().includes(RESY_NEWSLETTER_CLICK))
     ) {
       findings.push({
         filePath,

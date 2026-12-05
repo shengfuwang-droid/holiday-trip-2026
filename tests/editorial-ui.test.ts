@@ -47,7 +47,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'Itinerary',
       'Bookings & Transit',
       'Dining & Sights',
-      'All 115 Places',
+      'All 118 Places',
     ]);
 
     // Compact collapsible header menu starts closed with alert count badge
@@ -242,7 +242,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings, 13 Confirmed Dining Reservations), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 115 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies, 14 Confirmed Dining Reservations & 4 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 118 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -278,10 +278,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     );
     expect(root.textContent).not.toContain('CAPACITY SHORTFALL');
     expect(root.textContent).toContain('5 Seats');
-    expect(root.textContent).toContain('Confirmed Dining Reservations (13)');
+    expect(root.textContent).toContain('Confirmed Dining Reservations (14) & Ticketed Attractions (4)');
+    expect(root.querySelectorAll('[data-ticketed-attraction]').length).toBe(4);
+    expect(root.querySelectorAll('[data-dining-reservation]').length).toBe(14);
     expect(root.textContent).toContain('Jardin');
 
-    // SF & Amber only badge appears ONLY on Stay 1 Wynn, AS 718, SW Steakhouse, and KABUTO EDOMAE SUSHI — never on All-7 bookings like Park MGM or Momofuku
+    // SF & Amber only badge appears ONLY on Stay 1 Wynn, AS 718, SW Steakhouse, KABUTO EDOMAE SUSHI, Dune: Part Three, and Avengers: Doomsday — never on All-7 or Dec 26 split bookings
     expect(root.querySelector('[data-flight-card="flight-1-as718"]')?.textContent).toContain(
       'SF & Amber only',
     );
@@ -306,7 +308,22 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(
       root.querySelector('[data-dining-reservation="meal-03-momofuku"]')?.textContent,
     ).not.toContain('SF & Amber only');
-    expect(root.querySelectorAll('#panel-bookings .badge-amber').length).toBe(4);
+    expect(
+      root.querySelector('[data-dining-reservation="meal-12-enka-izakaya"]')?.textContent,
+    ).not.toContain('SF & Amber only');
+    expect(
+      root.querySelector('[data-ticketed-attraction="show-dune-part-three"]')?.textContent,
+    ).toContain('SF & Amber only');
+    expect(
+      root.querySelector('[data-ticketed-attraction="show-avengers-doomsday"]')?.textContent,
+    ).toContain('SF & Amber only');
+    expect(
+      root.querySelector('[data-ticketed-attraction="show-sphere-wizard-of-oz"]')?.textContent,
+    ).not.toContain('SF & Amber only');
+    expect(
+      root.querySelector('[data-ticketed-attraction="tour-antelope-canyon-x"]')?.textContent,
+    ).not.toContain('SF & Amber only');
+    expect(root.querySelectorAll('#panel-bookings .badge-amber').length).toBe(6);
 
     // Toggle zh-TW briefly on Tab 2 to verify 5 人座, 駕駛人 & 僅 SF & Amber badges
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
@@ -320,6 +337,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('[data-flight-card="flight-1-as718"]')?.textContent).toContain(
       '僅 SF & Amber',
     );
+    expect(
+      root.querySelector('[data-ticketed-attraction="show-dune-part-three"]')?.textContent,
+    ).toContain('僅 SF & Amber');
     expect(
       root.querySelector('[data-dining-reservation="meal-03-momofuku"]')?.textContent,
     ).not.toContain('僅 SF & Amber');
@@ -386,15 +406,15 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(filteredKoreanCards.length).toBeGreaterThan(0);
     expect(filteredKoreanCards.length).toBeLessThan(15);
 
-    // Switch to Tab 4: All 115 Places Directory
+    // Switch to Tab 4: All 118 Places Directory
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
     const placeCards = root.querySelectorAll('[data-place-card]');
-    expect(placeCards.length).toBe(115);
+    expect(placeCards.length).toBe(118);
 
     const allPlaceMapButtons = Array.from(
       root.querySelectorAll<HTMLAnchorElement>('[data-place-card] a.btn-maps'),
     );
-    expect(allPlaceMapButtons.length).toBe(115);
+    expect(allPlaceMapButtons.length).toBe(118);
     for (const a of allPlaceMapButtons) {
       expect(a.href.startsWith('https://www.google.com/maps/')).toBe(true);
     }
@@ -742,14 +762,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(root.textContent).not.toContain(banned);
     }
 
-    // Tab 3 (Dining & Sights) & Tab 4 (All 115 Places): all 115 place cards render exact English names in zh-TW
+    // Tab 3 (Dining & Sights) & Tab 4 (All 118 Places): all 118 place cards render exact English names in zh-TW
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
     for (const banned of bannedProperNames) {
       expect(root.textContent).not.toContain(banned);
     }
 
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
-    expect(root.querySelectorAll('[data-place-card]').length).toBe(115);
+    expect(root.querySelectorAll('[data-place-card]').length).toBe(118);
     expect(root.textContent).toContain('Garionban');
     expect(root.textContent).not.toContain('가리온반');
     for (const banned of bannedProperNames) {

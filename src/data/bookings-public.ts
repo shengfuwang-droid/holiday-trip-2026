@@ -1184,8 +1184,32 @@ export const diningPlan: readonly DiningReservation[] = [
     vaultItemId: 'vault-meal-blossom-dec27',
   },
   {
-    id: 'meal-13-wit-and-wisdom',
+    id: 'meal-12-enka-izakaya',
     chronologicalOrder: 12,
+    date: '2026-12-28',
+    dayOfWeekLabel: { en: 'Mon, Dec 28', 'zh-TW': '12/28（週一）' },
+    mealType: 'Dinner',
+    mealTypeLabel: { en: 'Dinner', 'zh-TW': '晚餐' },
+    timeLabel: '6:00 PM PT',
+    placeId: 'enka-japanese-izakaya',
+    backupPlaceIds: [],
+    partySize: 7,
+    partyLabel: { en: '7 Guests (5A, 2K)', 'zh-TW': '全家 7 位（5 大 2 小）' },
+    participantIds: ['shengfu', 'wanning', 'polin', 'meiyin', 'likuan', 'enyu', 'pj'],
+    travelerGroups: ['all'],
+    status: 'confirmed',
+    statusBadge: { en: 'Confirmed · Reserve with Google', 'zh-TW': '已確認訂位 · Reserve with Google' },
+    platform: 'Reserve with Google',
+    bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
+    publicNotes: {
+      en: '500 Lawrence Expy Ste 100a, Sunnyvale, CA • 100% smoke-free ground-level izakaya with free parking lot. Strict 5-min table hold — arrive on time or call (669) 249-7021 if delayed (cozy dim lighting / dark menus).',
+      'zh-TW': '位於 Sunnyvale 一樓平面商場（附免費平面停車場、100% 室內禁菸）。訂位僅保留 5 分鐘，請準時入座或提早致電 (669) 249-7021（室內燈光柔和且為深色菜單，長輩建議攜帶老花眼鏡）。詳情請見預訂保險箱。',
+    },
+    vaultItemId: 'vault-meal-enka-izakaya',
+  },
+  {
+    id: 'meal-13-wit-and-wisdom',
+    chronologicalOrder: 13,
     date: '2026-12-30',
     dayOfWeekLabel: { en: 'Wed, Dec 30', 'zh-TW': '12/30（週三）' },
     mealType: 'Dinner',
@@ -1213,7 +1237,7 @@ export const diningPlan: readonly DiningReservation[] = [
   },
   {
     id: 'meal-14-el-dorado-kitchen',
-    chronologicalOrder: 13,
+    chronologicalOrder: 14,
     date: '2026-12-31',
     dayOfWeekLabel: { en: 'Thu, Dec 31', 'zh-TW': '12/31（週四）' },
     holidayLabel: { en: "New Year's Eve", 'zh-TW': '跨年夜' },
@@ -1243,6 +1267,80 @@ export const diningPlan: readonly DiningReservation[] = [
 ];
 
 export const ticketedAttractions: readonly TicketedAttraction[] = [
+  {
+    id: 'show-dune-part-three',
+    date: '2026-12-20',
+    placeId: 'amc-town-square-18',
+    eventTitle: {
+      en: 'Dune: Part Three — AMC Town Square 18',
+      'zh-TW': 'Dune: Part Three — AMC Town Square 18',
+    },
+    operatorLabel: { en: 'AMC Theatres (Town Square Las Vegas)', 'zh-TW': 'AMC Theatres (Town Square Las Vegas)' },
+    partySize: 2,
+    partyLabel: { en: '2 Adults (Shengfu & Wanning)', 'zh-TW': '2 位成人（Shengfu & Wanning）' },
+    participantIds: ['shengfu', 'wanning'],
+    travelerGroups: ['all', 'couples-dec19-21'],
+    timingSummary: {
+      en: 'Sun, Dec 20 · 1:30 PM PT · Auditorium 2, Seats E9–E10 (~15 min south of Wynn at Town Square)',
+      'zh-TW': '12/20（週日）13:30 PT · 第 2 廳座位 E9–E10（距 Wynn 向南約 15 分鐘車程，位於 Town Square）',
+    },
+    criticalCutoffWarning: {
+      en: 'Allow 25–30 min of previews after printed 1:30 PM showtime; leave time for 5:30 PM KABUTO EDOMAE SUSHI dinner in Chinatown afterward.',
+      'zh-TW': '票面 13:30 場次後約有 25–30 分鐘預告片；散場後請預留時間驅車前往 Chinatown 銜接 17:30 KABUTO EDOMAE SUSHI 晚餐。',
+    },
+    rulesAndTips: [
+      {
+        en: 'Smoke-free, non-casino open-air Town Square shopping center with free self-parking and wheelchair-accessible seating.',
+        'zh-TW': '位於無賭場、無菸的戶外商場 Town Square Las Vegas，附免費自助停車與無障礙座位動線。',
+      },
+      {
+        en: 'Unlock BookingVault for AMC order number, ticket confirmation code, and receipt.',
+        'zh-TW': '訂單編號、取票訂位代號與購票確認信請解鎖預訂保險箱。',
+      },
+    ],
+    refundCutoffLabel: {
+      en: 'Refundable before printed 1:30 PM showtime',
+      'zh-TW': '票面開演時間（13:30）前可申請退票',
+    },
+    vaultItemId: 'vault-show-dune-part-three',
+  },
+  {
+    id: 'show-avengers-doomsday',
+    date: '2026-12-21',
+    placeId: 'cinemark-century-orleans-18',
+    eventTitle: {
+      en: 'Avengers: Doomsday — Cinemark Century Orleans 18 and XD',
+      'zh-TW': 'Avengers: Doomsday — Cinemark Century Orleans 18 and XD',
+    },
+    operatorLabel: { en: 'Cinemark Theatres (The Orleans)', 'zh-TW': 'Cinemark Theatres (The Orleans)' },
+    partySize: 2,
+    partyLabel: { en: '2 Adults (Shengfu & Wanning)', 'zh-TW': '2 位成人（Shengfu & Wanning）' },
+    participantIds: ['shengfu', 'wanning'],
+    travelerGroups: ['all', 'couples-dec19-21'],
+    timingSummary: {
+      en: 'Mon, Dec 21 · 12:40 PM PT · Standard Format Luxury Lounger · Auditorium 15, Seats G8–G9 (~15 min SW of Wynn)',
+      'zh-TW': '12/21（週一）12:40 PT · Standard Format Luxury Lounger 電動躺椅廳 · 第 15 廳座位 G8–G9（距 Wynn 西南約 15 分鐘車程）',
+    },
+    criticalCutoffWarning: {
+      en: 'TIGHT 40-MIN TRANSITION: Check out of Wynn by 12:00 PM (or slightly early ~11:45 AM) to drive ~15 min and park at The Orleans before 12:40 PM showtime.',
+      'zh-TW': '【緊湊 40 分鐘銜接提醒】Wynn 12:00 退房後僅有 40 分鐘空檔（車程約 15 分鐘＋停車步行上樓），建議約 11:45 提早辦妥退房出發。',
+    },
+    rulesAndTips: [
+      {
+        en: 'Free self-parking at The Orleans; Luxury Lounger electric recliners in smoke-free auditoriums (ground-level resort casino permits smoking).',
+        'zh-TW': 'The Orleans 提供免費自助停車；影廳為無菸空間並配備 Luxury Lounger 電動躺椅（一樓賭場區允許吸菸）。',
+      },
+      {
+        en: 'Unlock BookingVault for Cinemark confirmation code and receipt.',
+        'zh-TW': 'Cinemark 訂位代號與購票確認信請解鎖預訂保險箱。',
+      },
+    ],
+    refundCutoffLabel: {
+      en: 'Refundable via Cinemark Purchases page',
+      'zh-TW': '可透過 Cinemark Purchases 頁面申請退票',
+    },
+    vaultItemId: 'vault-show-avengers-doomsday',
+  },
   {
     id: 'show-sphere-wizard-of-oz',
     date: '2026-12-22',

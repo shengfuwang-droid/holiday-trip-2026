@@ -96,7 +96,7 @@ export async function runValidation(cliOptions?: ValidateCliOptions): Promise<vo
 
   // 2. Validate dataset, 100% HTTPS Google Maps coverage, referential integrity & zh-TW standards
   const datasetResult = validateDataset(tripDataset, places, {
-    expectedPlaceCount: 115,
+    expectedPlaceCount: 118,
     knownVaultItemIds,
     enforceFullTripInvariants: true,
     additionalLocalizedDictionaries: vaultRecordsForLocaleAudit
@@ -217,7 +217,7 @@ export async function runValidation(cliOptions?: ValidateCliOptions): Promise<vo
   console.log(
     [
       '[validate] PASSED 100%',
-      `  • Places verified (HTTPS Google Maps, 0 Apple Maps): ${datasetResult.stats.placeCount}/115`,
+      `  • Places verified (HTTPS Google Maps, 0 Apple Maps): ${datasetResult.stats.placeCount}/118`,
       `  • Trip structure: ${datasetResult.stats.legCount} Legs, ${datasetResult.stats.dayPlanCount} DayPlans, ${datasetResult.stats.timelineItemCount} TimelineItems, ${datasetResult.stats.guideEntryCount} GuideEntries, ${datasetResult.stats.actionAlertCount} ActionAlerts`,
       `  • Bilingual en + zh-TW fields + static PWA files verified: ${datasetResult.stats.localizedFieldCount}`,
       `  • SyncState baseline: rev ${syncStateBaseline.headRevisionId} (${syncStateBaseline.modifiedTime})`,

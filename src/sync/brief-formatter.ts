@@ -93,7 +93,7 @@ export function formatChiefOfStaffSyncBrief(
 
   lines.push('', '## Candidate New Venues Needing Verified Google Maps Links');
   if (report.candidateNewVenues.length === 0) {
-    lines.push('- None detected outside existing 115 verified `Place` records.');
+    lines.push('- None detected outside existing 118 verified `Place` records.');
   } else {
     for (const venue of report.candidateNewVenues) {
       const mapsStatus = venue.hasGoogleMapsUrlInDoc

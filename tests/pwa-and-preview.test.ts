@@ -502,7 +502,7 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
     expect(previewHtml).toContain(NOSCRIPT_INTERACTIVE_BANNER_TEXT);
     expect(previewHtml).toContain('class="noscript-banner"');
     expect(previewHtml).toContain('class="noscript-fallback-days"');
-    expect(previewHtml).toContain('data-places-ready="115"');
+    expect(previewHtml).toContain('data-places-ready="118"');
     expect(previewHtml).toContain('data-days-ready="16"');
     expect(previewHtml).toContain('class="app-shell"');
     expect(previewHtml).toContain('class="site-header"');

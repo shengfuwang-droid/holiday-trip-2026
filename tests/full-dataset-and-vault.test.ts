@@ -38,7 +38,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 115 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 13 dining slots, 8 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 118 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 14 dining slots, 4 ticketed attractions, 8 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
@@ -46,8 +46,11 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       const unlocked = await unlockVault(encryptedVaultEnvelope, pin);
       knownVaultItemIds = new Set(Object.keys(unlocked.records));
       additionalLocalizedDictionaries = [unlocked.records];
-      expect(knownVaultItemIds.size).toBe(35);
+      expect(knownVaultItemIds.size).toBe(38);
       expect(knownVaultItemIds.has('vault-car-avis-las-2')).toBe(true);
+      expect(knownVaultItemIds.has('vault-show-dune-part-three')).toBe(true);
+      expect(knownVaultItemIds.has('vault-show-avengers-doomsday')).toBe(true);
+      expect(knownVaultItemIds.has('vault-meal-enka-izakaya')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-dtf-dec27')).toBe(false);
       expect(knownVaultItemIds.has('vault-note-master-gdoc')).toBe(true);
     }
@@ -58,7 +61,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     ).rejects.toBeInstanceOf(VaultAuthError);
 
     const validation = validateDataset(tripDataset, places, {
-      expectedPlaceCount: 115,
+      expectedPlaceCount: 118,
       knownVaultItemIds,
       enforceFullTripInvariants: true,
       additionalLocalizedDictionaries,
@@ -66,10 +69,11 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
 
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(places.length).toBe(115);
-    expect(placesById.size).toBe(115);
+    expect(places.length).toBe(118);
+    expect(placesById.size).toBe(118);
     expect(tripDataset.rentalCars.length).toBe(2);
-    expect(tripDataset.diningPlan.length).toBe(13);
+    expect(tripDataset.diningPlan.length).toBe(14);
+    expect(tripDataset.ticketedAttractions.length).toBe(4);
     expect(tripDataset.guideSections.length).toBe(8);
     expect(tripDataset.guideEntries.length).toBe(68);
     expect(tripDataset.actionAlerts.length).toBe(3);
@@ -164,12 +168,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 242 (2026-12-03T19:23:20.831Z) with SHA-256 Doc ID, 0 unresolved comments, and real 64-hex SHA-256 digests', () => {
+  it('records SyncState baseline at headRevisionId 243 (2026-12-04T20:26:54.611Z) with SHA-256 Doc ID, 0 unresolved comments, and real 64-hex SHA-256 digests', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('242');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-03T19:23:20.831Z');
+    expect(syncStateBaseline.headRevisionId).toBe('243');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-04T20:26:54.611Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
