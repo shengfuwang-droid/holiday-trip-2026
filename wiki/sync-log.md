@@ -4,6 +4,14 @@ Related pages: [Wiki Index](./index.md) • [Daily Sync Protocol](./daily-sync-p
 
 Chronological record of strictly read-only upstream polls against the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`), plus `2026-11-29` Option B Google Drive single-file HTML publication milestones and `2026-11-30` active dual-target GitHub Pages (`https://shengfuwang-droid.github.io/holiday-trip-2026/`) + Google Drive (`Holiday_Trip_Companion.html`) delivery and 4-step parity verification milestones.
 
+## 2026-12-13 — 24/7 Read-Only Google Apps Script Doc Change Watcher (`doc-sync-watcher.gs`), Unit Tests & Runbook §6
+
+- **Executed On:** `2026-12-13` (morning Pacific Time / `2026-12-13T18:46Z` UTC), building on `shengfuwang-droid/holiday-trip-2026@7eaa9fb` (Master Doc baseline unchanged at `rev 254`, zero upstream `mutate` calls).
+- **Backup Watcher Delivered (`0` plaintext secrets, `0` raw Doc IDs, `0` personal emails):**
+  - Added strictly read-only [`scripts/google-apps-script/doc-sync-watcher.gs`](../scripts/google-apps-script/doc-sync-watcher.gs) implementing `resolveTargetDocId()` (container-bound `DocumentApp.getActiveDocument()` with standalone `MASTER_DOC_ID` Script Property fallback), idempotent `installWatcher()` (removes prior `checkMasterDocForSync` triggers, seeds `LAST_SEEN_UPDATED_ISO`, schedules 15-minute time-based trigger), `uninstallWatcher()`, `checkMasterDocForSync()` (deduplicated Pacific-timestamp email prompt on `getLastUpdated()` drift + automatic trigger removal and closure email past `2027-01-03T23:59:59-08:00`), and `testSendNotification()`.
+  - Added Node `vm.createContext` Vitest suite `tests/doc-sync-watcher.test.ts` (`7` tests covering container-bound install/deduplication, `UNCHANGED` silent ticks, `NOTIFIED` + repeat-tick deduplication, `STOPPED_TRIP_COMPLETED` post-Jan 3 teardown, standalone `MASTER_DOC_ID` fallback + missing-ID error, `testSendNotification()` watermark safety, and static zero-mutation + `scanForSecretLeaks` verification).
+  - Documented the 4-step `Extensions → Apps Script` setup in [`docs/sentinel-runbook.md`](../docs/sentinel-runbook.md) §6, updated [Daily Sync Protocol](./daily-sync-protocol.md) and [Wiki Index](./index.md), verified `npm run check` (`0` secret leaks across all tracked files including `.gs`), and shipped via the full 4-step `npm run ship`.
+
 ## 2026-12-12 — Owner-Authorized Surgical Master Google Doc Edit (`rev 252` → `rev 254`, `Le Garage` Fri Jan 1 `5:00 PM` → `4:30 PM`), Policy Refinement & `BookingVault` Re-Encryption
 
 - **Executed On:** `2026-12-12` (evening Pacific Time / `2026-12-13T05:57:49.121Z` UTC), building on `shengfuwang-droid/holiday-trip-2026@b99f9d6`, under the trip owner's explicit `2026-12-12` authorization and policy refinement ([User Preferences](./user-preferences.md), `AGENTS.md` Hard Guardrail #1, `CODING_STANDARDS.md` §7).

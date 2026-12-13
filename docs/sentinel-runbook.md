@@ -98,3 +98,27 @@ Canonical runbook: /home/antigravity/shengfuwang-droid/holiday-trip-2026/docs/se
 - **Unexpected Dirty Working Tree:** If `git status --porcelain` is non-empty before ingestion, abort immediately without committing or shipping and alert the user so in-progress manual edits are never clobbered or mixed.
 - **Ambiguous New Venue or Unverifiable Google Maps URL:** Never invent or guess a Google Maps URL and never emit Apple Maps links. If an upstream venue cannot be unambiguously verified to an HTTPS Google Maps URL, pause ingestion and ask the user to clarify before shipping.
 - **Transient GitHub Pages Queueing Delay:** If `npm run verify:pages` fails solely on `workflow-run-not-found` due to GitHub Actions queueing delay after `git push origin main` succeeded, retry read-only `npm run verify:pages` once without re-pushing before alerting the user.
+
+---
+
+## 6. 24/7 Google Apps Script Doc Change Watcher (Backup Safety Net)
+
+As an independent, always-on Google-hosted backup safety net alongside Antigravity's built-in cron sentinel, [`scripts/google-apps-script/doc-sync-watcher.gs`](../scripts/google-apps-script/doc-sync-watcher.gs) polls the Master Itinerary Google Doc metadata read-only every **15 minutes** and emails the script owner whenever `getLastUpdated()` advances — prompting a quick `"sync"` reply in Antigravity to ingest changes and ship to GitHub Pages & Google Drive.
+
+- **Zero hardcoded secrets:** Contains zero raw Google Doc IDs, personal email addresses, confirmation codes, or dollar amounts.
+- **Strictly read-only:** Reads only Drive file metadata (`getName()`, `getUrl()`, `getLastUpdated()`); never edits, rewrites, or shares the Master Doc or Drive file.
+- **Deduplicated & auto-stopping:** Seeds `LAST_SEEN_UPDATED_ISO` on install (no false-positive alert), deduplicates via `LAST_NOTIFIED_UPDATED_ISO`, and automatically uninstalls all triggers with a single closure email after `2027-01-03 23:59:59 PT` (`2027-01-03T23:59:59-08:00`).
+
+### 4-Step Zero-Config Setup (Container-Bound)
+
+1. Open the Master Itinerary Google Doc and click **Extensions → Apps Script**.
+2. Replace the contents of `Code.gs` with the full source of [`scripts/google-apps-script/doc-sync-watcher.gs`](../scripts/google-apps-script/doc-sync-watcher.gs) and press **Save** (`Ctrl+S` / `Cmd+S`).
+3. Select **`installWatcher`** in the top function dropdown and click **Run**.
+4. Approve the prompted Google Apps Script permissions (read-only Drive/Document metadata access and Mail sending to your own account).
+
+### Optional Helpers & Standalone Fallback
+
+- **Test delivery anytime:** Select **`testSendNotification`** and click **Run** to send a `[TEST]` alert email without altering `LAST_SEEN_UPDATED_ISO` or `LAST_NOTIFIED_UPDATED_ISO`.
+- **Manual teardown:** Select **`uninstallWatcher`** and click **Run** to remove all `checkMasterDocForSync` triggers and clear timestamp properties.
+- **Standalone Apps Script project (optional):** If not bound to the Master Doc via **Extensions → Apps Script**, open **Project Settings → Script Properties**, add property `MASTER_DOC_ID` with the Master Doc ID, and run `installWatcher`.
+
