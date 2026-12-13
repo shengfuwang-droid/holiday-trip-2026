@@ -1640,8 +1640,8 @@ export const dayPlans: readonly DayPlan[] = [
         'zh-TW': '【Muir Woods 完全無手機訊號與 Wi-Fi】約 11:45 離開 Sonoma 前務必預先下載或列印 2 份離線 1D 條碼憑證！2 車共用同一組條碼且 Backup Holder 空白——請兩車緊接連號入場或提前致電 Ace Parking (1-800-410-2419) 補登第 2 位駕駛人。',
       },
       {
-        en: "New Year's Day Closure Alert: On-site Wit & Wisdom (plus Schulz Museum, State Historic Park & Carneros wineries) is CLOSED Jan 1 — enjoy brunch at Layla or Basque Boulangerie before driving south, then wrap up early after 5:00 PM Le Garage dinner ahead of tomorrow's ~5:00 AM SFO departure.",
-        'zh-TW': '【元旦公休與早睡提醒】飯店內 Wit & Wisdom（與多數酒莊）元旦公休，早午餐推薦 Layla at MacArthur Place 或 Basque Boulangerie Café；晚間 17:00 於 Sausalito Le Garage 用餐後早點返家打包，迎接 1/2 清晨約 05:00 送機前往 SFO 搭乘 07:15 UA 742。',
+        en: "New Year's Day Closure Alert: On-site Wit & Wisdom (plus Schulz Museum, State Historic Park & Carneros wineries) is CLOSED Jan 1 — enjoy brunch at Layla or Basque Boulangerie before driving south, then wrap up early after 4:30 PM Le Garage dinner ahead of tomorrow's ~5:00 AM SFO departure.",
+        'zh-TW': '【元旦公休與早睡提醒】飯店內 Wit & Wisdom（與多數酒莊）元旦公休，早午餐推薦 Layla at MacArthur Place 或 Basque Boulangerie Café；晚間 16:30 於 Sausalito Le Garage 用餐後早點返家打包，迎接 1/2 清晨約 05:00 送機前往 SFO 搭乘 07:15 UA 742。',
       },
     ],
     items: [
@@ -1697,16 +1697,16 @@ export const dayPlans: readonly DayPlan[] = [
         id: 'ti-2027-01-01-le-garage',
         date: '2027-01-01',
         period: 'evening',
-        timeLabel: { en: '5:00 PM PT', 'zh-TW': '17:00 PT' },
-        startTime24h: '17:00',
+        timeLabel: { en: '4:30 PM PT', 'zh-TW': '16:30 PT' },
+        startTime24h: '16:30',
         kind: 'dining',
         title: {
           en: "New Year's Day Dinner: Le Garage (Sausalito Waterfront · 7 Guests)",
           'zh-TW': '元旦水岸晚餐：Le Garage（Sausalito · 7 位）',
         },
         summary: {
-          en: "85 Liberty Ship Way, Ste 109 (~25–30 min from Muir Woods; ample free Marinship parking). Confirmed Yelp Reservations table for 7; open New Year's Day (email manager@legaragesausalito.com ahead for optional Raclette). Early 5:00 PM seating keeps evening smooth before Sat Jan 2 flight.",
-          'zh-TW': '自 Muir Woods 開車約 25–30 分鐘抵達 Sausalito 水岸（免費停車充足）。已透過 Yelp 確認元旦 7 人晚餐訂位（若想點 Raclette 請先寄信至 manager@legaragesausalito.com）。17:00 早場入座讓隔日早班機行程更從容。訂位管理連結請見保險箱。',
+          en: "85 Liberty Ship Way, Ste 109 (~25–30 min from Muir Woods; ample free Marinship parking). Confirmed Yelp Reservations table for 7; open New Year's Day (email manager@legaragesausalito.com ahead for optional Raclette). Early 4:30 PM seating keeps evening smooth before Sat Jan 2 flight.",
+          'zh-TW': '自 Muir Woods 開車約 25–30 分鐘抵達 Sausalito 水岸（免費停車充足）。已透過 Yelp 確認元旦 7 人晚餐訂位（若想點 Raclette 請先寄信至 manager@legaragesausalito.com）。16:30 早場入座讓隔日早班機行程更從容。訂位管理連結請見保險箱。',
         },
         placeId: 'le-garage-sausalito',
         relatedPlaceIds: ['scomas-of-sausalito', 'poggio-trattoria', 'barrel-house-tavern'],

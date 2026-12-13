@@ -1718,10 +1718,10 @@ export const placesZionSonoma: readonly Place[] = [
       'zh-TW': '自 Muir Woods 開車約 25–30 分鐘抵達 Sausalito Marinship 碼頭區；一樓平面無階梯動線且周邊免費停車位充足，嬰兒推車友善且長輩友善。',
     },
     operationalStatus: 'open',
-    statusBadge: { en: 'Booked Fri Jan 1 · 5:00 PM (7 Guests)', 'zh-TW': '1/1 元旦已訂位 · 17:00（7 位）' },
+    statusBadge: { en: 'Booked Fri Jan 1 · 4:30 PM (7 Guests)', 'zh-TW': '1/1 元旦已訂位 · 16:30（7 位）' },
     statusSummary: {
-      en: 'Verified OPEN Fri Jan 1 New Year\'s Day (Lunch 11:30 AM – 4:00 PM; Dinner 4:00 – 8:30 PM). Confirmed Yelp Reservations dinner for 7 at 5:00 PM PT (early seating ahead of Sat Jan 2 7:15 AM SFO flight). Optional: email manager@legaragesausalito.com ahead for the Raclette experience.',
-      'zh-TW': '已確認 1/1 元旦照常營業（午餐 11:30–16:00、晚餐 16:00–20:30），並透過 Yelp Reservations 完成 17:00 全家 7 人晚餐訂位（早場用餐以利隔日 1/2 清晨 07:15 SFO 航班）。如欲品嚐 Raclette 烤起司體驗，請提前寄信至 manager@legaragesausalito.com。',
+      en: 'Verified OPEN Fri Jan 1 New Year\'s Day (Lunch 11:30 AM – 4:00 PM; Dinner 4:00 – 8:30 PM). Confirmed Yelp Reservations dinner for 7 at 4:30 PM PT (early seating ahead of Sat Jan 2 7:15 AM SFO flight). Optional: email manager@legaragesausalito.com ahead for the Raclette experience.',
+      'zh-TW': '已確認 1/1 元旦照常營業（午餐 11:30–16:00、晚餐 16:00–20:30），並透過 Yelp Reservations 完成 16:30 全家 7 人晚餐訂位（早場用餐以利隔日 1/2 清晨 07:15 SFO 航班）。如欲品嚐 Raclette 烤起司體驗，請提前寄信至 manager@legaragesausalito.com。',
     },
     websiteUrl: 'https://legaragesausalito.com/',
     phone: '(415) 332-5625',

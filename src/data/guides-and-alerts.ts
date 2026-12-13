@@ -1261,8 +1261,8 @@ export const guideEntries: readonly GuideEntry[] = [
     placeId: 'le-garage-sausalito',
     secondaryPlaceIds: ['scomas-of-sausalito', 'poggio-trattoria', 'barrel-house-tavern'],
     categoryLabel: {
-      en: '✓ Booked: Fri, Jan 1 • 5:00 PM · Sausalito Waterfront French Bistro',
-      'zh-TW': '✓ 已訂位：1/1（五）17:00 · Sausalito 水岸法式餐館',
+      en: '✓ Booked: Fri, Jan 1 • 4:30 PM · Sausalito Waterfront French Bistro',
+      'zh-TW': '✓ 已訂位：1/1（五）16:30 · Sausalito 水岸法式餐館',
     },
     bestForLabel: {
       en: "New Year's Day Dinner After Muir Woods · Full Family (7)",
@@ -1279,8 +1279,8 @@ export const guideEntries: readonly GuideEntry[] = [
         "已透過 Yelp 確認 1/1 元旦 7 人晚餐訂位（100% 禁菸水岸餐廳、一樓無階梯動線且免費停車充足）。若想點 Raclette 烤起司請先寄信至 manager@legaragesausalito.com；Bridgeway 備選：Scoma's of Sausalito、Poggio Trattoria 與 Barrel House Tavern。",
     },
     dateSuitabilityNote: {
-      en: 'Early 5:00 PM seating keeps evening smooth ahead of Sat Jan 2 7:15 AM SFO flight (~5:00 AM departure).',
-      'zh-TW': '17:00 早場晚餐可從容返家打包休息，銜接 1/2 清晨約 05:00 送機（07:15 UA 742）。',
+      en: 'Early 4:30 PM seating keeps evening smooth ahead of Sat Jan 2 7:15 AM SFO flight (~5:00 AM departure).',
+      'zh-TW': '16:30 早場晚餐可從容返家打包休息，銜接 1/2 清晨約 05:00 送機（07:15 UA 742）。',
     },
   },
   {

@@ -59,10 +59,10 @@ Every pull request, ticket implementation, and `code-review` pass in `holiday-tr
 | Stroller / senior friendly | `嬰兒推車友善` / `長輩友善` | `推車友好` / `老人友好` |
 | Cancellation deadline | `免費取消期限` | `退改截止` |
 
-## 7. Strictly Read-Only Master Google Doc
+## 7. Read-Only Automated Sync & Owner-Authorized Surgical Master Doc Edits (`2026-12-12` Policy Refinement)
 
-- **Zero mutations on upstream docs.** The Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) and Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`) are **strictly READ-ONLY**, and their raw 44-character Drive IDs, Google Doc URLs, and personal family email addresses must never appear in git-tracked files or `dist/`.
-- **CLI guardrail.** Any upstream Google Doc sync or inspection script may invoke only `gdocs readonly ...` and `gdrive readonly ...` commands against `MASTER_DOC_ID` and `COMPANION_DOC_ID`. Never call `gdocs mutate ...` or `gdrive mutate ...` against the user's upstream Google Docs.
+- **Strictly read-only automated sync pipelines & Companion Doc.** All automated sync and inspection pipelines (`npm run sync`, `npm run sync:sentinel`, `src/sync/read-only-guard.ts`) MUST remain strictly **READ-ONLY** — invoking only `gdocs readonly ...` and `gdrive readonly ...` commands against `MASTER_DOC_ID` and `COMPANION_DOC_ID` (never weaken `src/sync/read-only-guard.ts`). The Companion Smoke-Free Route Doc (`COMPANION_DOC_ID` in `.env`) remains strictly **READ-ONLY** under all circumstances. Raw 44-character Drive IDs, Google Doc URLs, and personal family email addresses must never appear in git-tracked files or `dist/`.
+- **Explicit owner-authorized surgical edits on `MASTER_DOC_ID` only.** When — and **only** when — explicitly authorized by the trip owner, an agent may apply surgical, granular in-place edits to the Master Itinerary Google Doc (`MASTER_DOC_ID` in `.env`) using `gdocs mutate sed` or targeted `gdocs mutate replace` with an explicit `--tab <TAB_ID>` flag after verifying raw text uniqueness via `gdocs readonly dump-body`. Full-document or full-tab replacements (`gdocs mutate import-md`, `write`, `clear`, `batch --replace-all`) and `gdrive mutate` on `MASTER_DOC_ID` remain **strictly prohibited** so formatting, hyperlinks, tables, and comment anchors stay 100% intact. Any authorized edit must be verified immediately via `gdocs readonly read` and followed by a full sync + `BookingVault` check + `npm run ship`.
 
 ## 8. Mandatory Google Drive & GitHub Pages Ship Gate (`2026-11-29` – `2026-11-30` Standing Rule)
 

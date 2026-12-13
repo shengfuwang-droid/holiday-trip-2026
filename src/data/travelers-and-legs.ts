@@ -340,8 +340,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all'],
     highlights: {
-      en: "New Year's Day Sonoma brunch (Layla or Basque Boulangerie), confirmed Muir Woods National Monument parking (1:00–1:30 PM arrival, 2 cars), confirmed 5:00 PM waterfront dinner at Le Garage in Sausalito, return to Bay Area home, Sat Jan 2 early 7:15 AM UA 742 SFO → TPA departure, and Mon Feb 22 STARLUX JX 011 SFO → TPE Business Class return for Likuan Chen.",
-      'zh-TW': '元旦 Sonoma 早午餐（推薦 Layla at MacArthur Place 或 Basque Boulangerie Café）、已確認 13:00–13:30 Muir Woods National Monument 雙車位紅木漫步、17:00 Sausalito 水岸 Le Garage 全家晚餐、返回 Bay Area 整理行李、1/2 清晨 07:15 UA 742 送機飛往 Tampa (TPA)，以及 2/22 Likuan Chen 搭乘 STARLUX Airlines JX 011 商務艙飛往 Taipei (TPE)。',
+      en: "New Year's Day Sonoma brunch (Layla or Basque Boulangerie), confirmed Muir Woods National Monument parking (1:00–1:30 PM arrival, 2 cars), confirmed 4:30 PM waterfront dinner at Le Garage in Sausalito, return to Bay Area home, Sat Jan 2 early 7:15 AM UA 742 SFO → TPA departure, and Mon Feb 22 STARLUX JX 011 SFO → TPE Business Class return for Likuan Chen.",
+      'zh-TW': '元旦 Sonoma 早午餐（推薦 Layla at MacArthur Place 或 Basque Boulangerie Café）、已確認 13:00–13:30 Muir Woods National Monument 雙車位紅木漫步、16:30 Sausalito 水岸 Le Garage 全家晚餐、返回 Bay Area 整理行李、1/2 清晨 07:15 UA 742 送機飛往 Tampa (TPA)，以及 2/22 Likuan Chen 搭乘 STARLUX Airlines JX 011 商務艙飛往 Taipei (TPE)。',
     },
   },
 ];

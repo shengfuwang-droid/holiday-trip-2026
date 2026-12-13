@@ -174,12 +174,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 252 (2026-12-12T21:08:56.864Z) with SHA-256 Doc ID, 0 unresolved comments, and real 64-hex SHA-256 digests', () => {
+  it('records SyncState baseline at headRevisionId 254 (2026-12-13T05:57:49.121Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('252');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-12T21:08:56.864Z');
+    expect(syncStateBaseline.headRevisionId).toBe('254');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-13T05:57:49.121Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
@@ -188,6 +188,21 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     for (const tab of syncStateBaseline.tabs) {
       expect(tab.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     }
+
+    const leGarageBooking = tripDataset.diningPlan.find(
+      (m) => m.id === 'meal-15-le-garage-sausalito',
+    );
+    expect(leGarageBooking?.timeLabel).toBe('4:30 PM PT');
+    const jan1Day = tripDataset.dayPlans.find((d) => d.date === '2027-01-01');
+    const leGarageItem = jan1Day?.items.find((i) => i.id === 'ti-2027-01-01-le-garage');
+    expect(leGarageItem?.startTime24h).toBe('16:30');
+    expect(leGarageItem?.timeLabel.en).toBe('4:30 PM PT');
+    expect(leGarageItem?.timeLabel['zh-TW']).toBe('16:30 PT');
+    expect(placesById.get('le-garage-sausalito')?.statusBadge?.en).toContain('4:30 PM');
+    expect(placesById.get('le-garage-sausalito')?.statusBadge?.['zh-TW']).toContain('16:30');
+    const leGarageGuide = tripDataset.guideEntries.find((g) => g.id === 'guide-sonoma-le-garage');
+    expect(leGarageGuide?.categoryLabel.en).toContain('4:30 PM');
+    expect(leGarageGuide?.categoryLabel['zh-TW']).toContain('16:30');
   });
 
   it('proves zero secret leaks across all git-tracked files and public source/data directories', async () => {
