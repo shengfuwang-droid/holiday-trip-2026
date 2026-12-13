@@ -9,7 +9,7 @@ import { UI_MODE_STORAGE_KEY, normalizeUiMode } from '../src/ui/ui-mode.ts';
 import { clearMemoryStorageFallback } from '../src/utils/index.ts';
 import { encryptVault } from '../src/vault/index.ts';
 
-const EN_FULL_TAB_LABELS = ['Itinerary', 'Bookings & Transit', 'Dining & Sights', 'All 118 Places'];
+const EN_FULL_TAB_LABELS = ['Itinerary', 'Bookings & Transit', 'Dining & Sights', 'All 124 Places'];
 
 describe('Phone view UI mode (ticket 06)', () => {
   let root: HTMLElement;
@@ -110,7 +110,7 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(trigger.getAttribute('aria-controls')).toBe('header-menu-panel');
     expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
     expect(trigger.textContent).toContain('Menu');
-    expect(trigger.textContent).toContain('3');
+    expect(trigger.textContent).toContain('4');
     expect(menuPanel().hidden).toBe(true);
 
     openHeaderMenu();
@@ -269,7 +269,7 @@ describe('Phone view UI mode (ticket 06)', () => {
     mount();
     expect(root.querySelector('h1.brand-title')?.textContent).toBe('Wang Family Trip 2026');
     expect(menuTrigger().textContent).toContain('選單');
-    expect(menuTrigger().textContent).toContain('3');
+    expect(menuTrigger().textContent).toContain('4');
     expect(toggle().hasAttribute('aria-pressed')).toBe(false);
     expect(toggle().textContent).toContain('手機版');
     expect(toggle().getAttribute('aria-label')).toBe('切換為手機版');

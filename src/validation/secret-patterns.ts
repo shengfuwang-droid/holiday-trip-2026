@@ -9,6 +9,11 @@ export const PARTNER_RATE_PHRASE = ['Google', 'Global', 'Partner', 'Rate'].join(
 export const SEVENROOMS_DIRECT = ['sevenrooms.com', 'direct', 'manage-reservation'].join('/');
 export const OPENTABLE_SHORT = ['opentable.com', 'l', ''].join('/');
 export const RESY_NEWSLETTER_CLICK = ['newsletter.resy.com', 'ls', 'click'].join('/');
+export const GOMUIRWOODS_PARKING = ['gomuirwoods.com', 'parking', ''].join('/');
+export const GOMUIRWOODS_REVIEW_ORDER = ['gomuirwoods.com', 'site', 'reviewOrder'].join('/');
+export const GOMUIRWOODS_MUIR_PATH = ['gomuirwoods.com', 'muir', ''].join('/');
+export const ACE_BARCODE_PARAM = ['AceBarcode', '[barcode]='].join('');
+export const YELP_RESERVATIONS_PREFIX = ['yelp.com', 'reservations', ''].join('/');
 export const GDOCS_DOC_PREFIX = ['docs.google.com', 'document', 'd', ''].join('/');
 export const GDRIVE_FILE_PREFIX = ['drive.google.com', 'file', 'd', ''].join('/');
 export const GDRIVE_OPEN_PREFIX = ['drive.google.com', 'open?id='].join('/');
@@ -37,8 +42,12 @@ export const WAIVER_URL_REGEX = new RegExp(
   `https?://[^\\s"'<>)*]*${escapeRegExp(WAIVER_PARAM)}=[A-Za-z0-9-]+[^\\s"'<>)*]*`,
   'i',
 );
+export const YELP_PRIVATE_RESERVATION_REGEX = new RegExp(
+  `${escapeRegExp(YELP_RESERVATIONS_PREFIX)}[^\\s"'<>)*]*(?:/(?:confirmed|manage|cancel)/|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})[^\\s"'<>)*]*`,
+  'i',
+);
 export const PRIVATE_BOOKING_URL_REGEX = new RegExp(
-  `https?://[^\\s"'<>)*]*(?:${escapeRegExp(SEVENROOMS_DIRECT)}|${escapeRegExp(OPENTABLE_SHORT)}|${escapeRegExp(RESY_NEWSLETTER_CLICK)})[^\\s"'<>)*]*`,
+  `https?://[^\\s"'<>)*]*(?:${escapeRegExp(SEVENROOMS_DIRECT)}|${escapeRegExp(OPENTABLE_SHORT)}|${escapeRegExp(RESY_NEWSLETTER_CLICK)}|${escapeRegExp(GOMUIRWOODS_PARKING)}|${escapeRegExp(GOMUIRWOODS_REVIEW_ORDER)}|${escapeRegExp(GOMUIRWOODS_MUIR_PATH)}|${escapeRegExp(ACE_BARCODE_PARAM)}|${YELP_PRIVATE_RESERVATION_REGEX.source})[^\\s"'<>)*]*`,
   'i',
 );
 export const GOOGLE_DOC_URL_REGEX = new RegExp(

@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, resolve } from 'node:path';
 import type { BookingVaultPayload } from '../types/index.ts';
 import {
+  ACE_BARCODE_PARAM,
   CORP_ID_PHRASE,
   DOC_ID_ASSIGNMENT_REGEX,
   DOLLAR_CENTS_REGEX,
@@ -11,6 +12,9 @@ import {
   GMAIL_EMAIL_REGEX,
   GMAIL_HOST,
   GMAIL_URL_REGEX,
+  GOMUIRWOODS_MUIR_PATH,
+  GOMUIRWOODS_PARKING,
+  GOMUIRWOODS_REVIEW_ORDER,
   GOOGLE_DOC_URL_REGEX,
   KEEP_HOST,
   KEEP_URL_REGEX,
@@ -21,6 +25,7 @@ import {
   VAULT_PIN_ASSIGNMENT_REGEX,
   WAIVER_PARAM,
   WAIVER_UUID_VALUE_REGEX,
+  YELP_PRIVATE_RESERVATION_REGEX,
   classifyPrivateUrlCategory,
   escapeRegExp,
   hasRestrictedGoogleDocId,
@@ -407,7 +412,12 @@ export function scanForSecretLeaks(
       !isDocProse &&
       (content.toLowerCase().includes(SEVENROOMS_DIRECT) ||
         content.toLowerCase().includes(OPENTABLE_SHORT) ||
-        content.toLowerCase().includes(RESY_NEWSLETTER_CLICK))
+        content.toLowerCase().includes(RESY_NEWSLETTER_CLICK) ||
+        content.toLowerCase().includes(GOMUIRWOODS_PARKING) ||
+        content.toLowerCase().includes(GOMUIRWOODS_REVIEW_ORDER.toLowerCase()) ||
+        content.toLowerCase().includes(GOMUIRWOODS_MUIR_PATH) ||
+        content.toLowerCase().includes(ACE_BARCODE_PARAM.toLowerCase()) ||
+        YELP_PRIVATE_RESERVATION_REGEX.test(content))
     ) {
       findings.push({
         filePath,

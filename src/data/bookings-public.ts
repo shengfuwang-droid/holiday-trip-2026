@@ -1264,6 +1264,31 @@ export const diningPlan: readonly DiningReservation[] = [
     },
     vaultItemId: 'vault-meal-el-dorado-kitchen',
   },
+  {
+    id: 'meal-15-le-garage-sausalito',
+    chronologicalOrder: 15,
+    date: '2027-01-01',
+    dayOfWeekLabel: { en: 'Fri, Jan 1', 'zh-TW': '1/1（週五）' },
+    holidayLabel: { en: "New Year's Day", 'zh-TW': '元旦' },
+    mealType: 'Dinner',
+    mealTypeLabel: { en: 'Dinner', 'zh-TW': '晚餐' },
+    timeLabel: '5:00 PM PT',
+    placeId: 'le-garage-sausalito',
+    backupPlaceIds: ['scomas-of-sausalito', 'poggio-trattoria', 'barrel-house-tavern'],
+    partySize: 7,
+    partyLabel: { en: '7 Guests (5A, 2K)', 'zh-TW': '全家 7 位（5 大 2 小）' },
+    participantIds: ['shengfu', 'wanning', 'polin', 'meiyin', 'likuan', 'enyu', 'pj'],
+    travelerGroups: ['all'],
+    status: 'confirmed',
+    statusBadge: { en: 'Confirmed · Yelp Reservations', 'zh-TW': '元旦已訂位 · Yelp Reservations' },
+    platform: 'Yelp Reservations',
+    bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
+    publicNotes: {
+      en: "85 Liberty Ship Way, Ste 109, Sausalito (~25–30 min from Muir Woods; ample free Marinship parking). Confirmed open New Year's Day; optional Raclette experience — email manager@legaragesausalito.com ahead. Early 5:00 PM seating keeps evening smooth before Sat Jan 2 7:15 AM SFO flight (~5:00 AM departure). Bridgeway backups: Scoma's of Sausalito, Poggio Trattoria & Barrel House Tavern.",
+      'zh-TW': "位於 Sausalito 水岸 Marinship 區（距 Muir Woods 約 25–30 分鐘；免費停車充裕）。已確認元旦營業；若想體驗 Raclette 烤起司請提前寄信至 manager@legaragesausalito.com。17:00 早場晚餐讓全家從容返回 Bay Area 打包，銜接 1/2 清晨 07:15 SFO 航班（約 05:00 出發）。Bridgeway 備選：Scoma's of Sausalito、Poggio Trattoria 與 Barrel House Tavern。",
+    },
+    vaultItemId: 'vault-meal-le-garage',
+  },
 ];
 
 export const ticketedAttractions: readonly TicketedAttraction[] = [
@@ -1413,5 +1438,45 @@ export const ticketedAttractions: readonly TicketedAttraction[] = [
       'zh-TW': '全額免費取消期限：12/23（週三）11:40 MT 前',
     },
     vaultItemId: 'vault-tour-antelope-x',
+  },
+  {
+    id: 'tour-muir-woods-parking',
+    date: '2027-01-01',
+    placeId: 'muir-woods-national-monument',
+    eventTitle: {
+      en: 'Muir Woods Parking Reservation — 2 Standard Vehicles',
+      'zh-TW': 'Muir Woods National Monument 停車預約（2 輛標準車）',
+    },
+    operatorLabel: {
+      en: 'GoMuirWoods / Ace Parking (Mill Valley, CA)',
+      'zh-TW': 'GoMuirWoods / Ace Parking (Mill Valley, CA)',
+    },
+    partySize: 7,
+    partyLabel: { en: '2 Vehicles · Full Family (7)', 'zh-TW': '2 輛標準車 · 全家 7 位' },
+    participantIds: ['shengfu', 'wanning', 'polin', 'meiyin', 'likuan', 'enyu', 'pj'],
+    travelerGroups: ['all'],
+    timingSummary: {
+      en: 'Fri, Jan 1, 2027 · 1:00 PM – 1:30 PM PT arrival window (leave Sonoma ~11:45 AM; ~1 hr south; stay until 5:00 PM park close; ~25–30 min to Sausalito)',
+      'zh-TW': '2027/1/1（週五）13:00–13:30 PT 入場時段（建議約 11:45 自 Sonoma 出發，車程約 1 小時；入場後可停留至 17:00 閉園；續往 Sausalito 約 25–30 分鐘）',
+    },
+    criticalCutoffWarning: {
+      en: 'ZERO CELL SERVICE / WI-FI AT PARK: Download or print 2 offline copies of the 1D barcode voucher BEFORE leaving Sonoma! 2 cars share 1 barcode with a blank Backup Holder — arrive back-to-back or call Ace Parking (1-800-410-2419) to add the 2nd driver.',
+      'zh-TW': '【園區完全無手機訊號與 Wi-Fi】離開 Sonoma 前務必下載或列印 2 份離線 1D 條碼停車憑證！2 輛車共用同一組條碼且 Backup Holder（備用駕駛人）目前空白——請兩車緊接連號入場，或提前致電 Ace Parking (1-800-410-2419) 補登第 2 位駕駛人。',
+    },
+    rulesAndTips: [
+      {
+        en: 'Verify both vehicles are Standard <=17 ft (single entry; non-transferable; spot-checked at entry). Winter shuttle Route 66 is not running.',
+        'zh-TW': '確認兩輛車長皆 ≤17 ft（限單次入場、不可轉讓、現場抽查）；冬季 Route 66 接駁車停駛。',
+      },
+      {
+        en: 'Park entrance fee is separate for adults 16+ (ages <=15 free; America the Beautiful pass + photo ID covers passholder + 3 adults). Unlock BookingVault for barcode, fees & offline voucher/wallet/cancel links.',
+        'zh-TW': '入園門票另計（16 歲以上成人付費、15 歲以下免費；America the Beautiful 年票＋證件可折抵持卡人＋3 名成人）。條碼、費用明細與離線 PDF／Wallet 連結請解鎖預訂保險箱。',
+      },
+    ],
+    refundCutoffLabel: {
+      en: '72-hr 100% refund cutoff Tue, Dec 29 at 1:00 PM PT',
+      'zh-TW': '72 小時全額免費取消期限：12/29（週二）13:00 PT 前',
+    },
+    vaultItemId: 'vault-tour-muir-woods-parking',
   },
 ];

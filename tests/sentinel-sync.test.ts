@@ -158,6 +158,7 @@ describe('Project Sync Sentinel — 3-State Machine (runSentinelPoll)', () => {
 
     const baselineWithoutRealDigests: SyncState = {
       ...syncStateBaseline,
+      lastCheckedAt: '2026-12-05T21:52:42.607Z',
       contentSha256: 'pending-initial-hash',
       tabs: syncStateBaseline.tabs.map((tab) => ({
         ...tab,

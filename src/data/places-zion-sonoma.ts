@@ -19,6 +19,14 @@ const SUB_SANTA_ROSA = { en: 'Santa Rosa, CA', 'zh-TW': 'Santa Rosa, CA' } as co
 const SUB_GLEN_ELLEN = { en: 'Glen Ellen, CA', 'zh-TW': 'Glen Ellen, CA' } as const;
 const SUB_CARNEROS = { en: 'Sonoma / Carneros, CA', 'zh-TW': 'Sonoma / Carneros, CA' } as const;
 const SUB_KENWOOD = { en: 'Kenwood, CA', 'zh-TW': 'Kenwood, CA' } as const;
+const SUB_MILL_VALLEY = {
+  en: 'Mill Valley, CA (Marin / Bay Area)',
+  'zh-TW': 'Mill Valley, CA (Marin / Bay Area)',
+} as const;
+const SUB_SAUSALITO = {
+  en: 'Sausalito, CA (Marin / Bay Area)',
+  'zh-TW': 'Sausalito, CA (Marin / Bay Area)',
+} as const;
 
 export const placesZionSonoma: readonly Place[] = [
   {
@@ -1609,5 +1617,216 @@ export const placesZionSonoma: readonly Place[] = [
     phone: '(707) 938-3912',
     sourceTabs: ['t.il0qhttz33gs'],
     tags: ['kid-friendly', 'outdoor'],
+  },
+  {
+    id: 'jack-london-state-historic-park',
+    name: {
+      en: 'Jack London State Historic Park',
+      'zh-TW': 'Jack London State Historic Park',
+    },
+    category: 'activity',
+    region: 'sonoma-ca',
+    subArea: SUB_GLEN_ELLEN,
+    address: '2400 London Ranch Road, Glen Ellen, CA 95442',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Jack+London+State+Historic+Park+2400+London+Ranch+Rd+Glen+Ellen+CA+95442',
+    smokeFreeRouteNote: {
+      en: '100% smoke- and vape-free California State Park grounds and historic buildings.',
+      'zh-TW': '全園區與歷史建築均為 100% 全面禁菸及禁電子菸之戶外公園。',
+    },
+    accessAndStrollerNote: {
+      en: '~15 min north of The Lodge at Sonoma (5 min from Benziger Family Winery). Easy 0.5-mi walk to the stone ruins of Wolf House; ADA restrooms, Cottage access & museum lift; weekend-only golf-cart shuttle (call ext. 1 ahead for weekday senior/mobility drop-off).',
+      'zh-TW': '距飯店向北約 15 分鐘車程（距 Benziger Family Winery 僅 5 分鐘）。前往 Wolf House 遺址步道平緩好走（約 0.5 英里），設有 ADA 無障礙洗手間、Cottage 動線與博物館升降梯；高爾夫球接駁車僅週末行駛，平日如需長輩接送下車請先致電轉分機 1。',
+    },
+    petPolicyNote: {
+      en: 'Leashed dogs allowed in paved/historic ranch areas and parking lots; prohibited on backcountry dirt trails and inside historic buildings.',
+      'zh-TW': '繫繩犬隻可於柏油路與歷史牧場區同行，但不可進入山林泥土步道與室內建築。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Open Dec 31 & Jan 1 · 5 Min to Benziger', 'zh-TW': '12/31 與 1/1 開放 · 距 Benziger 5 分鐘' },
+    statusSummary: {
+      en: 'Open daily 9:00 AM – 5:00 PM (House of Happy Walls Museum 10:00 AM – 5:00 PM; Cottage 12:00 PM – 4:00 PM; verified OPEN Thu Dec 31 & Fri Jan 1). 1,400+ acres of redwood & oak groves featuring Wolf House ruins, Beauty Ranch (Pig Palace & orchards), and museum; day-use parking fee per vehicle (up to 9 passengers).',
+      'zh-TW': '每日 09:00–17:00 開放（House of Happy Walls Museum 10:00–17:00、Cottage 12:00–16:00；已查證 12/31 與 1/1 元旦照常開放）。佔地超過 1,400 英畝的紅木與橡樹園區，包含 Wolf House 石造遺跡、Beauty Ranch（Pig Palace 與果園）及博物館；每輛車收停車入園費（最多 9 人）。',
+    },
+    websiteUrl: 'https://jacklondonpark.com/',
+    phone: '(707) 938-5216',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'outdoor'],
+  },
+  {
+    id: 'muir-woods-national-monument',
+    name: {
+      en: 'Muir Woods National Monument',
+      'zh-TW': 'Muir Woods National Monument',
+    },
+    category: 'tour',
+    region: 'airports',
+    subArea: SUB_MILL_VALLEY,
+    address: '1 Muir Woods Rd, Mill Valley, CA 94941',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Muir+Woods+National+Monument+1+Muir+Woods+Rd+Mill+Valley+CA+94941',
+    smokeFreeRouteNote: {
+      en: '100% smoke-free old-growth coastal redwood sanctuary.',
+      'zh-TW': '全園區 100% 全面禁菸之海岸紅木森林保護區。',
+    },
+    accessAndStrollerNote: {
+      en: '~1 hr south of Sonoma (~25–30 min to Sausalito). Flat paved and elevated boardwalk canyon loops (0.5–2 mi) are completely stroller- and senior-friendly. ZERO cell service or Wi-Fi at park — download or print 2 offline copies of the 1D barcode parking voucher beforehand (winter shuttle Route 66 not running).',
+      'zh-TW': '自 Sonoma 向南約 1 小時車程（前往 Sausalito 約 25–30 分鐘）。園內 0.5–2 英里平坦柏油與木棧道環線完全嬰兒推車友善且長輩友善。園區內完全無手機訊號與 Wi-Fi，出發前務必下載或列印 2 份離線 1D 條碼停車憑證（冬季 Route 66 接駁車停駛）。',
+    },
+    petPolicyNote: {
+      en: 'Strictly NO pets permitted (ADA service animals only).',
+      'zh-TW': '嚴禁攜帶寵物入園（僅限合格服務犬）。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Booked Fri Jan 1 · 1:00–1:30 PM', 'zh-TW': '1/1 元旦已預約停車 · 13:00–13:30' },
+    statusSummary: {
+      en: 'Open 365 days including Fri Jan 1 New Year\'s Day (8:00 AM – 5:00 PM). Confirmed 2-vehicle parking reservation (Standard <=17 ft; leave Sonoma ~11:45 AM; 72-hr cancel cutoff Tue Dec 29 1:00 PM). Separate park entrance fee applies for adults 16+ (ages <=15 free; America the Beautiful pass + ID covers passholder + 3 adults). Unlock BookingVault for barcode, fees & offline vouchers.',
+      'zh-TW': '全年 365 天開放含 1/1 元旦（08:00–17:00）。已確認 2 輛標準車（≤17 ft）停車預約（建議約 11:45 自 Sonoma 出發；72 小時免費取消期限為 12/29 13:00）。入園門票另計（16 歲以上成人付費、15 歲以下免費；America the Beautiful 年票＋證件可折抵持卡人＋3 名成人）。條碼、費用與離線憑證連結請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://www.nps.gov/muwo/planyourvisit/hours.htm',
+    phone: '(415) 388-7368',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: [
+      'smoke-free',
+      'stroller-friendly',
+      'senior-friendly',
+      'kid-friendly',
+      'no-pets',
+      'outdoor',
+      'reservation-required',
+    ],
+    vaultRefIds: ['vault-tour-muir-woods-parking'],
+  },
+  {
+    id: 'le-garage-sausalito',
+    name: {
+      en: 'Le Garage',
+      'zh-TW': 'Le Garage',
+    },
+    category: 'dining',
+    region: 'airports',
+    subArea: SUB_SAUSALITO,
+    address: '85 Liberty Ship Way, Suite 109, Sausalito, CA 94965',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Le+Garage+85+Liberty+Ship+Way+Suite+109+Sausalito+CA+94965',
+    smokeFreeRouteNote: {
+      en: '100% smoke-free indoor dining room and covered waterfront patio along Richardson Bay.',
+      'zh-TW': '全室 100% 禁菸，附設海灣景觀室內餐室與遮棚水岸露台。',
+    },
+    accessAndStrollerNote: {
+      en: '~25–30 min from Muir Woods along Sausalito\'s Marinship waterfront. Ground-level wheelchair- and stroller-accessible entrance with ample free Marinship parking.',
+      'zh-TW': '自 Muir Woods 開車約 25–30 分鐘抵達 Sausalito Marinship 碼頭區；一樓平面無階梯動線且周邊免費停車位充足，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Booked Fri Jan 1 · 5:00 PM (7 Guests)', 'zh-TW': '1/1 元旦已訂位 · 17:00（7 位）' },
+    statusSummary: {
+      en: 'Verified OPEN Fri Jan 1 New Year\'s Day (Lunch 11:30 AM – 4:00 PM; Dinner 4:00 – 8:30 PM). Confirmed Yelp Reservations dinner for 7 at 5:00 PM PT (early seating ahead of Sat Jan 2 7:15 AM SFO flight). Optional: email manager@legaragesausalito.com ahead for the Raclette experience.',
+      'zh-TW': '已確認 1/1 元旦照常營業（午餐 11:30–16:00、晚餐 16:00–20:30），並透過 Yelp Reservations 完成 17:00 全家 7 人晚餐訂位（早場用餐以利隔日 1/2 清晨 07:15 SFO 航班）。如欲品嚐 Raclette 烤起司體驗，請提前寄信至 manager@legaragesausalito.com。',
+    },
+    websiteUrl: 'https://legaragesausalito.com/',
+    phone: '(415) 332-5625',
+    sourceTabs: ['t.0', 't.il0qhttz33gs'],
+    tags: [
+      'smoke-free',
+      'stroller-friendly',
+      'senior-friendly',
+      'kid-friendly',
+      'indoor',
+      'reservation-required',
+    ],
+    vaultRefIds: ['vault-meal-le-garage'],
+  },
+  {
+    id: 'scomas-of-sausalito',
+    name: {
+      en: "Scoma's of Sausalito",
+      'zh-TW': "Scoma's of Sausalito",
+    },
+    category: 'dining',
+    region: 'airports',
+    subArea: SUB_SAUSALITO,
+    address: '588 Bridgeway, Sausalito, CA 94965',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Scoma%27s+of+Sausalito+588+Bridgeway+Sausalito+CA+94965',
+    smokeFreeRouteNote: {
+      en: '100% smoke-free historic indoor pier dining room over San Francisco Bay.',
+      'zh-TW': '全室 100% 禁菸之海灣木棧碼頭室內海景餐廳。',
+    },
+    accessAndStrollerNote: {
+      en: 'Located right off Bridgeway on a waterfront pier in downtown Sausalito; public Bridgeway lots nearby (allow extra time on holiday evenings).',
+      'zh-TW': '位於 Sausalito 市中心 Bridgeway 濱海木棧碼頭上，周邊有公有停車場（元旦晚間建議預留找車位時間），長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Sausalito Bridgeway Backup', 'zh-TW': 'Sausalito Bridgeway 晚餐備選' },
+    statusSummary: {
+      en: 'Classic Bay-view Italian-American seafood backup on Bridgeway in Sausalito (confirm Fri Jan 1 New Year\'s Day holiday hours before use).',
+      'zh-TW': 'Sausalito Bridgeway 經典海景義式海鮮名店備選（若改訂此餐廳請先致電 (415) 332-9551 確認 1/1 元旦營業時間）。',
+    },
+    websiteUrl: 'https://www.scomassausalito.com/',
+    phone: '(415) 332-9551',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'poggio-trattoria',
+    name: {
+      en: 'Poggio Trattoria',
+      'zh-TW': 'Poggio Trattoria',
+    },
+    category: 'dining',
+    region: 'airports',
+    subArea: SUB_SAUSALITO,
+    address: '777 Bridgeway, Sausalito, CA 94965',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Poggio+Trattoria+777+Bridgeway+Sausalito+CA+94965',
+    smokeFreeRouteNote: {
+      en: '100% smoke-free indoor Northern Italian dining room at Casa Madrona.',
+      'zh-TW': '位於 Casa Madrona 一樓之 100% 室內禁菸北義餐酒館。',
+    },
+    accessAndStrollerNote: {
+      en: 'Street-level ADA access right on Bridgeway beneath Casa Madrona Hotel & Spa; valet and municipal Bridgeway parking nearby.',
+      'zh-TW': '位於 Bridgeway 街面一層（Casa Madrona Hotel & Spa 樓下），無階梯 ADA 無障礙入口，鄰近代客與公有停車場，嬰兒推車友善且長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Sausalito Bridgeway Backup', 'zh-TW': 'Sausalito Bridgeway 晚餐備選' },
+    statusSummary: {
+      en: 'Northern Italian trattoria backup at Casa Madrona on Bridgeway serving handmade pastas & wood-fired dishes (confirm Fri Jan 1 holiday hours if used).',
+      'zh-TW': 'Bridgeway 人氣北義餐廳備選，主打手工義大利麵與柴火料理（若改訂此餐廳請先確認 1/1 元旦營業時間）。',
+    },
+    websiteUrl: 'https://www.poggiotrattoria.com/',
+    phone: '(415) 332-7771',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'barrel-house-tavern',
+    name: {
+      en: 'Barrel House Tavern',
+      'zh-TW': 'Barrel House Tavern',
+    },
+    category: 'dining',
+    region: 'airports',
+    subArea: SUB_SAUSALITO,
+    address: '660 Bridgeway, Sausalito, CA 94965',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Barrel+House+Tavern+660+Bridgeway+Sausalito+CA+94965',
+    smokeFreeRouteNote: {
+      en: '100% smoke-free indoor waterfront dining room in the historic Sausalito ferry terminal.',
+      'zh-TW': '位於 Sausalito 歷史渡輪站內之 100% 室內禁菸海景餐廳。',
+    },
+    accessAndStrollerNote: {
+      en: 'Historic waterfront ferry terminal building directly on Bridgeway with expansive bay views and nearby municipal lots.',
+      'zh-TW': '坐落於 Bridgeway 歷史水岸渡輪站建築內，擁有開闊海灣視野與鄰近公有停車場，長輩友善。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Sausalito Bridgeway Backup', 'zh-TW': 'Sausalito Bridgeway 晚餐備選' },
+    statusSummary: {
+      en: 'Seasonal California waterfront tavern backup in Sausalito\'s historic ferry terminal on Bridgeway (confirm Fri Jan 1 holiday hours if used).',
+      'zh-TW': 'Bridgeway 水岸當季 California 風味餐酒館備選（若改訂此餐廳請先致電 (415) 729-9593 確認 1/1 元旦營業時間）。',
+    },
+    websiteUrl: 'https://barrelhousetavern.com/',
+    phone: '(415) 729-9593',
+    sourceTabs: ['t.il0qhttz33gs'],
+    tags: ['smoke-free', 'senior-friendly', 'kid-friendly', 'indoor'],
   },
 ];

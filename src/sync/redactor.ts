@@ -4,6 +4,7 @@ import type {
   SecretsManifest,
 } from '../validation/secret-leak-scanner.ts';
 import {
+  ACE_BARCODE_PARAM,
   CORP_ID_PHRASE,
   DOLLAR_CENTS_REGEX,
   DOLLAR_UNIT_RATE_REGEX,
@@ -13,6 +14,9 @@ import {
   GMAIL_EMAIL_REGEX,
   GMAIL_HOST,
   GMAIL_URL_REGEX,
+  GOMUIRWOODS_MUIR_PATH,
+  GOMUIRWOODS_PARKING,
+  GOMUIRWOODS_REVIEW_ORDER,
   GOOGLE_DOC_URL_REGEX,
   KEEP_HOST,
   KEEP_URL_REGEX,
@@ -24,6 +28,7 @@ import {
   SEVENROOMS_DIRECT,
   WAIVER_PARAM,
   WAIVER_URL_REGEX,
+  YELP_PRIVATE_RESERVATION_REGEX,
   classifyPrivateUrlCategory,
   escapeRegExp,
   hasRestrictedGoogleDocId,
@@ -48,6 +53,14 @@ const BARE_KEEP_HOST_GLOBAL = new RegExp(escapeRegExp(KEEP_HOST), 'gi');
 const BARE_SEVENROOMS_GLOBAL = new RegExp(escapeRegExp(SEVENROOMS_DIRECT), 'gi');
 const BARE_OPENTABLE_GLOBAL = new RegExp(escapeRegExp(OPENTABLE_SHORT), 'gi');
 const BARE_RESY_NEWSLETTER_GLOBAL = new RegExp(escapeRegExp(RESY_NEWSLETTER_CLICK), 'gi');
+const BARE_GOMUIRWOODS_PARKING_GLOBAL = new RegExp(escapeRegExp(GOMUIRWOODS_PARKING), 'gi');
+const BARE_GOMUIRWOODS_REVIEW_GLOBAL = new RegExp(escapeRegExp(GOMUIRWOODS_REVIEW_ORDER), 'gi');
+const BARE_GOMUIRWOODS_MUIR_GLOBAL = new RegExp(escapeRegExp(GOMUIRWOODS_MUIR_PATH), 'gi');
+const BARE_ACE_BARCODE_GLOBAL = new RegExp(
+  `${escapeRegExp(ACE_BARCODE_PARAM)}[A-Za-z0-9_-]*`,
+  'gi',
+);
+const BARE_YELP_RESERVATION_GLOBAL = new RegExp(YELP_PRIVATE_RESERVATION_REGEX.source, 'gi');
 
 const PARTNER_RATE_GLOBAL = new RegExp(escapeRegExp(PARTNER_RATE_PHRASE), 'gi');
 const CORP_ID_GLOBAL = new RegExp(escapeRegExp(CORP_ID_PHRASE), 'gi');
@@ -61,7 +74,7 @@ const LABELED_DOLLAR_GLOBAL =
   /(\b(?:Rate|Total|Fee|Cost|Deposit|房價|總計)\s*[:=]?\s*)\$\d[\d,]*(?:\.\d{2})?\b/gi;
 
 const LABELED_CONFIRMATION_GLOBAL =
-  /(\b(?:Ticket\s+Conf\.?|Confirmation|Conf\.?|Reservation|Booking|Record\s+Locator|Locator|PNR|Voucher|訂位代號|訂房代號)(?:\s*(?:\\?#|No\.?|Number|Code|ID))?\s*[:#-]?\s*|\bOrder\s*(?:\\?#|No\.?|Number|Code|ID)\s*[:#-]?\s*)\\?#?(?:\*{1,2})?(?!(?:REDACTED|AS|WN|UA|AA|DL|JX)\b)[A-Z0-9][A-Z0-9-]{3,19}\b(?:\*{1,2})?/gi;
+  /(\b(?:Ticket\s+Conf\.?|Confirmation|Conf\.?|Reservation|Booking|Record\s+Locator|Locator|PNR|Voucher|Barcode|訂位代號|訂房代號)(?:\s*(?:\\?#|No\.?|Number|Code|ID))?\s*[:#-]?\s*|\bOrder\s*(?:\\?#|No\.?|Number|Code|ID)\s*[:#-]?\s*)\\?#?(?:\*{1,2})?(?!(?:REDACTED|AS|WN|UA|AA|DL|JX)\b)[A-Z0-9][A-Z0-9-]{3,19}\b(?:\*{1,2})?/gi;
 
 const HASH_PREF_CONFIRMATION_GLOBAL = /\\?#(?:\*{1,2})?[A-Z0-9][A-Z0-9-]{4,19}\b(?:\*{1,2})?/g;
 
@@ -135,7 +148,12 @@ export function detectSensitiveVaultCategories(
   if (
     input.toLowerCase().includes(SEVENROOMS_DIRECT) ||
     input.toLowerCase().includes(OPENTABLE_SHORT) ||
-    input.toLowerCase().includes(RESY_NEWSLETTER_CLICK)
+    input.toLowerCase().includes(RESY_NEWSLETTER_CLICK) ||
+    input.toLowerCase().includes(GOMUIRWOODS_PARKING) ||
+    input.toLowerCase().includes(GOMUIRWOODS_REVIEW_ORDER.toLowerCase()) ||
+    input.toLowerCase().includes(GOMUIRWOODS_MUIR_PATH) ||
+    input.toLowerCase().includes(ACE_BARCODE_PARAM.toLowerCase()) ||
+    YELP_PRIVATE_RESERVATION_REGEX.test(input)
   ) {
     categories.add('private-booking-url');
   }
@@ -202,6 +220,11 @@ export function redactSensitiveSyncText(
   out = out.replace(BARE_SEVENROOMS_GLOBAL, '[REDACTED:PRIVATE_URL]');
   out = out.replace(BARE_OPENTABLE_GLOBAL, '[REDACTED:PRIVATE_URL]');
   out = out.replace(BARE_RESY_NEWSLETTER_GLOBAL, '[REDACTED:PRIVATE_URL]');
+  out = out.replace(BARE_GOMUIRWOODS_PARKING_GLOBAL, '[REDACTED:PRIVATE_URL]');
+  out = out.replace(BARE_GOMUIRWOODS_REVIEW_GLOBAL, '[REDACTED:PRIVATE_URL]');
+  out = out.replace(BARE_GOMUIRWOODS_MUIR_GLOBAL, '[REDACTED:PRIVATE_URL]');
+  out = out.replace(BARE_ACE_BARCODE_GLOBAL, '[REDACTED:PRIVATE_URL]');
+  out = out.replace(BARE_YELP_RESERVATION_GLOBAL, '[REDACTED:PRIVATE_URL]');
   out = out.replace(GMAIL_MENTION_OR_EMAIL_GLOBAL, '[REDACTED:EMAIL]');
   out = out.replace(BARE_GMAIL_DOMAIN_GLOBAL, '[REDACTED:EMAIL]');
   out = out.replace(CANDIDATE_DRIVE_ID_GLOBAL, (candidate) => {

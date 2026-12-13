@@ -265,6 +265,37 @@ describe('Seam 3: Default secret redaction & BookingVault candidate detection (r
     expect(leakScan.clean).toBe(true);
     expect(leakScan.findings).toEqual([]);
   });
+
+  it('redacts GoMuirWoods voucher/wallet/cancel URLs, Yelp reservation URLs, and Muir Woods barcode tokens structurally without leaking', () => {
+    const mwPdfUrl = `https://${['gomuirwoods.com', 'site', 'reviewOrder'].join('/')}/?tuuid=11111111-2222-3333-4444-555555555555&template=1&uuid=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee`;
+    const mwWalletUrl = `https://${['gomuirwoods.com', 'parking', 'syntheticWalletToken12345'].join('/')}?uuid=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee`;
+    const mwCancelUrl = `https://${['gomuirwoods.com', 'muir', 'cancelToken'].join('/')}/?${['AceBarcode', '[barcode]='].join('')}987654321&Reservation[date_start]=01-01-2027`;
+    const yelpResUrl = `https://www.${['yelp.com', 'reservations', 'le-garage-sausalito', 'confirmed', '99999999-8888-7777-6666-555555555555'].join('/')}`;
+    const rawLine = [
+      `| [**Muir Woods Parking Reservation**](https://gomuirwoods.com/) | **Barcode \\#987654321** ([PDF Voucher](${mwPdfUrl}) | [Wallet Pass](${mwWalletUrl}) | [Cancel](${mwCancelUrl})) |`,
+      `| **Le Garage** | [Manage / Cancel Yelp](${yelpResUrl}) | (415) 332-5625 |`,
+    ].join('\n');
+
+    const categories = detectSensitiveVaultCategories(rawLine);
+    expect(categories).toContain('private-booking-url');
+    expect(categories).toContain('confirmation-code');
+
+    const redacted = redactSensitiveSyncText(rawLine);
+    expect(redacted).not.toContain('987654321');
+    expect(redacted).not.toContain('11111111-2222-3333-4444-555555555555');
+    expect(redacted).not.toContain('aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee');
+    expect(redacted).not.toContain('99999999-8888-7777-6666-555555555555');
+    expect(redacted).not.toContain('syntheticWalletToken12345');
+    expect(redacted).not.toContain(['AceBarcode', '[barcode]='].join(''));
+    expect(redacted).toContain('https://gomuirwoods.com/');
+    expect(redacted).toContain('(415) 332-5625');
+
+    const dir = makeTempDir();
+    writeFileSync(join(dir, 'muir-yelp-sync-brief.md'), redacted, 'utf8');
+    const leakScan = scanForSecretLeaks([dir]);
+    expect(leakScan.clean).toBe(true);
+    expect(leakScan.findings).toEqual([]);
+  });
 });
 
 const rev221MockBaseline: SyncState = {

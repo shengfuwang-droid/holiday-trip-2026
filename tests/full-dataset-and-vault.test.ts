@@ -38,7 +38,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 118 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 14 dining slots, 4 ticketed attractions, 8 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 124 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 15 dining slots, 5 ticketed attractions, 8 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
@@ -46,11 +46,13 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       const unlocked = await unlockVault(encryptedVaultEnvelope, pin);
       knownVaultItemIds = new Set(Object.keys(unlocked.records));
       additionalLocalizedDictionaries = [unlocked.records];
-      expect(knownVaultItemIds.size).toBe(38);
+      expect(knownVaultItemIds.size).toBe(40);
       expect(knownVaultItemIds.has('vault-car-avis-las-2')).toBe(true);
       expect(knownVaultItemIds.has('vault-show-dune-part-three')).toBe(true);
       expect(knownVaultItemIds.has('vault-show-avengers-doomsday')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-enka-izakaya')).toBe(true);
+      expect(knownVaultItemIds.has('vault-tour-muir-woods-parking')).toBe(true);
+      expect(knownVaultItemIds.has('vault-meal-le-garage')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-dtf-dec27')).toBe(false);
       expect(knownVaultItemIds.has('vault-note-master-gdoc')).toBe(true);
     }
@@ -61,7 +63,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     ).rejects.toBeInstanceOf(VaultAuthError);
 
     const validation = validateDataset(tripDataset, places, {
-      expectedPlaceCount: 118,
+      expectedPlaceCount: 124,
       knownVaultItemIds,
       enforceFullTripInvariants: true,
       additionalLocalizedDictionaries,
@@ -69,20 +71,24 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
 
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(places.length).toBe(118);
-    expect(placesById.size).toBe(118);
+    expect(places.length).toBe(124);
+    expect(placesById.size).toBe(124);
     expect(tripDataset.rentalCars.length).toBe(2);
-    expect(tripDataset.diningPlan.length).toBe(14);
-    expect(tripDataset.ticketedAttractions.length).toBe(4);
+    expect(tripDataset.diningPlan.length).toBe(15);
+    expect(tripDataset.ticketedAttractions.length).toBe(5);
     expect(tripDataset.guideSections.length).toBe(8);
-    expect(tripDataset.guideEntries.length).toBe(68);
-    expect(tripDataset.actionAlerts.length).toBe(3);
+    expect(tripDataset.guideEntries.length).toBe(71);
+    expect(tripDataset.actionAlerts.length).toBe(4);
     expect(tripDataset.actionAlerts.map((a) => a.id)).toEqual([
       'alert-02-second-vehicle-flights-nua-id',
       'alert-03-kabuto-allergy-and-wynn-credits',
       'alert-04-antelope-waivers-and-navigation',
+      'alert-08-muir-woods-voucher-and-driver',
     ]);
-    expect(tripDataset.chronologicalCutoffs.length).toBe(12);
+    expect(tripDataset.chronologicalCutoffs.length).toBe(13);
+    expect(
+      tripDataset.chronologicalCutoffs.some((c) => c.id === 'cutoff-11-muir-woods-parking'),
+    ).toBe(true);
     expect(
       tripDataset.chronologicalCutoffs.some((c) => c.id === 'cutoff-03-zion-nua-window'),
     ).toBe(false);
@@ -168,12 +174,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 243 (2026-12-04T20:26:54.611Z) with SHA-256 Doc ID, 0 unresolved comments, and real 64-hex SHA-256 digests', () => {
+  it('records SyncState baseline at headRevisionId 252 (2026-12-12T21:08:56.864Z) with SHA-256 Doc ID, 0 unresolved comments, and real 64-hex SHA-256 digests', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('243');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-04T20:26:54.611Z');
+    expect(syncStateBaseline.headRevisionId).toBe('252');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-12T21:08:56.864Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);

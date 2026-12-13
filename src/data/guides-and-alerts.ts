@@ -89,12 +89,12 @@ export const guideSections: readonly GuideSectionMeta[] = [
     id: 'sonomaActivitiesWineries',
     tabSectionCode: 'Tab 2 · Sec 5.1',
     title: {
-      en: 'Sonoma Daytime Family Activities & Kid-/Senior-Friendly Wineries',
-      'zh-TW': 'Sonoma 親子跨年活動與長輩友善酒莊指南（12/30–31）',
+      en: 'Sonoma Daytime Family Activities & Kid-/Senior-Friendly Wineries (Wed, Dec 30 – Fri, Jan 1)',
+      'zh-TW': 'Sonoma 親子跨年活動、長輩友善酒莊與返程紅木公園指南（12/30–1/1）',
     },
     intro: {
-      en: 'Midweek-verified family outings & wineries (noting Sonoma TrainTown midweek winter closure and Larson Wednesday closure).',
-      'zh-TW': '精選週三、週四開放之親子活動與平坦酒莊（標註 Sonoma TrainTown Railroad 冬季平日休園與 Larson Family Winery 週三公休）。',
+      en: 'Midweek-verified family outings, wineries & Fri Jan 1 Muir Woods return stop (noting Sonoma TrainTown midweek winter closure and Larson Wednesday closure).',
+      'zh-TW': '精選週三至週五開放之親子活動、平坦酒莊與 1/1 返程 Muir Woods National Monument 紅木漫步（標註 Sonoma TrainTown Railroad 冬季平日休園與 Larson Family Winery 週三公休）。',
     },
     regionFilter: 'sonoma-ca',
   },
@@ -102,12 +102,12 @@ export const guideSections: readonly GuideSectionMeta[] = [
     id: 'sonomaBackupDining',
     tabSectionCode: 'Tab 2 · Sec 5.2',
     title: {
-      en: "Sonoma Dining & New Year's Day Brunch Guide",
-      'zh-TW': 'Sonoma 精選餐廳與 1/1 元旦早午餐指南',
+      en: "Sonoma Dining, New Year's Day Brunch & Sausalito Dinner Guide",
+      'zh-TW': 'Sonoma 精選餐廳、1/1 元旦早午餐與 Sausalito 晚餐指南',
     },
     intro: {
-      en: "Confirmed Sonoma dinners (Wit & Wisdom Dec 30 & El Dorado Kitchen NYE Dec 31), top Fri Jan 1 New Year's Day brunch picks (since Wit & Wisdom is closed Jan 1), and Sonoma Valley / Santa Rosa backups.",
-      'zh-TW': '彙整已訂位 Sonoma 跨年晚餐（12/30 Wit & Wisdom 與 12/31 El Dorado Kitchen）、1/1 元旦早午餐推薦（Wit & Wisdom 元旦公休），以及 Historic Sonoma Plaza 與 Santa Rosa 備選餐廳。',
+      en: "Confirmed Sonoma dinners (Wit & Wisdom Dec 30 & El Dorado Kitchen NYE Dec 31), top Fri Jan 1 New Year's Day brunch picks (since Wit & Wisdom is closed Jan 1), confirmed Sausalito waterfront dinner at Le Garage (with Bridgeway backups), and Sonoma Valley / Santa Rosa backups.",
+      'zh-TW': '彙整已訂位 Sonoma 跨年晚餐（12/30 Wit & Wisdom 與 12/31 El Dorado Kitchen）、1/1 元旦早午餐推薦（Wit & Wisdom 元旦公休）、已確認 1/1 Sausalito 水岸 Le Garage 晚餐（含 Bridgeway 備選），以及 Historic Sonoma Plaza 與 Santa Rosa 備選餐廳。',
     },
     regionFilter: 'sonoma-ca',
   },
@@ -1159,8 +1159,48 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '冬季僅週六日開放，本趟週三至週五停留期間皆休園，請改前往 Charles M. Schulz Museum 遊玩。',
     },
   },
+  {
+    id: 'guide-sonoma-jack-london',
+    sectionId: 'sonomaActivitiesWineries',
+    placeId: 'jack-london-state-historic-park',
+    categoryLabel: { en: 'Historic Redwood Park & Ranch', 'zh-TW': '紅木森林歷史公園與牧場遺址' },
+    bestForLabel: { en: 'Open Dec 31 & Jan 1 · 5 Min from Benziger', 'zh-TW': '12/31 與 1/1 開放 · 距 Benziger 僅 5 分鐘' },
+    distanceOrHoursLabel: {
+      en: '~15 min N in Glen Ellen · Daily 9 AM–5 PM (Museum 10–5; Cottage 12–4)',
+      'zh-TW': 'Glen Ellen（向北約 15 分鐘）· 每日 09:00–17:00（博物館 10:00–17:00；Cottage 12:00–16:00）',
+    },
+    highlights: {
+      en: '1,400+ acres of redwood & oak groves: easy 0.5-mi walk to the stone ruins of Wolf House, Beauty Ranch (historic Pig Palace & orchards kids love), and House of Happy Walls Museum (ADA restrooms, Cottage & lift; call ext. 1 for weekday senior drop-off).',
+      'zh-TW': '超過 1,400 英畝紅木與橡樹園區：平緩 0.5 英里步道通往 Wolf House 石造遺址、孩子最愛的 Beauty Ranch（Pig Palace 與果園）以及 House of Happy Walls Museum（設 ADA 洗手間與升降梯；平日長輩接送可電洽轉分機 1）。',
+    },
+  },
+  {
+    id: 'guide-sonoma-muir-woods',
+    sectionId: 'sonomaActivitiesWineries',
+    placeId: 'muir-woods-national-monument',
+    categoryLabel: {
+      en: '✓ Booked: Fri, Jan 1 • 1:00–1:30 PM · Old-Growth Redwood Walk',
+      'zh-TW': '✓ 已預約：1/1（五）13:00–13:30 · 海岸紅木森林漫步',
+    },
+    bestForLabel: {
+      en: 'Fri Jan 1 Return Stop · Flat Boardwalk (All 7)',
+      'zh-TW': '1/1 返程停靠站 · 平坦木棧道（全家 7 位）',
+    },
+    distanceOrHoursLabel: {
+      en: '~1 hr S of Sonoma; ~25–30 min to Sausalito · Open Jan 1 8 AM–5 PM',
+      'zh-TW': '距 Sonoma 向南約 1 小時；往 Sausalito 約 25–30 分鐘 · 1/1 08:00–17:00 開放',
+    },
+    highlights: {
+      en: 'Confirmed 2 standard parking spots (<=17 ft; winter shuttle Route 66 not running). Flat paved/boardwalk redwood loops (0.5–2 mi) are stroller- & senior-friendly (winter coho salmon run). ZERO cell service: download/print 2 offline copies of the 1D barcode voucher; separate adult entry fee (America the Beautiful pass + ID covers passholder + 3 adults; <=15 free).',
+      'zh-TW': '已確認 2 個標準車位（≤17 ft；冬季 Route 66 接駁車停駛）。0.5–2 英里平坦柏油與木棧道環線嬰兒推車友善且長輩友善（冬季可賞鮭魚洄游）。園區完全無訊號：務必預先下載／列印 2 份離線 1D 條碼憑證；入園門票另計（America the Beautiful 年票＋證件折抵持卡人＋3 名成人，15 歲以下免費）。',
+    },
+    dateSuitabilityNote: {
+      en: '72-hr 100% refund cutoff Tue Dec 29 at 1:00 PM; arrive back-to-back or call Ace Parking (1-800-410-2419) to add 2nd driver as Backup Holder.',
+      'zh-TW': '72 小時全額免費取消期限為 12/29 13:00；兩車共用單一條碼且 Backup Holder 空白，請連號入場或電洽 Ace Parking (1-800-410-2419) 補登第 2 位駕駛人。',
+    },
+  },
 
-  // Section 5.2: Sonoma Dining & New Year's Day Brunch Guide (6 entries: 2 booked + 4 backup/brunch)
+  // Section 5.2: Sonoma Dining, New Year's Day Brunch & Sausalito Dinner Guide (7 entries: 3 booked + 4 backup/brunch)
   {
     id: 'guide-sonoma-wit-and-wisdom',
     sectionId: 'sonomaBackupDining',
@@ -1213,6 +1253,34 @@ export const guideEntries: readonly GuideEntry[] = [
     dateSuitabilityNote: {
       en: '48-hr free cancellation cutoff: Tue, Dec 29 at 5:45 PM PT.',
       'zh-TW': '48 小時免費取消期限：12/29（週二）17:45 前。',
+    },
+  },
+  {
+    id: 'guide-sonoma-le-garage',
+    sectionId: 'sonomaBackupDining',
+    placeId: 'le-garage-sausalito',
+    secondaryPlaceIds: ['scomas-of-sausalito', 'poggio-trattoria', 'barrel-house-tavern'],
+    categoryLabel: {
+      en: '✓ Booked: Fri, Jan 1 • 5:00 PM · Sausalito Waterfront French Bistro',
+      'zh-TW': '✓ 已訂位：1/1（五）17:00 · Sausalito 水岸法式餐館',
+    },
+    bestForLabel: {
+      en: "New Year's Day Dinner After Muir Woods · Full Family (7)",
+      'zh-TW': 'Muir Woods 返程元旦晚餐 · 全家 7 位',
+    },
+    distanceOrHoursLabel: {
+      en: '85 Liberty Ship Way, Ste 109, Sausalito (~25–30 min from Muir Woods) · Free Marinship Parking',
+      'zh-TW': '距 Muir Woods 約 25–30 分鐘車程 · 免費 Marinship 停車充裕',
+    },
+    priceTier: '$$$',
+    highlights: {
+      en: "Confirmed Yelp Reservations dinner for 7 on New Year's Day (100% smoke-free indoor & covered waterfront patio, ground-level wheelchair/stroller access). Email manager@legaragesausalito.com ahead for optional Raclette; Bridgeway backups: Scoma's of Sausalito, Poggio Trattoria & Barrel House Tavern.",
+      'zh-TW':
+        "已透過 Yelp 確認 1/1 元旦 7 人晚餐訂位（100% 禁菸水岸餐廳、一樓無階梯動線且免費停車充足）。若想點 Raclette 烤起司請先寄信至 manager@legaragesausalito.com；Bridgeway 備選：Scoma's of Sausalito、Poggio Trattoria 與 Barrel House Tavern。",
+    },
+    dateSuitabilityNote: {
+      en: 'Early 5:00 PM seating keeps evening smooth ahead of Sat Jan 2 7:15 AM SFO flight (~5:00 AM departure).',
+      'zh-TW': '17:00 早場晚餐可從容返家打包休息，銜接 1/2 清晨約 05:00 送機（07:15 UA 742）。',
     },
   },
   {
@@ -1354,6 +1422,29 @@ export const actionAlerts: readonly ActionAlert[] = [
     travelerGroups: ['all', 'dec26-antelope'],
     vaultItemIds: ['vault-tour-antelope-x'],
   },
+  {
+    id: 'alert-08-muir-woods-voucher-and-driver',
+    sortDeadlineIso: '2026-12-29T13:00:00-08:00',
+    deadlineLabel: {
+      en: 'Before Tue, Dec 29 at 1:00 PM PT',
+      'zh-TW': '免費取消期限：12/29（週二）13:00 PT 前',
+    },
+    category: 'logistics',
+    priority: 'critical',
+    status: 'open',
+    title: {
+      en: 'Muir Woods Offline 2-Copy Barcode Voucher, 2nd Driver & 72-Hr Cutoff',
+      'zh-TW': 'Muir Woods 離線雙份條碼憑證、第 2 駕駛補登與 72 小時免費取消期限',
+    },
+    summary: {
+      en: 'Download or print 2 offline copies of the Muir Woods 1D barcode parking voucher before leaving Sonoma (zero cell service or Wi-Fi at park — entry is denied without an offline barcode; PDF & Wallet links inside BookingVault). Because 2 cars share 1 barcode with a blank Backup Holder, arrive back-to-back or call Ace Parking (1-800-410-2419) to add the 2nd driver, verify both vehicles are <=17 ft, and note the 72-hr 100% refund cutoff (Tue, Dec 29 at 1:00 PM PT).',
+      'zh-TW':
+        '離開 Sonoma 前務必預先下載或列印 2 份 Muir Woods 1D 條碼離線憑證（園區完全無訊號與 Wi-Fi，無離線條碼將無法入場；PDF 與 Wallet 連結請見預訂保險箱）。因 2 輛車共用單一條碼且 Backup Holder（備用駕駛人）目前空白，請兩車緊接連號入場或致電 Ace Parking (1-800-410-2419) 補登第 2 位駕駛人，確認兩車車長皆 ≤17 ft，並留意 72 小時全額免費取消期限（12/29 週二 13:00 PT）。',
+    },
+    placeIds: ['muir-woods-national-monument'],
+    travelerGroups: ['all'],
+    vaultItemIds: ['vault-tour-muir-woods-parking'],
+  },
 ];
 
 export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
@@ -1478,6 +1569,17 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
       'vault-hotel-sonoma-2',
       'vault-hotel-sonoma-3',
     ],
+  },
+  {
+    id: 'cutoff-11-muir-woods-parking',
+    sortDateIso: '2026-12-29T13:00:00-08:00',
+    cutoffLabel: { en: 'Tue, Dec 29 at 1:00 PM PT', 'zh-TW': '12/29（週二）13:00' },
+    summary: {
+      en: 'Muir Woods National Monument 2-vehicle parking reservation 72-hr 100% refund cutoff',
+      'zh-TW': 'Muir Woods National Monument 2 輛車停車預約 72 小時全額免費取消期限',
+    },
+    placeId: 'muir-woods-national-monument',
+    vaultItemIds: ['vault-tour-muir-woods-parking'],
   },
   {
     id: 'cutoff-12-el-dorado-nye',
