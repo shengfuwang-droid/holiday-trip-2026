@@ -122,3 +122,43 @@ As an independent, always-on Google-hosted backup safety net alongside Antigravi
 - **Manual teardown:** Select **`uninstallWatcher`** and click **Run** to remove all `checkMasterDocForSync` triggers and clear timestamp properties.
 - **Standalone Apps Script project (optional):** If not bound to the Master Doc via **Extensions → Apps Script**, open **Project Settings → Script Properties**, add property `MASTER_DOC_ID` with the Master Doc ID, and run `installWatcher`.
 
+---
+
+## 7. Hourly Antigravity Remote Automation (`0 * * * *` Through `2027-01-03`)
+
+Because Antigravity Remote Automations spin up a **fresh Linux VM** on every scheduled tick (cloning `shengfuwang-droid/holiday-trip-2026` without gitignored local secret inputs `.env` or `data/vault.secrets.local.json`), [`scripts/bootstrap-secrets.ts`](../scripts/bootstrap-secrets.ts) provides a strictly owner-only Google Drive secrets archive (`holiday-trip-2026-local-secrets.tar.gz`, `shared: false`, single owner-only permission) so every hourly tick can hydrate local secrets safely and run the exact same sentinel pipeline.
+
+### Fresh-VM Secrets Bootstrap & Backup Commands
+
+- **`npm run bootstrap:secrets`** (`tsx scripts/bootstrap-secrets.ts --bootstrap`):
+  - If `.env` and `data/vault.secrets.local.json` already exist locally (and `--force` is not passed), exits cleanly (`status: "already-present"`, `downloaded: false`) with **zero** Google Drive calls.
+  - On a fresh VM, searches Google Drive read-only (`gdrive readonly search --name-exact holiday-trip-2026-local-secrets.tar.gz --json`), requires **exactly 1** non-trashed, strictly owner-only (`shared !== true`, `ownedByMe !== false`, single `{ role: "owner", type: "user" }` permission) file whose ID SHA-256 is **not** in `RESTRICTED_DOC_ID_SHA256_SET` (`MASTER_DOC_ID`, `COMPANION_DOC_ID`, `DRIVE_PREVIEW_FILE_ID`, or superseded upstream docs), downloads into an ephemeral `0700` temp directory, validates every tarball entry (`tar -tzf` allowlist strictly `.env` and `data/vault.secrets.local.json` + gzip tar header typeflag inspection rejecting symlinks/hardlinks/traversal), extracts into `repoRoot`, sets `chmod 0600` on both files, verifies `isBookingVaultPayload`, and deletes the temp directory in `finally`.
+- **`npm run backup:secrets`** (`tsx scripts/bootstrap-secrets.ts --backup`):
+  - Run after any local `.env` rotation or `data/vault.secrets.local.json` update during `INGEST_AND_SHIP` so future fresh VMs inherit the latest secrets.
+  - Validates `isBookingVaultPayload` locally, tars strictly `.env` and `data/vault.secrets.local.json` inside an ephemeral `0700` temp directory, updates the existing owner-only Drive archive **in-place** via `gdrive mutate update <id> <tarPath> --mime-type application/gzip` (or uploads a new owner-only root archive when `--create-if-missing` is explicitly passed — **never** calling `share`), verifies `shared !== true` via `gdrive readonly info`, and removes the temp directory in `finally`.
+
+### Copy-Paste Hourly Remote Automation Configuration
+
+- **Schedule (`CronExpression`):** `0 * * * *` (hourly through `2027-01-03T23:59:59-08:00`; auto-stops via `STOP_CRON_TRIP_COMPLETED` after Jan 3, 2027 PT)
+- **Repository:** `shengfuwang-droid/holiday-trip-2026` (branch `main`, connected plugins: `gdocs`, `gdrive`, `github`)
+- **Prompt (copy-paste):**
+
+```text
+[Holiday Trip 2026 — Hourly Remote Automation Sync]
+Repo: /home/antigravity/shengfuwang-droid/holiday-trip-2026
+Runbook: /home/antigravity/shengfuwang-droid/holiday-trip-2026/docs/sentinel-runbook.md
+
+1. Fresh-VM bootstrap:
+   - If `node_modules` is missing, run `npm ci`.
+   - Run `npm run bootstrap:secrets` to restore gitignored `.env` and `data/vault.secrets.local.json` (`chmod 600`) from owner-only `holiday-trip-2026-local-secrets.tar.gz` (skips Drive with zero calls if already present).
+   - Never print raw Google Drive/Doc IDs, PINs, confirmation codes, eTickets, hotel rates, or personal emails.
+2. Strictly read-only sentinel poll:
+   - Run `npm run -s sync:sentinel` (NEVER run `gdocs mutate` or `gdrive mutate` on `MASTER_DOC_ID` or `COMPANION_DOC_ID`).
+   - On expired/revoked plugin auth (HTTP 401 / token expired), stop without mutating files and report which plugin needs reconnection.
+3. Branch strictly on `action` from JSON output:
+   - `STOP_CRON_TRIP_COMPLETED` (past `2027-01-03T23:59:59-08:00`): Modify zero files and report that the trip window is complete so this hourly automation can be disabled.
+   - `NOOP_UNCHANGED`: Confirm `git status --porcelain` is empty. Do NOT modify `data/sync-state.json`, do NOT commit, and do NOT run `npm run ship`. Finish silently/concisely.
+   - `INGEST_AND_SHIP`: Confirm `git status --porcelain` is empty, execute the 12-step guardrail-compliant ingestion checklist in `docs/sentinel-runbook.md` §4 (`src/data/`, 100% HTTPS Google Maps, English proper names in `zh-TW`, `BookingVault` re-encryption via `npm run build:vault` + `npm run backup:secrets` if `data/vault.secrets.local.json` changed, `data/sync-state.json`, `wiki/`), pass `npm run check` (`0` secret leaks), commit cleanly on `main`, execute 4-step `npm run ship` (`check` -> `publish:drive` MD5 parity -> `git push origin main` -> `verify:pages` `CACHE_NAME` parity), confirm `npm run -s sync:sentinel` returns `NOOP_UNCHANGED` with clean `git status`, and report a brief summary (new rev, commit SHA, Drive MD5, Pages `CACHE_NAME`).
+```
+
+

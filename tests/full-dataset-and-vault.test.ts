@@ -174,12 +174,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 254 (2026-12-13T05:57:49.121Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 254 (2026-12-13T05:57:50.543Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
     expect(syncStateBaseline.headRevisionId).toBe('254');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-13T05:57:49.121Z');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-13T05:57:50.543Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
