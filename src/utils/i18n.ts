@@ -174,7 +174,7 @@ export const UI_LABELS = {
     'zh-TW': '美食與景點指南',
   },
   placesTab: {
-    en: 'All 124 Places',
+    en: 'All 128 Places',
     'zh-TW': '全部地點導航',
   },
   primaryNavAria: {
@@ -418,8 +418,8 @@ export const UI_LABELS = {
     'zh-TW': '駕駛人',
   },
   diningAndTicketsSectionTitle: {
-    en: 'Confirmed Dining Reservations (15) & Ticketed Attractions (5)',
-    'zh-TW': '已排定餐廳訂位（15 筆）與門票活動（5 項）',
+    en: 'Confirmed Dining Reservations (16) & Ticketed Attractions (5)',
+    'zh-TW': '已排定餐廳訂位（16 筆）與門票活動（5 項）',
   },
   originAirportMaps: {
     en: 'Origin Airport Maps',
@@ -563,15 +563,15 @@ export const UI_LABELS = {
   },
   placesHeroTitle: {
     en: '100% Verified Google Maps Venue Directory',
-    'zh-TW': '全部 124 個已驗證地點一鍵導航名錄',
+    'zh-TW': '全部 128 個已驗證地點一鍵導航名錄',
   },
   placesSearchPlaceholder: {
-    en: 'Search all 124 hotels, restaurants, shuttle stops, trails, wineries...',
-    'zh-TW': '搜尋全部 124 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
+    en: 'Search all 128 hotels, restaurants, shuttle stops, trails, wineries...',
+    'zh-TW': '搜尋全部 128 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
   },
   allRegions: {
-    en: 'All Regions (124)',
-    'zh-TW': '全部地區 (124)',
+    en: 'All Regions (128)',
+    'zh-TW': '全部地區 (128)',
   },
   allCategories: {
     en: 'All Categories',
@@ -610,8 +610,8 @@ export const UI_LABELS = {
     'zh-TW': '個已驗證地點（均支援一鍵開啟 Google 地圖導航）',
   },
   noMatchingPlaces: {
-    en: 'No places match your search. Reset filters to browse all 124 verified places.',
-    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 124 個地點。',
+    en: 'No places match your search. Reset filters to browse all 128 verified places.',
+    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 128 個地點。',
   },
   resetFilters: {
     en: 'Reset Filters',
@@ -702,8 +702,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 254 · Synced 2026-12-12) · 124/124 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 254 · 同步日 2026-12-12）· 全部 124 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 264 · Synced 2026-12-17) · 128/128 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 264 · 同步日 2026-12-17）· 全部 128 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',

@@ -296,6 +296,26 @@ describe('Seam 3: Default secret redaction & BookingVault candidate detection (r
     expect(leakScan.clean).toBe(true);
     expect(leakScan.findings).toEqual([]);
   });
+
+  it('redacts standalone 4-digit OpenTable confirmation codes like (#1234, 7, on-site) and \\#1234 while preserving flight numbers and 3-digit suite numbers', () => {
+    const rawLine = [
+      '| Fri, Dec 25 | Scout Bar & Grill Breakfast (#1234, 7, on-site) | Escaped \\#5678 |',
+      '| Mon, Dec 21 | Southwest Airlines WN \\#4257 and WN #4257 | 5040 W Spring Mountain Rd #102 / Suite #1004 |',
+    ].join('\n');
+
+    const categories = detectSensitiveVaultCategories(rawLine);
+    expect(categories).toContain('confirmation-code');
+
+    const redacted = redactSensitiveSyncText(rawLine);
+    expect(redacted).not.toContain('1234');
+    expect(redacted).not.toContain('5678');
+    expect(redacted).toContain('([REDACTED:CONFIRMATION], 7, on-site)');
+    expect(redacted).toContain('Escaped [REDACTED:CONFIRMATION]');
+    expect(redacted).toContain('WN \\#4257');
+    expect(redacted).toContain('WN #4257');
+    expect(redacted).toContain('#102');
+    expect(redacted).toContain('Suite #1004');
+  });
 });
 
 const rev221MockBaseline: SyncState = {

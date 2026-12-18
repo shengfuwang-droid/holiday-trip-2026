@@ -309,7 +309,7 @@ export function validateDataset(
   options?: ValidateDatasetOptions,
 ): ValidationResult {
   const errors: string[] = [];
-  const expectedPlaceCount = options?.expectedPlaceCount ?? 124;
+  const expectedPlaceCount = options?.expectedPlaceCount ?? 128;
   const enforceFullTrip = options?.enforceFullTripInvariants ?? true;
   const knownVaultItemIds = options?.knownVaultItemIds;
 
@@ -728,9 +728,9 @@ export function validateDataset(
       errors.push(`Expected at least 2 RentalCarSummary entries, found ${dataset.rentalCars.length}.`);
     }
 
-    // 15 Dining Reservations
-    if (dataset.diningPlan.length !== 15) {
-      errors.push(`Expected 15 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
+    // 16 Dining Reservations
+    if (dataset.diningPlan.length !== 16) {
+      errors.push(`Expected 16 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
     }
 
     // 5 Ticketed Attractions

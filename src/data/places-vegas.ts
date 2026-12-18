@@ -58,11 +58,6 @@ export const placesVegas: readonly Place[] = [
       en: 'Boutique hotel occupying the top four floors of Park MGM (formerly NoMad Las Vegas); dedicated porte-cochère, lobby, and elevators on the west/south side of the complex. 100% smoke-free resort across casino, lobby, corridors, rooms, and restaurants.',
       'zh-TW': '位於 Park MGM 頂層四樓的精品飯店（原 NoMad Las Vegas），於建築西南側設有專屬迎賓車道、大廳與電梯。全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳），嬰兒推車友善且長輩友善。',
     },
-    petPolicyNote: {
-      en: 'Dog-friendly rooms available. Pet fees on all 3 Dec 21–23 rooms were removed Nov 30; no pet fee remains on any Park MGM reservation (contact the hotel directly if adding a pet before check-in).',
-      'zh-TW':
-        '提供寵物友善房型。12/21–23 三間房皆已於 11/30 移除寵物清潔費，The Reserve at Park MGM 所有訂房目前均無寵物清潔費（若需攜帶寵物入住請提前聯繫飯店登記）。',
-    },
     operationalStatus: 'open',
     statusBadge: { en: '100% Smoke-Free · Stay 2', 'zh-TW': '全館禁菸 · 第二及第四段飯店' },
     statusSummary: {
@@ -480,10 +475,6 @@ export const placesVegas: readonly Place[] = [
       en: 'Open-air shipping-container plaza at E Fremont St & S 7th St with elevator access to upper decks. Note: strollers are not permitted inside the central Treehouse play structure (park strollers outside play zone).',
       'zh-TW': '位於 E Fremont St 與 S 7th St 路口的露天貨櫃文創廣場，備有電梯通往上層平台；中央 Treehouse 溜滑梯遊戲區內不可推入嬰兒推車（可停放於遊戲區入口旁）。',
     },
-    petPolicyNote: {
-      en: 'Strictly NO pets allowed (trained service animals only).',
-      'zh-TW': '園區禁止攜帶寵物入內（僅限導盲犬等服務犬）。',
-    },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open Mon–Thu 11:30 AM – 11:00 PM, Fri 11:00 AM – 1:00 AM, Sat 10:00 AM – 1:00 AM, Sun 10:00 AM – 11:00 PM (closed Christmas Day; 21+ only after 10:00 PM). Features Treehouse slide, evening fire-breathing Mantis sculpture, Mob Pie, Waffelato & Sugar Shop.',
@@ -492,7 +483,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://downtowncontainerpark.com/',
     phone: '(702) 359-9982',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['kid-friendly', 'no-pets', 'outdoor', 'free-admission'],
+    tags: ['kid-friendly', 'outdoor', 'free-admission'],
   },
   {
     id: 'the-spa-at-wynn-and-encore',

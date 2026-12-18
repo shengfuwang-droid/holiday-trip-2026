@@ -47,7 +47,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'Itinerary',
       'Bookings & Transit',
       'Dining & Sights',
-      'All 124 Places',
+      'All 128 Places',
     ]);
 
     // Compact collapsible header menu starts closed with alert count badge
@@ -242,7 +242,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies, 15 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 124 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies, 16 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 128 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -278,9 +278,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     );
     expect(root.textContent).not.toContain('CAPACITY SHORTFALL');
     expect(root.textContent).toContain('5 Seats');
-    expect(root.textContent).toContain('Confirmed Dining Reservations (15) & Ticketed Attractions (5)');
+    expect(root.textContent).toContain('Confirmed Dining Reservations (16) & Ticketed Attractions (5)');
     expect(root.querySelectorAll('[data-ticketed-attraction]').length).toBe(5);
-    expect(root.querySelectorAll('[data-dining-reservation]').length).toBe(15);
+    expect(root.querySelectorAll('[data-dining-reservation]').length).toBe(16);
     expect(root.textContent).toContain('Jardin');
 
     // SF & Amber only badge appears ONLY on Stay 1 Wynn, AS 718, SW Steakhouse, KABUTO EDOMAE SUSHI, Dune: Part Three, and Avengers: Doomsday — never on All-7 or Dec 26 split bookings
@@ -352,9 +352,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
-    // Switch to Tab 3: Dining & Activity Guides (71 entries across 8 sections)
+    // Switch to Tab 3: Dining & Activity Guides (75 entries across 8 sections)
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(71);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(75);
     expect(root.textContent).toContain('Permanently Closed');
     expect(root.textContent).toContain('12:00 PM');
     expect(root.textContent).toContain('3:00 PM');
@@ -374,23 +374,27 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#guide-cat-winery')?.click();
     expect(root.querySelectorAll('[data-guide-card]').length).toBe(3);
 
-    // Reset via Clear -> restores all 71 entries
+    // Reset via Clear -> restores all 75 entries
     root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(71);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(75);
 
-    // Section filter: Zion & Springdale Confirmed Dining & Meal Plan (Sec 2.1 -> 4 entries)
+    // Section filter: Zion & Springdale Dining, Breakfasts & Transit/Parking Strategy (Sec 2.1 -> 8 entries)
     root.querySelector<HTMLButtonElement>('#guide-sec-zionDining')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(4);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(8);
     const zionDiningText = root.querySelector('#panel-guides')?.textContent ?? '';
     expect(zionDiningText).toContain('Scout Bar and Grill');
     expect(zionDiningText).toContain('Spotted Dog Cafe');
     expect(zionDiningText).toContain('Red Rock Grill');
     expect(zionDiningText).toContain("Oscar's Cafe");
+    expect(zionDiningText).toContain('Bonrue Bakery');
+    expect(zionDiningText).toContain('Deep Creek Coffee Company');
+    expect(zionDiningText).toContain("MeMe's Café");
+    expect(zionDiningText).toContain('The Park House');
 
-    // Reset via Clear -> Open on Holiday filter shows only verified 'open' venues (54), excluding Jardin, Awakening & TrainTown
+    // Reset via Clear -> Open on Holiday filter shows only verified 'open' venues (57), excluding Jardin, Awakening, TrainTown & Bonrue Bakery
     root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
     root.querySelector<HTMLButtonElement>('#guide-tag-open-on-holiday')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(54);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(57);
     const guidesPanelText = root.querySelector('#panel-guides')?.textContent ?? '';
     expect(guidesPanelText).not.toContain('Permanently Closed');
     expect(guidesPanelText).not.toContain('Closed for Winter');
@@ -412,15 +416,15 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(filteredKoreanCards.length).toBeGreaterThan(0);
     expect(filteredKoreanCards.length).toBeLessThan(15);
 
-    // Switch to Tab 4: All 124 Places Directory
+    // Switch to Tab 4: All 128 Places Directory
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
     const placeCards = root.querySelectorAll('[data-place-card]');
-    expect(placeCards.length).toBe(124);
+    expect(placeCards.length).toBe(128);
 
     const allPlaceMapButtons = Array.from(
       root.querySelectorAll<HTMLAnchorElement>('[data-place-card] a.btn-maps'),
     );
-    expect(allPlaceMapButtons.length).toBe(124);
+    expect(allPlaceMapButtons.length).toBe(128);
     for (const a of allPlaceMapButtons) {
       expect(a.href.startsWith('https://www.google.com/maps/')).toBe(true);
     }
@@ -462,7 +466,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
 
     // alert-02 has zero driving Maps buttons (packing physical IDs/cards & online UA seats)
     const alert02 = dialog?.querySelector<HTMLElement>('#alert-02-second-vehicle-flights-nua-id');
-    expect(alert02?.textContent).toContain('Pack Physical Licenses/Cards, Partner Check-In ID & Assign UA Seats');
+    expect(alert02?.textContent).toContain('Pack Physical Licenses/Cards, Partner Check-In ID, National Park Passes & Assign UA Seats');
     expect(alert02?.querySelectorAll('a.btn-maps').length).toBe(0);
 
     // alert-03 links only KABUTO EDOMAE SUSHI — zero Jardin/Awakening/Tableau/Terrace Pointe navigate buttons
@@ -490,7 +494,8 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(dialogText).toContain('Zion Canyon Hot Springs');
     expect(dialogText).toContain('Sun, Dec 20 at 5:00 PM PT');
     expect(dialogText).toContain('Avis Cadillac CT5');
-    expect(dialogText).toContain('Room 1 pet fee removed Dec 1');
+    expect(dialogText).toContain('Red Cliffs Lodge Zion (3 rooms, Dec 23–27) free cancellation deadline');
+    expect(dialogText).not.toContain('Room 1 pet fee removed Dec 1');
     expect(dialogText).toContain('Jardin');
     expect(dialogText).toContain('Awakening');
     expect(dialogText).toContain('Castle Dome Café');
@@ -770,14 +775,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(root.textContent).not.toContain(banned);
     }
 
-    // Tab 3 (Dining & Sights) & Tab 4 (All 124 Places): all 124 place cards render exact English names in zh-TW
+    // Tab 3 (Dining & Sights) & Tab 4 (All 128 Places): all 128 place cards render exact English names in zh-TW
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
     for (const banned of bannedProperNames) {
       expect(root.textContent).not.toContain(banned);
     }
 
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
-    expect(root.querySelectorAll('[data-place-card]').length).toBe(124);
+    expect(root.querySelectorAll('[data-place-card]').length).toBe(128);
     expect(root.textContent).toContain('Garionban');
     expect(root.textContent).not.toContain('가리온반');
     for (const banned of bannedProperNames) {

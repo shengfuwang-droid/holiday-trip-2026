@@ -77,6 +77,8 @@ const LABELED_CONFIRMATION_GLOBAL =
   /(\b(?:Ticket\s+Conf\.?|Confirmation|Conf\.?|Reservation|Booking|Record\s+Locator|Locator|PNR|Voucher|Barcode|訂位代號|訂房代號)(?:\s*(?:\\?#|No\.?|Number|Code|ID))?\s*[:#-]?\s*|\bOrder\s*(?:\\?#|No\.?|Number|Code|ID)\s*[:#-]?\s*)\\?#?(?:\*{1,2})?(?!(?:REDACTED|AS|WN|UA|AA|DL|JX)\b)[A-Z0-9][A-Z0-9-]{3,19}\b(?:\*{1,2})?/gi;
 
 const HASH_PREF_CONFIRMATION_GLOBAL = /\\?#(?:\*{1,2})?[A-Z0-9][A-Z0-9-]{4,19}\b(?:\*{1,2})?/g;
+const HASH_PREF_4DIGIT_CONFIRMATION_GLOBAL =
+  /(?<!\b(?:AS|WN|UA|AA|DL|B6|JX|BR|CI|SQ|NH|JL|CX|Flight|Suite|Ste|Unit|Apt|Room|Rm|Bldg)\.?\s+)(?<!\\)\\?#(?:\*{1,2})?\d{4}\b(?:\*{1,2})?/gi;
 
 const STANDALONE_PNR_GLOBAL = /(?<![+\-./=%])\b([A-Z0-9]{6})\b(?![+\-./=%])/g;
 const FLIGHT_DESIGNATOR_REGEX = /^(?:AS|WN|UA|AA|DL|B6|JX|BR|CI|SQ|NH|JL|CX)\d{3,4}$/;
@@ -174,7 +176,8 @@ export function detectSensitiveVaultCategories(
   }
   if (
     new RegExp(LABELED_CONFIRMATION_GLOBAL.source, 'i').test(input) ||
-    new RegExp(HASH_PREF_CONFIRMATION_GLOBAL.source).test(input)
+    new RegExp(HASH_PREF_CONFIRMATION_GLOBAL.source).test(input) ||
+    new RegExp(HASH_PREF_4DIGIT_CONFIRMATION_GLOBAL.source, 'i').test(input)
   ) {
     categories.add('confirmation-code');
   } else {
@@ -283,6 +286,7 @@ export function redactSensitiveSyncText(
     (_full, prefix: string) => `${prefix}[REDACTED:CONFIRMATION]`,
   );
   out = out.replace(HASH_PREF_CONFIRMATION_GLOBAL, '[REDACTED:CONFIRMATION]');
+  out = out.replace(HASH_PREF_4DIGIT_CONFIRMATION_GLOBAL, '[REDACTED:CONFIRMATION]');
   out = out.replace(STANDALONE_PNR_GLOBAL, (full, token: string) =>
     isLikelySixCharPnr(token) ? '[REDACTED:CONFIRMATION]' : full,
   );

@@ -115,17 +115,8 @@ export const travelers: readonly TravelerMember[] = [
 
 export const petTravelNotes: readonly LocalizedText[] = [
   {
-    en: "Zion National Park: Pa'rus Trail is the ONLY trail in Zion open to leashed pets. Pets are prohibited on Springdale & Zion Canyon shuttles, Riverside Walk, and Emerald Pools (leashed pets may ride inside private cars along UT-9 / Zion–Mt. Carmel Highway pullouts).",
-    'zh-TW': "Zion National Park：Pa'rus Trail 為園內唯一允許繫繩寵物進入的步道；Springdale 與 Zion Canyon 免費接駁車、The Riverside Walk 及 Emerald Pools 均禁止寵物（私家車行駛 UT-9 / Zion–Mt. Carmel Highway 景觀公路與柏油觀景停車區可隨車同行）。",
-  },
-  {
-    en: 'Antelope Canyon X (Page, AZ) & Downtown Container Park (Las Vegas): Strictly NO pets permitted.',
-    'zh-TW': 'Antelope Canyon X (Page, AZ) 與 Downtown Container Park (Las Vegas)：嚴禁攜帶寵物入內（僅限合格服務犬）。',
-  },
-  {
-    en: 'Hotels: All hotel pet fees have been removed (Park MGM Dec 21–23 rooms removed Nov 30; Red Cliffs Lodge Zion Room 1 removed Dec 1) — no pet fees remain on any family hotel reservation.',
-    'zh-TW':
-      '住宿飯店提醒：所有飯店寵物清潔費均已移除（The Reserve at Park MGM 12/21–23 三間房於 11/30 移除；Red Cliffs Lodge Zion 第 1 間房於 12/1 移除），目前全家所有飯店訂房皆無寵物費。',
+    en: "Zion National Park: Pa'rus Trail is the ONLY trail in Zion open to leashed pets; pets are prohibited on Springdale & Zion Canyon shuttles, Riverside Walk, and Emerald Pools.",
+    'zh-TW': "Zion National Park：Pa'rus Trail 為園內唯一允許繫繩寵物進入的步道；Springdale 與 Zion Canyon 免費接駁車、The Riverside Walk 及 Emerald Pools 均禁止寵物。",
   },
 ];
 
@@ -146,8 +137,8 @@ export const travelerGroups: readonly TravelerGroup[] = [
     label: { en: 'Dec 26 Zion (5) · Car-Free Shuttle Group', 'zh-TW': 'Dec 26 Zion (5) · 免開車接駁車組' },
     shortLabel: { en: 'Dec 26 Zion (5)', 'zh-TW': 'Dec 26 Zion (5)' },
     description: {
-      en: "Polin, Meiyin, Likuan, Enyu & PJ car-free Saturday in Zion Canyon via Springdale Stop 4 → Stop 1 → Stop 9 Riverside Walk → Stop 5 Red Rock Grill lunch → Pa'rus Trail (5:45 PM last bus cutoff).",
-      'zh-TW': "Polin、Meiyin、Likuan Chen、Enyu 與 PJ 週六免開車遊園計畫：Springdale Shuttle Stop 4 → Stop 1 Zion Visitor Center → Stop 9 The Riverside Walk → Stop 5 Zion Lodge Red Rock Grill 午餐 → Pa'rus Trail（留意 17:45 末班接駁車）。",
+      en: "Polin, Meiyin, Likuan, Enyu & PJ car-free Saturday in Zion Canyon via Springdale Stop 4/5 → Stop 1 → Stop 9 Riverside Walk → Stop 5 Red Rock Grill lunch → Pa'rus Trail (board return bus by 4:30–4:45 PM for 5:45 PM cutoff).",
+      'zh-TW': "Polin、Meiyin、Likuan Chen、Enyu 與 PJ 週六免開車遊園計畫：Springdale Shuttle Stop 4/5 → Stop 1 Zion Visitor Center → Stop 9 The Riverside Walk → Stop 5 Zion Lodge Red Rock Grill 午餐 → Pa'rus Trail（建議 16:30–16:45 搭下山接駁車以趕上 17:45 末班接駁車）。",
     },
     memberIds: ['polin', 'meiyin', 'likuan', 'enyu', 'pj'],
     dedicatedDates: ['2026-12-26'],
@@ -160,8 +151,8 @@ export const travelerGroups: readonly TravelerGroup[] = [
     },
     shortLabel: { en: 'Dec 26 Antelope (2)', 'zh-TW': 'Dec 26 Antelope (2)' },
     description: {
-      en: 'Shengfu & Wanning Saturday drive to Page, AZ (~8:15 AM–3:30 PM) for 11:40 AM Antelope Canyon X Hiking Tour (check in by 11:20 AM; use Google Maps Plus Code RM9R+XH Page, Arizona — never Apple Maps).',
-      'zh-TW': 'Shengfu 與 Wanning 週六自駕前往 Page, AZ（約 08:15–15:30）參加 11:40 Antelope Canyon X 徒步導覽（11:20 報到截止；務必用 Google 地圖導航 Plus Code，切勿用 Apple 地圖）。',
+      en: 'Shengfu & Wanning Saturday drive to Page, AZ (aim 8:00 AM departure – ~3:30 PM return) for 11:40 AM Antelope Canyon X Hiking Tour (check in by 11:20 AM; use Google Maps Plus Code RM9R+XH Page, Arizona — never Apple Maps).',
+      'zh-TW': 'Shengfu 與 Wanning 週六自駕前往 Page, AZ（建議 08:00 出發、約 15:30 返抵）參加 11:40 Antelope Canyon X 徒步導覽（11:20 報到截止；務必用 Google 地圖導航 Plus Code，切勿用 Apple 地圖）。',
     },
     memberIds: ['shengfu', 'wanning'],
     dedicatedDates: ['2026-12-26'],
@@ -248,8 +239,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all', 'dec26-zion', 'dec26-antelope'],
     highlights: {
-      en: 'Junior Ranger badges, Christmas Eve Town Park BBQ & Spotted Dog dinner, Christmas Day scenic canyon stroll & Red Rock Grill dinner at Zion Lodge, and Sat Dec 26 split day (Antelope Canyon X vs. Car-Free Zion Shuttle).',
-      'zh-TW': 'Junior Ranger 徽章認證、平安夜 Springdale Town Park 野餐烤肉與 Spotted Dog Cafe 晚餐、聖誕節峽谷漫步與 Zion Lodge Red Rock Grill 大餐，以及 12/26 分組體驗（Antelope Canyon X 導覽 vs. Zion 免費接駁車漫遊）。',
+      en: 'Carry National Park Passes + photo ID; Junior Ranger badges, Christmas Eve Town Park BBQ & Spotted Dog dinner, Christmas Day on-site 7:30 AM Scout Bar & Grill breakfast, scenic canyon stroll & 6:00 PM Red Rock Grill dinner at Zion Lodge (arrive ~5:00–5:15 PM for 2-car parking), and Sat Dec 26 split day (Antelope Canyon X vs. Car-Free Zion Shuttle).',
+      'zh-TW': '隨身攜帶國家公園年票＋證件；Junior Ranger 徽章認證、平安夜 Springdale Town Park 野餐烤肉與 Spotted Dog Cafe 晚餐、聖誕節早晨飯店內 07:30 Scout Bar & Grill 早餐、峽谷漫步與 18:00 Zion Lodge Red Rock Grill 大餐（17:00–17:15 提早抵達停車），以及 12/26 分組體驗（Antelope Canyon X 導覽 vs. Zion 免費接駁車漫遊）。',
     },
   },
   {

@@ -806,8 +806,8 @@ export const dayPlans: readonly DayPlan[] = [
     lodgingVaultItemIds: ['vault-hotel-zion-1', 'vault-hotel-zion-2', 'vault-hotel-zion-3'],
     callouts: [
       {
-        en: 'Last Drive-In Canyon Day: Fri Dec 25 is the final day private cars may drive Zion Canyon Scenic Drive before mandatory shuttles resume Sat Dec 26 (Visitor Center building is closed for Christmas).',
-        'zh-TW': '最後一日可自駕進峽谷：12/25 為私家車可開上 Zion Canyon Scenic Drive 的最後一天（明日 12/26 起全面改搭接駁車；今日遊客中心室內休館）。',
+        en: 'Last Drive-In Canyon Day (Enter <8:00–8:30 AM or >3:00 PM): Fri Dec 25 is the final day private cars may drive Zion Canyon Scenic Drive before mandatory shuttles resume Sat Dec 26 (NPS temporarily closes Scenic Drive midday ~9:30 AM–2:30 PM when lots fill; Visitor Center building closed Christmas; Watchman & Weeping Rock trails closed as of Dec 2026).',
+        'zh-TW': '最後一日可自駕進峽谷（建議 08:00–08:30 前或 15:00 後入谷）：12/25 為私家車可開上 Zion Canyon Scenic Drive 的最後一天（約 09:30–14:30 停車場客滿時園區會臨時封路管制；今日遊客中心室內休館，Watchman 與 Weeping Rock 步道 2026 年 12 月封閉）。',
       },
       {
         en: '11:59 PM CUTOFF: The Lodge at Sonoma Resort (Dec 30 – Jan 1) free cancellation deadline.',
@@ -815,6 +815,27 @@ export const dayPlans: readonly DayPlan[] = [
       },
     ],
     items: [
+      {
+        id: 'ti-2026-12-25-scout-breakfast',
+        date: '2026-12-25',
+        period: 'morning',
+        timeLabel: { en: '7:30 AM MT', 'zh-TW': '07:30 MT' },
+        startTime24h: '07:30',
+        kind: 'dining',
+        title: {
+          en: 'Christmas Day Breakfast: Scout Bar & Grill (On-Site · 7 Guests)',
+          'zh-TW': '聖誕節早餐：Scout Bar & Grill（下榻飯店內 · 7 位）',
+        },
+        summary: {
+          en: 'Confirmed OpenTable Christmas morning breakfast right inside Red Cliffs Lodge Zion lobby (updated from 7:30 PM to 7:30 AM on Dec 17; (435) 627-5280) — great fuel before an early <8:30 AM Zion Canyon Scenic Drive entry.',
+          'zh-TW': '已確認 7 人 OpenTable 聖誕節早餐訂位（12/17 由 19:30 調整為 07:30），就在下榻 Red Cliffs Lodge Zion 大廳層免開車外出，用完餐可直接銜接 08:30 前自駕進入 Zion Canyon Scenic Drive。訂位代號請見保險箱。',
+        },
+        placeId: 'scout-bar-and-grill',
+        travelerGroups: FULL_FAMILY_GROUPS,
+        participantIds: FULL_FAMILY_IDS,
+        bookingStatus: 'confirmed',
+        vaultItemIds: ['vault-meal-scout-dec25-breakfast'],
+      },
       {
         id: 'ti-2026-12-25-scenic-drive',
         date: '2026-12-25',
@@ -827,8 +848,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '聖誕節峽谷漫步或 Zion–Mt. Carmel Highway 隧道景觀兜風',
         },
         summary: {
-          en: 'Choose (1) Zion–Mt. Carmel Highway Scenic Drive through the 1.1-mi historic tunnel to sunny Checkerboard Mesa (pets may ride in car; Equinox fits tunnel with no escort; skip unfenced Canyon Overlook with kids), (2) Riverside Walk by car, or (3) Grafton Ghost Town.',
-          'zh-TW': '推薦三選一：(1) 自駕穿越百年山洞前往向陽 Checkerboard Mesa 賞大角羊（寵物可隨車，請避開無護欄懸崖步道）、(2) 趁最後自駕日前往 The Riverside Walk、或 (3) 探訪 Grafton Ghost Town。',
+          en: 'Carry National Park Passes + photo ID in both cars. Choose (1) Riverside Walk by car (enter Scenic Drive <8:30 AM before midday lot fills), (2) Zion–Mt. Carmel Highway Scenic Drive through the 1.1-mi historic tunnel to sunny Checkerboard Mesa (always open; skip unfenced Canyon Overlook with kids), or (3) Grafton Ghost Town. Check NPS Current Conditions (Watchman & Weeping Rock trails closed).',
+          'zh-TW': '兩輛車請隨身攜帶國家公園年票＋證件。推薦三選一：(1) 趁 08:30 前自駕前往 The Riverside Walk、(2) 自駕穿越百年山洞前往向陽 Checkerboard Mesa 賞大角羊（全年開放，請避開無護欄懸崖步道）、或 (3) 探訪 Grafton Ghost Town（留意 Watchman 與 Weeping Rock 步道封閉）。',
         },
         placeId: 'zion-mt-carmel-highway-checkerboard-mesa',
         relatedPlaceIds: ['riverside-walk-temple-of-sinawava', 'grafton-ghost-town'],
@@ -848,8 +869,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': 'Red Cliffs Lodge Zion 聖誕午後悠閒時光',
         },
         summary: {
-          en: 'Rest at the lodge before driving up Zion Canyon Scenic Drive to Zion Lodge for Christmas dinner.',
-          'zh-TW': '於飯店稍作休息，傍晚自駕上 Zion Canyon Scenic Drive 前往 Zion Lodge 享用聖誕大餐。',
+          en: 'Rest at the lodge before departing ~4:45 PM to drive up Zion Canyon Scenic Drive and arrive ~5:00–5:15 PM for 2-car parking at Zion Lodge.',
+          'zh-TW': '於飯店稍作休息，建議約 16:45 啟程自駕上 Zion Canyon Scenic Drive，於 17:00–17:15 抵達 Zion Lodge 停妥 2 輛車。',
         },
         placeId: 'red-cliffs-lodge-zion',
         travelerGroups: FULL_FAMILY_GROUPS,
@@ -860,7 +881,7 @@ export const dayPlans: readonly DayPlan[] = [
         id: 'ti-2026-12-25-red-rock-grill',
         date: '2026-12-25',
         period: 'evening',
-        timeLabel: { en: '6:00 PM MT', 'zh-TW': '18:00 MT' },
+        timeLabel: { en: '6:00 PM MT (Arrive ~5:00–5:15 PM)', 'zh-TW': '18:00 MT（建議 17:00–17:15 抵達停車）' },
         startTime24h: '18:00',
         kind: 'dining',
         title: {
@@ -868,8 +889,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '聖誕節大餐：Red Rock Grill at Zion Lodge（7 位）',
         },
         summary: {
-          en: 'Confirmed OpenTable Christmas dinner inside Zion National Park Lodge (10-min grace period — call (435) 772-7760 if delayed; private cars permitted to park at Lodge lot tonight).',
-          'zh-TW': '已確認 Zion National Park Lodge 聖誕套餐訂位（保留 10 分鐘，今晚仍可開車直達山莊停車場）。訂位代號請見保險箱。',
+          en: 'Confirmed OpenTable Christmas dinner inside Zion National Park Lodge. ARRIVE EARLY (~5:00–5:15 PM) to secure parking for 2 cars in the limited Christmas Day Zion Lodge lot (no shuttles Dec 25; dining booking does not grant gate access if Scenic Drive closes). 10-min grace period — call (435) 772-7760 if delayed.',
+          'zh-TW': '已確認 Zion National Park Lodge 聖誕晚餐訂位。【請提早於 17:00–17:15 抵達】以於車位有限的聖誕節山莊停車場停妥 2 輛車（12/25 無接駁車，且餐廳訂位無法於 Scenic Drive 封閉時換取通行）。保留 10 分鐘，延誤請致電 (435) 772-7760；訂位代號請見保險箱。',
         },
         placeId: 'red-rock-grill-zion-lodge',
         travelerGroups: FULL_FAMILY_GROUPS,
@@ -899,20 +920,20 @@ export const dayPlans: readonly DayPlan[] = [
     activeTravelerIds: FULL_FAMILY_IDS,
     isSplitDay: true,
     splitSummary: {
-      en: 'Shengfu & Wanning drive to Page, AZ (~8:15 AM–3:30 PM) for Antelope Canyon X; Polin, Meiyin, Likuan Chen, Enyu & PJ enjoy the opening day of the free Zion Holiday Shuttle; all 7 reunite ~6:00 PM at Oscar\'s Cafe.',
-      'zh-TW': "Shengfu & Wanning（08:15–15:30）自駕前往 Page, AZ 參加 Antelope Canyon X 導覽；Polin、Meiyin、Likuan Chen、Enyu 與 PJ 搭乘今日首發免費接駁車暢遊 Zion Canyon；傍晚 18:00 全家於 Oscar's Cafe 團聚晚餐。",
+      en: "Shengfu & Wanning drive to Page, AZ (aim 8:00 AM departure – ~3:30 PM return) for Antelope Canyon X; Polin, Meiyin, Likuan Chen, Enyu & PJ enjoy the opening day of the free Zion Holiday Shuttle; all 7 reunite ~6:00 PM at Oscar's Cafe.",
+      'zh-TW': "Shengfu & Wanning（建議 08:00 出發、約 15:30 返抵）自駕前往 Page, AZ 參加 Antelope Canyon X 導覽；Polin、Meiyin、Likuan Chen、Enyu 與 PJ 搭乘今日首發免費接駁車暢遊 Zion Canyon；傍晚 18:00 全家於 Oscar's Cafe 團聚晚餐。",
     },
     lodgingPlaceId: 'red-cliffs-lodge-zion',
     lodgingLabel: { en: 'Red Cliffs Lodge Zion (3 Rooms)', 'zh-TW': 'Red Cliffs Lodge Zion（3 間房）' },
     lodgingVaultItemIds: ['vault-hotel-zion-1', 'vault-hotel-zion-2', 'vault-hotel-zion-3'],
     callouts: [
       {
-        en: 'ANTELOPE NAVIGATION HAZARD: NEVER enter "MP 308 Hwy 98" into Apple Maps! Tap Google Maps for Plus Code "RM9R+XH Page, Arizona" (36.819938, -111.308563). Check in by 11:20 AM!',
-        'zh-TW': '【Antelope Canyon X 導航警示】切勿用 Apple Maps 輸入「MP 308 Hwy 98」！請務必點擊 Google Maps 導航定位 Plus Code「RM9R+XH Page, Arizona」，11:20 前報到截止！',
+        en: 'ANTELOPE NAVIGATION HAZARD: NEVER enter "MP 308 Hwy 98" into Apple Maps! Tap Google Maps for Plus Code "RM9R+XH Page, Arizona" (36.819938, -111.308563). Aim to leave at 8:00 AM (South Entrance queue & UT-9 frost buffer) and check in by 11:20 AM!',
+        'zh-TW': '【Antelope Canyon X 導航警示】切勿用 Apple Maps 輸入「MP 308 Hwy 98」！請務必點擊 Google Maps 導航定位 Plus Code「RM9R+XH Page, Arizona」，建議 08:00 出發預留南口排隊與 UT-9 結霜緩衝，11:20 前報到截止！',
       },
       {
-        en: 'ZION SHUTTLE NOTES: Castle Dome Café is closed for winter (dine at Red Rock Grill upstairs); Stop 5 bridge to Lower Emerald Pool is reopened; last bus down from Stop 9 is 5:45 PM sharp!',
-        'zh-TW': '【園區接駁車提醒】Castle Dome Café 冬季歇業，午餐請至 Zion Lodge 二樓 Red Rock Grill；Stop 5 通往 Lower Emerald Pool 行人橋已重新開放；Stop 9 末班下山接駁車為 17:45！',
+        en: 'ZION SHUTTLE NOTES: Bring National Park Passes + photo ID for Pedestrian Entrance; leave cars at Red Cliffs Lodge and walk to Stop 4 / Stop 5 (flag-stops); Castle Dome Café is closed for winter (dine upstairs at Red Rock Grill); board down-canyon bus by 4:30–4:45 PM to clear the 5:45 PM hard cutoff!',
+        'zh-TW': '【園區接駁車提醒】攜帶國家公園年票＋證件走 Stop 1 行人入口；車輛留停飯店步行至 Stop 4 或 Stop 5（招手停靠）；Castle Dome Café 冬季歇業，午餐請至 Zion Lodge 二樓 Red Rock Grill；請於 16:30–16:45 搭下山接駁車以確保趕上 17:45 末班接駁車！',
       },
     ],
     items: [
@@ -920,16 +941,16 @@ export const dayPlans: readonly DayPlan[] = [
         id: 'ti-2026-12-26-antelope-drive-out',
         date: '2026-12-26',
         period: 'morning',
-        timeLabel: { en: '~8:15 AM – 11:15 AM', 'zh-TW': '約 08:15 – 11:15' },
-        startTime24h: '08:15',
+        timeLabel: { en: '8:00 AM – 11:15 AM', 'zh-TW': '08:00 – 11:15' },
+        startTime24h: '08:00',
         kind: 'drive',
         title: {
           en: '[Antelope Group] Drive Springdale → Antelope Canyon X (Page, AZ)',
           'zh-TW': '[Antelope Canyon X 組] 自駕 Springdale → Antelope Canyon X (Page, AZ)',
         },
         summary: {
-          en: 'Drive Avis Equinox via UT-9 E → US-89 (~117 mi / ~2.5 hrs). Use Google Maps Plus Code RM9R+XH Page, Arizona ONLY — avoid Apple Maps! Check-in deadline 11:20 AM AZ/MST.',
-          'zh-TW': '沿 UT-9 E 接 US-89 前往 Page 東南約 12 英里處（車程約 2.5 小時）。請務必用 Google Maps 導航 Plus Code「RM9R+XH Page, Arizona」，嚴禁使用 Apple Maps！11:20 報到截止。',
+          en: 'Aim to depart Red Cliffs Lodge at 8:00 AM in Avis Equinox via UT-9 E → US-89 (~117 mi / ~2.5 hrs; extra 15-min buffer for Dec 26 South Entrance gate queues & winter frost on UT-9 / tunnel ~5,800 ft). Fuel up beforehand in St. George or Hurricane/La Verkin, carry National Park Passes + photo ID, and download offline Google Maps (Plus Code RM9R+XH Page, Arizona ONLY — never Apple Maps). Check-in deadline 11:20 AM AZ/MST.',
+          'zh-TW': '建議 08:00 駕駛 Avis Equinox 自飯店出發沿 UT-9 E 接 US-89 前往 Page 東南約 12 英里處（預留 15 分鐘因應 12/26 南口排隊與 UT-9／隧道約 5,800 呎冬季霜凍）。請提前於 St. George 或 Hurricane／La Verkin 加滿油、攜帶國家公園年票＋證件並下載離線 Google 地圖（嚴禁使用 Apple Maps）。11:20 報到截止。',
         },
         placeId: 'antelope-canyon-x-taadidiin-tours',
         travelerGroups: ['all', 'dec26-antelope'],
@@ -946,12 +967,12 @@ export const dayPlans: readonly DayPlan[] = [
         startTime24h: '09:00',
         kind: 'shuttle',
         title: {
-          en: '[Zion Shuttle Group] Stop 4 → Stop 1 Visitor Center → Stop 9 Riverside Walk',
-          'zh-TW': '[Zion Shuttle 組] Stop 4 上車 → Stop 1 Visitor Center → Stop 9 The Riverside Walk',
+          en: '[Zion Shuttle Group] Stop 4/5 → Stop 1 Visitor Center → Stop 9 Riverside Walk',
+          'zh-TW': '[Zion Shuttle 組] Stop 4/5 上車 → Stop 1 Visitor Center → Stop 9 The Riverside Walk',
         },
         summary: {
-          en: 'Walk 3 min north to Springdale Stop 4 → ride free town shuttle to Visitor Center (Junior Ranger swear-in) → ride Zion Canyon Line to Stop 9 for flat paved 2.2-mi Riverside Walk (strollers on exterior rack).',
-          'zh-TW': '自飯店步行 3 分鐘至 Stop 4 搭免費接駁車 → Stop 1 Zion Canyon Visitor Center（Junior Ranger 徽章認證）→ 轉乘峽谷線直達 Stop 9 走平坦 The Riverside Walk（推車摺疊放車外架）。',
+          en: 'Bring National Park Passes + photo ID for Pedestrian Entrance. Leave Polin\'s car at Red Cliffs Lodge and walk 3–5 min to Springdale Stop 4 (Desert Pearl Inn) or Stop 5 (Bumbleberry Inn) flag-stops (tell driver your return stop; strollers fold onto exterior rack) → Stop 1 Visitor Center (Junior Ranger swear-in) → Zion Canyon Line to Stop 9 for flat paved 2.2-mi Riverside Walk.',
+          'zh-TW': '請攜帶國家公園年票＋證件供行人入口驗票。將車留停 Red Cliffs Lodge Zion，步行 3–5 分鐘至 Springdale Stop 4（Desert Pearl Inn）或 Stop 5（Bumbleberry Inn）招手搭車（回程告知司機下車站；推車摺疊放車外架）→ Stop 1 Zion Canyon Visitor Center（Junior Ranger 認證）→ 轉乘峽谷線直達 Stop 9 走平坦 The Riverside Walk。',
         },
         placeId: 'springdale-shuttle-stop-4',
         relatedPlaceIds: [
@@ -977,8 +998,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '[Antelope Canyon X 組] Antelope Canyon X Hiking Tour (Taadidiin Tours)',
         },
         summary: {
-          en: 'Strict no-show at 11:35 AM. Hand-held camera/phone & water only — NO bags, purses, tripods, selfie sticks, video, or pets (lock bags & IDs in car). Drive back to Springdale ~1:00–3:30 PM.',
-          'zh-TW': '11:35 逾時取消資格。僅可手持手機相機與水瓶，嚴禁背包、皮包、腳架或錄影（皮夾證件鎖車內）。導覽結束約 13:00–15:30 開車返回 Springdale。訂位代號與切結書連結請見保險箱。',
+          en: 'Strict no-show at 11:35 AM. Hand-held camera/phone & water only — NO bags, purses, tripods, selfie sticks, GoPros, or video (lock bags & IDs in car). Drive back to Springdale ~1:00–3:30 PM.',
+          'zh-TW': '11:35 逾時取消資格。僅可手持手機相機與水瓶，嚴禁背包、皮包、腳架、自拍棒、GoPro 或錄影（皮夾證件鎖車內）。導覽結束約 13:00–15:30 開車返回 Springdale。訂位代號與切結書連結請見保險箱。',
         },
         placeId: 'antelope-canyon-x-taadidiin-tours',
         travelerGroups: ['all', 'dec26-antelope'],
@@ -990,7 +1011,7 @@ export const dayPlans: readonly DayPlan[] = [
         id: 'ti-2026-12-26-zion-lodge-midday',
         date: '2026-12-26',
         period: 'afternoon',
-        timeLabel: { en: '12:15 PM – 4:30 PM', 'zh-TW': '12:15 – 16:30' },
+        timeLabel: { en: '12:15 PM – 4:45 PM', 'zh-TW': '12:15 – 16:45' },
         startTime24h: '12:15',
         kind: 'activity',
         title: {
@@ -998,8 +1019,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': "[Zion Shuttle 組] Stop 5 Red Rock Grill 午餐、Lower Emerald Pool 與 Pa'rus Trail",
         },
         summary: {
-          en: 'Ride shuttle to Stop 5 for lunch upstairs at Red Rock Grill (Castle Dome Café closed for winter), optional walk across reopened Stop 5 footbridge to Lower Emerald Pool (not stroller-friendly), then sunny Pa\'rus Trail before 5:45 PM last bus cutoff.',
-          'zh-TW': "搭接駁車下至 Stop 5 Zion Lodge 二樓 Red Rock Grill 午餐（一樓 Castle Dome Café 冬季歇業），可選走重新開放的 Stop 5 行人橋前往 Lower Emerald Pool（不適合推車），午後漫步溫暖 Pa'rus Trail 並於 17:45 末班接駁車前返程。",
+          en: "Ride shuttle to Stop 5 for lunch upstairs at Red Rock Grill (11:30 AM–4:00 PM; sole open winter restaurant inside Zion Canyon since Castle Dome Café is closed for winter), optional walk across reopened Stop 5 footbridge to Lower Emerald Pool (not stroller-friendly), then sunny Pa'rus Trail — board the down-canyon return bus by 4:30–4:45 PM to clear the 5:45 PM hard cutoff.",
+          'zh-TW': "搭接駁車下至 Stop 5 Zion Lodge 二樓 Red Rock Grill 午餐（11:30–16:00，冬季園內唯一營業餐廳，一樓 Castle Dome Café 歇業），可選走重新開放的 Stop 5 行人橋前往 Lower Emerald Pool（不適合推車），午後漫步溫暖 Pa'rus Trail，並請於 16:30–16:45 搭乘下山接駁車以確保趕上 17:45 末班接駁車。",
         },
         placeId: 'zion-lodge-shuttle-stop-5',
         relatedPlaceIds: [
@@ -1011,7 +1032,7 @@ export const dayPlans: readonly DayPlan[] = [
         travelerGroups: ['all', 'dec26-zion'],
         participantIds: ZION_FIVE_IDS,
         bookingStatus: 'confirmed',
-        badges: [{ en: '5:45 PM Last Bus from Stop 9', 'zh-TW': 'Stop 9 末班接駁車 17:45' }],
+        badges: [{ en: 'Board Return Bus 4:30–4:45 PM (5:45 PM Cutoff)', 'zh-TW': '16:30–16:45 搭車返程（17:45 末班）' }],
       },
       {
         id: 'ti-2026-12-26-oscars-dinner',
@@ -1683,8 +1704,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': 'Muir Woods National Monument 海岸紅木漫步（2 車位已確認 · 全家 7 位）',
         },
         summary: {
-          en: 'Leave Sonoma ~11:45 AM (~1 hr S). Confirmed 2 standard spots (<=17 ft); stay until 5:00 PM close. Download/print 2 offline copies of the 1D barcode voucher (zero cell service/Wi-Fi). Flat paved/boardwalk loops (0.5–2 mi, stroller- & senior-friendly); separate adult entrance fee (America the Beautiful pass + ID covers passholder + 3 adults; <=15 free).',
-          'zh-TW': '建議約 11:45 自 Sonoma 出發（約 1 小時車程）。已確認 2 個標準車位（≤17 ft），入場後可停留至 17:00 閉園。請務必攜帶 2 份離線 1D 條碼憑證（園內無訊號）。平坦木棧道環線（0.5–2 英里，嬰兒推車友善、長輩友善）；入園門票另計（America the Beautiful 年票＋證件折抵持卡人＋3 名成人，15 歲以下免費）。條碼與憑證請見保險箱。',
+          en: 'Leave Sonoma ~11:45 AM (~1 hr S). Confirmed 2 standard spots (<=17 ft); stay until 5:00 PM close. Download/print 2 offline copies of the 1D barcode voucher (zero cell service/Wi-Fi). Flat paved/boardwalk loops (0.5–2 mi, stroller- & senior-friendly); entry covered by America the Beautiful park passes + photo ID (each pass covers passholder + 3 adults; ages <=15 free).',
+          'zh-TW': '建議約 11:45 自 Sonoma 出發（約 1 小時車程）。已確認 2 個標準車位（≤17 ft），入場後可停留至 17:00 閉園。請務必攜帶 2 份離線 1D 條碼憑證（園內無訊號）。平坦木棧道環線（0.5–2 英里，嬰兒推車友善、長輩友善）；入園門票已由 America the Beautiful 國家公園年票＋證件涵蓋（每張涵蓋持卡人＋3 名成人，15 歲以下免費）。條碼與憑證請見保險箱。',
         },
         placeId: 'muir-woods-national-monument',
         travelerGroups: FULL_FAMILY_GROUPS,
