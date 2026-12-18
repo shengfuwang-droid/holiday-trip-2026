@@ -209,6 +209,7 @@ const REQUIRED_GUIDE_SECTIONS: readonly GuideSectionId[] = [
   'vegasActivities',
   'zionSights',
   'zionDining',
+  'zionTransitStrategy',
   'vegasStripValleyDining',
   'vegasKoreanDining',
   'wynnGuide',
@@ -309,7 +310,7 @@ export function validateDataset(
   options?: ValidateDatasetOptions,
 ): ValidationResult {
   const errors: string[] = [];
-  const expectedPlaceCount = options?.expectedPlaceCount ?? 128;
+  const expectedPlaceCount = options?.expectedPlaceCount ?? 131;
   const enforceFullTrip = options?.enforceFullTripInvariants ?? true;
   const knownVaultItemIds = options?.knownVaultItemIds;
 
@@ -767,7 +768,7 @@ export function validateDataset(
       }
     }
 
-    // 8 Guide Sections populated
+    // 9 Guide Sections populated
     for (const secId of REQUIRED_GUIDE_SECTIONS) {
       const count = dataset.guideEntries.filter((g) => g.sectionId === secId).length;
       if (count === 0) {
@@ -775,7 +776,7 @@ export function validateDataset(
       }
     }
 
-    // Specific 2026-11-28 Venue Findings checks
+    // Specific 2026-11-28 & 2026-12-17 Venue Findings checks
     const requireStatus = (id: string, expected: Place['operationalStatus']): Place | undefined => {
       const p = placeMap.get(id);
       if (!p) {
@@ -793,7 +794,10 @@ export function validateDataset(
     requireStatus('jardin-encore', 'permanently-closed');
     requireStatus('awakening-wynn-theater', 'permanently-closed');
     requireStatus('castle-dome-cafe-zion-lodge', 'seasonal-closed');
+    requireStatus('bit-and-spur', 'seasonal-closed');
+    requireStatus('kings-landing-bistro', 'seasonal-closed');
     requireStatus('sonoma-traintown-railroad', 'seasonal-closed');
+    requireStatus('bonrue-bakery', 'holiday-schedule-warning');
     requireStatus('zion-visitor-center-junior-ranger', 'holiday-schedule-warning');
     requireStatus('larson-family-winery', 'holiday-schedule-warning');
     requireStatus('wit-and-wisdom-sonoma', 'holiday-schedule-warning');

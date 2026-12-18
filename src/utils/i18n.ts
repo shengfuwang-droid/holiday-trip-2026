@@ -174,7 +174,7 @@ export const UI_LABELS = {
     'zh-TW': '美食與景點指南',
   },
   placesTab: {
-    en: 'All 128 Places',
+    en: 'All 131 Places',
     'zh-TW': '全部地點導航',
   },
   primaryNavAria: {
@@ -474,8 +474,8 @@ export const UI_LABELS = {
     'zh-TW': '清除',
   },
   allGuideSections: {
-    en: 'All 8 Sections',
-    'zh-TW': '全部 8 大主題',
+    en: 'All 9 Sections',
+    'zh-TW': '全部 9 大主題',
   },
   guideRegionAll: {
     en: 'All Regions',
@@ -563,15 +563,15 @@ export const UI_LABELS = {
   },
   placesHeroTitle: {
     en: '100% Verified Google Maps Venue Directory',
-    'zh-TW': '全部 128 個已驗證地點一鍵導航名錄',
+    'zh-TW': '全部 131 個已驗證地點一鍵導航名錄',
   },
   placesSearchPlaceholder: {
-    en: 'Search all 128 hotels, restaurants, shuttle stops, trails, wineries...',
-    'zh-TW': '搜尋全部 128 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
+    en: 'Search all 131 hotels, restaurants, shuttle stops, trails, wineries...',
+    'zh-TW': '搜尋全部 131 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
   },
   allRegions: {
-    en: 'All Regions (128)',
-    'zh-TW': '全部地區 (128)',
+    en: 'All Regions (131)',
+    'zh-TW': '全部地區 (131)',
   },
   allCategories: {
     en: 'All Categories',
@@ -610,8 +610,8 @@ export const UI_LABELS = {
     'zh-TW': '個已驗證地點（均支援一鍵開啟 Google 地圖導航）',
   },
   noMatchingPlaces: {
-    en: 'No places match your search. Reset filters to browse all 128 verified places.',
-    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 128 個地點。',
+    en: 'No places match your search. Reset filters to browse all 131 verified places.',
+    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 131 個地點。',
   },
   resetFilters: {
     en: 'Reset Filters',
@@ -702,8 +702,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 264 · Synced 2026-12-17) · 128/128 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 264 · 同步日 2026-12-17）· 全部 128 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 264 · Synced 2026-12-17) · 131/131 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 264 · 同步日 2026-12-17）· 全部 131 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',

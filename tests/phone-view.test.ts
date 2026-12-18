@@ -9,7 +9,7 @@ import { UI_MODE_STORAGE_KEY, normalizeUiMode } from '../src/ui/ui-mode.ts';
 import { clearMemoryStorageFallback } from '../src/utils/index.ts';
 import { encryptVault } from '../src/vault/index.ts';
 
-const EN_FULL_TAB_LABELS = ['Itinerary', 'Bookings & Transit', 'Dining & Sights', 'All 128 Places'];
+const EN_FULL_TAB_LABELS = ['Itinerary', 'Bookings & Transit', 'Dining & Sights', 'All 131 Places'];
 
 describe('Phone view UI mode (ticket 06)', () => {
   let root: HTMLElement;

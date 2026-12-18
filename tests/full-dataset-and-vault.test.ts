@@ -38,7 +38,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 128 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 16 dining slots, 5 ticketed attractions, 8 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 131 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 16 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
@@ -50,8 +50,8 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       expect(knownVaultItemIds.has('vault-car-avis-las-2')).toBe(true);
       expect(knownVaultItemIds.has('vault-show-dune-part-three')).toBe(true);
       expect(knownVaultItemIds.has('vault-show-avengers-doomsday')).toBe(true);
-      expect(knownVaultItemIds.has('vault-meal-scout-dec25-breakfast')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-enka-izakaya')).toBe(true);
+      expect(knownVaultItemIds.has('vault-meal-scout-dec25-breakfast')).toBe(true);
       expect(knownVaultItemIds.has('vault-tour-muir-woods-parking')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-le-garage')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-dtf-dec27')).toBe(false);
@@ -64,7 +64,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     ).rejects.toBeInstanceOf(VaultAuthError);
 
     const validation = validateDataset(tripDataset, places, {
-      expectedPlaceCount: 128,
+      expectedPlaceCount: 131,
       knownVaultItemIds,
       enforceFullTripInvariants: true,
       additionalLocalizedDictionaries,
@@ -72,17 +72,13 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
 
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(places.length).toBe(128);
-    expect(placesById.size).toBe(128);
-    expect(placesById.has('bonrue-bakery')).toBe(true);
-    expect(placesById.has('deep-creek-coffee-company')).toBe(true);
-    expect(placesById.has('memes-cafe')).toBe(true);
-    expect(placesById.has('the-park-house')).toBe(true);
+    expect(places.length).toBe(131);
+    expect(placesById.size).toBe(131);
     expect(tripDataset.rentalCars.length).toBe(2);
     expect(tripDataset.diningPlan.length).toBe(16);
     expect(tripDataset.ticketedAttractions.length).toBe(5);
-    expect(tripDataset.guideSections.length).toBe(8);
-    expect(tripDataset.guideEntries.length).toBe(75);
+    expect(tripDataset.guideSections.length).toBe(9);
+    expect(tripDataset.guideEntries.length).toBe(78);
     expect(tripDataset.actionAlerts.length).toBe(4);
     expect(tripDataset.actionAlerts.map((a) => a.id)).toEqual([
       'alert-02-second-vehicle-flights-nua-id',
@@ -179,7 +175,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 264 (2026-12-17T18:31:59.759Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Fri Dec 25 Scout Breakfast, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 264 (2026-12-17T18:31:59.759Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
@@ -194,21 +190,29 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       expect(tab.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     }
 
-    const scoutBreakfast = tripDataset.diningPlan.find(
-      (m) => m.id === 'meal-09-scout-dec25-breakfast',
+    const scoutBreakfastBooking = tripDataset.diningPlan.find(
+      (m) => m.id === 'meal-08b-scout-christmas-breakfast',
     );
-    expect(scoutBreakfast?.timeLabel).toBe('7:30 AM MT');
-    expect(scoutBreakfast?.chronologicalOrder).toBe(9);
-    expect(scoutBreakfast?.vaultItemId).toBe('vault-meal-scout-dec25-breakfast');
+    expect(scoutBreakfastBooking?.date).toBe('2026-12-25');
+    expect(scoutBreakfastBooking?.timeLabel).toBe('7:30 AM MT');
+    expect(scoutBreakfastBooking?.vaultItemId).toBe('vault-meal-scout-dec25-breakfast');
     const dec25Day = tripDataset.dayPlans.find((d) => d.date === '2026-12-25');
-    const scoutBreakfastItem = dec25Day?.items.find((i) => i.id === 'ti-2026-12-25-scout-breakfast');
+    const scoutBreakfastItem = dec25Day?.items.find(
+      (i) => i.id === 'ti-2026-12-25-scout-breakfast',
+    );
     expect(scoutBreakfastItem?.startTime24h).toBe('07:30');
+    expect(placesById.get('bonrue-bakery')?.operationalStatus).toBe('holiday-schedule-warning');
+    expect(placesById.get('bit-and-spur')?.operationalStatus).toBe('seasonal-closed');
+    expect(placesById.get('kings-landing-bistro')?.operationalStatus).toBe('seasonal-closed');
+    expect(placesById.get('springdale-shuttle-stop-5')?.operationalStatus).toBe('open');
+    expect(
+      tripDataset.guideSections.some((s) => s.id === 'zionTransitStrategy'),
+    ).toBe(true);
 
     const leGarageBooking = tripDataset.diningPlan.find(
       (m) => m.id === 'meal-15-le-garage-sausalito',
     );
     expect(leGarageBooking?.timeLabel).toBe('4:30 PM PT');
-    expect(leGarageBooking?.chronologicalOrder).toBe(16);
     const jan1Day = tripDataset.dayPlans.find((d) => d.date === '2027-01-01');
     const leGarageItem = jan1Day?.items.find((i) => i.id === 'ti-2027-01-01-le-garage');
     expect(leGarageItem?.startTime24h).toBe('16:30');

@@ -298,6 +298,7 @@ export type GuideSectionId =
   | 'vegasActivities'
   | 'zionSights'
   | 'zionDining'
+  | 'zionTransitStrategy'
   | 'vegasStripValleyDining'
   | 'vegasKoreanDining'
   | 'wynnGuide'

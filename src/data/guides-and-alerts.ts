@@ -37,12 +37,25 @@ export const guideSections: readonly GuideSectionMeta[] = [
     id: 'zionDining',
     tabSectionCode: 'Tab 2 · Sec 2.1',
     title: {
-      en: 'Zion & Springdale Dining, Breakfasts & Transit/Parking Strategy (Dec 23–27)',
-      'zh-TW': 'Zion & Springdale 餐飲、早餐與交通停車攻略（12/23–27）',
+      en: 'Zion & Springdale Confirmed Dining & Meal Plan (Dec 23–27)',
+      'zh-TW': 'Zion & Springdale 已排定餐飲、早餐野餐與冬季營業指南（12/23–27）',
     },
     intro: {
-      en: "Confirmed Zion-area meals (Scout Bar & Grill Dec 23 dinner & Dec 25 7:30 AM breakfast, Spotted Dog Cafe, Red Rock Grill at Zion Lodge), Springdale breakfast/lunch cafés (Bonrue Bakery, Deep Creek Coffee Co., MeMe's Café, The Park House), Christmas Day open/closed notes, and Sec 2.2 Zion shuttle & parking strategy (all travelers carry America the Beautiful National Park Passes + photo ID; Dec 23–25 drive Scenic Drive <8:30 AM or >3:00 PM; Dec 26 leave cars at Red Cliffs Lodge & ride Stop 4/5 flag-stop shuttles, boarding return bus by 4:30–4:45 PM).",
-      'zh-TW': "彙整 Zion 與 Springdale 已訂位餐廳（Scout Bar & Grill 12/23 晚餐與 12/25 07:30 早餐、Spotted Dog Cafe、Red Rock Grill）、鎮內早午餐名店（Bonrue Bakery、Deep Creek Coffee Company、MeMe's Café、The Park House）、12/25 聖誕節營業／公休清單，以及 Sec 2.2 交通停車策略（全家攜帶 America the Beautiful 國家公園年票＋證件；12/23–25 於 08:30 前或 15:00 後自駕入谷；12/26 車輛留停飯店改由 Stop 4/5 搭免費接駁車並於 16:30–16:45 搭車返程）。",
+      en: "Confirmed Zion-area meals (Scout Bar & Grill Dec 23 dinner + Dec 25 7:30 AM Christmas breakfast, Spotted Dog Cafe Dec 24, Red Rock Grill Dec 25), Christmas Eve Town Park BBQ, Sat Dec 26 Oscar's Cafe regroup plan, walkable Springdale breakfast/picnic cafés, and winter dining closures.",
+      'zh-TW': "彙整 Zion 與 Springdale 已訂位餐廳（Scout Bar & Grill 12/23 晚餐與 12/25 07:30 聖誕早餐、Spotted Dog Cafe、Red Rock Grill）、平安夜 Springdale Town Park 烤肉、12/26 Oscar's Cafe 團聚候位、步行可達早餐烘焙咖啡館與冬季歇業名單。",
+    },
+    regionFilter: 'zion-utah',
+  },
+  {
+    id: 'zionTransitStrategy',
+    tabSectionCode: 'Tab 2 · Sec 2.2',
+    title: {
+      en: 'Zion Transportation, Shuttle & Parking Strategy (Dec 23–27)',
+      'zh-TW': 'Zion 交通、接駁車與停車全攻略（12/23–27）',
+    },
+    intro: {
+      en: "Complete family strategy covering America the Beautiful passes, Dec 23–25 no-shuttle early/late Scenic Drive windows (and ~5:00–5:15 PM Red Rock Grill 2-car parking), Sat Dec 26 car-free shuttle flag-stops (Stop 4 & Stop 5), walking to Springdale dinners, and the 8:00 AM Page departure buffer.",
+      'zh-TW': '完整涵蓋全體成員 America the Beautiful 國家公園年票、12/23–25 無接駁車期間早進晚出停車策略（含 12/25 Red Rock Grill 提早於 17:00–17:15 停兩輛車）、12/26 免開車接駁車招呼站（Stop 4 & Stop 5）、步行吃晚餐免找車位與 08:00 前往 Page 緩衝建議。',
     },
     regionFilter: 'zion-utah',
   },
@@ -212,8 +225,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '距 Park MGM 北上約 12–15 分鐘 · 聖誕節休園',
     },
     highlights: {
-      en: 'Central Treehouse slide & play zone, evening fire-breathing Mantis sculpture, Mob Pie, Waffelato & Sugar Shop. No strollers inside Treehouse; no outside food/drink.',
-      'zh-TW': '中央 Treehouse 大型溜滑梯、夜間噴火 Mantis 雕塑與 Mob Pie／Waffelato／The Sugar Shop；樹屋內禁推推車、禁帶外食。',
+      en: 'Central Treehouse slide & play zone, evening fire-breathing Mantis sculpture, Mob Pie, Waffelato & Sugar Shop. No strollers inside Treehouse; no pets.',
+      'zh-TW': '中央 Treehouse 大型溜滑梯、夜間噴火 Mantis 雕塑與 Mob Pie／Waffelato／The Sugar Shop；樹屋內禁推推車、全園禁帶寵物。',
     },
   },
 
@@ -235,9 +248,9 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '經 UT-9 → US-89 向東約 2.5 小時車程 · 11:20 報到截止（與 UT 無時差）',
     },
     highlights: {
-      en: 'Guided Navajo slot-canyon hike (aim 8:00 AM Springdale departure for South Entrance queue & UT-9 frost buffer, return ~3:30 PM; fuel up in St. George/Hurricane and download offline Google Maps). Hand-held items only — no bags, tripods, selfie sticks, GoPros, or video. Navigate ONLY via Google Maps Plus Code RM9R+XH Page, Arizona (never Apple Maps); unlock BookingVault for booking code & waiver link.',
+      en: 'Guided Navajo slot-canyon hike (aim to depart Red Cliffs Lodge at 8:00 AM, return ~3:30 PM). Hand-held items only — no bags, tripods, selfie sticks, GoPros, video, or pets. Navigate ONLY via Google Maps Plus Code RM9R+XH Page, Arizona (never Apple Maps); unlock BookingVault for booking code & waiver link.',
       'zh-TW':
-        '由 Navajo 導遊帶領深入峽谷健行（建議 08:00 自 Springdale 出發以因應南口排隊與 UT-9 冬季結霜、約 15:30 返抵；請於 St. George／Hurricane 加滿油並下載離線 Google 地圖）。僅限手持物品——嚴禁攜帶背包、腳架、自拍棒、GoPro 或錄影。務必以 Google 地圖導航 Plus Code（嚴禁使用 Apple 地圖）；訂位代號與切結書連結請解鎖預訂保險箱。',
+        '由 Navajo 導遊帶領深入峽谷健行（建議 08:00 自飯店出發、約 15:30 返抵）。僅限手持物品——嚴禁攜帶背包、腳架、自拍棒、GoPro、錄影或寵物。務必以 Google 地圖導航 Plus Code（嚴禁使用 Apple 地圖）；訂位代號與切結書連結請解鎖預訂保險箱。',
     },
   },
   {
@@ -359,28 +372,28 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
 
-  // Section 2.1–2.2: Zion & Springdale Dining, Breakfasts & Transit/Parking Strategy (8)
+  // Section 2.1: Zion & Springdale Confirmed Dining & Meal Plan (7 entries)
   {
     id: 'guide-zion-scout-bar-grill',
     sectionId: 'zionDining',
     placeId: 'scout-bar-and-grill',
     categoryLabel: {
-      en: '✓ Booked: Wed Dec 23 (6 PM) & Fri Dec 25 (7:30 AM) · On-Site Dining',
-      'zh-TW': '✓ 已訂位：12/23 18:00 晚餐 & 12/25 07:30 聖誕早餐',
+      en: '✓ Booked: Wed Dec 23 (6:00 PM) & Fri Dec 25 (7:30 AM Breakfast)',
+      'zh-TW': '✓ 已訂位：12/23 晚餐 (18:00) & 12/25 聖誕早餐 (07:30)',
     },
     bestForLabel: {
-      en: 'On-Site at Red Cliffs Lodge Zion · 7 Guests · Open Dec 25',
-      'zh-TW': '下榻飯店一樓直達 · 7 位 · 12/25 營業',
+      en: 'On-Site at Red Cliffs Lodge Zion · 7 Guests · Open Christmas Day',
+      'zh-TW': '下榻飯店大廳層直達 · 7 位 · 聖誕節照常營業',
     },
     distanceOrHoursLabel: {
-      en: 'Lobby Level (Zero Driving) · Daily Breakfast 7:00–11:00 AM (No Lunch) & Dinner',
-      'zh-TW': 'Red Cliffs Lodge Zion 大廳層（免開車）· 每日早餐 07:00–11:00（無午餐）與晚餐',
+      en: 'Lobby Level (Zero Driving) · Daily Breakfast 7–11 AM & Dinner (No Lunch)',
+      'zh-TW': 'Red Cliffs Lodge Zion 大廳層（免開車）· 每日早餐 07:00–11:00 與晚餐（無午餐）',
     },
     priceTier: '$$',
     highlights: {
-      en: 'Two confirmed OpenTable bookings for 7 right inside the hotel: Wed Dec 23 6:00 PM arrival dinner and Fri Dec 25 7:30 AM Christmas breakfast (updated Dec 17). Best bet for Christmas morning before early <8:30 AM Scenic Drive entry (unlock BookingVault for confirmation codes).',
+      en: 'Confirmed OpenTable reservations for 7 guests on arrival night (Wed Dec 23 at 6:00 PM) AND Christmas morning (Fri Dec 25 at 7:30 AM, updated Dec 17 from 7:30 PM). Confirmed open Dec 25 — best effortless Christmas breakfast right inside the hotel (unlock BookingVault for confirmation codes).',
       'zh-TW':
-        '已確認兩筆飯店內 7 人 OpenTable 訂位：12/23 18:00 抵達首晚晚餐，以及 12/25 07:30 聖誕節早餐（12/17 調整時段）。聖誕早晨免外出即可飽餐並趕在 08:30 前入谷（訂位代號請見預訂保險箱）。',
+        '已確認兩筆 7 人 OpenTable 訂位：12/23（週三）18:00 抵達首晚晚餐，以及 12/25（週五）07:30 聖誕早晨熱食早餐（12/17 由 19:30 調整至 07:30；聖誕節照常營業，免開車出門最輕鬆；訂位代號請見預訂保險箱）。',
     },
   },
   {
@@ -393,18 +406,18 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '✓ 已訂位：12/24（四）17:30 · 平安夜晚餐',
     },
     bestForLabel: {
-      en: 'Springdale · 7 Guests · Confirmed Open Dec 25 (12–8 PM)',
-      'zh-TW': 'Springdale · 7 位 · 12/25 亦確認 12:00–20:00 營業',
+      en: 'Springdale · 7 Guests · Open Dec 25 (12–8 PM)',
+      'zh-TW': 'Springdale · 7 位（12/25 聖誕節 12:00–20:00 亦營業）',
     },
     distanceOrHoursLabel: {
-      en: "~0.5 mi / ~10-min walk N of Red Cliffs Lodge (Flanigan's Resort; 2-min drop-off if cold)",
-      'zh-TW': "距 Red Cliffs Lodge Zion 向北約 0.5 英里（步行約 10 分鐘；天冷可開車 2 分鐘先送長輩幼童）",
+      en: "~0.5 mi / 10-min walk N of Red Cliffs Lodge (Flanigan's Resort) · OpenTable",
+      'zh-TW': "距飯店向北步行約 10 分鐘／開車接送 2 分鐘（Flanigan's Resort）",
     },
     priceTier: '$$$',
     highlights: {
-      en: 'Confirmed Christmas Eve contemporary American bistro dinner for 7 (also confirmed open Dec 25 12:00–8:00 PM). Daytime Dec 24 option: Springdale Town Park walk-up BBQ lunch (11:30 AM–1:30 PM, charcoal grills, sunny tables, heated restrooms & playground).',
+      en: 'Confirmed Christmas Eve contemporary American bistro dinner for 7 (also confirmed open Christmas Day Dec 25, 12:00–8:00 PM). Daytime Dec 24 option: Springdale Town Park walk-up BBQ lunch (11:30 AM–1:30 PM, charcoal grills, sunny tables, heated restrooms & playground).',
       'zh-TW':
-        '已確認 7 人平安夜現代美式餐酒館晚餐（12/25 聖誕節亦確認 12:00–20:00 營業）。12/24 白天可搭配 Springdale Town Park 戶外向陽野餐烤肉午餐（11:30–13:30，免費炭烤爐、暖氣公廁與遊戲場）。',
+        '已確認 7 人平安夜現代美式餐酒館晚餐（12/25 聖誕節 12:00–20:00 亦確認營業）。12/24 白天可自由搭配 Springdale Town Park 戶外向陽野餐烤肉午餐（11:30–13:30，免費炭烤爐、暖氣公廁與兒童遊戲場，免預約）。',
     },
   },
   {
@@ -412,22 +425,22 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'zionDining',
     placeId: 'red-rock-grill-zion-lodge',
     categoryLabel: {
-      en: '✓ Booked: Fri, Dec 25 • 6:00 PM · Christmas Day Dinner',
-      'zh-TW': '✓ 已訂位：12/25（五）18:00 · 聖誕節晚餐',
+      en: '✓ Booked: Fri, Dec 25 • 6:00 PM · Arrive ~5:00–5:15 PM for 2-Car Parking',
+      'zh-TW': '✓ 已訂位：12/25（五）18:00 · 請於 17:00–17:15 提早抵達停兩輛車',
     },
     bestForLabel: {
-      en: 'Inside Zion National Park (Zion Lodge) · 7 Guests · Open Dec 25 (7:30 AM–9 PM)',
-      'zh-TW': 'Zion National Park 園內山莊 · 7 位 · 12/25 07:30–21:00 營業',
+      en: 'Inside Zion National Park (Zion Lodge) · 7 Guests',
+      'zh-TW': 'Zion National Park 園內山莊 · 7 位',
     },
     distanceOrHoursLabel: {
-      en: '1 Zion Lodge (Stop 5 · Sole Open Winter Dining Inside Park · Lunch 11:30 AM–4 PM)',
-      'zh-TW': 'Zion Lodge 二樓（Stop 5 · 冬季園內唯一營業餐廳 · 午餐 11:30–16:00）',
+      en: '1 Zion Lodge (Stop 5 · Open Dec 25 7:30 AM–9 PM · Daily Lunch 11:30 AM–4 PM)',
+      'zh-TW': 'Zion Lodge 二樓（Stop 5 · 12/25 07:30–21:00 · 每日午餐 11:30–16:00）',
     },
     priceTier: '$$$',
     highlights: {
-      en: 'Confirmed Christmas Day canyon dinner inside Zion National Park — ARRIVE EARLY (~5:00–5:15 PM) to secure 2-car Zion Lodge parking (limited lot, no shuttles Dec 25; dining booking does not grant gate access if Scenic Drive closes). Also the sole open restaurant inside Zion Canyon for Sat Dec 26 lunch (Castle Dome Café, Bit & Spur Dec 15–27, and King\'s Landing Bistro Dec–Feb are closed).',
+      en: 'Confirmed Christmas Day canyon dinner for 7 — ARRIVE EARLY (~5:00–5:15 PM) to secure 2 parking spots in the limited Zion Lodge lot (no shuttles Dec 25; dining reservation does not grant gate access if Scenic Drive closes). Also the ONLY open lunch spot inside Zion Canyon (11:30 AM–4:00 PM) since Castle Dome Café is closed for winter.',
       'zh-TW':
-        '已確認 7 人聖誕節峽谷晚餐——【請提早於 17:00–17:15 抵達】以停妥 2 輛車（12/25 無接駁車且山莊車位有限，訂位無法於封路時通行）。亦為 12/26 免費接駁車日園內唯一營業餐廳（Castle Dome Café 冬季歇業、Bit & Spur 12/15–27 公休、King\'s Landing Bistro 12–2 月歇業）。',
+        '已確認 7 人聖誕節峽谷晚餐——因 12/25 無接駁車且山莊車位有限，請提早於約 17:00–17:15 抵達停妥兩輛車（若 Scenic Drive 暫時封閉，餐廳訂位無法換取私家車通行）。同時為冬季園內唯一供應午餐（11:30–16:00）之餐廳（一樓 Castle Dome Café 冬季歇業）。',
     },
   },
   {
@@ -439,120 +452,209 @@ export const guideEntries: readonly GuideEntry[] = [
       'zion-canyon-brew-pub',
       'whiptail-grill',
       'camp-outpost',
-      'sol-foods-supermarket',
     ],
     categoryLabel: {
-      en: 'Planned Walk-In: Sat, Dec 26 ~6:00 PM · Regroup Dinner & Hearty Breakfast',
-      'zh-TW': '預計現場候位：12/26（六）約 18:00 · 團圓晚餐與美式早餐',
+      en: 'Planned Walk-In: Sat, Dec 26 ~6:00 PM (+ Daily 8 AM–8 PM Breakfast/Lunch)',
+      'zh-TW': '預計現場候位：12/26（六）約 18:00（每日 08:00–20:00 亦供早午餐）',
     },
     bestForLabel: {
-      en: '0.3 mi (~6-Min Walk) from Lodge · Full Group of 7',
-      'zh-TW': '距飯店步行約 6 分鐘 · 全家 7 人會合',
+      en: '0.3 mi / ~6-Min Walk from Lodge · Full Group of 7',
+      'zh-TW': '距飯店步行約 6 分鐘（免找車位）· 全家 7 人會合',
     },
     distanceOrHoursLabel: {
-      en: '948 Zion Park Blvd · Daily 8:00 AM–8:00 PM (Walk-In Only; Takeout (435) 772-3232)',
-      'zh-TW': '948 Zion Park Blvd · 每日 08:00–20:00（現場候位；外帶電話 (435) 772-3232）',
+      en: '948 Zion Park Blvd, Springdale · Daily 8:00 AM–8:00 PM · Walk-In / Takeout',
+      'zh-TW': '948 Zion Park Blvd · 每日 08:00–20:00 · 現場候位或電話外帶',
     },
     priceTier: '$$',
     highlights: {
-      en: 'Walk from Red Cliffs Lodge to skip tiny restaurant lots and paid town street parking. Great for hearty pancakes/omelets or Sat Dec 26 reunion dinner. Lunch & dinner backups: Zion Canyon Brew Pub (Stop 1, phone res), Wild Thyme Bistro (elevated bowls/salads), Sol Foods Market (daily 7 AM–11 PM picnic supplies), Whiptail Grill & Camp Outpost.',
+      en: 'Walkable Springdale favorite for hearty breakfast pancakes/omelets, trail lunches, and our Sat Dec 26 ~6:00 PM reunion dinner (skip tiny lots & paid street parking by walking from Red Cliffs Lodge). Backups: Wild Thyme Bistro (11 AM–8 PM, online waitlist), Zion Canyon Brew Pub (11:30 AM–9 PM, takes phone reservations), Whiptail Grill & Camp Outpost.',
       'zh-TW':
-        '由 Red Cliffs Lodge Zion 步行即達，免去鎮內停車煩惱；早午晚餐皆宜（鬆餅歐姆蛋、漢堡與美墨料理）。順路備選：Zion Canyon Brew Pub（Stop 1 可電訂）、Wild Thyme Bistro、Sol Foods Supermarket（07:00–23:00 峽谷野餐採買）、Whiptail Grill 與 Camp Outpost Co.。',
+        '步行約 6 分鐘即達（免找餐廳小車位與路邊付費停車），全天供應豐盛早餐鬆餅歐姆蛋、午餐與 12/26 傍晚全家團聚晚餐。鄰近備選：Wild Thyme Bistro（可線上候位）、Zion Canyon Brew Pub（可電話訂位）、Whiptail Grill 與 Camp Outpost Co.。',
     },
   },
   {
     id: 'guide-zion-bonrue-bakery',
     sectionId: 'zionDining',
     placeId: 'bonrue-bakery',
+    secondaryPlaceIds: ['sol-foods-supermarket'],
     categoryLabel: {
-      en: 'Artisan Bakery & Picnic Sandwiches (Dec 24, 26 & 27)',
-      'zh-TW': '職人烘焙坊與峽谷野餐三明治（12/24、26、27 推薦）',
+      en: '1-Min Walk Artisan Bakery & Trail Picnic Sandwiches',
+      'zh-TW': '步行 1 分鐘職人烘焙坊與峽谷野餐三明治',
     },
     bestForLabel: {
-      en: '1-Min Walk from Lodge · Pastries & Trail Picnic',
-      'zh-TW': '距飯店步行 1 分鐘 · 可頌早餐與野餐採買',
+      en: 'Dec 24, 26 & 27 Breakfast / Picnic (Closed Fri Dec 25)',
+      'zh-TW': '12/24、12/26 與 12/27 早餐外帶首選（12/25 公休）',
     },
     distanceOrHoursLabel: {
-      en: '828 Zion Park Blvd · Daily 7:00 AM–3:00 PM (Closed Fri Dec 25)',
-      'zh-TW': '828 Zion Park Blvd · 每日 07:00–15:00（12/25 聖誕節公休）',
+      en: '828 Zion Park Blvd (1-min walk) · Daily 7:00 AM–3:00 PM (Closed Dec 25)',
+      'zh-TW': '距飯店南側步行 1 分鐘 · 07:00–15:00（12/25 聖誕節公休）',
     },
+    ratingLabel: '4.7★ Google',
     priceTier: '$$',
     highlights: {
-      en: 'Step right next door from Red Cliffs Lodge for warm croissants, artisan pastries, espresso & gourmet sandwiches to pack into Zion Canyon on Dec 24, 26 & 27.',
+      en: 'Fresh croissants, artisan pastries & sandwiches right next to Red Cliffs Lodge; pair with Sol Foods Supermarket (5-min walk, daily 7:00 AM–11:00 PM) to stock up on Dec 24 for easy Christmas Day snacks and canyon picnic lunches.',
       'zh-TW':
-        '緊鄰 Red Cliffs Lodge Zion 步行僅 1 分鐘，供應現烤可頌、職人烘焙糕點、咖啡與三明治，極適合 12/24、12/26 與 12/27 買早餐及峽谷野餐。',
+        '緊鄰飯店南側步行 1 分鐘，現烤可頌、歐式麵包與三明治極適合早晨出發前外帶；亦可搭配步行約 5–8 分鐘的 Sol Foods Supermarket（07:00–23:00）於 12/24 預先備妥聖誕節野餐輕食與水果零食。',
     },
     dateSuitabilityNote: {
-      en: 'CLOSED Fri Dec 25 (Christmas Day) — stock up on Dec 24 or enjoy Dec 26–27 mornings.',
-      'zh-TW': '12/25（週五）聖誕節公休——建議 12/24 先行採買或於 12/26–27 造訪。',
+      en: 'CLOSED Christmas Day (Fri, Dec 25) — great on Thu Dec 24, Sat Dec 26 & Sun Dec 27.',
+      'zh-TW': '12/25（週五）聖誕節公休——推薦於 12/24、12/26 與 12/27 早晨造訪。',
     },
   },
   {
-    id: 'guide-zion-deep-creek-coffee',
+    id: 'guide-zion-springdale-breakfast-cafes',
     sectionId: 'zionDining',
-    placeId: 'deep-creek-coffee-company',
+    placeId: 'deep-creek-coffee-co',
+    secondaryPlaceIds: ['memes-cafe', 'the-park-house'],
     categoryLabel: {
-      en: 'Early-Bird Coffee & Breakfast Burritos',
-      'zh-TW': '早鳥手沖咖啡與墨西哥早餐捲',
+      en: 'Springdale Coffee, Crepes & Sit-Down Breakfast Options',
+      'zh-TW': 'Springdale 精品咖啡、法式可麗餅與美式早午餐選擇',
     },
     bestForLabel: {
-      en: '3-Min Walk from Lodge · Early 6 AM Open',
-      'zh-TW': '距飯店步行 3 分鐘 · 清晨 06:00 即營業',
+      en: 'Early Risers & Kids (Dec 24–27 Morning / Lunch)',
+      'zh-TW': '早起咖啡捲餅與親子可麗餅（12/24–27 早午餐）',
     },
     distanceOrHoursLabel: {
-      en: '932 Zion Park Blvd, Unit 3 · Daily 6:00 AM–2:00 PM',
-      'zh-TW': '932 Zion Park Blvd, Unit 3 · 每日 06:00–14:00',
+      en: 'Deep Creek 6 AM–2 PM (3-min walk) · MeMe\'s 8 AM–8 PM (6-min walk) · Park House 8 AM–2 PM',
+      'zh-TW': 'Deep Creek 步行 3 分鐘 · MeMe\'s Café 步行 6 分鐘 · The Park House 車程 4 分鐘',
     },
-    highlights: {
-      en: 'Earliest coffee & hot breakfast burrito grab-and-go in Springdale — ideal before an <8:30 AM Scenic Drive entry or Shengfu & Wanning\'s 8:00 AM Sat Dec 26 departure to Page. Confirm Dec 25 hours locally on Dec 23/24.',
-      'zh-TW':
-        'Springdale 最早開門的自家烘焙咖啡與熱騰騰早餐捲小店，非常適合 08:30 前入谷或 12/26 08:00 前往 Page 前外帶補給（12/25 營業時間請於 12/23–24 現場確認）。',
-    },
-  },
-  {
-    id: 'guide-zion-memes-cafe',
-    sectionId: 'zionDining',
-    placeId: 'memes-cafe',
-    categoryLabel: {
-      en: 'Sweet & Savory Crepes & All-Day Family Café',
-      'zh-TW': '法式甜鹹可麗餅與親子全天候咖啡館',
-    },
-    bestForLabel: {
-      en: '6-Min Walk (Near Stop 5) · Kids Menu & High Chairs',
-      'zh-TW': '步行 6 分鐘（近 Stop 5）· 附兒童餐與餐椅',
-    },
-    distanceOrHoursLabel: {
-      en: '975 Zion Park Blvd · Daily 8:00 AM–8:00 PM (Breakfast 8–11:30 AM)',
-      'zh-TW': '975 Zion Park Blvd · 每日 08:00–20:00（早餐 08:00–11:30）',
-    },
+    ratingLabel: '4.7★ Google',
     priceTier: '$$',
     highlights: {
-      en: 'Family-favorite Springdale café serving breakfast 8:00–11:30 AM plus sweet & savory crepes, salads & burgers all day right near Springdale Shuttle Stop 5. Confirm Dec 25 hours locally on Dec 23/24.',
+      en: 'Three easy morning/midday picks near the hotel: Deep Creek Coffee Co. (932 Zion Park Blvd, 3-min walk, espresso, breakfast burritos & grab-and-go from 6:00 AM), MeMe\'s Café (975 Zion Park Blvd, 6-min walk, sweet & savory crepes kids love), and The Park House (1880 Zion Park Blvd, 4-min drive, classic sit-down breakfast/lunch). Confirm Dec 25 holiday hours locally on Dec 23/24.',
       'zh-TW':
-        '深受親子家庭喜愛的溫馨咖啡館，供應 08:00–11:30 早餐與全天候甜鹹可麗餅、沙拉及漢堡，鄰近 Springdale Shuttle Stop 5（12/25 營業時間請於 12/23–24 現場確認）。',
+        '飯店周邊三大人氣早午餐：Deep Creek Coffee Co.（步行 3 分鐘，06:00 起供應義式咖啡與早餐捲餅）、MeMe\'s Café（步行 6 分鐘，小孩超愛的甜鹹可麗餅，08:00–20:00）以及 The Park House（車程 4 分鐘附免費停車，經典美式早午餐 08:00–14:00）。12/25 聖誕節時段請於 12/23–24 就近確認。',
     },
   },
   {
-    id: 'guide-zion-the-park-house',
+    id: 'guide-zion-winter-dining-closures',
     sectionId: 'zionDining',
-    placeId: 'the-park-house',
+    placeId: 'castle-dome-cafe-zion-lodge',
+    secondaryPlaceIds: ['bit-and-spur', 'kings-landing-bistro'],
     categoryLabel: {
-      en: 'Classic Sit-Down Breakfast & Lunch Café',
-      'zh-TW': '經典現做坐食早午餐咖啡館',
+      en: '⚠ Winter & Christmas Dining Closures (Do Not Plan)',
+      'zh-TW': '⚠ 冬季與聖誕期間歇業餐廳提醒（切勿撲空）',
     },
     bestForLabel: {
-      en: '4-Min Drive South · Relaxed Sit-Down Table',
-      'zh-TW': '向南車程 4 分鐘 · 悠閒內用早午餐',
+      en: 'Closed During Dec 23–27 Stay · Use Verified Open Picks',
+      'zh-TW': '12/23–27 停留期間皆不營業 · 請改選已確認營業餐廳',
     },
     distanceOrHoursLabel: {
-      en: '1880 Zion Park Blvd · Daily 8:00 AM–2:00 PM (On-Site Parking)',
-      'zh-TW': '1880 Zion Park Blvd · 每日 08:00–14:00（附停車場）',
+      en: 'Castle Dome (Winter) · Bit & Spur (Dec 15–27) · King\'s Landing (Dec–Feb)',
+      'zh-TW': 'Castle Dome 冬季歇業 · Bit & Spur 12/15–27 休 · King\'s Landing 12–2 月休',
     },
-    priceTier: '$$',
     highlights: {
-      en: 'Cozy sit-down Springdale café for made-to-order omelets, skillet breakfasts, baked goods & lunch sandwiches when the family wants a calm table before heading out. Confirm Dec 25 hours locally on Dec 23/24.',
+      en: 'Three prominent Zion/Springdale restaurants are CLOSED during our Dec 23–27 stay: Castle Dome Café at Zion Lodge (closed for winter — dine upstairs at Red Rock Grill instead), Bit & Spur Restaurant & Saloon (closed Dec 15–27), and King\'s Landing Bistro (closed Dec–Feb). Confirmed OPEN on Christmas Day Dec 25: Red Rock Grill (7:30 AM–9:00 PM), Scout Bar & Grill, and Spotted Dog Cafe (12:00–8:00 PM).',
       'zh-TW':
-        '環境舒適的經典美式坐食早午餐店，提供現做歐姆蛋、烘焙點心與午餐三明治，適合全家悠閒坐下用餐（12/25 營業時間請於 12/23–24 現場確認）。',
+        '三間知名餐廳於本趟停留期間暫停營業：Zion Lodge 一樓 Castle Dome Café（冬季歇業，請上二樓 Red Rock Grill）、Bit & Spur Restaurant & Saloon（12/15–27 休店）與 King\'s Landing Bistro（12 月至 2 月冬季歇業）。已確認 12/25 聖誕節當日營業：Red Rock Grill（07:30–21:00）、Scout Bar & Grill 與 Spotted Dog Cafe（12:00–20:00）。',
+    },
+  },
+
+  // Section 2.2: Zion Transportation, Shuttle & Parking Strategy (4 entries covering all 5 strategy pillars)
+  {
+    id: 'guide-zion-transit-passes-and-early-late-drive',
+    sectionId: 'zionTransitStrategy',
+    placeId: 'zion-visitor-center-junior-ranger',
+    secondaryPlaceIds: [
+      'zion-lodge-shuttle-stop-5',
+      'zion-mt-carmel-highway-checkerboard-mesa',
+      'parus-trail-south-entrance',
+      'grafton-ghost-town',
+      'zion-canyon-hot-springs',
+    ],
+    categoryLabel: {
+      en: 'Park Passes (All Set) & Dec 23–25 No-Shuttle Early/Late Driving',
+      'zh-TW': '國家公園年票齊備 & 12/23–25 無接駁車早進晚出開車策略',
+    },
+    bestForLabel: {
+      en: 'Wed Dec 23 – Fri Dec 25 · 2 Rental Cars (Equinox + CT5)',
+      'zh-TW': '12/23（三）– 12/25（五）· 兩輛家庭租車自駕規範',
+    },
+    distanceOrHoursLabel: {
+      en: 'Enter Scenic Drive by 8:00–8:30 AM or after ~3:00 PM (Dec 25 Lodge Dinner: ~5:00–5:15 PM)',
+      'zh-TW': '建議 08:00–08:30 前或 15:00 後入谷（12/25 晚餐請於 17:00–17:15 抵達停車）',
+    },
+    highlights: {
+      en: 'Everyone in the group has an America the Beautiful National Park Pass — carry passes + photo ID in both rental cars and at the Pedestrian Entrance (covers entry & waives 2026 non-US resident surcharges). Shuttles do NOT run Dec 23–25, and NPS temporarily closes Scenic Drive when lots fill (~9:30 AM–2:30 PM on Dec 24–25): enter by 8:00–8:30 AM or after ~3:00 PM, and arrive ~5:00–5:15 PM on Fri Dec 25 to park both cars at Zion Lodge. Midday closure pivots: UT-9 Scenic Drive, Pa\'rus Trail, Grafton Ghost Town, or Zion Canyon Hot Springs (Watchman & Weeping Rock trails closed as of Dec 2026).',
+      'zh-TW':
+        '全體成員皆持有 America the Beautiful 國家公園年票——請於兩輛車與行人入口隨身攜帶年票＋附照片證件（免門票並免除 2026 非美籍附加費）。12/23–25 無接駁車，且 NPS 常於 09:30–14:30 車位客滿時暫時封閉 Scenic Drive：建議 08:00–08:30 前或 15:00 後進谷；12/25 聖誕晚餐請提早於約 17:00–17:15 抵達 Zion Lodge 停妥兩輛車。午間滿位替代方案：UT-9 東側景觀公路、Pa\'rus Trail、Grafton Ghost Town 或 Zion Canyon Hot Springs（Watchman 與 Weeping Rock 步道目前封閉）。',
+    },
+    dateSuitabilityNote: {
+      en: 'Check NPS Current Conditions each morning; Fri Dec 25 Red Rock Grill dinner reservation does NOT grant gate entry if Scenic Drive is closed.',
+      'zh-TW': '每日出發前可查看 NPS 最新路況；12/25 Red Rock Grill 訂位無法在 Scenic Drive 滿位封閉時通行，務必提早進場。',
+    },
+  },
+  {
+    id: 'guide-zion-transit-dec26-shuttle-stops',
+    sectionId: 'zionTransitStrategy',
+    placeId: 'springdale-shuttle-stop-4',
+    secondaryPlaceIds: [
+      'springdale-shuttle-stop-5',
+      'zion-visitor-center-shuttle-hub',
+      'temple-of-sinawava-shuttle-stop-9',
+    ],
+    categoryLabel: {
+      en: 'Sat, Dec 26 Holiday Shuttle Starts — Leave Cars at Hotel',
+      'zh-TW': '12/26（週六）假日免費接駁車開跑 — 車留飯店走路搭車',
+    },
+    bestForLabel: {
+      en: '5-Person Zion Group · Flag-Stops 4 & 5 (3–5 Min Walk)',
+      'zh-TW': '12/26 五人遊園組 · 步行 3–5 分鐘至 Stop 4 或 Stop 5',
+    },
+    distanceOrHoursLabel: {
+      en: 'Canyon Line 8 AM–4:30 PM up (Last Out 5:45 PM) · Springdale Line 8 AM–6 PM',
+      'zh-TW': '峽谷線 08:00–16:30 上山（末班下山 17:45）· 鎮內線 08:00–18:00',
+    },
+    highlights: {
+      en: "Both shuttles resume Sat Dec 26 – Jan 2 and Scenic Drive closes to private cars all day. Visitor Center parking fills by ~8:30–9:00 AM and Springdale street parking is paid — leave Polin's car parked at Red Cliffs Lodge and walk 3–5 min to Springdale Stop 4 (Desert Pearl Inn) or Stop 5 (Bumbleberry Inn). Both are flag-stops (tell driver your return stop; strollers fold onto exterior rack). Board the down-canyon bus by 4:30–4:45 PM to clear the 5:45 PM hard cutoff.",
+      'zh-TW':
+        '12/26 起鎮內線與峽谷線免費接駁車同步恢復行駛，Scenic Drive 全天禁止私家車。遊客中心停車場約 08:30–09:00 即滿且鎮上路邊為付費停車區——請將 Polin 的車留停飯店，步行 3–5 分鐘至 Springdale Stop 4（Desert Pearl Inn）或 Stop 5（Bumbleberry Inn）招呼站上車（回程告知司機下車站名；推車摺疊放車外架），並於 16:30–16:45 前搭車下山以避開 17:45 末班接駁車大限。',
+    },
+  },
+  {
+    id: 'guide-zion-transit-walk-to-dinners',
+    sectionId: 'zionTransitStrategy',
+    placeId: 'red-cliffs-lodge-zion',
+    secondaryPlaceIds: ['scout-bar-and-grill', 'oscars-cafe', 'spotted-dog-cafe'],
+    categoryLabel: {
+      en: 'Springdale Dinner Parking Strategy — Walk Instead',
+      'zh-TW': 'Springdale 晚餐免找車位策略 — 從飯店散步前往',
+    },
+    bestForLabel: {
+      en: 'Full Family of 7 · Skip Paid Town Parking Zones',
+      'zh-TW': '全家 7 人 · 避開狹小停車場與鎮內付費車位',
+    },
+    distanceOrHoursLabel: {
+      en: "Scout: On-Site · Oscar's: 0.3 mi (~6 min walk) · Spotted Dog: 0.5 mi (~10 min walk)",
+      'zh-TW': "Scout 飯店內 · Oscar's 步行約 6 分鐘 · Spotted Dog 步行約 10 分鐘",
+    },
+    highlights: {
+      en: "Skip tiny restaurant lots and paid Springdale street parking zones — from Red Cliffs Lodge (792 Zion Park Blvd), Scout Bar & Grill is right on-site in the lobby, Oscar's Cafe is 0.3 mi south (~6-min flat walk), and Spotted Dog Cafe is 0.5 mi north (~10-min flat walk, or a quick 2-min car drop-off if chilly for seniors & kids).",
+      'zh-TW':
+        "無須煩惱餐廳車位不足或鎮上路邊付費停車——自 Red Cliffs Lodge Zion（792 Zion Park Blvd）出發，Scout Bar & Grill 就在一樓大廳，Oscar's Cafe 往南僅 0.3 英里（平坦步行約 6 分鐘），Spotted Dog Cafe 往北約 0.5 英里（步行約 10 分鐘；若夜晚較冷亦可先開車 2 分鐘載長輩與幼童至門口下車）。",
+    },
+  },
+  {
+    id: 'guide-zion-transit-dec26-page-drive',
+    sectionId: 'zionTransitStrategy',
+    placeId: 'antelope-canyon-x-taadidiin-tours',
+    secondaryPlaceIds: ['st-george-costco', 'st-george-smiths-marketplace'],
+    categoryLabel: {
+      en: 'Sat, Dec 26 Drive to Page — 8:00 AM Buffer, Fuel & Offline Maps',
+      'zh-TW': '12/26（週六）自駕前往 Page — 08:00 提早出發、加油與離線地圖',
+    },
+    bestForLabel: {
+      en: 'Shengfu & Wanning (Avis Equinox) · 11:20 AM Check-In',
+      'zh-TW': 'Shengfu & Wanning（Avis Equinox）· 11:20 報到截止',
+    },
+    distanceOrHoursLabel: {
+      en: 'Depart 8:00 AM via UT-9 E → US-89 (~117 mi / ~2.5 hrs · Hard No-Show 11:35 AM)',
+      'zh-TW': '08:00 出發經 UT-9 E → US-89（約 117 英里／2.5 小時 · 11:35 逾時作廢）',
+    },
+    highlights: {
+      en: 'Aim to depart Red Cliffs Lodge at 8:00 AM for an extra 15-min buffer on Dec 26 South Entrance gate queues and winter frost on UT-9 / Zion–Mt. Carmel Tunnel (~5,800 ft elevation) ahead of the 11:20 AM check-in / 11:35 AM hard no-show cutoff. Fuel up beforehand in St. George or Hurricane/La Verkin (gas is pricey in Springdale and sparse east of Zion), download offline Google Maps for UT-9 / US-89, and navigate strictly via Plus Code RM9R+XH Page, Arizona (never Apple Maps).',
+      'zh-TW':
+        '建議於 08:00 自飯店提早出發，為 12/26 假日南口入園車流與 UT-9／Zion–Mt. Carmel Tunnel（海拔約 5,800 英尺）冬季晨霜預留 15 分鐘緩衝，確保趕上 11:20 報到截止（11:35 逾時取消）。請提前於 St. George 或 Hurricane／La Verkin 加滿油（Springdale 油價較高且東側加油站稀少），預先下載 UT-9／US-89 離線 Google 地圖，並嚴格以 Plus Code「RM9R+XH Page, Arizona」導航（禁用 Apple Maps）。',
     },
   },
 
@@ -1287,8 +1389,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '距 Sonoma 向南約 1 小時；往 Sausalito 約 25–30 分鐘 · 1/1 08:00–17:00 開放',
     },
     highlights: {
-      en: 'Confirmed 2 standard parking spots (<=17 ft; winter shuttle Route 66 not running). Flat paved/boardwalk redwood loops (0.5–2 mi) are stroller- & senior-friendly (winter coho salmon run). ZERO cell service: download/print 2 offline copies of the 1D barcode voucher; entry covered by America the Beautiful park passes + photo ID (each pass covers passholder + 3 adults; ages <=15 free).',
-      'zh-TW': '已確認 2 個標準車位（≤17 ft；冬季 Route 66 接駁車停駛）。0.5–2 英里平坦柏油與木棧道環線嬰兒推車友善且長輩友善（冬季可賞鮭魚洄游）。園區完全無訊號：務必預先下載／列印 2 份離線 1D 條碼憑證；入園門票已由 America the Beautiful 國家公園年票＋證件涵蓋（每張涵蓋持卡人＋3 名成人，15 歲以下免費）。',
+      en: 'Confirmed 2 standard parking spots (<=17 ft; winter shuttle Route 66 not running). Flat paved/boardwalk redwood loops (0.5–2 mi) are stroller- & senior-friendly (winter coho salmon run). ZERO cell service: download/print 2 offline copies of the 1D barcode voucher; entry covered by your America the Beautiful park passes + photo ID (each pass covers passholder + 3 adults; <=15 free).',
+      'zh-TW': '已確認 2 個標準車位（≤17 ft；冬季 Route 66 接駁車停駛）。0.5–2 英里平坦柏油與木棧道環線嬰兒推車友善且長輩友善（冬季可賞鮭魚洄游）。園區完全無訊號：務必預先下載／列印 2 份離線 1D 條碼憑證；入園門票已由全家的 America the Beautiful 國家公園年票＋附照片證件涵蓋（每張涵蓋持卡人＋3 名成人，15 歲以下免費）。',
     },
     dateSuitabilityNote: {
       en: '72-hr 100% refund cutoff Tue Dec 29 at 1:00 PM; arrive back-to-back or call Ace Parking (1-800-410-2419) to add 2nd driver as Backup Holder.',
@@ -1446,26 +1548,28 @@ export const actionAlerts: readonly ActionAlert[] = [
     id: 'alert-02-second-vehicle-flights-nua-id',
     sortDeadlineIso: '2026-12-18T09:00:00-08:00',
     deadlineLabel: {
-      en: 'Before Departure · Fri, Dec 18, 2026',
-      'zh-TW': '出發前（2026/12/18 週五前）',
+      en: 'Starting Fri, Dec 18, 2026 · Before Departure',
+      'zh-TW': '出發前（2026/12/18 週五起）',
     },
     category: 'logistics',
     priority: 'critical',
     status: 'open',
     title: {
-      en: 'Pack Physical Licenses/Cards, Partner Check-In ID, National Park Passes & Assign UA Seats',
-      'zh-TW': '備妥實體駕照信用卡、飯店專案證件、國家公園年票與 UA 選位',
+      en: 'Pack Licenses/Cards, Park Passes + Photo IDs, Partner Check-In ID & Flight Checks',
+      'zh-TW': '備妥實體駕照信用卡、國家公園年票＋證件、飯店專案證件與航班選位',
     },
     summary: {
-      en: "Pack physical driver's licenses + physical credit cards for both Shengfu Wang & Polin Wang (required at the Avis LAS counter to avoid rental denial); pack partner-rate check-in ID for Red Cliffs Lodge Zion & The Lodge at Sonoma Resort (required at check-in to keep the partner rate; details in BookingVault); pack everyone's National Park Passes (America the Beautiful) + photo IDs for Zion (Dec 24–26) & Muir Woods (Jan 1) — waives entry & 2026 non-US resident surcharges; assign seats on United Airlines UA 1924 & UA 742 so the family isn't split up.",
+      en: "Pack everyone's America the Beautiful National Park Passes + photo IDs (required at Zion & Muir Woods gates to cover entry and waive 2026 non-US resident surcharges); pack physical driver's licenses + physical credit cards for Shengfu Wang & Polin Wang (required at Avis LAS counter to avoid rental denial) and verify auto/card CDW coverage; pack partner-rate check-in ID for Red Cliffs Lodge Zion & The Lodge at Sonoma Resort (required at check-in to keep the partner rate; check Red Cliffs NUA upgrade status starting Fri Dec 18 — details in BookingVault); re-confirm Alaska seats 19A/19B (attach AS 718 to Avis) and assign seats on United Airlines UA 1924 & UA 742 so the family isn't split up.",
       'zh-TW':
-        'Shengfu Wang 與 Polin Wang 皆須隨身攜帶實體駕照與實體信用卡（於 Avis LAS 租車櫃檯取車必備，避免遭拒取車）；隨身備妥 Red Cliffs Lodge Zion 與 The Lodge at Sonoma Resort 企業專案入住證件（辦理入住時須出示以維持專案房價，詳見預訂保險箱）；全員務必攜帶 National Park Passes（America the Beautiful 國家公園年票）＋含照片證件，供 12/24–26 Zion National Park 與 1/1 Muir Woods National Monument 入園折抵並免除 2026 年非美國居民附加費；提前為 United Airlines UA 1924 與 UA 742 選位，避免家人在機上座位分散。',
+        '請全體成員隨身攜帶 America the Beautiful 國家公園年票＋附照片證件（於 Zion National Park 與 Muir Woods National Monument 驗票入園並免除 2026 非美籍附加費必備）；Shengfu Wang 與 Polin Wang 皆須攜帶實體駕照與實體信用卡（於 Avis LAS 櫃檯取車必備，並確認信用卡車體險與個人汽車責任險）；備妥 Red Cliffs Lodge Zion 與 The Lodge at Sonoma Resort 專案入住證件（維持專案房價必備，12/18 起同步確認 Red Cliffs 升等券結果，詳見預訂保險箱）；再次線上確認 Alaska Airlines 19A／19B 座位（並將 AS 718 登錄至 Avis）且提前為 United Airlines UA 1924 與 UA 742 選位以免家人座位分散。',
     },
     placeIds: [],
     travelerGroups: ['all', 'couples-dec19-21'],
     vaultItemIds: [
       'vault-car-avis-las',
       'vault-car-avis-las-2',
+      'vault-flight-as718',
+      'vault-flight-as613',
       'vault-flight-ua1924',
       'vault-flight-ua742',
       'vault-hotel-zion-1',
