@@ -418,9 +418,9 @@ export const hotelStays: readonly HotelStay[] = [
       'zh-TW': '附設付費平面停車場；步行約 3–5 分鐘即達免費接駁車 Springdale Shuttle Stop 4 或 Stop 5',
     },
     perksAndPoliciesSummary: {
-      en: '3 rooms for 4 Christmas nights. Park Passes: All travelers have America the Beautiful National Park Passes (carry passes + photo ID in both cars & at Pedestrian Entrance). Two rooms carry partner-rate ID check-in requirements and one has 4 Nightly Upgrade Awards checked starting Fri Dec 18 (unlock BookingVault for details).',
+      en: '3 rooms for 4 Christmas nights. Park Passes: All travelers have America the Beautiful National Park Passes (carry passes + photo ID in both cars & at Pedestrian Entrance). Two rooms carry partner-rate ID check-in requirements; Room 2 (Shengfu Wang & Wanning Tseng) upgrade confirmed Dec 18 to 1 Bedroom Suite (1 King, Sofa bed, Patio) using all 4 Nightly Upgrade Awards (unlock BookingVault for details).',
       'zh-TW':
-        '聖誕假期連住 4 晚共 3 間房。國家公園年票：全體成員皆持有 America the Beautiful 國家公園年票（兩車自駕與行人入口皆請隨身攜帶年票＋附照片證件）。其中兩間需出示專案識別證件，且一間已申請 4 晚升等券將於 12/18 起揭曉（詳見預訂保險箱）。',
+        '聖誕假期連住 4 晚共 3 間房。國家公園年票：全體成員皆持有 America the Beautiful 國家公園年票（兩車自駕與行人入口皆請隨身攜帶年票＋附照片證件）。其中兩間需出示專案識別證件；第 2 間房（Shengfu Wang & Wanning Tseng）已於 12/18 確認使用全部 4 晚套房升等券升等為 1 Bedroom Suite (1 King, Sofa bed, Patio)（單臥室露台套房，詳見預訂保險箱）。',
     },
     freeCancelSummary: {
       en: 'Free cancellation until Sun, Dec 20, 2026 at 11:59 PM',
@@ -455,13 +455,16 @@ export const hotelStays: readonly HotelStay[] = [
         checkInDate: '2026-12-23',
         checkOutDate: '2026-12-27',
         nights: 4,
-        roomType: { en: 'Standard, 1 King + Sofa Bed', 'zh-TW': 'Standard, 1 King + Sofa Bed（標準一大床附沙發床房）' },
+        roomType: {
+          en: '1 Bedroom Suite (1 King, Sofa bed, Patio)',
+          'zh-TW': '1 Bedroom Suite (1 King, Sofa bed, Patio)（單臥室露台套房）',
+        },
         assignedTravelerIds: ['shengfu', 'wanning'],
         assignedGuestsLabel: { en: 'Shengfu Wang & Wanning Tseng', 'zh-TW': 'Shengfu Wang & Wanning Tseng' },
         capacityLabel: { en: '2 Adults', 'zh-TW': '2 位成人' },
         rateEligibilityReminder: {
-          en: '4 Nightly Upgrade Awards requested (check status starting Fri Dec 18); partner rate ID required (see BookingVault).',
-          'zh-TW': '已申請 4 晚套房升等券（12/18 起確認結果）；入住須備妥專案證件（詳見預訂保險箱）。',
+          en: '✓ Upgrade Confirmed (Dec 18): 1 Bedroom Suite (1 King, Sofa bed, Patio) using all 4 Nightly Upgrade Awards; partner rate ID required at check-in (see BookingVault).',
+          'zh-TW': '✓ 升等已確認（12/18）：已使用全部 4 晚套房升等券升等為 1 Bedroom Suite (1 King, Sofa bed, Patio)（單臥室露台套房）；入住須備妥專案證件（詳見預訂保險箱）。',
         },
         freeCancelCutoffLabel: { en: 'Sun, Dec 20 at 11:59 PM', 'zh-TW': '12/20（週日）23:59' },
         travelerGroups: ['all', 'dec26-antelope'],

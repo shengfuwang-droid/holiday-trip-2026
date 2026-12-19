@@ -216,8 +216,8 @@ export const placesZionSonoma: readonly Place[] = [
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Stay 3 (Dec 23–27)', 'zh-TW': '第三段住宿（12/23–27 聖誕 4 晚）' },
     statusSummary: {
-      en: 'Confirmed 3 rooms for 4 nights (Wed Dec 23 – Sun Dec 27, 2026; check-in 4:00 PM MT, check-out 12:00 PM MT; free cancel until Sun Dec 20 at 11:59 PM). Park Passes: All travelers have America the Beautiful National Park Passes (carry passes + photo ID in both cars & at Pedestrian Entrance). Unlock BookingVault for confirmation numbers, NUA upgrade status & partner-rate ID reminder.',
-      'zh-TW': '已確認 12/23（週三）至 12/27（週日）共 4 晚 3 間客房（16:00 入住、12:00 退房；免費取消期限為 12/20 週日 23:59）。國家公園年票：全體成員皆持有 America the Beautiful 國家公園年票（兩車自駕與行人入口皆請隨身攜帶年票＋附照片證件）。訂房代號、升等券進度與專案證件提醒請解鎖預訂保險箱。',
+      en: 'Confirmed 3 rooms for 4 nights (Wed Dec 23 – Sun Dec 27, 2026; check-in 4:00 PM MT, check-out 12:00 PM MT; free cancel until Sun Dec 20 at 11:59 PM). Room 2 upgrade confirmed Dec 18 to 1 Bedroom Suite (1 King, Sofa bed, Patio) using all 4 Nightly Upgrade Awards. Park Passes: All travelers have America the Beautiful National Park Passes (carry passes + photo ID in both cars & at Pedestrian Entrance). Unlock BookingVault for confirmation numbers, upgrade confirmation email & partner-rate ID reminder.',
+      'zh-TW': '已確認 12/23（週三）至 12/27（週日）共 4 晚 3 間客房（16:00 入住、12:00 退房；免費取消期限為 12/20 週日 23:59）。第 2 間房已於 12/18 確認使用全部 4 晚套房升等券升等為 1 Bedroom Suite (1 King, Sofa bed, Patio)（單臥室露台套房）。國家公園年票：全體成員皆持有 America the Beautiful 國家公園年票（兩車自駕與行人入口皆請隨身攜帶年票＋附照片證件）。訂房代號、升等確認信與專案證件提醒請解鎖預訂保險箱。',
     },
     websiteUrl:
       'https://www.marriott.com/en-us/hotels/sguzb-red-cliffs-lodge-zion-a-tribute-portfolio-hotel/overview/',

@@ -175,12 +175,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 264 (2026-12-17T18:31:59.759Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 265 (2026-12-18T22:16:23.015Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('264');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-17T18:31:59.759Z');
+    expect(syncStateBaseline.headRevisionId).toBe('265');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-18T22:16:23.015Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
@@ -189,6 +189,15 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     for (const tab of syncStateBaseline.tabs) {
       expect(tab.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     }
+
+    const zionStay = tripDataset.hotelStays.find((s) => s.id === 'stay-3-red-cliffs-zion');
+    const zionRoom2 = zionStay?.rooms.find((r) => r.vaultItemId === 'vault-hotel-zion-2');
+    expect(zionRoom2?.roomType.en).toBe('1 Bedroom Suite (1 King, Sofa bed, Patio)');
+    expect(zionRoom2?.roomType['zh-TW']).toBe(
+      '1 Bedroom Suite (1 King, Sofa bed, Patio)（單臥室露台套房）',
+    );
+    expect(zionRoom2?.rateEligibilityReminder?.en).toContain('Upgrade Confirmed (Dec 18)');
+    expect(zionRoom2?.rateEligibilityReminder?.['zh-TW']).toContain('升等已確認（12/18）');
 
     const scoutBreakfastBooking = tripDataset.diningPlan.find(
       (m) => m.id === 'meal-08b-scout-christmas-breakfast',
