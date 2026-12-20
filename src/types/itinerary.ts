@@ -236,6 +236,14 @@ export interface SmokeFreeRouteTip {
   readonly guidance: LocalizedText;
 }
 
+export interface SmokeFreeRouteMapImage {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: LocalizedText;
+  readonly caption: LocalizedText;
+}
+
 export interface SmokeFreeRouteGuide {
   readonly id: string;
   readonly companionDocId: string;
@@ -247,6 +255,8 @@ export interface SmokeFreeRouteGuide {
   readonly tramStationPlaceIds: readonly string[];
   readonly originAdvantage: LocalizedText;
   readonly cosmopolitanMomofukuNote: LocalizedText;
+  readonly artsDistrict1228Note?: LocalizedText;
+  readonly routeMapImage?: SmokeFreeRouteMapImage;
   readonly routes: readonly SmokeFreeRouteOption[];
   readonly arrivalTips: readonly SmokeFreeRouteTip[];
 }

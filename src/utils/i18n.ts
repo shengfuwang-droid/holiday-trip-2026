@@ -174,8 +174,8 @@ export const UI_LABELS = {
     'zh-TW': '美食與景點指南',
   },
   placesTab: {
-    en: 'All 131 Places',
-    'zh-TW': '全部地點導航',
+    en: 'All 132 Places',
+    'zh-TW': '全部 132 個地點',
   },
   primaryNavAria: {
     en: 'Primary companion views',
@@ -330,12 +330,12 @@ export const UI_LABELS = {
     'zh-TW': '切勿於 Apple 地圖或車機輸入「MP 308 Hwy 98」，否則會誤導至 9 英里外的 Page 市區或 Upper/Lower Antelope Canyon！請務必點擊下方 Google 地圖導航至官方 Plus Code「RM9R+XH Page, Arizona」（36.819938, -111.308563），並於 11:20 前完成報到。',
   },
   smokeFreeCardKicker: {
-    en: 'INDOOR SMOKE-FREE ROUTE · PARK MGM ↔ ARIA / COSMOPOLITAN',
-    'zh-TW': '室內無菸路線指南 · PARK MGM ↔ ARIA / THE COSMOPOLITAN',
+    en: 'SMOKE-FREE DINING ROUTE MAP · PARK MGM ↔ COSMOPOLITAN / ARIA / ARTS DISTRICT',
+    'zh-TW': '無菸餐飲路線圖 · PARK MGM ↔ THE COSMOPOLITAN / ARIA / ARTS DISTRICT',
   },
   smokeFreeCriticalRule: {
-    en: 'CRITICAL TRAM RULE: Board the free ARIA Express Tram inside 100% smoke-free Park MGM, DO NOT exit at the middle "ARIA" station (casino smoke floor) — ride all the way to the "Bellagio" terminus, walk through smoke-free Vdara Lobby, and enter ARIA Main Lobby front doors!',
-    'zh-TW': '【關鍵搭車口訣】從全館禁菸的 Park MGM 搭免費 ARIA Express Tram，「千萬不要在中間 ARIA 站下車」（出口直通吸菸賭場樓層）——請一路坐到終點「Bellagio 站」，穿過無菸無賭場的 Vdara 大廳，再走 1–2 分鐘由 ARIA Main Lobby 正門無菸進入 Din Tai Fung 與 Blossom！',
+    en: 'CRITICAL TRAM RULE (Daily 8:00 AM–12:00 AM): Board the free ARIA Express Tram inside 100% smoke-free Park MGM, DO NOT exit at the middle "ARIA" station (casino smoke floor) — ride straight to the "Bellagio / Vdara" terminus! Walk indoors through smoke-free Vdara (Level 2 Skybridge to Cosmopolitan L2 for Momofuku with 0% casino exposure; or ~1–2 min sidewalk to ARIA Main Lobby, hugging the right-hand walkway next to Lobby Bar for Din Tai Fung & Blossom).',
+    'zh-TW': '【關鍵搭車口訣（每日 08:00–00:00）】從全館禁菸的 Park MGM 搭免費 ARIA Express Tram，「千萬不要在中間 ARIA 站下車」（出口直通吸菸賭場樓層）——請一路坐到終點「Bellagio / Vdara 站」！走進全館禁菸無賭場的 Vdara（經室內 Level 2 Skybridge 直達 The Cosmopolitan 二樓 Momofuku 享 0% 賭場暴露；或步行 1–2 分鐘由 ARIA Main Lobby 正門貼右側 Lobby Bar 走道無菸前往 Din Tai Fung 與 Blossom）！',
   },
   smokeFreeExpandSummary: {
     en: 'View Step-by-Step Smoke-Free Tram Directions & Arrival Tips',
@@ -563,15 +563,15 @@ export const UI_LABELS = {
   },
   placesHeroTitle: {
     en: '100% Verified Google Maps Venue Directory',
-    'zh-TW': '全部 131 個已驗證地點一鍵導航名錄',
+    'zh-TW': '全部 132 個已驗證地點一鍵導航名錄',
   },
   placesSearchPlaceholder: {
-    en: 'Search all 131 hotels, restaurants, shuttle stops, trails, wineries...',
-    'zh-TW': '搜尋全部 131 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
+    en: 'Search all 132 hotels, restaurants, shuttle stops, trails, wineries...',
+    'zh-TW': '搜尋全部 132 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
   },
   allRegions: {
-    en: 'All Regions (131)',
-    'zh-TW': '全部地區 (131)',
+    en: 'All Regions (132)',
+    'zh-TW': '全部地區 (132)',
   },
   allCategories: {
     en: 'All Categories',
@@ -610,8 +610,8 @@ export const UI_LABELS = {
     'zh-TW': '個已驗證地點（均支援一鍵開啟 Google 地圖導航）',
   },
   noMatchingPlaces: {
-    en: 'No places match your search. Reset filters to browse all 131 verified places.',
-    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 131 個地點。',
+    en: 'No places match your search. Reset filters to browse all 132 verified places.',
+    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 132 個地點。',
   },
   resetFilters: {
     en: 'Reset Filters',
@@ -702,8 +702,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 267 · Synced 2026-12-19) · 131/131 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 267 · 同步日 2026-12-19）· 全部 131 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 270 · Synced 2026-12-20) · 132/132 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 270 · 同步日 2026-12-20）· 全部 132 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',

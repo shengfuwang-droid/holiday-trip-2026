@@ -47,7 +47,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'Itinerary',
       'Bookings & Transit',
       'Dining & Sights',
-      'All 131 Places',
+      'All 132 Places',
     ]);
 
     // Compact collapsible header menu starts closed with alert count badge
@@ -105,7 +105,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       '每日行程',
       '機票住宿與交通',
       '美食與景點指南',
-      '全部地點導航',
+      '全部 132 個地點',
     ]);
 
     // Verify authentic Taiwanese terminology + English proper names appear in rendered Week view
@@ -205,6 +205,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('all 7 reunite at The Reserve at Park MGM & Momofuku');
     expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
     expect(root.textContent).toContain('Vdara');
+    expect(root.textContent).toContain('Level 2 Skybridge');
+    const routeMapImg = root.querySelector<HTMLImageElement>('img.route-map-img');
+    expect(routeMapImg).not.toBeNull();
+    expect(routeMapImg?.getAttribute('src')).toBe('./images/park-mgm-smoke-free-route.webp');
+    expect(routeMapImg?.getAttribute('alt')).toContain('Vdara');
+    expect(root.querySelector('.route-map-caption')?.textContent).toContain('Momofuku');
 
     // Dec 27 Day Details -> Blossom at ARIA confirmed with zero Din Tai Fung overlap
     root.querySelector<HTMLButtonElement>('#day-pill-2026-12-27')?.click();
@@ -242,7 +248,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies and Terrace Pointe Café & Tableau breakfasts, 18 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 131 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies and Terrace Pointe Café & Tableau breakfasts, 18 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 132 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -433,15 +439,15 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(filteredKoreanCards.length).toBeGreaterThan(0);
     expect(filteredKoreanCards.length).toBeLessThan(15);
 
-    // Switch to Tab 4: All 131 Places Directory
+    // Switch to Tab 4: All 132 Places Directory
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
     const placeCards = root.querySelectorAll('[data-place-card]');
-    expect(placeCards.length).toBe(131);
+    expect(placeCards.length).toBe(132);
 
     const allPlaceMapButtons = Array.from(
       root.querySelectorAll<HTMLAnchorElement>('[data-place-card] a.btn-maps'),
     );
-    expect(allPlaceMapButtons.length).toBe(131);
+    expect(allPlaceMapButtons.length).toBe(132);
     for (const a of allPlaceMapButtons) {
       expect(a.href.startsWith('https://www.google.com/maps/')).toBe(true);
     }
@@ -798,14 +804,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(root.textContent).not.toContain(banned);
     }
 
-    // Tab 3 (Dining & Sights) & Tab 4 (All 131 Places): all 131 place cards render exact English names in zh-TW
+    // Tab 3 (Dining & Sights) & Tab 4 (All 132 Places): all 132 place cards render exact English names in zh-TW
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
     for (const banned of bannedProperNames) {
       expect(root.textContent).not.toContain(banned);
     }
 
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
-    expect(root.querySelectorAll('[data-place-card]').length).toBe(131);
+    expect(root.querySelectorAll('[data-place-card]').length).toBe(132);
     expect(root.textContent).toContain('Garionban');
     expect(root.textContent).not.toContain('가리온반');
     for (const banned of bannedProperNames) {

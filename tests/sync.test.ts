@@ -1019,7 +1019,7 @@ describe('Seam 7: End-to-end CLI execution (scripts/sync-check.ts)', () => {
         '--check-cadence',
         '--json',
         '--now',
-        '2026-12-20T20:00:00Z',
+        '2027-01-03T12:00:00-08:00',
       ],
       { cwd: REPO_ROOT_FOR_TEST, encoding: 'utf8' },
     );

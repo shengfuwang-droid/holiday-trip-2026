@@ -184,6 +184,26 @@ export function renderSmokeFreeRouteCard(
     ],
   );
 
+  const routeMapFigure = routeGuide.routeMapImage
+    ? el('figure', { className: 'route-map-figure' }, [
+        el('img', {
+          className: 'route-map-img',
+          attrs: {
+            src: routeGuide.routeMapImage.src,
+            alt: t(routeGuide.routeMapImage.alt, locale),
+            width: String(routeGuide.routeMapImage.width),
+            height: String(routeGuide.routeMapImage.height),
+            loading: 'lazy',
+            decoding: 'async',
+          },
+        }),
+        el('figcaption', {
+          className: 'route-map-caption',
+          text: t(routeGuide.routeMapImage.caption, locale),
+        }),
+      ])
+    : null;
+
   return el('section', { className: 'callout-banner sage' }, [
     el('p', {
       className: 'callout-kicker',
@@ -192,6 +212,10 @@ export function renderSmokeFreeRouteCard(
     el('h3', { className: 'card-title', text: t(routeGuide.title, locale) }),
     el('p', { className: 'body-copy', text: t(UI_LABELS.smokeFreeCriticalRule, locale) }),
     el('p', { className: 'secondary-copy', text: t(routeGuide.cosmopolitanMomofukuNote, locale) }),
+    routeGuide.artsDistrict1228Note
+      ? el('p', { className: 'secondary-copy', text: t(routeGuide.artsDistrict1228Note, locale) })
+      : null,
+    routeMapFigure,
     detailsEl,
   ]);
 }

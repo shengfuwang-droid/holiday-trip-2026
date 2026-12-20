@@ -469,6 +469,7 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
     expect(swContent).toContain('./manifest.webmanifest');
     expect(swContent).toContain('./icons/icon.svg');
     expect(swContent).toContain('./icons/apple-touch-icon.png');
+    expect(swContent).toContain('./images/park-mgm-smoke-free-route.webp');
 
     // Verify built dist/index.html and dist/sw.js use strictly relative ./ asset paths and zero external font URLs
     const distIndexHtml = readFileSync(resolve(distDir, 'index.html'), 'utf8');
@@ -486,11 +487,14 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
     });
     expect(existsSync(previewPath)).toBe(true);
     expect(summary.byteSize).toBeGreaterThan(50_000);
+    expect(summary.inlinedImageCount).toBeGreaterThanOrEqual(1);
 
     const previewHtml = readFileSync(previewPath, 'utf8');
     expect(previewHtml).toContain('window.__HOLIDAY_STANDALONE_PREVIEW__ = true;');
     expect(previewHtml).not.toContain('./assets/');
     expect(previewHtml).not.toContain('./icons/');
+    expect(previewHtml).not.toContain('./images/');
+    expect(previewHtml).toContain('data:image/webp;base64,');
     expect(previewHtml).not.toContain('./manifest.webmanifest');
     expect(previewHtml).not.toContain('https://fonts.');
     expect(/<(?:link|script|img)\b[^>]*(?:href|src)=["']https?:\/\//i.test(previewHtml)).toBe(
@@ -502,7 +506,7 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
     expect(previewHtml).toContain(NOSCRIPT_INTERACTIVE_BANNER_TEXT);
     expect(previewHtml).toContain('class="noscript-banner"');
     expect(previewHtml).toContain('class="noscript-fallback-days"');
-    expect(previewHtml).toContain('data-places-ready="131"');
+    expect(previewHtml).toContain('data-places-ready="132"');
     expect(previewHtml).toContain('data-days-ready="16"');
     expect(previewHtml).toContain('class="app-shell"');
     expect(previewHtml).toContain('class="site-header"');

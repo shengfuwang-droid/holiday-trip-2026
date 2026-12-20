@@ -777,42 +777,60 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
   companionDocId: 'sha256:15e15c8b6fdc7598161b419abfe3dcabcdfa077636a3bc2ef2cc5adfa0b8ad87',
   companionDocShared: false,
   title: {
-    en: 'Park MGM → ARIA Smoke-Free Family Route Guide (Din Tai Fung & Blossom)',
-    'zh-TW': '無菸路線指南：從全館禁菸 Park MGM 至 ARIA (Din Tai Fung & Blossom)',
+    en: 'Smoke-Free Dining Route Map (from The Reserve at Park MGM)',
+    'zh-TW': '無菸餐飲路線圖：從全館禁菸 The Reserve at Park MGM 出發',
   },
   subtitle: {
-    en: 'Embedded in-app so family members never hit the unshared companion Google Doc permission wall.',
-    'zh-TW': '完整內建於隨身指南中，解決原始雲端附屬文件未開放權限（Shared: false）無法開啟的問題。',
+    en: 'Best smoke-avoidance routes from 100% smoke-free The Reserve at Park MGM to all 4 booked Las Vegas restaurants (Dec 21–23 & Dec 27–28).',
+    'zh-TW': '彙整從全館禁菸 The Reserve at Park MGM 前往全部 4 間 Las Vegas 已訂位餐廳（12/21–23 與 12/27–28）的最佳無菸動線。',
   },
   originPlaceId: 'the-reserve-at-park-mgm',
-  destinationPlaceIds: ['din-tai-fung-aria', 'blossom-aria', 'momofuku-las-vegas'],
+  destinationPlaceIds: ['momofuku-las-vegas', '1228-main', 'din-tai-fung-aria', 'blossom-aria'],
   tramStationPlaceIds: [
     'aria-express-tram-park-mgm',
     'aria-express-tram-crystals',
     'aria-express-tram-bellagio',
+    'vdara-hotel-and-spa',
   ],
   originAdvantage: {
     en: 'Origin Advantage — The Reserve at Park MGM is one of the very few 100% smoke-free resorts on the Strip (including casino, lobby, hallways, rooms & restaurants), giving kids and seniors completely clean air from room door to tram platform.',
     'zh-TW': '起點優勢——The Reserve at Park MGM 是 Las Vegas Strip 極少數全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳）的渡假飯店，從房門出發即享有完全清新的無菸空氣。',
   },
   cosmopolitanMomofukuNote: {
-    en: 'For Mon Dec 21 Momofuku (Cosmopolitan Blvd Tower L2): ride ARIA Express Tram 1 stop to Crystals Station and walk through smoke-free Shops at Crystals + indoor bridge (~8–10 min total).',
-    'zh-TW': '前往 12/21（週一）The Cosmopolitan 二樓 Momofuku：搭乘免費電車 1 站至 Crystals Station 下車，穿過無菸精品商場 The Shops at Crystals 與室內連通天橋即可直達（全程約 8–10 分鐘）。',
+    en: '① Momofuku (Mon, Dec 21 · 6:30 PM, Cosmopolitan L2): Ride the free ARIA Express Tram (daily 8:00 AM–12:00 AM) from Park MGM Station straight to Bellagio / Vdara (skip the middle stop) → walk indoors through smoke-free Vdara → cross the enclosed Level 2 Skybridge directly into Cosmopolitan Level 2 (0% casino floor exposure).',
+    'zh-TW': '① Momofuku（12/21 週一 18:30，The Cosmopolitan 二樓）：自 Park MGM Station 搭乘免費 ARIA Express Tram（每日 08:00–00:00）直達終點 Bellagio / Vdara（跳過中間站）→ 走進全館禁菸的 Vdara → 穿越室內封閉式 Level 2 Skybridge 直達 The Cosmopolitan 二樓（0% 賭場暴露）。',
+  },
+  artsDistrict1228Note: {
+    en: '② 1228 Main (Tue, Dec 22 · 9:00 AM, Arts District): Drive Avis rental cars or Uber ~4 mi north (~12–15 min); both Park MGM and 1228 Main are 100% smoke-free.',
+    'zh-TW': '② 1228 Main（12/22 週二 09:00，Downtown Arts District）：自駕 Avis 租車或搭 Uber 向北約 4 英里（約 12–15 分鐘）；Park MGM 與 1228 Main 兩端皆為 100% 全館禁菸。',
+  },
+  routeMapImage: {
+    src: './images/park-mgm-smoke-free-route.webp',
+    width: 960,
+    height: 540,
+    alt: {
+      en: 'Illustrated Las Vegas Strip smoke-free dining route map from The Reserve at Park MGM via the free ARIA Express Tram to Bellagio / Vdara, showing ① Momofuku via Vdara Level 2 Skybridge, ② 1228 Main 4 miles north, ③ Din Tai Fung & ④ Blossom via ARIA Main Lobby, plus the north outdoor walk option avoiding casino smoke.',
+      'zh-TW': 'Las Vegas Strip 無菸餐飲路線圖：標示從 The Reserve at Park MGM 搭免費 ARIA Express Tram 跳過中間站直達 Bellagio / Vdara，經 Vdara Level 2 Skybridge 至 ① Momofuku、向北開車至 ② 1228 Main、由 Vdara 進 ARIA Main Lobby 至 ③ Din Tai Fung 與 ④ Blossom，以及避開賭場菸味的戶外散步路線。',
+    },
+    caption: {
+      en: 'Illustrated Smoke-Free Dining Route Map (from The Reserve at Park MGM): ① Momofuku via Vdara Level 2 Skybridge · ② 1228 Main (~4 mi N) · ③ Din Tai Fung & ④ Blossom via Vdara → ARIA Main Lobby.',
+      'zh-TW': '無菸餐飲路線圖（起點 The Reserve at Park MGM）：① Momofuku 經 Vdara Level 2 Skybridge · ② 1228 Main 向北約 4 英里 · ③ Din Tai Fung 與 ④ Blossom 經 Vdara → ARIA Main Lobby。',
+    },
   },
   routes: [
     {
       id: 'route-1-tram-via-vdara',
       title: {
-        en: 'Route 1 · Free ARIA Express Tram via Vdara (Most Recommended & Best for Kids)',
-        'zh-TW': '路線一 · 搭乘免費 ARIA Express Tram 經 Vdara 飯店轉乘（最推薦、最適合幼童與長輩）',
+        en: 'Route 1 · Free ARIA Express Tram via Vdara (8:00 AM–12:00 AM · Best for Kids & Seniors)',
+        'zh-TW': '路線一 · 免費 ARIA Express Tram 經 Vdara 轉乘（每日 08:00–00:00 · 親子長輩首選）',
       },
       recommendedFor: {
-        en: 'Cold winter evenings, strollers, seniors & zero secondhand smoke exposure',
-        'zh-TW': '冬季夜晚保暖、推嬰兒推車、長輩同行且徹底零二手菸首選',
+        en: 'Cold winter evenings, strollers, seniors & zero casino smoke exposure to Momofuku, Din Tai Fung & Blossom',
+        'zh-TW': '冬季夜晚保暖、推嬰兒推車、長輩同行，前往 Momofuku、Din Tai Fung 與 Blossom 徹底避開賭場二手菸首選',
       },
       summary: {
-        en: 'Uses 100% smoke-free, non-gaming Vdara Hotel at the northern tram terminus to enter ARIA Main Lobby from the front drive — completely bypassing ARIA\'s smoky casino floor.',
-        'zh-TW': '巧妙利用終點站全館禁菸且無賭場的 Vdara Hotel 中轉，由 ARIA Main Lobby 正門接待大廳直接進入餐廳，完美繞過 ARIA 二樓與賭場吸菸區。',
+        en: 'Uses 100% smoke-free, non-gaming Vdara Hotel & Spa at the northern tram terminus to reach Momofuku indoors via the Level 2 Skybridge (0% casino exposure) and ARIA Main Lobby via a ~1–2 min outdoor sidewalk.',
+        'zh-TW': '巧妙利用北端終點站全館禁菸且無賭場的 Vdara Hotel & Spa 中轉：經室內 Level 2 Skybridge 直達 Momofuku（0% 賭場暴露），或出 Vdara 大廳走 1–2 分鐘人行道由 ARIA Main Lobby 正門直達 Din Tai Fung 與 Blossom。',
       },
       steps: [
         {
@@ -820,78 +838,78 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
           'zh-TW': '1. 前往電車站：從 The Reserve 出發，在全館禁菸的 Park MGM 室內順著「Tram」（電車）指標步行至月台。',
         },
         {
-          en: '2. Board Free Tram: Step onto the free, climate-controlled ARIA Express Tram (strollers roll straight aboard).',
-          'zh-TW': '2. 搭乘免費電車：登上免費恆溫的 ARIA Express Tram 輕軌電車（嬰兒推車免摺疊可直接推入）。',
+          en: '2. Board Free Tram (Daily 8:00 AM–12:00 AM): Step onto the free, climate-controlled ARIA Express Tram (strollers roll straight aboard).',
+          'zh-TW': '2. 搭乘免費電車（每日 08:00–00:00）：登上免費恆溫的 ARIA Express Tram 輕軌電車（嬰兒推車免摺疊可直接推入）。',
         },
         {
-          en: '3. CRITICAL — DO NOT Exit at "ARIA" Station: The middle ARIA tram exit leads directly onto ARIA\'s 2nd-floor casino level where smoking is permitted.',
-          'zh-TW': '3. 【關鍵秘訣】千萬不要在中間「ARIA」站下車：ARIA 電車站出口會直接帶入允許吸菸的二樓賭場區，容易聞到濃重菸味。',
+          en: '3. CRITICAL — DO NOT Exit at the Middle "ARIA / Crystals" Stop: Stay aboard past the middle stop (the ARIA exit leads onto ARIA\'s smoky 2nd-floor casino level).',
+          'zh-TW': '3. 【關鍵秘訣】千萬不要在中間「ARIA / Crystals」站下車：直接跳過中間站（ARIA 電車站出口直通二樓吸菸賭場區）。',
         },
         {
-          en: '4. Ride to Bellagio / Vdara Terminus: Stay aboard all the way to the final "Bellagio" terminus (Vdara side connector).',
-          'zh-TW': '4. 坐到終點站下車：請直接坐到最北端終點「Bellagio」站（走 Vdara 連接通道方向）。',
+          en: '4. Ride Straight to Bellagio / Vdara Terminus: Exit at the final "Bellagio / Vdara" terminus and walk indoors into 100% smoke-free, non-gaming Vdara Hotel & Spa.',
+          'zh-TW': '4. 直達終點 Bellagio / Vdara 站：於最北端終點下車，直接走進全館禁菸且無賭場的 Vdara Hotel & Spa。',
         },
         {
-          en: '5. Walk Through Smoke-Free Vdara Lobby: Follow signs into Vdara Hotel (100% smoke-free & non-gaming), cross Vdara\'s clean lobby, and exit Vdara\'s front doors.',
-          'zh-TW': '5. 穿越無菸 Vdara 大廳：順指標走進全館禁菸且不設賭場的 Vdara Hotel，穿過清新乾淨的大廳由正門走出戶外。',
+          en: '5. For ① Momofuku (Cosmopolitan L2): Inside Vdara, cross the enclosed Level 2 Skybridge directly into Cosmopolitan Level 2 — 0% casino floor exposure.',
+          'zh-TW': '5. 前往 ① Momofuku（The Cosmopolitan 二樓）：於 Vdara 館內穿越室內封閉式 Level 2 Skybridge 直達 The Cosmopolitan 二樓，全程 0% 賭場暴露。',
         },
         {
-          en: '6. Cross 1–2 Min to ARIA Main Lobby: Walk 1–2 minutes along the outdoor circular drive sidewalk straight through ARIA Main Lobby\'s front entrance.',
-          'zh-TW': '6. 步行 1–2 分鐘進 ARIA 正門：走出 Vdara 正門即見對面 ARIA 圓環車道，沿人行步道走約 1–2 分鐘直接由 ARIA Main Lobby 正門進入。',
+          en: '6. For ③ Din Tai Fung & ④ Blossom (ARIA): Walk through smoke-free Vdara Lobby and take the ~1–2 min outdoor sidewalk straight into ARIA Main Lobby front doors.',
+          'zh-TW': '6. 前往 ③ Din Tai Fung 與 ④ Blossom（ARIA）：穿過無菸 Vdara 大廳走出正門，沿戶外人行道步行約 1–2 分鐘由 ARIA Main Lobby 正門進入。',
         },
         {
-          en: '7. Arrive Smoke-Free at Din Tai Fung / Blossom: Inside ARIA Main Lobby reception, Din Tai Fung (next to Lift Bar) and Blossom (next to Lobby Bar) sit right off the lobby without stepping into the casino core.',
-          'zh-TW': '7. 無菸直達 Din Tai Fung 與 Blossom：一進 ARIA Main Lobby 接待區，Din Tai Fung（Lift Bar 旁）與 Blossom（Lobby Bar 旁）就在大廳側邊，完全不必踏入賭場核心區！',
+          en: '7. Inside ARIA Main Lobby — Hug the Right-Hand Walkway Next to Lobby Bar: Din Tai Fung is immediately on the right; continue past Lift Bar & Cashier and turn right at Radiance for Blossom. Use Main Lobby restrooms, not casino restrooms.',
+          'zh-TW': '7. 進入 ARIA Main Lobby 後貼右側走道（Lobby Bar 旁）：Din Tai Fung 就在右手邊；續行經過 Lift Bar 與 Cashier 後於 Radiance 右轉即達 Blossom。如廁請使用 Main Lobby 洗手間，勿進入賭場洗手間。',
         },
       ],
     },
     {
-      id: 'route-2-outdoor-the-park',
+      id: 'route-2-outdoor-aria-place',
       title: {
-        en: 'Route 2 · All-Outdoor Stroll via The Park (Best in Mild Daytime Weather)',
-        'zh-TW': '路線二 · 全戶外綠蔭散步路線（經 The Park 徒步區，適合天氣晴朗舒適時）',
+        en: 'Route 2 · Outdoor Walk Option to ARIA (~10–12 Min Fresh Air via North Las Vegas Blvd & ARIA Place)',
+        'zh-TW': '路線二 · 全戶外新鮮空氣步行至 ARIA（沿 Las Vegas Blvd 向北轉 ARIA Place，約 10–12 分鐘）',
       },
       recommendedFor: {
-        en: 'Mild sunny afternoons when the family enjoys a fresh-air outdoor walk',
-        'zh-TW': '氣溫柔和無風、想在戶外散步呼吸新鮮空氣時',
+        en: 'Mild weather when the family prefers a ~10–12 min fresh-air walk straight to ARIA Main Lobby',
+        'zh-TW': '氣溫舒適、想在戶外呼吸新鮮空氣步行約 10–12 分鐘直達 ARIA Main Lobby 時',
       },
       summary: {
-        en: 'Follows tree-lined outdoor pedestrian paths from Park MGM past ARIA\'s exterior fountain straight into ARIA Main Lobby.',
-        'zh-TW': '全程走戶外綠樹成蔭的行人徒步區與噴泉車道，完全與室內賭場隔絕。',
+        en: 'Heads north on Las Vegas Blvd (NOT south into The Park) and turns left onto ARIA Place straight into ARIA Main Lobby — completely bypassing casino floors.',
+        'zh-TW': '出飯店後沿 Las Vegas Blvd 向北走（切勿往南走入 The Park）再左轉 ARIA Place 直達 ARIA Main Lobby 正門，全程零賭場菸味。',
       },
       steps: [
         {
-          en: '1. Exit Toward The Strip: Walk out of The Reserve / Park MGM lobby toward Las Vegas Blvd.',
-          'zh-TW': '1. 走向戶外：由 The Reserve 或 Park MGM 大廳朝 Las Vegas Blvd 方向走出戶外大門。',
+          en: '1. Exit Park MGM onto Las Vegas Blvd: Walk out of The Reserve / Park MGM lobby to the Strip sidewalk.',
+          'zh-TW': '1. 走出至 Las Vegas Blvd：由 The Reserve / Park MGM 大廳步行至 Las Vegas Blvd 戶外人行道。',
         },
         {
-          en: '2. Stroll Through "The Park": Turn right into The Park outdoor tree-lined promenade with public art & open air.',
-          'zh-TW': '2. 穿越 The Park 徒步區：出門右轉進入綠樹與藝術裝置環繞的 The Park 戶外行人徒步區。',
+          en: '2. Walk NORTH (Not South into The Park): Turn left to head north along Las Vegas Blvd toward CityCenter / ARIA.',
+          'zh-TW': '2. 往北步行（勿往南進入 The Park）：左轉沿 Las Vegas Blvd 向北朝 CityCenter / ARIA 方向前進。',
         },
         {
-          en: '3. Follow Exterior Drive to ARIA Fountain: Continue along the outdoor walkway past ARIA\'s circular drive and main water wall.',
-          'zh-TW': '3. 沿外圍車道走向 ARIA 噴泉：依戶外指標經過 ARIA 迎賓圓環與大型水牆噴泉。',
+          en: '3. Turn Left onto ARIA Place: Follow ARIA Place straight up to ARIA Main Lobby front doors (~10–12 min total fresh air).',
+          'zh-TW': '3. 左轉進入 ARIA Place：順著 ARIA Place 步行直達 ARIA Main Lobby 正門（全程約 10–12 分鐘新鮮空氣）。',
         },
         {
-          en: '4. Enter ARIA Main Lobby Front Doors: Step straight into ARIA Main Lobby to reach Din Tai Fung and Blossom smoke-free.',
-          'zh-TW': '4. 由 ARIA Main Lobby 正門進入：直接推開 Main Lobby 正門抵達接待大廳與 Din Tai Fung／Blossom，成功避開所有吸菸博弈區。',
+          en: '4. Hug Right-Hand Walkway Next to Lobby Bar: Din Tai Fung is immediately on the right; continue past Lift Bar & Cashier and turn right at Radiance for Blossom.',
+          'zh-TW': '4. 貼右側 Lobby Bar 旁走道前進：Din Tai Fung 就在右側；續行經過 Lift Bar 與 Cashier 後於 Radiance 右轉即達 Blossom。',
         },
       ],
     },
   ],
   arrivalTips: [
     {
-      topic: { en: 'Restaurant Border Awareness', 'zh-TW': '餐廳候位邊界提醒' },
+      topic: { en: 'ARIA Main Lobby Landmarks & Border Awareness', 'zh-TW': 'ARIA 大廳右側動線與候位提醒' },
       guidance: {
-        en: 'Inside Din Tai Fung and Blossom is 100% smoke-free, but the Lift Bar / Lobby edge borders the casino. Keep young kids on the Main Lobby side while waiting to be seated.',
-        'zh-TW': 'Din Tai Fung 與 Blossom 餐廳內部完全無菸，但門口鄰近 Lift Bar 交界處；候位時請讓幼童待在 Main Lobby 一側，勿往吃角子老虎機方向走動。',
+        en: 'Inside ARIA Main Lobby, hug the right-hand walkway next to Lobby Bar — Din Tai Fung is immediately on the right, and Blossom is reached by continuing past Lift Bar & Cashier and turning right at Radiance. Keep young kids on the Main Lobby side while waiting.',
+        'zh-TW': '進入 ARIA Main Lobby 後請緊貼右側 Lobby Bar 旁走道——Din Tai Fung 就在右側，Blossom 則續行經過 Lift Bar 與 Cashier 後於 Radiance 右轉即達；候位時請讓幼童待在 Main Lobby 一側，勿往賭場吃角子老虎機方向走動。',
       },
     },
     {
       topic: { en: 'Restroom Routing with Kids', 'zh-TW': '帶孩童如廁動線' },
       guidance: {
-        en: 'Always use restrooms toward the ARIA Main Lobby / Front Desk (smoke-free zone); NEVER use casino-floor restrooms.',
-        'zh-TW': '用餐前後如需帶孩童使用洗手間，請務必往 ARIA Main Lobby／接待櫃檯方向的無菸區洗手間移動，切勿走進賭場內部的洗手間。',
+        en: 'Always use Main Lobby restrooms (smoke-free zone); NEVER use casino-floor restrooms.',
+        'zh-TW': '用餐前後如需帶孩童使用洗手間，請務必使用 ARIA Main Lobby 無菸區洗手間，切勿走進賭場內部的洗手間。',
       },
     },
     {
@@ -1028,8 +1046,8 @@ export const diningPlan: readonly DiningReservation[] = [
       'zh-TW': '免費取消期限：12/20（週日）18:30 前',
     },
     publicNotes: {
-      en: 'The Cosmopolitan Blvd Tower Level 2 (~8–10 min indoor walk via ARIA Express Tram to Crystals + bridge from Park MGM); earns MGM Rewards.',
-      'zh-TW': '位於 The Cosmopolitan Boulevard Tower 二樓，自 Park MGM 搭乘免費輕軌至 Crystals Station 走室內連通道約 8–10 分鐘無菸抵達；可累積 MGM Rewards 點數。訂位代號請見保險箱。',
+      en: 'The Cosmopolitan Blvd Tower Level 2: ride free ARIA Express Tram (daily 8:00 AM–12:00 AM) from Park MGM straight to Bellagio / Vdara (skip middle stop) → walk indoors through smoke-free Vdara → cross enclosed Level 2 Skybridge into Cosmopolitan L2 (0% casino floor exposure); earns MGM Rewards.',
+      'zh-TW': '位於 The Cosmopolitan Boulevard Tower 二樓：自 Park MGM 搭免費 ARIA Express Tram（每日 08:00–00:00）直達 Bellagio / Vdara（跳過中間站）→ 經無菸 Vdara 穿越室內 Level 2 Skybridge 直達二樓（0% 賭場暴露）；可累積 MGM Rewards 點數。訂位代號請見保險箱。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-momofuku',
@@ -1057,8 +1075,8 @@ export const diningPlan: readonly DiningReservation[] = [
       'zh-TW': '異動通知期限：12/21（週一）09:00 前',
     },
     publicNotes: {
-      en: '9:00–10:45 AM breakfast/bakery stop in the Downtown Arts District ahead of the 2:00 PM Sphere show.',
-      'zh-TW': '09:00–10:45 Downtown Arts District 職人烘焙早午餐時段，用完餐可從容銜接下午 14:00 The Wizard of Oz at Sphere 演出。訂位代號請見保險箱。',
+      en: '9:00–10:45 AM breakfast/bakery stop in the Downtown Arts District (drive Avis rental cars or Uber ~4 mi north / ~12–15 min; both Park MGM and 1228 Main are 100% smoke-free) ahead of the 2:00 PM Sphere show.',
+      'zh-TW': '09:00–10:45 Downtown Arts District 職人烘焙早午餐（自駕 Avis 租車或搭 Uber 向北約 4 英里／約 12–15 分鐘；Park MGM 與 1228 Main 皆 100% 全館禁菸），用完餐可從容銜接下午 14:00 The Wizard of Oz at Sphere 演出。訂位代號請見保險箱。',
     },
     vaultItemId: 'vault-meal-1228-main',
   },
@@ -1081,8 +1099,8 @@ export const diningPlan: readonly DiningReservation[] = [
     platform: 'SevenRooms',
     bookedUnderLabel: { en: 'Meiyin Chen (Ariel)', 'zh-TW': 'Meiyin Chen (Ariel)' },
     publicNotes: {
-      en: 'Full party must be present to seat (15-min hold, 2-hr dining window, resort casual). Follow the Park MGM → Vdara → ARIA Main Lobby Smoke-Free Route.',
-      'zh-TW': '須 7 人全員到齊方可入座（保留 15 分鐘、用餐時間 2 小時）。請遵循「Park MGM → 電車坐到底經 Vdara → ARIA Main Lobby 正門」無菸路線前往。',
+      en: 'Full party must be present to seat (15-min hold, 2-hr dining window, resort casual). Smoke-Free Route: ARIA Express Tram to Bellagio / Vdara → Vdara Lobby → ~1–2 min sidewalk into ARIA Main Lobby → hug right-hand walkway next to Lobby Bar (Din Tai Fung is immediately on the right); use Main Lobby restrooms.',
+      'zh-TW': '須 7 人全員到齊方可入座（保留 15 分鐘、用餐時間 2 小時）。無菸路線：搭免費電車至 Bellagio / Vdara → 穿過 Vdara 大廳步行 1–2 分鐘進 ARIA Main Lobby 正門 → 貼右側 Lobby Bar 旁走道，Din Tai Fung 就在右側；如廁請用 Main Lobby 洗手間。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-dtf-dec22',
@@ -1254,8 +1272,8 @@ export const diningPlan: readonly DiningReservation[] = [
     platform: 'SevenRooms',
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
     publicNotes: {
-      en: 'Peking duck pre-reserved; kids confirmed allowed. Business/Resort Casual; earns MGM Rewards. Follow the Park MGM → Vdara → ARIA Main Lobby smoke-free route.',
-      'zh-TW': '已預留招牌北京烤鴨且確認歡迎孩童入座，可累積 MGM Rewards 點數；請遵循「Park MGM → 電車坐到底經 Vdara → ARIA Main Lobby 正門」無菸路線前往。訂位代號請見保險箱。',
+      en: 'Peking duck pre-reserved; kids confirmed allowed. Business/Resort Casual; earns MGM Rewards. Smoke-Free Route: ARIA Express Tram (8:00 AM–12:00 AM) to Bellagio / Vdara → Vdara Lobby → ~1–2 min sidewalk into ARIA Main Lobby → hug right-hand walkway next to Lobby Bar past Din Tai Fung, Lift Bar & Cashier, then turn right at Radiance for Blossom; use Main Lobby restrooms.',
+      'zh-TW': '已預留招牌北京烤鴨且確認歡迎孩童入座，可累積 MGM Rewards 點數。無菸路線：搭免費電車（08:00–00:00）直達 Bellagio / Vdara → 穿過 Vdara 大廳走 1–2 分鐘進 ARIA Main Lobby 正門 → 貼右側 Lobby Bar 旁走道經過 Din Tai Fung、Lift Bar 與 Cashier 後於 Radiance 右轉即達 Blossom；如廁請用 Main Lobby 洗手間。訂位代號請見保險箱。',
     },
     usesSmokeFreeRoute: true,
     vaultItemId: 'vault-meal-blossom-dec27',

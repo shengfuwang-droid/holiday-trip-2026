@@ -38,7 +38,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 131 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 132 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
@@ -66,7 +66,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     ).rejects.toBeInstanceOf(VaultAuthError);
 
     const validation = validateDataset(tripDataset, places, {
-      expectedPlaceCount: 131,
+      expectedPlaceCount: 132,
       knownVaultItemIds,
       enforceFullTripInvariants: true,
       additionalLocalizedDictionaries,
@@ -74,8 +74,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
 
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(places.length).toBe(131);
-    expect(placesById.size).toBe(131);
+    expect(places.length).toBe(132);
+    expect(placesById.size).toBe(132);
+    const vdara = placesById.get('vdara-hotel-and-spa');
+    expect(vdara?.name.en).toBe('Vdara Hotel & Spa');
+    expect(vdara?.name['zh-TW']).toBe('Vdara Hotel & Spa');
+    expect(vdara?.googleMapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
     expect(tripDataset.rentalCars.length).toBe(2);
     expect(tripDataset.diningPlan.length).toBe(18);
     expect(tripDataset.ticketedAttractions.length).toBe(5);
@@ -104,13 +108,29 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       'sha256:15e15c8b6fdc7598161b419abfe3dcabcdfa077636a3bc2ef2cc5adfa0b8ad87',
     );
     expect(smokeFree.companionDocShared).toBe(false);
+    expect(smokeFree.destinationPlaceIds).toEqual([
+      'momofuku-las-vegas',
+      '1228-main',
+      'din-tai-fung-aria',
+      'blossom-aria',
+    ]);
+    expect(smokeFree.tramStationPlaceIds).toContain('vdara-hotel-and-spa');
+    expect(smokeFree.routeMapImage?.src).toBe('./images/park-mgm-smoke-free-route.webp');
+    expect(smokeFree.cosmopolitanMomofukuNote.en).toContain('Level 2 Skybridge');
+    expect(smokeFree.cosmopolitanMomofukuNote.en).toContain('8:00 AM–12:00 AM');
+    expect(smokeFree.artsDistrict1228Note?.en).toContain('1228 Main');
     expect(smokeFree.routes.length).toBe(2);
     const route1En = smokeFree.routes[0]?.steps.map((s) => s.en).join(' ') ?? '';
     const route1Zh = smokeFree.routes[0]?.steps.map((s) => s['zh-TW']).join(' ') ?? '';
     expect(route1En).toContain('DO NOT');
     expect(route1En).toContain('Vdara');
+    expect(route1En).toContain('Lobby Bar');
+    expect(route1En).toContain('Lift Bar');
+    expect(route1En).toContain('Radiance');
     expect(route1Zh).toContain('不要在');
     expect(route1Zh).toContain('Vdara');
+    const route2En = smokeFree.routes[1]?.steps.map((s) => s.en).join(' ') ?? '';
+    expect(route2En).toContain('ARIA Place');
 
     const shuttle = tripDataset.dec26ZionShuttlePlan;
     expect(shuttle.date).toBe('2026-12-26');
@@ -177,12 +197,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 267 (2026-12-20T05:40:32.111Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, confirmed Wynn breakfasts (Terrace Pointe Café Dec 20 & Tableau Dec 21 8:30 AM), Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 270 (2026-12-20T16:40:25.929Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, updated Smoke-Free Dining Route Map, confirmed Wynn breakfasts, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('267');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-20T05:40:32.111Z');
+    expect(syncStateBaseline.headRevisionId).toBe('270');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-20T16:40:25.929Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);

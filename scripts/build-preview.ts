@@ -30,6 +30,7 @@ export interface BuildPreviewSummary {
   readonly byteSize: number;
   readonly inlinedCssCount: number;
   readonly inlinedJsCount: number;
+  readonly inlinedImageCount: number;
   readonly scannedFileCount: number;
 }
 
@@ -243,6 +244,57 @@ function isSvgIconPath(filePath: string): boolean {
   return extname(filePath).toLowerCase() === '.svg';
 }
 
+function getImageMimeType(filePath: string): string {
+  switch (extname(filePath).toLowerCase()) {
+    case '.webp':
+      return 'image/webp';
+    case '.png':
+      return 'image/png';
+    case '.jpg':
+    case '.jpeg':
+      return 'image/jpeg';
+    case '.svg':
+      return 'image/svg+xml';
+    default:
+      throw new Error(`Unsupported local image format for standalone preview inlining: ${filePath}`);
+  }
+}
+
+function inlineLocalImageReferences(
+  source: string,
+  distDir: string,
+  repoRoot: string,
+  cache: Map<string, string>,
+): { readonly output: string; readonly count: number } {
+  let count = 0;
+  const output = source.replace(
+    /(['"`])\.\/images\/([^'"`\s<>]+)\1/g,
+    (_match, quote: string, imageSubpath: string) => {
+      if (imageSubpath.includes('..') || imageSubpath.startsWith('/')) {
+        throw new Error(`Unsafe ./images/ path detected in standalone preview: ${imageSubpath}`);
+      }
+      let dataUri = cache.get(imageSubpath);
+      if (dataUri === undefined) {
+        const distCandidate = join(distDir, 'images', imageSubpath);
+        const publicCandidate = resolve(repoRoot, 'public/images', imageSubpath);
+        const diskPath = existsSync(distCandidate) ? distCandidate : publicCandidate;
+        if (!existsSync(diskPath)) {
+          throw new Error(
+            `Missing local image asset "./images/${imageSubpath}" referenced during standalone preview bundling.`,
+          );
+        }
+        const mime = getImageMimeType(diskPath);
+        const b64 = readFileSync(diskPath).toString('base64');
+        dataUri = `data:${mime};base64,${b64}`;
+        cache.set(imageSubpath, dataUri);
+      }
+      count += 1;
+      return `${quote}${dataUri}${quote}`;
+    },
+  );
+  return { output, count };
+}
+
 function wrapInlinedJsLines(js: string, targetLineBytes = 40_000): string {
   const segments: string[] = [];
   let start = 0;
@@ -382,9 +434,17 @@ export function buildStandalonePreview(options?: BuildPreviewOptions): BuildPrev
     );
   }
 
-  // Ensure zero external local ./assets/ references remain
-  if (/(?:src|href)=["']\.\/assets\//.test(html)) {
-    throw new Error('Un-inlined ./assets/ reference remained in standalone HTML preview.');
+  // 5c. Inline all local ./images/* references across both pre-rendered HTML and inlined JS string literals
+  const imageDataUriCache = new Map<string, string>();
+  const inlinedImagesResult = inlineLocalImageReferences(html, distDir, repoRoot, imageDataUriCache);
+  html = inlinedImagesResult.output;
+  const inlinedImageCount = inlinedImagesResult.count;
+
+  // Ensure zero external local ./assets/ or ./images/ references remain
+  if (/(?:src|href)=["']\.\/(?:assets|images)\//.test(html) || /['"`]\.\/images\//.test(html)) {
+    throw new Error(
+      'Un-inlined ./assets/ or ./images/ reference remained in standalone HTML preview.',
+    );
   }
 
   // Enforce zero external network subresources (<link>, <script>, <img>, or Google Fonts) for CSP-sandboxed preview
@@ -417,6 +477,7 @@ export function buildStandalonePreview(options?: BuildPreviewOptions): BuildPrev
     byteSize,
     inlinedCssCount,
     inlinedJsCount,
+    inlinedImageCount,
     scannedFileCount: leakScan.scannedFileCount,
   };
 }
@@ -429,7 +490,7 @@ if (isDirectExecution) {
     const res = buildStandalonePreview();
     const kb = (res.byteSize / 1024).toFixed(1);
     console.log(
-      `[build:preview] Emitted standalone single-file HTML (${kb} KB, ${res.inlinedCssCount} CSS + ${res.inlinedJsCount} JS inlined, 0 secret leaks) -> ${res.outputHtmlPath}`,
+      `[build:preview] Emitted standalone single-file HTML (${kb} KB, ${res.inlinedCssCount} CSS + ${res.inlinedJsCount} JS + ${res.inlinedImageCount} image(s) inlined, 0 secret leaks) -> ${res.outputHtmlPath}`,
     );
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);

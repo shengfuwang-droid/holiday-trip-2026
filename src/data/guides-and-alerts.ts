@@ -689,8 +689,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': 'The Cosmopolitan 二樓 · 全家 7 人迎賓晚餐',
     },
     distanceOrHoursLabel: {
-      en: '~8–10 min smoke-free tram/walk from Park MGM · Daily',
-      'zh-TW': '自 Park MGM 搭輕軌至 Crystals 走無菸連通道約 8–10 分鐘',
+      en: 'Free ARIA Express Tram to Bellagio / Vdara → indoor Level 2 Skybridge (0% casino exposure) · Daily',
+      'zh-TW': '自 Park MGM 搭免費電車直達 Bellagio / Vdara → 經 Vdara Level 2 Skybridge 直達二樓（0% 賭場暴露）',
     },
     ratingLabel: '4.4★ Google / 4.1★ Yelp',
     priceTier: '$$$',
