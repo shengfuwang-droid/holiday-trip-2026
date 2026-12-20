@@ -316,6 +316,38 @@ describe('Seam 3: Default secret redaction & BookingVault candidate detection (r
     expect(redacted).toContain('#102');
     expect(redacted).toContain('Suite #1004');
   });
+
+  it('redacts integer dollar Bilt/breakfast/spa credit strings like $60 Bilt credit and $60 Bilt breakfast cleanly without leaking', () => {
+    const biltAmount = ['$', '60'].join('');
+    const spaAmount = ['$', '100'].join('');
+    const rawLine = [
+      `| **Sun, Dec 20** | 8:30 AM Terrace Pointe Cafe (2; ${biltAmount} Bilt credit) • ${biltAmount} Bilt breakfast |`,
+      `| **Mon, Dec 21** | 8:30 AM Tableau (2; ${biltAmount} breakfast credit) • ${spaAmount} spa credit |`,
+    ].join('\n');
+
+    const categories = detectSensitiveVaultCategories(rawLine);
+    expect(categories).toContain('hotel-dollar-rate');
+
+    const redacted = redactSensitiveSyncText(rawLine);
+    expect(redacted).not.toContain(biltAmount);
+    expect(redacted).not.toContain(spaAmount);
+    expect(redacted).toContain('[REDACTED:RATE] Bilt credit');
+    expect(redacted).toContain('[REDACTED:RATE] Bilt breakfast');
+    expect(redacted).toContain('[REDACTED:RATE] breakfast credit');
+    expect(redacted).toContain('[REDACTED:RATE] spa credit');
+
+    const dir = makeTempDir();
+    writeFileSync(join(dir, 'bilt-credit-sync-brief.md'), redacted, 'utf8');
+    const leakScan = scanForSecretLeaks([dir], {
+      confirmationCodes: [],
+      eTickets: [],
+      dollarAmounts: [biltAmount, spaAmount],
+      corporateIdNotes: [],
+      privateUrls: [],
+    });
+    expect(leakScan.clean).toBe(true);
+    expect(leakScan.findings).toEqual([]);
+  });
 });
 
 const rev221MockBaseline: SyncState = {

@@ -475,7 +475,12 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
         ),
       )
       .map((meal) => meal.id);
-    expect(couplesDining).toEqual(['meal-01-sw-steakhouse', 'meal-02-kabuto']);
+    expect(couplesDining).toEqual([
+      'meal-01-sw-steakhouse',
+      'meal-02-terrace-pointe-cafe',
+      'meal-02-kabuto',
+      'meal-04-tableau',
+    ]);
 
     const couplesTicketed = tripDataset.ticketedAttractions
       .filter((attr) =>

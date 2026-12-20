@@ -1210,13 +1210,19 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'wynnGuide',
     placeId: 'tableau-wynn',
     secondaryPlaceIds: ['terrace-pointe-cafe-wynn', 'caffe-al-teatro-wynn', 'espresso-encore', 'tower-suites-bar-wynn'],
-    categoryLabel: { en: 'Bilt Breakfast Credit · Verified Open', 'zh-TW': 'Bilt 早餐禮遇首選（已確認正常營業）' },
-    bestForLabel: { en: 'Sun Dec 20 & Mon Dec 21 Breakfast', 'zh-TW': '12/20 與 12/21 雙人早餐折抵' },
+    categoryLabel: {
+      en: '✓ Booked: Sun Dec 20 (Terrace Pointe Café) & Mon Dec 21 (Tableau) • 8:30 AM',
+      'zh-TW': '✓ 已訂位：12/20 (Terrace Pointe Café) & 12/21 (Tableau) · 08:30',
+    },
+    bestForLabel: {
+      en: 'Confirmed Bilt Breakfasts · Sun Dec 20 & Mon Dec 21 (8:30 AM)',
+      'zh-TW': '已確認 Bilt 雙人早餐 · 12/20 與 12/21（08:30）',
+    },
     distanceOrHoursLabel: { en: 'Wynn Tower Suites · Daily 7:00 AM–3:00 PM', 'zh-TW': 'Wynn Tower Suites · 每日 07:00–15:00' },
     priceTier: '$$$',
     highlights: {
-      en: 'Reserve Tableau one morning and Terrace Pointe Café the other (Caffè Al Teatro, Espresso & Tower Suites Bar also eligible for Bilt credit).',
-      'zh-TW': '建議一天訂 Tableau 溫室花園早餐、另一天享 Terrace Pointe Café 池畔早午餐（Caffè Al Teatro、Espresso 與 Tower Suites Bar 亦適用折抵）。',
+      en: 'Both mornings confirmed via SevenRooms for 2 guests (Bilt daily breakfast credit eligible): Sun Dec 20 at 8:30 AM at Terrace Pointe Café (Fairway Esplanade; 15-min grace, full party present, resort casual / no swimwear) and Mon Dec 21 at 8:30 AM at Tableau (behind Wynn Tower Suites elevators; 15-min grace, resort casual / no swimwear or athletic wear). Caffè Al Teatro, Espresso & Tower Suites Bar also eligible; unlock BookingVault for confirmation codes.',
+      'zh-TW': '兩日早餐皆已透過 SevenRooms 完成雙人訂位（適用 Bilt 每日早餐折抵禮遇）：12/20（週日）08:30 Terrace Pointe Café（Fairway Esplanade；保留 15 分鐘、須全員到齊、渡假休閒勿著泳裝）與 12/21（週一）08:30 Tableau（Wynn Tower Suites 電梯後方；保留 15 分鐘、渡假休閒勿著泳裝或運動服）。Caffè Al Teatro、Espresso 與 Tower Suites Bar 亦適用折抵；訂位代號請見預訂保險箱。',
     },
   },
   {

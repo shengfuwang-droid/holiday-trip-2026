@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "docId": "sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2",
   "title": "Holiday Itinerary: Las Vegas & Zion National Park",
-  "headRevisionId": "265",
-  "docsApiRevisionId": "AIABs5-5mCIiVziA5TiYY_FdiNUSNcDTogviWGr80bAtqML598Q-BE_3OndjatST966BQeDPHn0JFL4M0zyTl0hOIhV51XJAREFr-KWEjA",
-  "modifiedTime": "2026-12-18T22:16:23.015Z",
-  "headContentRevisionModifiedTime": "2026-12-18T22:16:22.780Z",
+  "headRevisionId": "267",
+  "docsApiRevisionId": "AIABs5_NMCBWSAOqipOCypxwoFgvjSuKMlo9GeCkiT9p5N71My1c3fIq9HL1pKepM8kR19mbqWc9BdKRC_Rua8Yi6bPMdLJmvZhhIwro9g",
+  "modifiedTime": "2026-12-20T05:40:32.111Z",
+  "headContentRevisionModifiedTime": "2026-12-20T05:40:31.949Z",
   "tabs": [
     {
       "tabId": "t.0",
       "index": 0,
       "title": "Itinerary: Las Vegas, Zion & Sonoma",
       "headingTitle": "Holiday Itinerary: Las Vegas, Zion National Park & Sonoma",
-      "contentSha256": "fbae97d535fb76214f5aa3a05758e0a09ca01a2fcc48c28abf4327949d4c618c"
+      "contentSha256": "35cdfe78f5a55a5ba7041a34ae690138f9256dde2bbbaeea42daa4cd106a3dfd"
     },
     {
       "tabId": "t.il0qhttz33gs",
@@ -33,6 +33,6 @@
     }
   ],
   "syncActiveUntil": "2027-01-03T23:59:59-08:00",
-  "lastCheckedAt": "2026-12-19T03:57:55.090Z",
-  "contentSha256": "5b49fd7d00c3005baf8a71377a4a58f0dcb2e48392f244b3fde83d845f083ebb"
+  "lastCheckedAt": "2026-12-20T05:57:50.678Z",
+  "contentSha256": "51d5027f8bab5dd254b36a74e17b902e440806fb12c6ebea6c476a319350b05f"
 }

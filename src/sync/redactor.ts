@@ -70,6 +70,9 @@ const ETICKET_HYPHENATED_GLOBAL = new RegExp(ETICKET_HYPHENATED_REGEX.source, 'g
 
 const DOLLAR_CENTS_GLOBAL = new RegExp(DOLLAR_CENTS_REGEX.source, 'g');
 const DOLLAR_UNIT_RATE_GLOBAL = new RegExp(DOLLAR_UNIT_RATE_REGEX.source, 'gi');
+const DOLLAR_CREDIT_REGEX =
+  /\$\d[\d,]*(?:\.\d{2})?(?=\s+(?:Bilt\b|(?:\w+\s+){0,2}(?:credit|breakfast)\b))/i;
+const DOLLAR_CREDIT_GLOBAL = new RegExp(DOLLAR_CREDIT_REGEX.source, 'gi');
 const LABELED_DOLLAR_GLOBAL =
   /(\b(?:Rate|Total|Fee|Cost|Deposit|房價|總計)\s*[:=]?\s*)\$\d[\d,]*(?:\.\d{2})?\b/gi;
 
@@ -135,7 +138,11 @@ export function detectSensitiveVaultCategories(
   if (ETICKET_13_DIGIT_REGEX.test(input) || ETICKET_HYPHENATED_REGEX.test(input)) {
     categories.add('eticket-13-digit');
   }
-  if (DOLLAR_CENTS_REGEX.test(input) || DOLLAR_UNIT_RATE_REGEX.test(input)) {
+  if (
+    DOLLAR_CENTS_REGEX.test(input) ||
+    DOLLAR_UNIT_RATE_REGEX.test(input) ||
+    DOLLAR_CREDIT_REGEX.test(input)
+  ) {
     categories.add('hotel-dollar-rate');
   }
   if (input.toLowerCase().includes(GMAIL_HOST)) {
@@ -275,10 +282,11 @@ export function redactSensitiveSyncText(
   out = out.replace(ETICKET_13_DIGIT_GLOBAL, '[REDACTED:ETICKET]');
   out = out.replace(ETICKET_HYPHENATED_GLOBAL, '[REDACTED:ETICKET]');
 
-  // 6. Structural dollar rates & totals
+  // 6. Structural dollar rates, totals & integer Bilt/breakfast/spa credits
   out = out.replace(LABELED_DOLLAR_GLOBAL, (_full, prefix: string) => `${prefix}[REDACTED:RATE]`);
   out = out.replace(DOLLAR_CENTS_GLOBAL, '[REDACTED:RATE]');
   out = out.replace(DOLLAR_UNIT_RATE_GLOBAL, '[REDACTED:RATE]');
+  out = out.replace(DOLLAR_CREDIT_GLOBAL, '[REDACTED:RATE]');
 
   // 7. Structural confirmation codes & standalone 6-char PNRs (preserving Plus Codes & flight designators)
   out = out.replace(

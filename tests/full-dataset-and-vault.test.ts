@@ -38,7 +38,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 131 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 16 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 131 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
@@ -46,8 +46,10 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       const unlocked = await unlockVault(encryptedVaultEnvelope, pin);
       knownVaultItemIds = new Set(Object.keys(unlocked.records));
       additionalLocalizedDictionaries = [unlocked.records];
-      expect(knownVaultItemIds.size).toBe(41);
+      expect(knownVaultItemIds.size).toBe(43);
       expect(knownVaultItemIds.has('vault-car-avis-las-2')).toBe(true);
+      expect(knownVaultItemIds.has('vault-meal-terrace-pointe-cafe')).toBe(true);
+      expect(knownVaultItemIds.has('vault-meal-tableau')).toBe(true);
       expect(knownVaultItemIds.has('vault-show-dune-part-three')).toBe(true);
       expect(knownVaultItemIds.has('vault-show-avengers-doomsday')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-enka-izakaya')).toBe(true);
@@ -75,7 +77,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(places.length).toBe(131);
     expect(placesById.size).toBe(131);
     expect(tripDataset.rentalCars.length).toBe(2);
-    expect(tripDataset.diningPlan.length).toBe(16);
+    expect(tripDataset.diningPlan.length).toBe(18);
     expect(tripDataset.ticketedAttractions.length).toBe(5);
     expect(tripDataset.guideSections.length).toBe(9);
     expect(tripDataset.guideEntries.length).toBe(78);
@@ -175,12 +177,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 265 (2026-12-18T22:16:23.015Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 267 (2026-12-20T05:40:32.111Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, confirmed Wynn breakfasts (Terrace Pointe Café Dec 20 & Tableau Dec 21 8:30 AM), Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('265');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-18T22:16:23.015Z');
+    expect(syncStateBaseline.headRevisionId).toBe('267');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-20T05:40:32.111Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
@@ -189,6 +191,34 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     for (const tab of syncStateBaseline.tabs) {
       expect(tab.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     }
+
+    const terracePointeBooking = tripDataset.diningPlan.find(
+      (m) => m.id === 'meal-02-terrace-pointe-cafe',
+    );
+    expect(terracePointeBooking?.chronologicalOrder).toBe(2);
+    expect(terracePointeBooking?.date).toBe('2026-12-20');
+    expect(terracePointeBooking?.timeLabel).toBe('8:30 AM PT');
+    expect(terracePointeBooking?.vaultItemId).toBe('vault-meal-terrace-pointe-cafe');
+    const dec20Day = tripDataset.dayPlans.find((d) => d.date === '2026-12-20');
+    const dec20Breakfast = dec20Day?.items.find((i) => i.id === 'ti-2026-12-20-wynn-breakfast');
+    expect(dec20Breakfast?.startTime24h).toBe('08:30');
+    expect(dec20Breakfast?.bookingStatus).toBe('confirmed');
+    expect(dec20Breakfast?.placeId).toBe('terrace-pointe-cafe-wynn');
+
+    const tableauBooking = tripDataset.diningPlan.find((m) => m.id === 'meal-04-tableau');
+    expect(tableauBooking?.chronologicalOrder).toBe(4);
+    expect(tableauBooking?.date).toBe('2026-12-21');
+    expect(tableauBooking?.timeLabel).toBe('8:30 AM PT');
+    expect(tableauBooking?.vaultItemId).toBe('vault-meal-tableau');
+    const dec21Day = tripDataset.dayPlans.find((d) => d.date === '2026-12-21');
+    const dec21Breakfast = dec21Day?.items.find((i) => i.id === 'ti-2026-12-21-tableau-breakfast');
+    expect(dec21Breakfast?.startTime24h).toBe('08:30');
+    expect(dec21Breakfast?.bookingStatus).toBe('confirmed');
+    expect(dec21Breakfast?.placeId).toBe('tableau-wynn');
+    expect(placesById.get('terrace-pointe-cafe-wynn')?.vaultRefIds).toEqual([
+      'vault-meal-terrace-pointe-cafe',
+    ]);
+    expect(placesById.get('tableau-wynn')?.vaultRefIds).toEqual(['vault-meal-tableau']);
 
     const zionStay = tripDataset.hotelStays.find((s) => s.id === 'stay-3-red-cliffs-zion');
     const zionRoom2 = zionStay?.rooms.find((r) => r.vaultItemId === 'vault-hotel-zion-2');

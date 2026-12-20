@@ -242,7 +242,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies, 16 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 131 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies and Terrace Pointe Café & Tableau breakfasts, 18 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 131 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -278,12 +278,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     );
     expect(root.textContent).not.toContain('CAPACITY SHORTFALL');
     expect(root.textContent).toContain('5 Seats');
-    expect(root.textContent).toContain('Confirmed Dining Reservations (16) & Ticketed Attractions (5)');
+    expect(root.textContent).toContain('Confirmed Dining Reservations (18) & Ticketed Attractions (5)');
     expect(root.querySelectorAll('[data-ticketed-attraction]').length).toBe(5);
-    expect(root.querySelectorAll('[data-dining-reservation]').length).toBe(16);
+    expect(root.querySelectorAll('[data-dining-reservation]').length).toBe(18);
     expect(root.textContent).toContain('Jardin');
 
-    // SF & Amber only badge appears ONLY on Stay 1 Wynn, AS 718, SW Steakhouse, KABUTO EDOMAE SUSHI, Dune: Part Three, and Avengers: Doomsday — never on All-7 or Dec 26 split bookings
+    // SF & Amber only badge appears ONLY on Stay 1 Wynn, AS 718, SW Steakhouse, Terrace Pointe Café, KABUTO EDOMAE SUSHI, Tableau, Dune: Part Three, and Avengers: Doomsday — never on All-7 or Dec 26 split bookings
     expect(root.querySelector('[data-flight-card="flight-1-as718"]')?.textContent).toContain(
       'SF & Amber only',
     );
@@ -303,7 +303,13 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       root.querySelector('[data-dining-reservation="meal-01-sw-steakhouse"]')?.textContent,
     ).toContain('SF & Amber only');
     expect(
+      root.querySelector('[data-dining-reservation="meal-02-terrace-pointe-cafe"]')?.textContent,
+    ).toContain('SF & Amber only');
+    expect(
       root.querySelector('[data-dining-reservation="meal-02-kabuto"]')?.textContent,
+    ).toContain('SF & Amber only');
+    expect(
+      root.querySelector('[data-dining-reservation="meal-04-tableau"]')?.textContent,
     ).toContain('SF & Amber only');
     expect(
       root.querySelector('[data-dining-reservation="meal-03-momofuku"]')?.textContent,
@@ -334,7 +340,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(
       root.querySelector('[data-ticketed-attraction="tour-muir-woods-parking"]')?.textContent,
     ).not.toContain('SF & Amber only');
-    expect(root.querySelectorAll('#panel-bookings .badge-amber').length).toBe(6);
+    expect(root.querySelectorAll('#panel-bookings .badge-amber').length).toBe(8);
 
     // Toggle zh-TW briefly on Tab 2 to verify 5 人座, 駕駛人 & 僅 SF & Amber badges
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();

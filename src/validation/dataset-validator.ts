@@ -729,9 +729,9 @@ export function validateDataset(
       errors.push(`Expected at least 2 RentalCarSummary entries, found ${dataset.rentalCars.length}.`);
     }
 
-    // 16 Dining Reservations
-    if (dataset.diningPlan.length !== 16) {
-      errors.push(`Expected 16 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
+    // 18 Dining Reservations
+    if (dataset.diningPlan.length !== 18) {
+      errors.push(`Expected 18 chronological diningPlan rows, found ${dataset.diningPlan.length}.`);
     }
 
     // 5 Ticketed Attractions
