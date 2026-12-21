@@ -72,8 +72,8 @@ export const flights: readonly FlightSegment[] = [
       { travelerId: 'pj', name: { en: 'PJ Wang (4)', 'zh-TW': 'PJ Wang (4)' }, seat: '18F' },
     ],
     logisticsNote: {
-      en: '3 separate Southwest confirmation codes across 5 travelers; transfer from LAS Terminal 1 to The Reserve at Park MGM before 6:30 PM Momofuku welcome dinner.',
-      'zh-TW': '5 位家人共分 3 組 Southwest Airlines 訂位代號；16:15 抵達 LAS Terminal 1 後前往全館禁菸 The Reserve at Park MGM 入住，迎接 18:30 Momofuku 團圓晚餐。訂位代號請見保險箱。',
+      en: '3 separate Southwest confirmation codes across 5 travelers. Split arrival plan for 5:30 PM Soho Japanese Restaurant welcome dinner: Shengfu picks up Likuan, Meiyin, Enyu, PJ + luggage (~4:30 PM) straight to Park MGM (~5:05–5:15 PM) → ~14 min to Soho; Polin rides rental shuttle light to Avis (5:00 PM Cadillac CT5 pickup) → ~12 min straight to Soho (heavy delay fallback: La La Noodle at Park MGM).',
+      'zh-TW': '5 位家人共分 3 組 Southwest Airlines 訂位代號。17:30 Soho Japanese Restaurant 迎賓晚餐分流接機：Shengfu 約 16:30 至 LAS Terminal 1 接 Likuan Chen、Meiyin、Enyu、PJ 與行李直奔 Park MGM（約 17:05–17:15）後開約 14 分鐘抵達餐廳；Polin 輕裝搭接駁車赴 Avis（17:00 取車 Cadillac CT5）後開約 12 分鐘直達（若班機大幅延誤改至 Park MGM 館內 La La Noodle）。訂位代號請見保險箱。',
     },
     travelerGroups: ['all'],
     vaultItemId: 'vault-flight-wn4257',
@@ -781,8 +781,8 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
     'zh-TW': '無菸餐飲路線圖：從全館禁菸 The Reserve at Park MGM 出發',
   },
   subtitle: {
-    en: 'Best smoke-avoidance routes from 100% smoke-free The Reserve at Park MGM to all 4 booked Las Vegas restaurants (Dec 21–23 & Dec 27–28).',
-    'zh-TW': '彙整從全館禁菸 The Reserve at Park MGM 前往全部 4 間 Las Vegas 已訂位餐廳（12/21–23 與 12/27–28）的最佳無菸動線。',
+    en: 'Best smoke-avoidance routes from 100% smoke-free The Reserve at Park MGM to booked Strip & Arts District restaurants (1228 Main, Din Tai Fung, Blossom; Cosmopolitan L2 / Momofuku kept for reference).',
+    'zh-TW': '彙整從全館禁菸 The Reserve at Park MGM 前往 Las Vegas Strip 與 Arts District 已訂位餐廳（1228 Main、Din Tai Fung、Blossom；The Cosmopolitan 二樓 Momofuku 留存參考）的最佳無菸動線。',
   },
   originPlaceId: 'the-reserve-at-park-mgm',
   destinationPlaceIds: ['momofuku-las-vegas', '1228-main', 'din-tai-fung-aria', 'blossom-aria'],
@@ -797,8 +797,8 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
     'zh-TW': '起點優勢——The Reserve at Park MGM 是 Las Vegas Strip 極少數全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳）的渡假飯店，從房門出發即享有完全清新的無菸空氣。',
   },
   cosmopolitanMomofukuNote: {
-    en: '① Momofuku (Mon, Dec 21 · 6:30 PM, Cosmopolitan L2): Ride the free ARIA Express Tram (daily 8:00 AM–12:00 AM) from Park MGM Station straight to Bellagio / Vdara (skip the middle stop) → walk indoors through smoke-free Vdara → cross the enclosed Level 2 Skybridge directly into Cosmopolitan Level 2 (0% casino floor exposure).',
-    'zh-TW': '① Momofuku（12/21 週一 18:30，The Cosmopolitan 二樓）：自 Park MGM Station 搭乘免費 ARIA Express Tram（每日 08:00–00:00）直達終點 Bellagio / Vdara（跳過中間站）→ 走進全館禁菸的 Vdara → 穿越室內封閉式 Level 2 Skybridge 直達 The Cosmopolitan 二樓（0% 賭場暴露）。',
+    en: '① Momofuku (Cosmopolitan L2 — Cancelled Dec 20; route kept for reference): Ride the free ARIA Express Tram (daily 8:00 AM–12:00 AM) from Park MGM Station straight to Bellagio / Vdara (skip the middle stop) → walk indoors through smoke-free Vdara → cross the enclosed Level 2 Skybridge directly into Cosmopolitan Level 2 (0% casino floor exposure).',
+    'zh-TW': '① Momofuku（The Cosmopolitan 二樓 — 已於 12/20 取消；路線留存參考）：自 Park MGM Station 搭乘免費 ARIA Express Tram（每日 08:00–00:00）直達終點 Bellagio / Vdara（跳過中間站）→ 走進全館禁菸的 Vdara → 穿越室內封閉式 Level 2 Skybridge 直達 The Cosmopolitan 二樓（0% 賭場暴露）。',
   },
   artsDistrict1228Note: {
     en: '② 1228 Main (Tue, Dec 22 · 9:00 AM, Arts District): Drive Avis rental cars or Uber ~4 mi north (~12–15 min); both Park MGM and 1228 Main are 100% smoke-free.',
@@ -809,12 +809,12 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
     width: 960,
     height: 540,
     alt: {
-      en: 'Illustrated Las Vegas Strip smoke-free dining route map from The Reserve at Park MGM via the free ARIA Express Tram to Bellagio / Vdara, showing ① Momofuku via Vdara Level 2 Skybridge, ② 1228 Main 4 miles north, ③ Din Tai Fung & ④ Blossom via ARIA Main Lobby, plus the north outdoor walk option avoiding casino smoke.',
-      'zh-TW': 'Las Vegas Strip 無菸餐飲路線圖：標示從 The Reserve at Park MGM 搭免費 ARIA Express Tram 跳過中間站直達 Bellagio / Vdara，經 Vdara Level 2 Skybridge 至 ① Momofuku、向北開車至 ② 1228 Main、由 Vdara 進 ARIA Main Lobby 至 ③ Din Tai Fung 與 ④ Blossom，以及避開賭場菸味的戶外散步路線。',
+      en: 'Illustrated Las Vegas Strip smoke-free dining route map from The Reserve at Park MGM via the free ARIA Express Tram to Bellagio / Vdara, showing ① Momofuku (cancelled Dec 20; reference route via Vdara Level 2 Skybridge), ② 1228 Main 4 miles north, ③ Din Tai Fung & ④ Blossom via ARIA Main Lobby, plus the north outdoor walk option avoiding casino smoke.',
+      'zh-TW': 'Las Vegas Strip 無菸餐飲路線圖：標示從 The Reserve at Park MGM 搭免費 ARIA Express Tram 跳過中間站直達 Bellagio / Vdara，經 Vdara Level 2 Skybridge 至 ① Momofuku（12/20 已取消，路線參考）、向北開車至 ② 1228 Main、由 Vdara 進 ARIA Main Lobby 至 ③ Din Tai Fung 與 ④ Blossom，以及避開賭場菸味的戶外散步路線。',
     },
     caption: {
-      en: 'Illustrated Smoke-Free Dining Route Map (from The Reserve at Park MGM): ① Momofuku via Vdara Level 2 Skybridge · ② 1228 Main (~4 mi N) · ③ Din Tai Fung & ④ Blossom via Vdara → ARIA Main Lobby.',
-      'zh-TW': '無菸餐飲路線圖（起點 The Reserve at Park MGM）：① Momofuku 經 Vdara Level 2 Skybridge · ② 1228 Main 向北約 4 英里 · ③ Din Tai Fung 與 ④ Blossom 經 Vdara → ARIA Main Lobby。',
+      en: 'Illustrated Smoke-Free Dining Route Map (from The Reserve at Park MGM): ① Momofuku (Cosmopolitan L2 — Cancelled Dec 20; route reference via Vdara Level 2 Skybridge) · ② 1228 Main (~4 mi N) · ③ Din Tai Fung & ④ Blossom via Vdara → ARIA Main Lobby.',
+      'zh-TW': '無菸餐飲路線圖（起點 The Reserve at Park MGM）：① Momofuku（12/20 取消；Vdara Level 2 Skybridge 路線參考）· ② 1228 Main 向北約 4 英里 · ③ Din Tai Fung 與 ④ Blossom 經 Vdara → ARIA Main Lobby。',
     },
   },
   routes: [
@@ -825,12 +825,12 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
         'zh-TW': '路線一 · 免費 ARIA Express Tram 經 Vdara 轉乘（每日 08:00–00:00 · 親子長輩首選）',
       },
       recommendedFor: {
-        en: 'Cold winter evenings, strollers, seniors & zero casino smoke exposure to Momofuku, Din Tai Fung & Blossom',
-        'zh-TW': '冬季夜晚保暖、推嬰兒推車、長輩同行，前往 Momofuku、Din Tai Fung 與 Blossom 徹底避開賭場二手菸首選',
+        en: 'Cold winter evenings, strollers, seniors & zero casino smoke exposure to active ARIA dinners (Din Tai Fung & Blossom) plus Cosmopolitan L2 (Momofuku reference route)',
+        'zh-TW': '冬季夜晚保暖、推嬰兒推車、長輩同行，前往 ARIA 已訂位餐廳（Din Tai Fung、Blossom）及 The Cosmopolitan 二樓（Momofuku 參考路線）徹底避開賭場二手菸首選',
       },
       summary: {
-        en: 'Uses 100% smoke-free, non-gaming Vdara Hotel & Spa at the northern tram terminus to reach Momofuku indoors via the Level 2 Skybridge (0% casino exposure) and ARIA Main Lobby via a ~1–2 min outdoor sidewalk.',
-        'zh-TW': '巧妙利用北端終點站全館禁菸且無賭場的 Vdara Hotel & Spa 中轉：經室內 Level 2 Skybridge 直達 Momofuku（0% 賭場暴露），或出 Vdara 大廳走 1–2 分鐘人行道由 ARIA Main Lobby 正門直達 Din Tai Fung 與 Blossom。',
+        en: 'Uses 100% smoke-free, non-gaming Vdara Hotel & Spa at the northern tram terminus to reach ARIA Main Lobby via a ~1–2 min outdoor sidewalk (Din Tai Fung & Blossom) and Cosmopolitan L2 indoors via Level 2 Skybridge (Momofuku reference route, cancelled Dec 20).',
+        'zh-TW': '巧妙利用北端終點站全館禁菸且無賭場的 Vdara Hotel & Spa 中轉：出 Vdara 大廳走 1–2 分鐘人行道由 ARIA Main Lobby 正門直達 Din Tai Fung 與 Blossom，另可經室內 Level 2 Skybridge 至 The Cosmopolitan 二樓（Momofuku 參考路線，原訂位已於 12/20 取消）。',
       },
       steps: [
         {
@@ -850,8 +850,8 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
           'zh-TW': '4. 直達終點 Bellagio / Vdara 站：於最北端終點下車，直接走進全館禁菸且無賭場的 Vdara Hotel & Spa。',
         },
         {
-          en: '5. For ① Momofuku (Cosmopolitan L2): Inside Vdara, cross the enclosed Level 2 Skybridge directly into Cosmopolitan Level 2 — 0% casino floor exposure.',
-          'zh-TW': '5. 前往 ① Momofuku（The Cosmopolitan 二樓）：於 Vdara 館內穿越室內封閉式 Level 2 Skybridge 直達 The Cosmopolitan 二樓，全程 0% 賭場暴露。',
+          en: '5. Reference — ① Momofuku (Cosmopolitan L2 — Cancelled Dec 20; route kept for reference): Inside Vdara, cross the enclosed Level 2 Skybridge directly into Cosmopolitan Level 2 — 0% casino floor exposure.',
+          'zh-TW': '5. 路線參考 — ① Momofuku（The Cosmopolitan 二樓 — 12/20 已取消；路線留存參考）：於 Vdara 館內穿越室內封閉式 Level 2 Skybridge 直達 The Cosmopolitan 二樓，全程 0% 賭場暴露。',
         },
         {
           en: '6. For ③ Din Tai Fung & ④ Blossom (ARIA): Walk through smoke-free Vdara Lobby and take the ~1–2 min outdoor sidewalk straight into ARIA Main Lobby front doors.',
@@ -1024,33 +1024,29 @@ export const diningPlan: readonly DiningReservation[] = [
     vaultItemId: 'vault-meal-tableau',
   },
   {
-    id: 'meal-03-momofuku',
+    id: 'meal-05-soho-japanese',
     chronologicalOrder: 5,
     date: '2026-12-21',
     dayOfWeekLabel: { en: 'Mon, Dec 21', 'zh-TW': '12/21（週一）' },
     mealType: 'Dinner',
     mealTypeLabel: { en: 'Dinner', 'zh-TW': '晚餐' },
-    timeLabel: '6:30 PM',
-    placeId: 'momofuku-las-vegas',
-    backupPlaceIds: [],
+    timeLabel: '5:30 PM PT',
+    placeId: 'soho-japanese-restaurant',
+    backupPlaceIds: ['la-la-noodle-park-mgm'],
     partySize: 7,
     partyLabel: { en: '7 Guests (5A, 2K)', 'zh-TW': '全家 7 位（5 大 2 小）' },
     participantIds: ['shengfu', 'wanning', 'polin', 'meiyin', 'likuan', 'enyu', 'pj'],
-    travelerGroups: ['all', 'couples-dec19-21'],
+    travelerGroups: ['all'],
     status: 'confirmed',
-    statusBadge: { en: 'Confirmed · SevenRooms', 'zh-TW': '已確認迎賓晚餐 · SevenRooms' },
-    platform: 'SevenRooms',
+    statusBadge: { en: 'Confirmed · OpenTable', 'zh-TW': '已確認迎賓晚餐 · OpenTable' },
+    platform: 'OpenTable',
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
-    cancelCutoffLabel: {
-      en: 'Free cancel by Sun, Dec 20 at 6:30 PM',
-      'zh-TW': '免費取消期限：12/20（週日）18:30 前',
-    },
     publicNotes: {
-      en: 'The Cosmopolitan Blvd Tower Level 2: ride free ARIA Express Tram (daily 8:00 AM–12:00 AM) from Park MGM straight to Bellagio / Vdara (skip middle stop) → walk indoors through smoke-free Vdara → cross enclosed Level 2 Skybridge into Cosmopolitan L2 (0% casino floor exposure); earns MGM Rewards.',
-      'zh-TW': '位於 The Cosmopolitan Boulevard Tower 二樓：自 Park MGM 搭免費 ARIA Express Tram（每日 08:00–00:00）直達 Bellagio / Vdara（跳過中間站）→ 經無菸 Vdara 穿越室內 Level 2 Skybridge 直達二樓（0% 賭場暴露）；可累積 MGM Rewards 點數。訂位代號請見保險箱。',
+      en: '7377 S Jones Blvd, Suite 116 • (702) 776-7778 • 15-min grace period (call if >15 min late; replaces cancelled Momofuku). Off-Strip 100% smoke-free Japanese (~12 min from Avis / ~14 min from Park MGM) finishing well before 8:00 PM PT (11:00 PM ET). Split transit: Shengfu picks up family + luggage at LAS T1 (~4:30 PM) → Park MGM (~5:05–5:15 PM) → ~14 min to Soho; Polin picks up Avis CT5 (5:00 PM) → ~12 min straight to Soho. Heavy WN #4257 delay fallback: 100% smoke-free La La Noodle at Park MGM, (702) 730-7025.',
+      'zh-TW': '地址 7377 S Jones Blvd, Suite 116 • 電話 (702) 776-7778 • 保留 15 分鐘（遲到逾 15 分鐘請致電；取代已取消的 Momofuku）。安靜且 100% 無菸的 Off-Strip 日式料理（距 Avis 約 12 分鐘／距 Park MGM 約 14 分鐘），可於美西 20:00（Tampa 美東 23:00）前輕鬆完餐。分流接駁：Shengfu 約 16:30 至 LAS T1 接家人與行李赴 Park MGM（約 17:05–17:15）後開約 14 分鐘抵達；Polin 17:00 於 Avis 領取 Cadillac CT5 後開約 12 分鐘直達。若 WN #4257 大幅延誤，改至 Park MGM 館內 100% 無菸 La La Noodle（(702) 730-7025）。訂位代號請見保險箱。',
     },
-    usesSmokeFreeRoute: true,
-    vaultItemId: 'vault-meal-momofuku',
+    usesSmokeFreeRoute: false,
+    vaultItemId: 'vault-meal-soho',
   },
   {
     id: 'meal-04-1228-main',

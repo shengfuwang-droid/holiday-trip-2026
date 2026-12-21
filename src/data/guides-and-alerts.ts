@@ -67,8 +67,8 @@ export const guideSections: readonly GuideSectionMeta[] = [
       'zh-TW': 'Las Vegas Strip 與市區美食精選（亞洲料理、義式、日料、牛排與早午餐）',
     },
     intro: {
-      en: 'Confirmed Las Vegas group meals (Momofuku, 1228 Main, Din Tai Fung & Blossom) alongside Asian, Taiwanese, Italian, Japanese, steakhouse & brunch picks for 7 guests.',
-      'zh-TW': '彙整 Las Vegas 已訂位聚餐（Momofuku、1228 Main、Din Tai Fung、Blossom）以及亞洲、台式、義式、日料、牛排與早午餐精選，適合 7 人彈性安排。',
+      en: 'Confirmed Las Vegas group meals (Soho Japanese Restaurant, 1228 Main, Din Tai Fung & Blossom) alongside Asian, Taiwanese, Italian, Japanese, steakhouse & brunch picks for 7 guests.',
+      'zh-TW': '彙整 Las Vegas 已訂位聚餐（Soho Japanese Restaurant、1228 Main、Din Tai Fung、Blossom）以及亞洲、台式、義式、日料、牛排與早午餐精選，適合 7 人彈性安排。',
     },
     regionFilter: 'las-vegas',
   },
@@ -677,16 +677,39 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
   {
+    id: 'guide-strip-soho',
+    sectionId: 'vegasStripValleyDining',
+    placeId: 'soho-japanese-restaurant',
+    categoryLabel: {
+      en: '✓ Booked: Mon, Dec 21 • 5:30 PM · Japanese',
+      'zh-TW': '✓ 已訂位：12/21（一）17:30 · 日式料理',
+    },
+    bestForLabel: {
+      en: 'SW Off-Strip (7377 S Jones #116) · Welcome Dinner (7)',
+      'zh-TW': 'SW Off-Strip（7377 S Jones #116）· 全家 7 人迎賓晚餐',
+    },
+    distanceOrHoursLabel: {
+      en: 'Calm 100% smoke-free (~12 min from Avis / ~14 min from Park MGM) · Mon–Sat 12–9:30 PM',
+      'zh-TW': '安靜 100% 無菸（距 Avis 約 12 分鐘／距 Park MGM 約 14 分鐘）· 週一至六 12:00–21:30',
+    },
+    ratingLabel: '4.8★ Google',
+    priceTier: '$$$',
+    highlights: {
+      en: 'Confirmed OpenTable for 7 guests • (702) 776-7778 (15-min grace). Calm, 100% smoke-free off-Strip Japanese with free parking; high-grade nigiri/sashimi plus mild salmon/chicken teriyaki bentos, chicken katsu, Alaskan cod & miso soup (unlock BookingVault for confirmation code).',
+      'zh-TW': '已確認 OpenTable 7 人訂位 • (702) 776-7778（保留 15 分鐘）。安靜且 100% 無菸的 Off-Strip 日式餐廳附免費停車，供應頂級握壽司／生魚片及清淡鮭魚／雞肉照燒便當、炸雞排、阿拉斯加銀鱈與味噌湯（訂位代號請見預訂保險箱）。',
+    },
+  },
+  {
     id: 'guide-strip-momofuku',
     sectionId: 'vegasStripValleyDining',
     placeId: 'momofuku-las-vegas',
     categoryLabel: {
-      en: '✓ Booked: Mon, Dec 21 • 6:30 PM · Asian-American',
-      'zh-TW': '✓ 已訂位：12/21（一）18:30 · 創意亞美料理',
+      en: 'Asian-American · Strip Dining Guide',
+      'zh-TW': '創意亞美料理 · Las Vegas Strip 精選',
     },
     bestForLabel: {
-      en: 'The Cosmopolitan (Blvd L2) · Welcome Dinner (7)',
-      'zh-TW': 'The Cosmopolitan 二樓 · 全家 7 人迎賓晚餐',
+      en: 'The Cosmopolitan (Blvd L2) · Group-Friendly Strip Flagship',
+      'zh-TW': 'The Cosmopolitan 二樓 · 熱鬧團體旗艦餐廳',
     },
     distanceOrHoursLabel: {
       en: 'Free ARIA Express Tram to Bellagio / Vdara → indoor Level 2 Skybridge (0% casino exposure) · Daily',
@@ -695,9 +718,9 @@ export const guideEntries: readonly GuideEntry[] = [
     ratingLabel: '4.4★ Google / 4.1★ Yelp',
     priceTier: '$$$',
     highlights: {
-      en: "David Chang's lively group-friendly Strip flagship for all 7 guests on family arrival night. Pork belly buns, ramen, crispy Brussels sprouts & family-style sharing plates (unlock BookingVault for confirmation code).",
+      en: "David Chang's lively group-friendly Strip flagship (~8–10 min walk/tram from Park MGM). Pork belly buns, ramen, crispy Brussels sprouts & family-style sharing plates.",
       'zh-TW':
-        '名廚 David Chang 人氣旗艦餐廳，適合 7 人歡聚迎賓晚餐；必點刈包、拉麵、酥脆抱子甘藍與大盤分享料理（訂位代號請見預訂保險箱）。',
+        '名廚 David Chang 人氣旗艦餐廳（距 Park MGM 步行／電車約 8–10 分鐘）；招牌刈包、拉麵、酥脆抱子甘藍與大盤分享料理。',
     },
   },
   {
@@ -1701,17 +1724,6 @@ export const chronologicalCutoffs: readonly ChronologicalCutoff[] = [
     },
     placeId: 'mccarran-rent-a-car-center-avis',
     vaultItemIds: ['vault-car-avis-las-2'],
-  },
-  {
-    id: 'cutoff-05-momofuku',
-    sortDateIso: '2026-12-20T18:30:00-08:00',
-    cutoffLabel: { en: 'Sun, Dec 20 at 6:30 PM PT', 'zh-TW': '12/20（週日）18:30' },
-    summary: {
-      en: 'Momofuku Las Vegas 24-hr free cancellation deadline',
-      'zh-TW': 'Momofuku Las Vegas 迎賓晚餐 24 小時前免費取消期限',
-    },
-    placeId: 'momofuku-las-vegas',
-    vaultItemIds: ['vault-meal-momofuku'],
   },
   {
     id: 'cutoff-06-red-cliffs-zion',

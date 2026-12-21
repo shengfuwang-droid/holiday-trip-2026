@@ -310,7 +310,7 @@ export function validateDataset(
   options?: ValidateDatasetOptions,
 ): ValidationResult {
   const errors: string[] = [];
-  const expectedPlaceCount = options?.expectedPlaceCount ?? 132;
+  const expectedPlaceCount = options?.expectedPlaceCount ?? 134;
   const enforceFullTrip = options?.enforceFullTripInvariants ?? true;
   const knownVaultItemIds = options?.knownVaultItemIds;
 

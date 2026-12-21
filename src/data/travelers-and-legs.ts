@@ -225,8 +225,8 @@ export const legs: readonly Leg[] = [
     },
     travelerGroups: ['all', 'couples-dec19-21'],
     highlights: {
-      en: "Avengers: Doomsday at Cinemark Century Orleans 18 (Mon Dec 21, Shengfu & Wanning), Tampa family & Likuan Chen land on WN #4257, Polin Wang picks up 2nd Avis Cadillac CT5 (5:00 PM), Momofuku welcome dinner, 1228 Main artisan breakfast, The Wizard of Oz at Sphere (2:00 PM), and ARIA Din Tai Fung via indoor smoke-free route.",
-      'zh-TW': 'Shengfu & Wanning 12/21 午場觀賞 Cinemark Century Orleans 18《Avengers: Doomsday》、Polin & Meiyin 一家與 Likuan Chen 搭 WN #4257 抵達會合並於 17:00 領取第 2 輛 Avis Cadillac CT5、Momofuku Las Vegas 迎賓晚餐、1228 Main 烘焙早餐、The Wizard of Oz at Sphere 沉浸式演出，以及循無菸路線享用 ARIA Din Tai Fung。',
+      en: "Avengers: Doomsday at Cinemark Century Orleans 18 (Mon Dec 21, Shengfu & Wanning), Tampa family & Likuan Chen land on WN #4257, Polin Wang picks up 2nd Avis Cadillac CT5 (5:00 PM), Soho Japanese Restaurant welcome dinner (5:30 PM off-Strip, 100% smoke-free), 1228 Main artisan breakfast, The Wizard of Oz at Sphere (2:00 PM), and ARIA Din Tai Fung via indoor smoke-free route.",
+      'zh-TW': 'Shengfu & Wanning 12/21 午場觀賞 Cinemark Century Orleans 18《Avengers: Doomsday》、Polin & Meiyin 一家與 Likuan Chen 搭 WN #4257 抵達會合並於 17:00 領取第 2 輛 Avis Cadillac CT5、17:30 Soho Japanese Restaurant 無菸迎賓晚餐、1228 Main 烘焙早餐、The Wizard of Oz at Sphere 沉浸式演出，以及循無菸路線享用 ARIA Din Tai Fung。',
     },
   },
   {

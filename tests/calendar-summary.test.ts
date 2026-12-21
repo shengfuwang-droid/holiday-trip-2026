@@ -303,7 +303,9 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
     expect(couplesDays.map((d) => d.date)).toEqual(['2026-12-19', '2026-12-20', '2026-12-21']);
     const couplesDec21 = couplesDays.find((d) => d.date === '2026-12-21');
     expect(couplesDec21?.highlights.map((h) => h.label.en).join(' | ')).not.toContain('WN #4257');
-    expect(couplesDec21?.highlights.map((h) => h.label.en).join(' | ')).toContain('Momofuku');
+    expect(couplesDec21?.highlights.map((h) => h.label.en).join(' | ')).toContain(
+      'Soho Japanese Restaurant',
+    );
   });
 
   it('uses day.regionLabel for every DayPlan across every TravelerGroupId except Zion/Antelope split days (Dec 19 displays "Bay Area → Las Vegas, NV")', () => {

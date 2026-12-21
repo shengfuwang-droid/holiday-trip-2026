@@ -174,8 +174,8 @@ export const UI_LABELS = {
     'zh-TW': '美食與景點指南',
   },
   placesTab: {
-    en: 'All 132 Places',
-    'zh-TW': '全部 132 個地點',
+    en: 'All 134 Places',
+    'zh-TW': '全部 134 個地點',
   },
   primaryNavAria: {
     en: 'Primary companion views',
@@ -334,8 +334,8 @@ export const UI_LABELS = {
     'zh-TW': '無菸餐飲路線圖 · PARK MGM ↔ THE COSMOPOLITAN / ARIA / ARTS DISTRICT',
   },
   smokeFreeCriticalRule: {
-    en: 'CRITICAL TRAM RULE (Daily 8:00 AM–12:00 AM): Board the free ARIA Express Tram inside 100% smoke-free Park MGM, DO NOT exit at the middle "ARIA" station (casino smoke floor) — ride straight to the "Bellagio / Vdara" terminus! Walk indoors through smoke-free Vdara (Level 2 Skybridge to Cosmopolitan L2 for Momofuku with 0% casino exposure; or ~1–2 min sidewalk to ARIA Main Lobby, hugging the right-hand walkway next to Lobby Bar for Din Tai Fung & Blossom).',
-    'zh-TW': '【關鍵搭車口訣（每日 08:00–00:00）】從全館禁菸的 Park MGM 搭免費 ARIA Express Tram，「千萬不要在中間 ARIA 站下車」（出口直通吸菸賭場樓層）——請一路坐到終點「Bellagio / Vdara 站」！走進全館禁菸無賭場的 Vdara（經室內 Level 2 Skybridge 直達 The Cosmopolitan 二樓 Momofuku 享 0% 賭場暴露；或步行 1–2 分鐘由 ARIA Main Lobby 正門貼右側 Lobby Bar 走道無菸前往 Din Tai Fung 與 Blossom）！',
+    en: 'CRITICAL TRAM RULE (Daily 8:00 AM–12:00 AM): Board the free ARIA Express Tram inside 100% smoke-free Park MGM, DO NOT exit at the middle "ARIA" station (casino smoke floor) — ride straight to the "Bellagio / Vdara" terminus! Walk indoors through smoke-free Vdara (~1–2 min sidewalk to ARIA Main Lobby, hugging the right-hand walkway next to Lobby Bar for active Din Tai Fung & Blossom dinners; Vdara Level 2 Skybridge also connects to Cosmopolitan L2 / Momofuku for reference, cancelled Dec 20).',
+    'zh-TW': '【關鍵搭車口訣（每日 08:00–00:00）】從全館禁菸的 Park MGM 搭免費 ARIA Express Tram，「千萬不要在中間 ARIA 站下車」（出口直通吸菸賭場樓層）——請一路坐到終點「Bellagio / Vdara 站」！走進全館禁菸無賭場的 Vdara（步行 1–2 分鐘由 ARIA Main Lobby 正門貼右側 Lobby Bar 走道無菸前往 Din Tai Fung 與 Blossom 訂位晚餐；館內 Level 2 Skybridge 亦可直達 The Cosmopolitan 二樓 Momofuku 供路線參考，原訂位已於 12/20 取消）！',
   },
   smokeFreeExpandSummary: {
     en: 'View Step-by-Step Smoke-Free Tram Directions & Arrival Tips',
@@ -563,15 +563,15 @@ export const UI_LABELS = {
   },
   placesHeroTitle: {
     en: '100% Verified Google Maps Venue Directory',
-    'zh-TW': '全部 132 個已驗證地點一鍵導航名錄',
+    'zh-TW': '全部 134 個已驗證地點一鍵導航名錄',
   },
   placesSearchPlaceholder: {
-    en: 'Search all 132 hotels, restaurants, shuttle stops, trails, wineries...',
-    'zh-TW': '搜尋全部 132 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
+    en: 'Search all 134 hotels, restaurants, shuttle stops, trails, wineries...',
+    'zh-TW': '搜尋全部 134 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
   },
   allRegions: {
-    en: 'All Regions (132)',
-    'zh-TW': '全部地區 (132)',
+    en: 'All Regions (134)',
+    'zh-TW': '全部地區 (134)',
   },
   allCategories: {
     en: 'All Categories',
@@ -610,8 +610,8 @@ export const UI_LABELS = {
     'zh-TW': '個已驗證地點（均支援一鍵開啟 Google 地圖導航）',
   },
   noMatchingPlaces: {
-    en: 'No places match your search. Reset filters to browse all 132 verified places.',
-    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 132 個地點。',
+    en: 'No places match your search. Reset filters to browse all 134 verified places.',
+    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 134 個地點。',
   },
   resetFilters: {
     en: 'Reset Filters',
@@ -702,8 +702,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 270 · Synced 2026-12-20) · 132/132 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 270 · 同步日 2026-12-20）· 全部 132 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 296 · Synced 2026-12-20) · 134/134 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 296 · 同步日 2026-12-20）· 全部 134 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',

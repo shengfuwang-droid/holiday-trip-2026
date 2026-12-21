@@ -38,7 +38,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 132 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 134 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
@@ -50,6 +50,8 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       expect(knownVaultItemIds.has('vault-car-avis-las-2')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-terrace-pointe-cafe')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-tableau')).toBe(true);
+      expect(knownVaultItemIds.has('vault-meal-soho')).toBe(true);
+      expect(knownVaultItemIds.has('vault-meal-momofuku')).toBe(false);
       expect(knownVaultItemIds.has('vault-show-dune-part-three')).toBe(true);
       expect(knownVaultItemIds.has('vault-show-avengers-doomsday')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-enka-izakaya')).toBe(true);
@@ -66,7 +68,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     ).rejects.toBeInstanceOf(VaultAuthError);
 
     const validation = validateDataset(tripDataset, places, {
-      expectedPlaceCount: 132,
+      expectedPlaceCount: 134,
       knownVaultItemIds,
       enforceFullTripInvariants: true,
       additionalLocalizedDictionaries,
@@ -74,17 +76,27 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
 
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(places.length).toBe(132);
-    expect(placesById.size).toBe(132);
+    expect(places.length).toBe(134);
+    expect(placesById.size).toBe(134);
     const vdara = placesById.get('vdara-hotel-and-spa');
     expect(vdara?.name.en).toBe('Vdara Hotel & Spa');
     expect(vdara?.name['zh-TW']).toBe('Vdara Hotel & Spa');
     expect(vdara?.googleMapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
+    const soho = placesById.get('soho-japanese-restaurant');
+    expect(soho?.name.en).toBe('Soho Japanese Restaurant');
+    expect(soho?.name['zh-TW']).toBe('Soho Japanese Restaurant');
+    expect(soho?.googleMapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
+    expect(soho?.vaultRefIds).toEqual(['vault-meal-soho']);
+    const laLaNoodle = placesById.get('la-la-noodle-park-mgm');
+    expect(laLaNoodle?.name.en).toBe('La La Noodle');
+    expect(laLaNoodle?.name['zh-TW']).toBe('La La Noodle');
+    expect(laLaNoodle?.googleMapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
+    expect(placesById.get('momofuku-las-vegas')?.vaultRefIds).toBeUndefined();
     expect(tripDataset.rentalCars.length).toBe(2);
     expect(tripDataset.diningPlan.length).toBe(18);
     expect(tripDataset.ticketedAttractions.length).toBe(5);
     expect(tripDataset.guideSections.length).toBe(9);
-    expect(tripDataset.guideEntries.length).toBe(78);
+    expect(tripDataset.guideEntries.length).toBe(79);
     expect(tripDataset.actionAlerts.length).toBe(4);
     expect(tripDataset.actionAlerts.map((a) => a.id)).toEqual([
       'alert-02-second-vehicle-flights-nua-id',
@@ -92,10 +104,13 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       'alert-04-antelope-waivers-and-navigation',
       'alert-08-muir-woods-voucher-and-driver',
     ]);
-    expect(tripDataset.chronologicalCutoffs.length).toBe(13);
+    expect(tripDataset.chronologicalCutoffs.length).toBe(12);
     expect(
       tripDataset.chronologicalCutoffs.some((c) => c.id === 'cutoff-11-muir-woods-parking'),
     ).toBe(true);
+    expect(
+      tripDataset.chronologicalCutoffs.some((c) => c.id === 'cutoff-05-momofuku'),
+    ).toBe(false);
     expect(
       tripDataset.chronologicalCutoffs.some((c) => c.id === 'cutoff-03-zion-nua-window'),
     ).toBe(false);
@@ -118,6 +133,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(smokeFree.routeMapImage?.src).toBe('./images/park-mgm-smoke-free-route.webp');
     expect(smokeFree.cosmopolitanMomofukuNote.en).toContain('Level 2 Skybridge');
     expect(smokeFree.cosmopolitanMomofukuNote.en).toContain('8:00 AM–12:00 AM');
+    expect(smokeFree.cosmopolitanMomofukuNote.en).toContain('Cancelled Dec 20');
     expect(smokeFree.artsDistrict1228Note?.en).toContain('1228 Main');
     expect(smokeFree.routes.length).toBe(2);
     const route1En = smokeFree.routes[0]?.steps.map((s) => s.en).join(' ') ?? '';
@@ -197,12 +213,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 270 (2026-12-20T16:40:25.929Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, updated Smoke-Free Dining Route Map, confirmed Wynn breakfasts, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 296 (2026-12-21T05:38:42.493Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Soho Japanese Restaurant Dec 21 5:30 PM welcome dinner (+ La La Noodle fallback), updated Smoke-Free Dining Route Map, confirmed Wynn breakfasts, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('270');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-20T16:40:25.929Z');
+    expect(syncStateBaseline.headRevisionId).toBe('296');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-21T05:38:42.493Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
@@ -211,6 +227,19 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     for (const tab of syncStateBaseline.tabs) {
       expect(tab.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     }
+
+    const sohoBooking = tripDataset.diningPlan.find((m) => m.id === 'meal-05-soho-japanese');
+    expect(sohoBooking?.chronologicalOrder).toBe(5);
+    expect(sohoBooking?.date).toBe('2026-12-21');
+    expect(sohoBooking?.timeLabel).toBe('5:30 PM PT');
+    expect(sohoBooking?.placeId).toBe('soho-japanese-restaurant');
+    expect(sohoBooking?.backupPlaceIds).toEqual(['la-la-noodle-park-mgm']);
+    expect(sohoBooking?.vaultItemId).toBe('vault-meal-soho');
+    expect(tripDataset.diningPlan.some((m) => m.id === 'meal-03-momofuku')).toBe(false);
+    const sohoGuide = tripDataset.guideEntries.find((g) => g.id === 'guide-strip-soho');
+    expect(sohoGuide?.categoryLabel.en).toContain('5:30 PM');
+    const momofukuGuide = tripDataset.guideEntries.find((g) => g.id === 'guide-strip-momofuku');
+    expect(momofukuGuide?.categoryLabel.en).not.toContain('Booked');
 
     const terracePointeBooking = tripDataset.diningPlan.find(
       (m) => m.id === 'meal-02-terrace-pointe-cafe',
@@ -235,6 +264,11 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(dec21Breakfast?.startTime24h).toBe('08:30');
     expect(dec21Breakfast?.bookingStatus).toBe('confirmed');
     expect(dec21Breakfast?.placeId).toBe('tableau-wynn');
+    const dec21Dinner = dec21Day?.items.find((i) => i.id === 'ti-2026-12-21-soho-japanese');
+    expect(dec21Dinner?.startTime24h).toBe('17:30');
+    expect(dec21Dinner?.bookingStatus).toBe('confirmed');
+    expect(dec21Dinner?.placeId).toBe('soho-japanese-restaurant');
+    expect(dec21Dinner?.vaultItemIds).toEqual(['vault-meal-soho']);
     expect(placesById.get('terrace-pointe-cafe-wynn')?.vaultRefIds).toEqual([
       'vault-meal-terrace-pointe-cafe',
     ]);

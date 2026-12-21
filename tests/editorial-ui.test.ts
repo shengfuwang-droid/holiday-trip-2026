@@ -47,7 +47,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'Itinerary',
       'Bookings & Transit',
       'Dining & Sights',
-      'All 132 Places',
+      'All 134 Places',
     ]);
 
     // Compact collapsible header menu starts closed with alert count badge
@@ -105,7 +105,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       '每日行程',
       '機票住宿與交通',
       '美食與景點指南',
-      '全部 132 個地點',
+      '全部 134 個地點',
     ]);
 
     // Verify authentic Taiwanese terminology + English proper names appear in rendered Week view
@@ -202,7 +202,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     );
     expect(root.textContent).toContain('2nd Rental Car Pick-Up: Avis Cadillac CT5 (Polin Wang)');
     expect(root.textContent).toContain('5:00 PM');
-    expect(root.textContent).toContain('all 7 reunite at The Reserve at Park MGM & Momofuku');
+    expect(root.textContent).toContain('all 7 reunite at The Reserve at Park MGM & Soho Japanese Restaurant');
     expect(root.textContent).toContain('DO NOT exit at the middle "ARIA" station');
     expect(root.textContent).toContain('Vdara');
     expect(root.textContent).toContain('Level 2 Skybridge');
@@ -248,7 +248,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies and Terrace Pointe Café & Tableau breakfasts, 18 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 132 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies and Terrace Pointe Café & Tableau breakfasts, 18 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 134 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -318,7 +318,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       root.querySelector('[data-dining-reservation="meal-04-tableau"]')?.textContent,
     ).toContain('SF & Amber only');
     expect(
-      root.querySelector('[data-dining-reservation="meal-03-momofuku"]')?.textContent,
+      root.querySelector('[data-dining-reservation="meal-05-soho-japanese"]')?.textContent,
     ).not.toContain('SF & Amber only');
     expect(
       root.querySelector(
@@ -364,14 +364,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       root.querySelector('[data-ticketed-attraction="show-dune-part-three"]')?.textContent,
     ).toContain('僅 SF & Amber');
     expect(
-      root.querySelector('[data-dining-reservation="meal-03-momofuku"]')?.textContent,
+      root.querySelector('[data-dining-reservation="meal-05-soho-japanese"]')?.textContent,
     ).not.toContain('僅 SF & Amber');
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
-    // Switch to Tab 3: Dining & Activity Guides (78 entries across 9 sections)
+    // Switch to Tab 3: Dining & Activity Guides (79 entries across 9 sections)
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(78);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(79);
     expect(root.textContent).toContain('Permanently Closed');
     expect(root.textContent).toContain('12:00 PM');
     expect(root.textContent).toContain('3:00 PM');
@@ -391,9 +391,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#guide-cat-winery')?.click();
     expect(root.querySelectorAll('[data-guide-card]').length).toBe(3);
 
-    // Reset via Clear -> restores all 78 entries
+    // Reset via Clear -> restores all 79 entries
     root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(78);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(79);
 
     // Section filter: Zion & Springdale Confirmed Dining & Meal Plan (Sec 2.1 -> 7 entries)
     root.querySelector<HTMLButtonElement>('#guide-sec-zionDining')?.click();
@@ -413,10 +413,10 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'Springdale Shuttle Stop 5 (Bumbleberry Inn)',
     );
 
-    // Reset via Clear -> Open on Holiday filter shows only verified 'open' venues (58), excluding Jardin, Awakening, TrainTown & Bonrue/Bit & Spur/King's Landing
+    // Reset via Clear -> Open on Holiday filter shows only verified 'open' venues (59), excluding Jardin, Awakening, TrainTown & Bonrue/Bit & Spur/King's Landing
     root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
     root.querySelector<HTMLButtonElement>('#guide-tag-open-on-holiday')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(58);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(59);
     const guidesPanelText = root.querySelector('#panel-guides')?.textContent ?? '';
     expect(guidesPanelText).not.toContain('Permanently Closed');
     expect(guidesPanelText).not.toContain('Closed for Winter');
@@ -439,15 +439,15 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(filteredKoreanCards.length).toBeGreaterThan(0);
     expect(filteredKoreanCards.length).toBeLessThan(15);
 
-    // Switch to Tab 4: All 132 Places Directory
+    // Switch to Tab 4: All 134 Places Directory
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
     const placeCards = root.querySelectorAll('[data-place-card]');
-    expect(placeCards.length).toBe(132);
+    expect(placeCards.length).toBe(134);
 
     const allPlaceMapButtons = Array.from(
       root.querySelectorAll<HTMLAnchorElement>('[data-place-card] a.btn-maps'),
     );
-    expect(allPlaceMapButtons.length).toBe(132);
+    expect(allPlaceMapButtons.length).toBe(134);
     for (const a of allPlaceMapButtons) {
       expect(a.href.startsWith('https://www.google.com/maps/')).toBe(true);
     }
@@ -463,7 +463,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
   });
 
-  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 4 high-consequence open alerts, 13 chronological cutoffs (omitting alert-07 & cutoff-03), and 2026 closures without Google Maps buttons on permanently-closed venues', () => {
+  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 4 high-consequence open alerts, 12 chronological cutoffs (omitting alert-07, cutoff-03 & cancelled cutoff-05-momofuku), and 2026 closures without Google Maps buttons on permanently-closed venues', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -506,10 +506,11 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(allAlertMapText).not.toContain('Jardin');
     expect(allAlertMapText).not.toContain('Awakening');
 
-    // Strictly 13 real chronological cutoffs (cutoff-03 non-cutoff removed; cutoff-11 Muir Woods added)
+    // Strictly 12 real chronological cutoffs (cutoff-03 non-cutoff & cancelled cutoff-05-momofuku removed; cutoff-11 Muir Woods added)
     const cutoffRows = Array.from(dialog?.querySelectorAll<HTMLElement>('[data-cutoff-id]') ?? []);
-    expect(cutoffRows.length).toBe(13);
+    expect(cutoffRows.length).toBe(12);
     expect(dialog?.querySelector('[data-cutoff-id="cutoff-11-muir-woods-parking"]')).not.toBeNull();
+    expect(dialog?.querySelector('[data-cutoff-id="cutoff-05-momofuku"]')).toBeNull();
     expect(dialog?.querySelector('[data-cutoff-id="cutoff-03-zion-nua-window"]')).toBeNull();
 
     const dialogText = dialog?.textContent ?? '';
@@ -804,14 +805,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(root.textContent).not.toContain(banned);
     }
 
-    // Tab 3 (Dining & Sights) & Tab 4 (All 132 Places): all 132 place cards render exact English names in zh-TW
+    // Tab 3 (Dining & Sights) & Tab 4 (All 134 Places): all 134 place cards render exact English names in zh-TW
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
     for (const banned of bannedProperNames) {
       expect(root.textContent).not.toContain(banned);
     }
 
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
-    expect(root.querySelectorAll('[data-place-card]').length).toBe(132);
+    expect(root.querySelectorAll('[data-place-card]').length).toBe(134);
     expect(root.textContent).toContain('Garionban');
     expect(root.textContent).not.toContain('가리온반');
     for (const banned of bannedProperNames) {

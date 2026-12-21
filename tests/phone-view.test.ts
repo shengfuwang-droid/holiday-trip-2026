@@ -9,7 +9,7 @@ import { UI_MODE_STORAGE_KEY, normalizeUiMode } from '../src/ui/ui-mode.ts';
 import { clearMemoryStorageFallback } from '../src/utils/index.ts';
 import { encryptVault } from '../src/vault/index.ts';
 
-const EN_FULL_TAB_LABELS = ['Itinerary', 'Bookings & Transit', 'Dining & Sights', 'All 132 Places'];
+const EN_FULL_TAB_LABELS = ['Itinerary', 'Bookings & Transit', 'Dining & Sights', 'All 134 Places'];
 
 describe('Phone view UI mode (ticket 06)', () => {
   let root: HTMLElement;
@@ -292,7 +292,7 @@ describe('Phone view UI mode (ticket 06)', () => {
       '每日行程',
       '機票住宿與交通',
       '美食與景點指南',
-      '全部 132 個地點',
+      '全部 134 個地點',
     ]);
     expect(root.querySelector('.bottom-tab-bar')?.getAttribute('aria-label')).toBe('主要瀏覽分頁');
 

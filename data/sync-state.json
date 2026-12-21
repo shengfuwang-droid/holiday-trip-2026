@@ -2,24 +2,24 @@
   "schemaVersion": 1,
   "docId": "sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2",
   "title": "Holiday Itinerary: Las Vegas & Zion National Park",
-  "headRevisionId": "270",
-  "docsApiRevisionId": "AIABs5-FJNJ8y3KhjlrgRUrpGlh1rh-XtbKJB5OEl7l0wRrfoBb1uo2cJtq93Dsq2vrpZH6XzigvgCvoYsG6Ne1wj61rKkHl3_k-5M-9YQ",
-  "modifiedTime": "2026-12-20T16:40:25.929Z",
-  "headContentRevisionModifiedTime": "2026-12-20T16:40:25.854Z",
+  "headRevisionId": "296",
+  "docsApiRevisionId": "AIABs5_qgx6EOnjFnuzmgWZN2twwcku0F2jlGUEDqCjLQJIAPeR0pdw6xGF5Fxn0PTKhYJXd7QnD2Y5f7ntV3A2TKx8Qm7ewj1-UcM_YSw",
+  "modifiedTime": "2026-12-21T05:38:42.493Z",
+  "headContentRevisionModifiedTime": "2026-12-21T05:38:42.417Z",
   "tabs": [
     {
       "tabId": "t.0",
       "index": 0,
       "title": "Itinerary: Las Vegas, Zion & Sonoma",
       "headingTitle": "Holiday Itinerary: Las Vegas, Zion National Park & Sonoma",
-      "contentSha256": "77455ce69965247967945c82aaf2a4a3ac6b833e425cf4f4d86c8720d4e13132"
+      "contentSha256": "c1fd0f8ef955d6da17ec1c3982a429018042707346f93b53562568dd5c59d194"
     },
     {
       "tabId": "t.il0qhttz33gs",
       "index": 1,
       "title": "Appendix: Dining & Activity Guides",
       "headingTitle": "Appendix — Dining, Sightseeing & Activity Guides: Las Vegas, Zion & Sonoma",
-      "contentSha256": "4890bac7127f560c28b74cc441ec829c9d3755767386b3b4ccdd2e4cb64f5bec"
+      "contentSha256": "16943d08e4af89bd4f753e7cdeaeec94323e2e9a45b2497fb5c1827062d3bf4a"
     }
   ],
   "unresolvedComments": [],
@@ -33,6 +33,6 @@
     }
   ],
   "syncActiveUntil": "2027-01-03T23:59:59-08:00",
-  "lastCheckedAt": "2026-12-20T17:19:37.041Z",
-  "contentSha256": "5ac443579a246e22aac51ca28acd7578cfc2da146bfec6c109c6bfe1f5fd0e16"
+  "lastCheckedAt": "2026-12-21T06:22:18.603Z",
+  "contentSha256": "d7586d456ff2b37678d157219de84098c6388c7f2b92b5cf948cf1e7ac2e6d7e"
 }
