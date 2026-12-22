@@ -721,21 +721,73 @@ export const UI_LABELS = {
     en: 'Zero-Signal / Airplane Mode — Serving Cached Schedule & Local Vault',
     'zh-TW': '無訊號離線模式啟動中 — 正讀取本機快取行程與離線保險箱',
   },
-  calendarSummaryView: {
-    en: 'Calendar Summary',
-    'zh-TW': '行事曆總覽',
+  threeDayView: {
+    en: '3-Day',
+    'zh-TW': '3 日檢視',
+  },
+  weekSummaryView: {
+    en: 'Week',
+    'zh-TW': '週檢視',
   },
   dayDetailsView: {
-    en: 'Day Details',
+    en: 'Day',
     'zh-TW': '每日詳情',
   },
   backToCalendar: {
-    en: '← Calendar Summary',
-    'zh-TW': '← 行事曆總覽',
+    en: '← Week Summary',
+    'zh-TW': '← 週檢視',
+  },
+  backToThreeDay: {
+    en: '← 3-Day Calendar',
+    'zh-TW': '← 3 日行事曆',
   },
   itineraryViewSwitcherAria: {
     en: 'Itinerary view mode',
-    'zh-TW': '切換行事曆總覽或每日詳情檢視',
+    'zh-TW': '切換 3 日檢視、週檢視或每日詳情',
+  },
+  threeDaySectionAria: {
+    en: '3-Day Calendar time-grid view',
+    'zh-TW': '3 日時間軸行事曆檢視',
+  },
+  threeDayNavAria: {
+    en: '3-Day Calendar navigation',
+    'zh-TW': '3 日行事曆日期切換',
+  },
+  threeDayPrev: {
+    en: '← Prev',
+    'zh-TW': '← 前 3 天',
+  },
+  threeDayNext: {
+    en: 'Next →',
+    'zh-TW': '後 3 天 →',
+  },
+  threeDayToday: {
+    en: 'Today',
+    'zh-TW': '今天',
+  },
+  threeDayExtendedReturn: {
+    en: '✈ Feb 22 Return',
+    'zh-TW': '✈ 2/22 返程',
+  },
+  threeDayAllDayAxis: {
+    en: 'Stay',
+    'zh-TW': '住宿',
+  },
+  threeDayMapsMini: {
+    en: 'Map',
+    'zh-TW': '導航',
+  },
+  threeDayCouplesMini: {
+    en: 'SF & Amber',
+    'zh-TW': '僅 SF & Amber',
+  },
+  threeDaySplitMini: {
+    en: 'Split',
+    'zh-TW': '分組',
+  },
+  threeDayNowLabel: {
+    en: 'Current time (Pacific)',
+    'zh-TW': '目前時間（太平洋時間）',
   },
   calendarSectionAria: {
     en: 'Trip calendar summary by week',

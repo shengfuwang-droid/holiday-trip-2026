@@ -315,6 +315,7 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(menuPanel().hidden).toBe(true);
 
     // Clicking trigger toggles open & closed without losing selected date or view
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
     root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-25')?.click();
     expect(app.getItineraryViewMode()).toBe('day');
 
@@ -370,15 +371,23 @@ describe('Phone view UI mode (ticket 06)', () => {
     expect(menuPanel().hidden).toBe(false);
   });
 
-  it('keeps Week/Day itinerary, unified All (7) with SF & Amber only badges, alerts drawer, and Google Maps links identical in Phone view (tickets 06 & 08)', () => {
+  it('keeps 3-Day/Week/Day itinerary, unified All (7) with SF & Amber only badges, alerts drawer, and Google Maps links identical in Phone view (tickets 06, 08 & 10)', () => {
     localStorage.setItem(UI_MODE_STORAGE_KEY, 'phone');
     const app = mount();
 
-    // Week / Calendar Summary (stacked list in CSS) with Maps actions & ZERO traveler-group filter panels
-    expect(app.getItineraryViewMode()).toBe('week');
+    // Default 3-Day Calendar time-grid view in Phone view with 3 side-by-side columns & Maps links
+    expect(app.getItineraryViewMode()).toBe('3day');
+    expect(root.querySelectorAll('.cal3-day-header').length).toBe(3);
+    expect(root.querySelectorAll('a.cal3-maps-link').length).toBe(3);
     expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
     expect(root.querySelectorAll('.group-chip-rail').length).toBe(0);
     expect(root.querySelectorAll('[id^="group-chip-"]').length).toBe(0);
+    expectSafeLinks();
+    expectNoCardOverNesting();
+
+    // Switch to Week Summary (stacked list in CSS) with Maps actions & ZERO traveler-group filter panels
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
+    expect(app.getItineraryViewMode()).toBe('week');
     expect(root.querySelectorAll('[data-day-plan]').length).toBe(16);
     expect(root.querySelectorAll('.day-plan-summary a.btn-maps').length).toBe(16);
     expect(root.querySelector('[data-day-plan="2026-12-19"]')?.textContent).toContain(

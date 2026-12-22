@@ -12,6 +12,7 @@ import {
   type ItineraryViewMode,
   UI_LABELS,
   buildCalendarSummary,
+  buildThreeDayGridModel,
   formatDayBadge,
   formatLegBadge,
   resolveDayBadgeKind,
@@ -22,6 +23,7 @@ import {
   renderCalendarSummaryView,
   renderItineraryViewSwitcher,
 } from './itinerary-calendar.ts';
+import { renderThreeDayCalendarView } from './itinerary-three-day.ts';
 import {
   renderCouplesOnlyBadge,
   renderGoogleMapsButton,
@@ -43,11 +45,17 @@ export interface ItineraryTabProps {
   readonly placesById: ReadonlyMap<string, Place>;
   readonly locale: Locale;
   readonly viewMode: ItineraryViewMode;
+  readonly lastCalendarMode: '3day' | 'week';
+  readonly threeDayStartIndex: number;
+  readonly todayIso?: string;
+  readonly nowMinutes?: number;
   readonly selectedDate: string;
   readonly vaultCtx: VaultReadContext;
   readonly onSelectViewMode: (mode: ItineraryViewMode) => void;
   readonly onSelectDate: (date: string) => void;
-  readonly onOpenDayFromCalendar: (date: string) => void;
+  readonly onShiftThreeDayWindow: (delta: number) => void;
+  readonly onJumpThreeDayToday: () => void;
+  readonly onOpenDayFromCalendar: (date: string, focusItemId?: string) => void;
 }
 
 function renderBookingStatusBadge(status: BookingStatus, locale: Locale): HTMLElement {
@@ -176,7 +184,17 @@ function renderTimelineItemCard(
 
   const vaultBlock = renderInlineVaultSection(item.vaultItemIds, locale, vaultCtx);
 
-  return el('article', { className: 'editorial-card', id: item.id }, [
+  return el(
+    'article',
+    {
+      className: 'editorial-card',
+      id: `item-${item.id}`,
+      attrs: {
+        tabindex: '-1',
+        'data-timeline-item-id': item.id,
+      },
+    },
+    [
     el('div', { className: 'badge-row' }, topBadges),
     el('h4', { className: 'card-title', text: t(item.title, locale) }),
     item.subtitle ? el('p', { className: 'meta-line', text: t(item.subtitle, locale) }) : null,
@@ -217,27 +235,35 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     placesById,
     locale,
     viewMode,
+    lastCalendarMode,
+    threeDayStartIndex,
+    todayIso,
+    nowMinutes,
     selectedDate,
     vaultCtx,
     onSelectViewMode,
     onSelectDate,
+    onShiftThreeDayWindow,
+    onJumpThreeDayToday,
     onOpenDayFromCalendar,
   } = props;
 
-  // 0. View Mode Switcher (Calendar Summary vs. Day Details)
+  // 0. View Mode Switcher (3-Day Calendar vs. Week Summary vs. Day Details)
   const viewSwitcher = renderItineraryViewSwitcher({
     viewMode,
     locale,
     onSelectViewMode,
   });
 
+  const backLabel =
+    lastCalendarMode === 'week' ? UI_LABELS.backToCalendar : UI_LABELS.backToThreeDay;
   const backToCalendarBtn = el('button', {
     id: 'back-to-calendar',
     className: 'btn',
-    text: t(UI_LABELS.backToCalendar, locale),
+    text: t(backLabel, locale),
     attrs: { type: 'button' },
   });
-  backToCalendarBtn.addEventListener('click', () => onSelectViewMode('week'));
+  backToCalendarBtn.addEventListener('click', () => onSelectViewMode(lastCalendarMode));
   const backToCalendarRow = el('div', { className: 'card-actions' }, [backToCalendarBtn]);
 
   const dayPlans = filtered.dayPlans;
@@ -254,6 +280,30 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     );
   }
 
+  if (viewMode === '3day') {
+    const model = buildThreeDayGridModel(dayPlans, threeDayStartIndex, todayIso, nowMinutes, {
+      legs: dataset.legs,
+      placesById,
+    });
+    const threeDayNode = renderThreeDayCalendarView({
+      model,
+      locale,
+      onShiftWindow: onShiftThreeDayWindow,
+      onJumpToday: onJumpThreeDayToday,
+      onOpenDay: (date) => onOpenDayFromCalendar(date),
+      onOpenItem: (date, itemId) => onOpenDayFromCalendar(date, itemId),
+    });
+    return el(
+      'div',
+      {
+        className: 'view-stack',
+        id: 'panel-itinerary',
+        attrs: { 'data-itinerary-view': '3day' },
+      },
+      [viewSwitcher, threeDayNode],
+    );
+  }
+
   if (viewMode === 'week') {
     const summary = buildCalendarSummary({
       dayPlans,
@@ -266,7 +316,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
       summary,
       locale,
       selectedDate: activeDay.date,
-      onOpenDayDetails: onOpenDayFromCalendar,
+      onOpenDayDetails: (date) => onOpenDayFromCalendar(date),
     });
     return el(
       'div',

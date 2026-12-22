@@ -19,10 +19,21 @@ export interface ItineraryViewSwitcherProps {
 export function renderItineraryViewSwitcher(props: ItineraryViewSwitcherProps): HTMLElement {
   const { viewMode, locale, onSelectViewMode } = props;
 
+  const threeDayBtn = el('button', {
+    id: 'itinerary-view-3day',
+    className: 'btn view-switch-btn',
+    text: t(UI_LABELS.threeDayView, locale),
+    attrs: {
+      type: 'button',
+      'aria-pressed': String(viewMode === '3day'),
+    },
+  });
+  threeDayBtn.addEventListener('click', () => onSelectViewMode('3day'));
+
   const weekBtn = el('button', {
     id: 'itinerary-view-week',
     className: 'btn view-switch-btn',
-    text: t(UI_LABELS.calendarSummaryView, locale),
+    text: t(UI_LABELS.weekSummaryView, locale),
     attrs: {
       type: 'button',
       'aria-pressed': String(viewMode === 'week'),
@@ -50,7 +61,7 @@ export function renderItineraryViewSwitcher(props: ItineraryViewSwitcherProps): 
         'aria-label': t(UI_LABELS.itineraryViewSwitcherAria, locale),
       },
     },
-    [weekBtn, dayBtn],
+    [threeDayBtn, weekBtn, dayBtn],
   );
 }
 

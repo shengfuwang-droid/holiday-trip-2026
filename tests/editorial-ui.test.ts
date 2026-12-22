@@ -20,15 +20,16 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root = el;
   });
 
-  it('Slice 1: renders header utility bar + 4 primary tabs + default Week / Calendar Summary view and toggles EN <-> 繁體中文 (zh-TW) persisted in localStorage', () => {
+  it('Slice 1: renders header utility bar + 4 primary tabs + default 3-Day Calendar view (plus Week & Day switcher) and toggles EN <-> 繁體中文 (zh-TW) persisted in localStorage', () => {
     const app = mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
       vaultEnvelope: encryptedVaultEnvelope,
     });
 
-    expect(app.getItineraryViewMode()).toBe('week');
-    expect(root.querySelector('#itinerary-view-week')?.getAttribute('aria-pressed')).toBe('true');
+    expect(app.getItineraryViewMode()).toBe('3day');
+    expect(root.querySelector('#itinerary-view-3day')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('#itinerary-view-week')?.getAttribute('aria-pressed')).toBe('false');
     expect(root.querySelector('#itinerary-view-day')?.getAttribute('aria-pressed')).toBe('false');
     expect(root.querySelector('.itinerary-view-switcher')?.getAttribute('role')).toBe('group');
 
@@ -79,7 +80,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(langBtn?.closest('#header-menu-panel')).toBe(menuPanel);
     expect(langBtn?.textContent).toBe('繁體中文');
 
-    // Toggle to zh-TW on default Week / Calendar Summary view -> auto-closes menu & returns focus to #btn-header-menu
+    // Toggle to zh-TW on default 3-Day Calendar view -> auto-closes menu & returns focus to #btn-header-menu
     langBtn?.click();
 
     expect(localStorage.getItem('holiday-trip-locale')).toBe('zh-TW');
@@ -92,8 +93,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#header-active-leg')?.textContent).toContain(
       '第一段 · Las Vegas 雙人前導假期 (Wynn)',
     );
-    expect(root.querySelector('#itinerary-view-week')?.textContent).toBe('行事曆總覽');
+    expect(root.querySelector('#itinerary-view-3day')?.textContent).toBe('3 日檢視');
+    expect(root.querySelector('#itinerary-view-week')?.textContent).toBe('週檢視');
     expect(root.querySelector('#itinerary-view-day')?.textContent).toBe('每日詳情');
+    expect(root.querySelector('#cal3-range-heading')?.textContent).toBe('12/19 – 12/21');
+
+    // Switch to Week view in zh-TW and verify week headings & authentic Taiwanese terms
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
+    expect(app.getItineraryViewMode()).toBe('week');
     expect(root.textContent).toContain('第 1 週：12/19');
     expect(root.textContent).toContain('第 2 週：12/20 – 12/26');
     expect(root.textContent).toContain('第 3 週：12/27 – 1/2');
@@ -116,13 +123,13 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('SW Steakhouse');
     expect(root.textContent).not.toContain('永利');
 
-    // Drill down to Day Details in zh-TW -> verifies 第 1 段, 第 1 天, 日期導覽 & ← 行事曆總覽, then return to week view
+    // Drill down to Day Details in zh-TW -> verifies 第 1 段, 第 1 天, 日期導覽 & ← 週檢視, then return to week view
     root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
     expect(app.getItineraryViewMode()).toBe('day');
     expect(root.textContent).toContain('第 1 段');
     expect(root.textContent).toContain('第 1 天');
     expect(root.querySelector('nav[aria-label="日期導覽"]')).not.toBeNull();
-    expect(root.querySelector('#back-to-calendar')?.textContent).toBe('← 行事曆總覽');
+    expect(root.querySelector('#back-to-calendar')?.textContent).toBe('← 週檢視');
     root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
     expect(app.getItineraryViewMode()).toBe('week');
 
@@ -144,7 +151,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       vaultEnvelope: encryptedVaultEnvelope,
     });
 
-    // Always renders all 16 DayPlan summary tiles (including Feb 22, 2027) with ZERO traveler-group filter panels/chips
+    // Fresh mount defaults to 3-Day Calendar with ZERO traveler-group filter panels/chips; switch to Week view to inspect all 16 DayPlan summary tiles
+    expect(app.getItineraryViewMode()).toBe('3day');
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
     expect(app.getItineraryViewMode()).toBe('week');
     expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
     expect(root.querySelectorAll('.group-chip-rail').length).toBe(0);
@@ -636,12 +645,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('WYNN-SYNTH-901');
     expect(root.textContent).toContain(sampleTotal);
 
-    // Zero card over-nesting in Week / Calendar Summary view
+    // Zero card over-nesting in 3-Day Calendar view
     expect(root.querySelectorAll('.sub-panel .sub-panel').length).toBe(0);
     expect(root.querySelectorAll('.editorial-card .editorial-card').length).toBe(0);
 
     // Drill down to Dec 19 Day Details -> reveals inline lodging & flight vault records with max 2 card levels
-    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
+    root.querySelector<HTMLButtonElement>('#cal3-day-2026-12-19')?.click();
     expect(app.getItineraryViewMode()).toBe('day');
     expect(root.querySelectorAll('.sub-panel .sub-panel').length).toBe(0);
     expect(root.querySelectorAll('.editorial-card .editorial-card').length).toBe(0);
@@ -668,7 +677,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.innerHTML).not.toContain('WYNN-SYNTH-901');
   });
 
-  it('Slice 6: translates all tabs, Week Calendar Summary, Day Details, alerts drawer, and unlocked BookingVault into authentic Taiwan Mandarin (zh-TW) and traps Tab focus inside open dialogs', async () => {
+  it('Slice 6: translates all tabs, 3-Day Calendar, Week Summary, Day Details, alerts drawer, and unlocked BookingVault into authentic Taiwan Mandarin (zh-TW) and traps Tab focus inside open dialogs', async () => {
     const testPayload: BookingVaultPayload = {
       schemaVersion: 1,
       generatedAt: '2026-11-28T20:07:46.577Z',
@@ -699,7 +708,8 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       initialLocale: 'zh-TW',
     });
 
-    expect(root.textContent).toContain('行事曆總覽');
+    expect(root.textContent).toContain('3 日檢視');
+    expect(root.textContent).toContain('週檢視');
     expect(root.textContent).toContain('每日詳情');
 
     // Open vault dialog & test Tab focus wrap inside dialog
@@ -734,11 +744,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('訂位代號');
     expect(root.textContent).toContain('電子機票');
     expect(root.textContent).toContain('訂房代號');
-    expect(root.textContent).toContain('飯店');
     expect(root.textContent).toContain('租車');
     expect(root.textContent).toContain('導航');
 
-    // Drill down to Dec 26 Day Details in zh-TW -> verifies 接駁車 & Plus Code
+    // Switch to Week view to verify 飯店 & drill down to Dec 26 Day Details in zh-TW -> verifies 接駁車 & Plus Code
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
+    expect(root.textContent).toContain('飯店');
     root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
     expect(root.textContent).toContain('接駁車');
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
@@ -774,9 +785,16 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       '百樂宮',
     ];
 
-    // Tab 1 (Itinerary — Week Calendar Summary + Day Details): zh-TW UI chrome + English person/venue names
+    // Tab 1 (Itinerary — 3-Day Calendar + Week Summary + Day Details): zh-TW UI chrome + English person/venue names
     expect(root.textContent).toContain('每日行程');
-    expect(root.textContent).toContain('行事曆總覽');
+    expect(root.textContent).toContain('3 日檢視');
+    expect(root.textContent).toContain('Wynn & Encore Las Vegas');
+    for (const banned of bannedProperNames) {
+      expect(root.textContent).not.toContain(banned);
+    }
+
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
+    expect(root.textContent).toContain('週檢視');
     expect(root.textContent).toContain('飯店');
     expect(root.textContent).toContain('Likuan Chen');
     expect(root.textContent).toContain('Wynn & Encore Las Vegas');
@@ -833,7 +851,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     }
   });
 
-  it('Slice 8 (Issue 05): renders Sun–Sat 7-slot week grids with Dec 13–18 padding cells, concise 2–4 line DayPlan summary tiles, verified Google Maps links on all 16 days, top-of-view drill-down focus, session-only view state (always week on reload), and empty-day back button', () => {
+  it('Slice 8 (Issues 05 & 10): renders default 3-Day Calendar + switchable Sun–Sat 7-slot Week Summary grids with Dec 13–18 padding cells, verified Google Maps links on all 16 days, top-of-view drill-down focus, session-only view state (always 3day on reload), and empty-day back button', () => {
     const app = mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -842,7 +860,12 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
 
     const main = root.querySelector<HTMLElement>('#main-view');
     expect(main?.classList.contains('app-main')).toBe(true);
-    expect(main?.getAttribute('data-itinerary-view')).toBe('week');
+    expect(main?.getAttribute('data-itinerary-view')).toBe('3day');
+
+    // Switch to Week Summary via #itinerary-view-week
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
+    expect(app.getItineraryViewMode()).toBe('week');
+    expect(root.querySelector('#main-view')?.getAttribute('data-itinerary-view')).toBe('week');
 
     // 3 Sun–Sat core week sections + 1 separated Extended Return section
     const coreWeekSections = Array.from(
@@ -926,15 +949,16 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(app.getItineraryViewMode()).toBe('day');
     expect(localStorage.getItem('holiday-trip-itinerary-view')).toBeNull();
 
-    // Fresh reload / remount ALWAYS starts back on 'week' (Calendar Summary)
+    // Fresh reload / remount ALWAYS starts back on '3day' (3-Day Calendar)
     const reloadedApp = mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
       vaultEnvelope: encryptedVaultEnvelope,
     });
-    expect(reloadedApp.getItineraryViewMode()).toBe('week');
+    expect(reloadedApp.getItineraryViewMode()).toBe('3day');
 
-    // Drill down & return via #back-to-calendar -> switches back to 'week' and restores focus to #calendar-day-2026-12-25
+    // Switch to Week, drill down & return via #back-to-calendar -> switches back to 'week' and restores focus to #calendar-day-2026-12-25
+    root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
     root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-25')?.click();
     expect(reloadedApp.getItineraryViewMode()).toBe('day');
     root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
@@ -962,7 +986,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     const emptyBackBtn = root.querySelector<HTMLButtonElement>('#back-to-calendar');
     expect(emptyBackBtn).not.toBeNull();
     emptyBackBtn?.click();
-    expect(emptyApp.getItineraryViewMode()).toBe('week');
+    expect(emptyApp.getItineraryViewMode()).toBe('3day');
   });
 });
 

@@ -85,7 +85,7 @@ function renderPrerenderedPreviewMarkup(): PrerenderedDomFragments {
       places,
       vaultEnvelope: encryptedVaultEnvelope,
       initialLocale: 'en',
-      // Static preview always ships the default Full view; hydration then honors a stored 'phone' choice
+      // Static preview always ships the default Full view on deterministic Dec 19–21 without baking a fake Today highlight; live hydration highlights real Pacific today
       initialUiMode: 'full',
       pwaStatusStore: pwaStore,
     });

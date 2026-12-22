@@ -15,8 +15,11 @@ import {
   UI_LABELS,
   filterItineraryByGroup,
   normalizeItineraryViewMode,
+  partitionCoreAndExtendedDays,
+  resolveInitialThreeDayStart,
   safeStorageGetItem,
   safeStorageSetItem,
+  shiftThreeDayWindow,
   t,
 } from '../utils/index.ts';
 import { createAlertsDrawerDialog } from './alerts-drawer.ts';
@@ -65,6 +68,10 @@ export interface MountAppOptions {
   readonly initialItineraryView?: ItineraryViewMode;
   /** Explicit UI mode (e.g. `'full'` for the static pre-render); omitted → per-device stored choice, else `'full'`. */
   readonly initialUiMode?: UiMode;
+  /** Optional Pacific date (`YYYY-MM-DD`) to anchor the default 3-Day Calendar window and Today highlight. */
+  readonly initialTodayDate?: string;
+  /** Optional Pacific minutes from midnight (`0..1439`) to render the Today current-time indicator hairline. */
+  readonly initialNowMinutes?: number;
   readonly pwaStatusStore?: PwaStatusStore;
 }
 
@@ -96,6 +103,18 @@ function persistLocale(locale: Locale): void {
   safeStorageSetItem(LOCALE_STORAGE_KEY, locale);
 }
 
+function prefersReducedMotion(): boolean {
+  try {
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  } catch {
+    return false;
+  }
+}
+
 function scrollWindowTopSafe(): void {
   try {
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
@@ -116,6 +135,10 @@ export function mountHolidayTripApp(
   const pwaStore: PwaStatusStore = options.pwaStatusStore ?? createPwaStatusStore();
   const placesById: ReadonlyMap<string, Place> = new Map(places.map((p) => [p.id, p]));
   const allItinerary = filterItineraryByGroup(dataset, 'all');
+  const { coreDays } = partitionCoreAndExtendedDays(allItinerary.dayPlans);
+
+  const todayIso = options.initialTodayDate;
+  const nowMinutes = options.initialNowMinutes;
 
   let locale: Locale = readPersistedLocale(options.initialLocale);
   let activeTab: MainTabId = 'itinerary';
@@ -124,11 +147,16 @@ export function mountHolidayTripApp(
     options.initialUiMode !== undefined
       ? normalizeUiMode(options.initialUiMode)
       : readPersistedUiMode();
-  // Fresh mounts/reloads always open on the default 'week' (Calendar Summary) home view; in-memory state preserves active view across tabs
+  // Fresh mounts/reloads open on the default '3day' (3-Day Calendar) home view; in-memory state preserves active view across tabs
   let itineraryViewMode: ItineraryViewMode = normalizeItineraryViewMode(
     options.initialItineraryView,
   );
-  let selectedDate: string = allItinerary.dayPlans[0]?.date ?? '2026-12-19';
+  let lastCalendarMode: '3day' | 'week' = itineraryViewMode === 'week' ? 'week' : '3day';
+  let threeDayStartIndex: number = resolveInitialThreeDayStart(coreDays, todayIso);
+  let selectedDate: string =
+    todayIso && coreDays.some((d) => d.date === todayIso)
+      ? todayIso
+      : (coreDays[threeDayStartIndex]?.date ?? allItinerary.dayPlans[0]?.date ?? '2026-12-19');
 
   let headerMenuOpen = false;
   let activeHeaderMenu: HeaderMenuHandle | null = null;
@@ -209,32 +237,110 @@ export function mountHolidayTripApp(
     render();
   }
 
+  function shiftThreeDay(delta: number): void {
+    const next = shiftThreeDayWindow(threeDayStartIndex, delta, coreDays.length);
+    threeDayStartIndex = next.startIndex;
+    const windowFirst = coreDays[threeDayStartIndex];
+    if (windowFirst) {
+      selectedDate = windowFirst.date;
+    }
+    render();
+  }
+
+  function jumpThreeDayToday(): void {
+    threeDayStartIndex = resolveInitialThreeDayStart(coreDays, todayIso);
+    const windowFirst = coreDays[threeDayStartIndex];
+    if (todayIso && coreDays.some((d) => d.date === todayIso)) {
+      selectedDate = todayIso;
+    } else if (windowFirst) {
+      selectedDate = windowFirst.date;
+    }
+    render();
+  }
+
   function setItineraryViewMode(mode: ItineraryViewMode): void {
     const previous = itineraryViewMode;
+    const returningFromExtended =
+      mode === '3day' && !coreDays.some((day) => day.date === selectedDate);
+
+    if (mode === '3day') {
+      const selectedCoreIdx = coreDays.findIndex((day) => day.date === selectedDate);
+      if (selectedCoreIdx >= 0) {
+        if (
+          selectedCoreIdx < threeDayStartIndex ||
+          selectedCoreIdx > threeDayStartIndex + 2
+        ) {
+          threeDayStartIndex = resolveInitialThreeDayStart(coreDays, selectedDate);
+        }
+      } else {
+        const windowFirst = coreDays[threeDayStartIndex];
+        if (windowFirst) {
+          selectedDate = windowFirst.date;
+        }
+      }
+    }
+
     itineraryViewMode = mode;
+    if (mode === '3day' || mode === 'week') {
+      lastCalendarMode = mode;
+    }
     render();
     if (previous === 'day' && mode === 'week') {
-      const openDayBtn = root.querySelector<HTMLButtonElement>(`#calendar-day-${selectedDate}`);
-      openDayBtn?.focus({ preventScroll: true });
+      const openDayBtn = root.ownerDocument.getElementById(`calendar-day-${selectedDate}`);
+      if (openDayBtn && root.contains(openDayBtn)) {
+        openDayBtn.focus({ preventScroll: true });
+      }
+    } else if (previous === 'day' && mode === '3day') {
+      const focusTargetId = returningFromExtended
+        ? 'cal3-extended-return'
+        : `cal3-day-${selectedDate}`;
+      const focusTarget = root.ownerDocument.getElementById(focusTargetId);
+      if (focusTarget && root.contains(focusTarget)) {
+        focusTarget.focus({ preventScroll: true });
+      }
     }
   }
 
-  function openDayFromCalendar(date: string): void {
+  function openDayFromCalendar(date: string, focusItemId?: string): void {
+    if (itineraryViewMode === '3day' || itineraryViewMode === 'week') {
+      lastCalendarMode = itineraryViewMode;
+    }
     selectedDate = date;
     itineraryViewMode = 'day';
     render();
+
+    if (focusItemId) {
+      const targetCard = root.ownerDocument.getElementById(`item-${focusItemId}`);
+      if (targetCard && root.contains(targetCard)) {
+        try {
+          if (typeof targetCard.scrollIntoView === 'function') {
+            targetCard.scrollIntoView({
+              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+              block: 'center',
+            });
+          }
+        } catch {
+          // Ignore in non-scrolling test environments
+        }
+        targetCard.focus({ preventScroll: true });
+        return;
+      }
+    }
+
     scrollWindowTopSafe();
-    const activeDayPill = root.querySelector<HTMLElement>(`#day-pill-${date}`);
+    const activeDayPill = root.ownerDocument.getElementById(`day-pill-${date}`);
     try {
-      if (activeDayPill && typeof activeDayPill.scrollIntoView === 'function') {
+      if (activeDayPill && root.contains(activeDayPill) && typeof activeDayPill.scrollIntoView === 'function') {
         activeDayPill.scrollIntoView({ block: 'nearest', inline: 'center' });
       }
     } catch {
       // Ignore in non-scrolling test environments
     }
     scrollWindowTopSafe();
-    const backBtn = root.querySelector<HTMLButtonElement>('#back-to-calendar');
-    backBtn?.focus({ preventScroll: true });
+    const backBtn = root.ownerDocument.getElementById('back-to-calendar');
+    if (backBtn && root.contains(backBtn)) {
+      backBtn.focus({ preventScroll: true });
+    }
   }
 
   function setTab(tab: MainTabId): void {
@@ -411,10 +517,16 @@ export function mountHolidayTripApp(
         placesById,
         locale,
         viewMode: itineraryViewMode,
+        lastCalendarMode,
+        threeDayStartIndex,
+        todayIso,
+        nowMinutes,
         selectedDate,
         vaultCtx,
         onSelectViewMode: setItineraryViewMode,
         onSelectDate: setDate,
+        onShiftThreeDayWindow: shiftThreeDay,
+        onJumpThreeDayToday: jumpThreeDayToday,
         onOpenDayFromCalendar: openDayFromCalendar,
       });
     } else if (activeTab === 'bookings') {

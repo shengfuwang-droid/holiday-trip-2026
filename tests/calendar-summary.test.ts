@@ -18,11 +18,12 @@ import { validateStaticTextContent } from '../src/validation/index.ts';
 const placesById: ReadonlyMap<string, Place> = new Map(places.map((p) => [p.id, p]));
 
 describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', () => {
-  it('normalizes ItineraryViewMode safely, defaulting unknown or missing values to week', () => {
-    expect(normalizeItineraryViewMode(undefined)).toBe('week');
-    expect(normalizeItineraryViewMode(null)).toBe('week');
-    expect(normalizeItineraryViewMode('')).toBe('week');
-    expect(normalizeItineraryViewMode('month')).toBe('week');
+  it('normalizes ItineraryViewMode safely, defaulting unknown or missing values to 3day', () => {
+    expect(normalizeItineraryViewMode(undefined)).toBe('3day');
+    expect(normalizeItineraryViewMode(null)).toBe('3day');
+    expect(normalizeItineraryViewMode('')).toBe('3day');
+    expect(normalizeItineraryViewMode('month')).toBe('3day');
+    expect(normalizeItineraryViewMode('3day')).toBe('3day');
     expect(normalizeItineraryViewMode('week')).toBe('week');
     expect(normalizeItineraryViewMode('day')).toBe('day');
   });

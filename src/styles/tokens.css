@@ -51,6 +51,18 @@
   --wash-sonoma: #f3f8f5;
   --wash-bay: #f3f7f9;
 
+  /* 3-Day Time-Grid Event Surface Washes (>13:1 contrast against --ink-primary, zero colored borders) */
+  --cal-flight-bg: #e7f0f5;
+  --cal-transit-bg: #f3ece0;
+  --cal-lodging-bg: #e6f0ea;
+  --cal-meal-bg: #f8ebe0;
+  --cal-activity-bg: #f4eed8;
+  --cal-alert-bg: #f9e3e2;
+
+  /* 3-Day Time-Grid Layout Dimensions */
+  --cal3-gutter-width: 2.85rem;
+  --cal3-hour-height: 4.5rem;
+
   /* Neutral Hairlines & Subtle Tactile Elevation */
   --border-subtle: rgba(31, 29, 26, 0.12);
   --border-strong: rgba(31, 29, 26, 0.24);

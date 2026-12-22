@@ -55,5 +55,10 @@ The default editorial layout (`UiMode = 'full'`) featuring the top header (stati
 _Avoid_: Desktop mode, classic view, web view
 
 **Phone view**:
-The opt-in, phone-optimized layout (`UiMode = 'phone'`) featuring a slim static single-row header (`<= 96px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), fixed thumb-reachable bottom tab bar (`nav.bottom-tab-bar`), horizontally scrollable day-picker and leg-jump rails, unified `All (7)` stacked `DayPlan` summary list (with `SF & Amber only` / `僅 SF & Amber` badges on Dec 19–21), full-width Google Maps buttons, and a centered `30rem` column on wide screens — with 100% feature parity to Full view.
+The opt-in, phone-optimized layout (`UiMode = 'phone'`) featuring a slim static single-row header (`<= 96px`) with the shared collapsible `☰ Menu` dropdown (`#btn-header-menu`), fixed thumb-reachable bottom tab bar (`nav.bottom-tab-bar`), horizontally scrollable day-picker and leg-jump rails, 3-column Google Calendar–style 3-Day time-grid (default) plus stacked `DayPlan` Week summary list (with `SF & Amber only` / `僅 SF & Amber` badges on Dec 19–21), full-width Google Maps buttons, and a centered `30rem` column on wide screens — with 100% feature parity to Full view.
 _Avoid_: Mobile mode, compact view, mini app, responsive view
+
+**ItineraryViewMode**:
+The session-only itinerary presentation mode (`'3day' | 'week' | 'day'`, never persisted to `localStorage`) controlled by the 3-option `role="group"` view switcher (`#itinerary-view-3day`, `#itinerary-view-week`, `#itinerary-view-day`). Fresh mounts default to **`'3day'`** (the Google Calendar–style **3-Day Calendar** time-grid anchored to today's Pacific date when within `2026-12-19` – `2027-01-02`, or `Dec 19–21` outside the trip window), with side-by-side hourly overlap packing, overnight All-Day strip + verified Google Maps links, and direct event drill-down to `#item-<id>` in **Day Details** (`'day'`).
+_Avoid_: Schedule tab, timeline mode, calendar filter
+

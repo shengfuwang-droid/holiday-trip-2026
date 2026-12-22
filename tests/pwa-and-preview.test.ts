@@ -525,12 +525,11 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
       throw new Error('Expected pre-rendered #app root');
     }
     expect(appRoot.querySelectorAll('.app-shell').length).toBe(1);
-    expect(appRoot.getAttribute('data-itinerary-view')).toBe('week');
-    expect(appRoot.querySelectorAll('[data-day-plan]').length).toBe(16);
-    expect(appRoot.textContent).toContain('Week 1: Dec 19');
-    expect(appRoot.textContent).toContain('Week 2: Dec 20 – Dec 26');
-    expect(appRoot.textContent).toContain('Week 3: Dec 27 – Jan 2');
-    expect(appRoot.textContent).toContain('Extended Return');
+    expect(appRoot.getAttribute('data-itinerary-view')).toBe('3day');
+    expect(appRoot.querySelectorAll('.cal3-day-header').length).toBe(3);
+    expect(appRoot.querySelectorAll('.cal3-day-header[data-today="true"]').length).toBe(0);
+    expect(appRoot.textContent).toContain('Dec 19 – Dec 21');
+    expect(appRoot.textContent).toContain('Feb 22 Return');
 
     const store = createPwaStatusStore({ initialOnline: true, initialCachedReady: true });
     try {
@@ -539,17 +538,23 @@ describe('Slice 4: Standalone Single-File HTML Preview Export & End-to-End Build
         places,
         vaultEnvelope: encryptedVaultEnvelope,
         initialLocale: 'en',
+        initialTodayDate: '2026-12-19',
         pwaStatusStore: store,
       });
       expect(controller.isVaultUnlocked()).toBe(false);
-      expect(controller.getItineraryViewMode()).toBe('week');
+      expect(controller.getItineraryViewMode()).toBe('3day');
       expect(appRoot.querySelectorAll('.app-shell').length).toBe(1);
       expect(appRoot.querySelectorAll('.site-header').length).toBe(1);
       expect(appRoot.querySelectorAll('.site-footer').length).toBe(1);
       expect(appRoot.querySelectorAll('dialog').length).toBe(2);
+      expect(appRoot.querySelectorAll('.cal3-day-header').length).toBe(3);
+      expect(appRoot.querySelectorAll('a.cal3-maps-link').length).toBe(3);
+
+      // Switch to Week Summary and verify every DayPlan summary tile has a verified Google Maps link + drill-down button
+      appRoot.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
+      expect(controller.getItineraryViewMode()).toBe('week');
       expect(appRoot.querySelectorAll('[data-day-plan]').length).toBe(16);
 
-      // Verify every DayPlan summary tile in Week / Calendar Summary has a verified Google Maps link + drill-down button
       for (const day of tripDataset.dayPlans) {
         const summaryTile = appRoot.querySelector<HTMLElement>(`[data-day-plan="${day.date}"]`);
         expect(summaryTile).not.toBeNull();
@@ -778,6 +783,16 @@ describe('Slice 6: Sandboxed <iframe sandbox="allow-scripts"> Hardening Seam', (
         }
       };
 
+      assertSafeExternalAnchors();
+      expect(app2.getItineraryViewMode()).toBe('3day');
+      root.querySelector<HTMLButtonElement>('#cal3-day-2026-12-19')?.click();
+      expect(app2.getItineraryViewMode()).toBe('day');
+      assertSafeExternalAnchors();
+      root.querySelector<HTMLButtonElement>('#back-to-calendar')?.click();
+      expect(app2.getItineraryViewMode()).toBe('3day');
+
+      root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
+      expect(app2.getItineraryViewMode()).toBe('week');
       assertSafeExternalAnchors();
       root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-19')?.click();
       expect(app2.getItineraryViewMode()).toBe('day');

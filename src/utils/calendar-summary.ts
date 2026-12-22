@@ -12,15 +12,6 @@ import type {
 } from '../types/index.ts';
 import { CALENDAR_WEEKDAY_LABELS, UI_LABELS, formatWeekHeading } from './i18n.ts';
 
-export type ItineraryViewMode = 'week' | 'day';
-
-export function normalizeItineraryViewMode(value: unknown): ItineraryViewMode {
-  if (value === 'day') {
-    return 'day';
-  }
-  return 'week';
-}
-
 export type CalendarRegionTone = 'vegas' | 'zion' | 'page' | 'bay' | 'sonoma';
 
 export type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
