@@ -96,7 +96,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(tripDataset.diningPlan.length).toBe(18);
     expect(tripDataset.ticketedAttractions.length).toBe(5);
     expect(tripDataset.guideSections.length).toBe(9);
-    expect(tripDataset.guideEntries.length).toBe(79);
+    expect(tripDataset.guideEntries.length).toBe(74);
     expect(tripDataset.actionAlerts.length).toBe(4);
     expect(tripDataset.actionAlerts.map((a) => a.id)).toEqual([
       'alert-02-second-vehicle-flights-nua-id',
@@ -213,12 +213,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 296 (2026-12-21T05:38:42.493Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Soho Japanese Restaurant Dec 21 5:30 PM welcome dinner (+ La La Noodle fallback), updated Smoke-Free Dining Route Map, confirmed Wynn breakfasts, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 302 (2026-12-22T05:37:28.711Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Soho Japanese Restaurant Dec 21 visited review note, 5 non-authentic Asian guides removed (74 guides), updated Smoke-Free Dining Route Map, confirmed Wynn breakfasts, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('296');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-21T05:38:42.493Z');
+    expect(syncStateBaseline.headRevisionId).toBe('302');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-22T05:37:28.711Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
@@ -233,13 +233,20 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(sohoBooking?.date).toBe('2026-12-21');
     expect(sohoBooking?.timeLabel).toBe('5:30 PM PT');
     expect(sohoBooking?.placeId).toBe('soho-japanese-restaurant');
-    expect(sohoBooking?.backupPlaceIds).toEqual(['la-la-noodle-park-mgm']);
+    expect(sohoBooking?.backupPlaceIds).toEqual([]);
+    expect(sohoBooking?.publicNotes.en).toContain('not authentic Japanese');
+    expect(sohoBooking?.publicNotes['zh-TW']).toContain('非道地日本料理');
     expect(sohoBooking?.vaultItemId).toBe('vault-meal-soho');
     expect(tripDataset.diningPlan.some((m) => m.id === 'meal-03-momofuku')).toBe(false);
-    const sohoGuide = tripDataset.guideEntries.find((g) => g.id === 'guide-strip-soho');
-    expect(sohoGuide?.categoryLabel.en).toContain('5:30 PM');
-    const momofukuGuide = tripDataset.guideEntries.find((g) => g.id === 'guide-strip-momofuku');
-    expect(momofukuGuide?.categoryLabel.en).not.toContain('Booked');
+    for (const removedGuideId of [
+      'guide-strip-soho',
+      'guide-strip-momofuku',
+      'guide-strip-sushisamba',
+      'guide-strip-morimoto',
+      'guide-korean-nalsso',
+    ]) {
+      expect(tripDataset.guideEntries.some((g) => g.id === removedGuideId)).toBe(false);
+    }
 
     const terracePointeBooking = tripDataset.diningPlan.find(
       (m) => m.id === 'meal-02-terrace-pointe-cafe',

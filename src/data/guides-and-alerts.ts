@@ -67,8 +67,8 @@ export const guideSections: readonly GuideSectionMeta[] = [
       'zh-TW': 'Las Vegas Strip 與市區美食精選（亞洲料理、義式、日料、牛排與早午餐）',
     },
     intro: {
-      en: 'Confirmed Las Vegas group meals (Soho Japanese Restaurant, 1228 Main, Din Tai Fung & Blossom) alongside Asian, Taiwanese, Italian, Japanese, steakhouse & brunch picks for 7 guests.',
-      'zh-TW': '彙整 Las Vegas 已訂位聚餐（Soho Japanese Restaurant、1228 Main、Din Tai Fung、Blossom）以及亞洲、台式、義式、日料、牛排與早午餐精選，適合 7 人彈性安排。',
+      en: 'Confirmed Las Vegas group meals (1228 Main, Din Tai Fung & Blossom) alongside authentic Asian, Taiwanese, Italian, Japanese, steakhouse & brunch picks for 7 guests.',
+      'zh-TW': '彙整 Las Vegas 已訂位聚餐（1228 Main、Din Tai Fung、Blossom）以及道地亞洲、台式、義式、日料、牛排與早午餐精選，適合 7 人彈性安排。',
     },
     regionFilter: 'las-vegas',
   },
@@ -677,53 +677,6 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
   {
-    id: 'guide-strip-soho',
-    sectionId: 'vegasStripValleyDining',
-    placeId: 'soho-japanese-restaurant',
-    categoryLabel: {
-      en: '✓ Booked: Mon, Dec 21 • 5:30 PM · Japanese',
-      'zh-TW': '✓ 已訂位：12/21（一）17:30 · 日式料理',
-    },
-    bestForLabel: {
-      en: 'SW Off-Strip (7377 S Jones #116) · Welcome Dinner (7)',
-      'zh-TW': 'SW Off-Strip（7377 S Jones #116）· 全家 7 人迎賓晚餐',
-    },
-    distanceOrHoursLabel: {
-      en: 'Calm 100% smoke-free (~12 min from Avis / ~14 min from Park MGM) · Mon–Sat 12–9:30 PM',
-      'zh-TW': '安靜 100% 無菸（距 Avis 約 12 分鐘／距 Park MGM 約 14 分鐘）· 週一至六 12:00–21:30',
-    },
-    ratingLabel: '4.8★ Google',
-    priceTier: '$$$',
-    highlights: {
-      en: 'Confirmed OpenTable for 7 guests • (702) 776-7778 (15-min grace). Calm, 100% smoke-free off-Strip Japanese with free parking; high-grade nigiri/sashimi plus mild salmon/chicken teriyaki bentos, chicken katsu, Alaskan cod & miso soup (unlock BookingVault for confirmation code).',
-      'zh-TW': '已確認 OpenTable 7 人訂位 • (702) 776-7778（保留 15 分鐘）。安靜且 100% 無菸的 Off-Strip 日式餐廳附免費停車，供應頂級握壽司／生魚片及清淡鮭魚／雞肉照燒便當、炸雞排、阿拉斯加銀鱈與味噌湯（訂位代號請見預訂保險箱）。',
-    },
-  },
-  {
-    id: 'guide-strip-momofuku',
-    sectionId: 'vegasStripValleyDining',
-    placeId: 'momofuku-las-vegas',
-    categoryLabel: {
-      en: 'Asian-American · Strip Dining Guide',
-      'zh-TW': '創意亞美料理 · Las Vegas Strip 精選',
-    },
-    bestForLabel: {
-      en: 'The Cosmopolitan (Blvd L2) · Group-Friendly Strip Flagship',
-      'zh-TW': 'The Cosmopolitan 二樓 · 熱鬧團體旗艦餐廳',
-    },
-    distanceOrHoursLabel: {
-      en: 'Free ARIA Express Tram to Bellagio / Vdara → indoor Level 2 Skybridge (0% casino exposure) · Daily',
-      'zh-TW': '自 Park MGM 搭免費電車直達 Bellagio / Vdara → 經 Vdara Level 2 Skybridge 直達二樓（0% 賭場暴露）',
-    },
-    ratingLabel: '4.4★ Google / 4.1★ Yelp',
-    priceTier: '$$$',
-    highlights: {
-      en: "David Chang's lively group-friendly Strip flagship (~8–10 min walk/tram from Park MGM). Pork belly buns, ramen, crispy Brussels sprouts & family-style sharing plates.",
-      'zh-TW':
-        '名廚 David Chang 人氣旗艦餐廳（距 Park MGM 步行／電車約 8–10 分鐘）；招牌刈包、拉麵、酥脆抱子甘藍與大盤分享料理。',
-    },
-  },
-  {
     id: 'guide-strip-blossom',
     sectionId: 'vegasStripValleyDining',
     placeId: 'blossom-aria',
@@ -817,20 +770,6 @@ export const guideEntries: readonly GuideEntry[] = [
     },
   },
   {
-    id: 'guide-strip-sushisamba',
-    sectionId: 'vegasStripValleyDining',
-    placeId: 'sushisamba-las-vegas',
-    categoryLabel: { en: 'Japanese-Brazilian-Peruvian', 'zh-TW': '日巴秘魯創意融合料理' },
-    bestForLabel: { en: 'Palazzo Shoppes · Kids Menu', 'zh-TW': 'The Palazzo 禁菸商場 · 附兒童菜單' },
-    distanceOrHoursLabel: { en: 'Grand Canal Shoppes · Daily from 11:30 AM', 'zh-TW': '每日 11:30 起營業' },
-    ratingLabel: '4.5★ Google',
-    priceTier: '$$$',
-    highlights: {
-      en: "3D tree-canopy dining room with kids' menu (mild sushi, chicken katsu, sliders), A5 Wagyu gyoza & robata.",
-      'zh-TW': '吸睛樹冠造型空間，提供不辣兒童壽司與炸雞排套餐，大人可享 A5 和牛煎餃與爐端燒。',
-    },
-  },
-  {
     id: 'guide-strip-osaka',
     sectionId: 'vegasStripValleyDining',
     placeId: 'osaka-japanese-bistro',
@@ -842,20 +781,6 @@ export const guideEntries: readonly GuideEntry[] = [
     highlights: {
       en: '1967 local legend with interactive teppanyaki chefs and sunken tatami rooms for groups of 7.',
       'zh-TW': '1967 年開業至今的在地名店，主廚桌邊花式鐵板燒互動十足，亦可預約 7 人榻榻米包廂。',
-    },
-  },
-  {
-    id: 'guide-strip-morimoto',
-    sectionId: 'vegasStripValleyDining',
-    placeId: 'morimoto-las-vegas',
-    categoryLabel: { en: 'Japanese · Iron Chef Flagship', 'zh-TW': 'Iron Chef 旗艦現代日料' },
-    bestForLabel: { en: 'MGM Grand · Kid-Friendly Ramen/Tempura', 'zh-TW': 'MGM Grand · 拉麵天婦羅與銀鱈' },
-    distanceOrHoursLabel: { en: 'MGM Grand · Nightly from 5:00 PM', 'zh-TW': '每晚 17:00 起營業' },
-    ratingLabel: '4.5★ Google',
-    priceTier: '$$$',
-    highlights: {
-      en: 'Redesigned room serving kid-friendly ramen, skewers & tempura alongside signature braised black cod.',
-      'zh-TW': '全新改裝空間，提供孩童喜愛的拉麵、炸蝦天婦羅及招牌西京燒銀鱈。',
     },
   },
   {
@@ -1098,21 +1023,6 @@ export const guideEntries: readonly GuideEntry[] = [
     highlights: {
       en: 'Famed marinated USDA Prime short ribs grilled tableside in brick-and-wood booths.',
       'zh-TW': '招牌醬醃牛小排軟嫩甘甜深受大人小孩喜愛，建議訂 17:00 避開晚間排隊與音樂音量。',
-    },
-  },
-  {
-    id: 'guide-korean-nalsso',
-    sectionId: 'vegasKoreanDining',
-    placeId: 'nalsso-kbbq-and-sushi',
-    categoryLabel: { en: 'Well-Ventilated AYCE KBBQ + Sushi', 'zh-TW': '排風良好韓式燒肉＋壽司吃到飽' },
-    koreanSubcategory: 'smokeless-kbbq',
-    bestForLabel: { en: 'Wide Aisles · BBQ + Kids Sushi', 'zh-TW': '走道寬敞附兒童椅 · 燒肉壽司一次滿足' },
-    distanceOrHoursLabel: { en: '4480 Spring Mtn #300 · Daily from 11:30 AM', 'zh-TW': '每日 11:30 起營業' },
-    ratingLabel: '4.8★ Google',
-    priceTier: '$$',
-    highlights: {
-      en: 'Spacious well-ventilated dining room pairing Korean BBQ meats with sushi rolls and appetizers.',
-      'zh-TW': '空間寬敞明亮且抽風強勁，同時供應韓式烤肉與多款熟食壽司卷。',
     },
   },
   {

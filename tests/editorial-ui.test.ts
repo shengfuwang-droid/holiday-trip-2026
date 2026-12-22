@@ -378,9 +378,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
-    // Switch to Tab 3: Dining & Activity Guides (79 entries across 9 sections)
+    // Switch to Tab 3: Dining & Activity Guides (74 entries across 9 sections after rev 302 guide cleanup)
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(79);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(74);
     expect(root.textContent).toContain('Permanently Closed');
     expect(root.textContent).toContain('12:00 PM');
     expect(root.textContent).toContain('3:00 PM');
@@ -400,9 +400,9 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     root.querySelector<HTMLButtonElement>('#guide-cat-winery')?.click();
     expect(root.querySelectorAll('[data-guide-card]').length).toBe(3);
 
-    // Reset via Clear -> restores all 79 entries
+    // Reset via Clear -> restores all 74 entries
     root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(79);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(74);
 
     // Section filter: Zion & Springdale Confirmed Dining & Meal Plan (Sec 2.1 -> 7 entries)
     root.querySelector<HTMLButtonElement>('#guide-sec-zionDining')?.click();
@@ -422,10 +422,10 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'Springdale Shuttle Stop 5 (Bumbleberry Inn)',
     );
 
-    // Reset via Clear -> Open on Holiday filter shows only verified 'open' venues (59), excluding Jardin, Awakening, TrainTown & Bonrue/Bit & Spur/King's Landing
+    // Reset via Clear -> Open on Holiday filter shows only verified 'open' venues (54), excluding Jardin, Awakening, TrainTown & Bonrue/Bit & Spur/King's Landing
     root.querySelector<HTMLButtonElement>('#guides-search-clear')?.click();
     root.querySelector<HTMLButtonElement>('#guide-tag-open-on-holiday')?.click();
-    expect(root.querySelectorAll('[data-guide-card]').length).toBe(59);
+    expect(root.querySelectorAll('[data-guide-card]').length).toBe(54);
     const guidesPanelText = root.querySelector('#panel-guides')?.textContent ?? '';
     expect(guidesPanelText).not.toContain('Permanently Closed');
     expect(guidesPanelText).not.toContain('Closed for Winter');

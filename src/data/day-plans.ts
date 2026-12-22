@@ -286,8 +286,8 @@ export const dayPlans: readonly DayPlan[] = [
         'zh-TW': '09:00 異動期限：週二 1228 Main 早餐如需調整請於 24 小時前通知。',
       },
       {
-        en: "Split Arrival & 5:30 PM Soho Dinner Plan (~25–35 min faster): Around 4:30 PM, Shengfu drives solo from Park MGM to LAS T1 to pick up Likuan, Meiyin, Enyu, PJ + luggage → Park MGM (~5:05–5:15 PM) → ~14 min to Soho; Polin rides rental shuttle light to Avis (5:00 PM Cadillac CT5 pickup; bring physical license & card) → ~12 min straight to Soho. Call (702) 776-7778 if >15 min late (heavy WN #4257 delay fallback: 100% smoke-free La La Noodle at Park MGM, (702) 730-7025).",
-        'zh-TW': '分流接機與 17:30 Soho 晚餐計畫（省約 25–35 分鐘）：Shengfu 約 16:30 獨自開車前往 LAS Terminal 1 接 Likuan Chen、Meiyin、Enyu、PJ 與行李直奔 Park MGM（約 17:05–17:15）後開約 14 分鐘至 Soho；Polin 輕裝搭租車接駁車赴 Avis（17:00 領取預付 Cadillac CT5，備妥實體駕照與信用卡）後開約 12 分鐘直達餐廳。逾 15 分鐘請致電 (702) 776-7778（若 WN #4257 大幅延誤，改至 Park MGM 館內全禁菸 La La Noodle，電話 (702) 730-7025）。',
+        en: "Split Arrival & 5:30 PM Soho Dinner Plan (~25–35 min faster): Around 4:30 PM, Shengfu drives solo from Park MGM to LAS T1 to pick up Likuan, Meiyin, Enyu, PJ + luggage → Park MGM (~5:05–5:15 PM) → ~14 min to Soho; Polin rides rental shuttle light to Avis (5:00 PM Cadillac CT5 pickup; bring physical license & card) → ~12 min straight to Soho. Visited Dec 21 — not authentic Japanese (do not repeat; stick to authentic Asian restaurants only for the rest of the trip).",
+        'zh-TW': '分流接機與 17:30 Soho 晚餐計畫（省約 25–35 分鐘）：Shengfu 約 16:30 獨自開車前往 LAS Terminal 1 接 Likuan Chen、Meiyin、Enyu、PJ 與行李直奔 Park MGM（約 17:05–17:15）後開約 14 分鐘至 Soho；Polin 輕裝搭租車接駁車赴 Avis（17:00 領取預付 Cadillac CT5，備妥實體駕照與信用卡）後開約 12 分鐘直達餐廳。12/21 實際用餐心得：非道地日本料理，未來不再二訪，剩餘行程改以道地亞洲餐廳為主。',
       },
     ],
     items: [
@@ -434,11 +434,11 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '全家團圓迎賓晚餐：Soho Japanese Restaurant（7 位）',
         },
         summary: {
-          en: '7377 S Jones Blvd, Suite 116 • (702) 776-7778 • Confirmed OpenTable for 7 (15-min grace; replaces cancelled Momofuku). Calm, 100% smoke-free off-Strip dinner finishing well before 8:00 PM PT (11:00 PM ET). Split transit: Shengfu brings family from LAS T1 → Park MGM (~5:05–5:15 PM) → ~14 min to Soho; Polin drives Avis CT5 from 5:00 PM pickup → ~12 min straight to Soho. Heavy flight delay fallback: 100% smoke-free La La Noodle inside Park MGM, (702) 730-7025.',
-          'zh-TW': '地址 7377 S Jones Blvd, Suite 116 • (702) 776-7778 • 已確認 OpenTable 7 人訂位（保留 15 分鐘；取代已取消的 Momofuku）。安靜且 100% 無菸的 Off-Strip 日式晚餐，可於美西 20:00（Tampa 家人美東 23:00）前輕鬆完餐。分流接駁：Shengfu 自 LAS T1 接家人回 Park MGM（約 17:05–17:15）後開約 14 分鐘抵達；Polin 17:00 於 Avis 領取 Cadillac CT5 後開約 12 分鐘直達餐廳。若 WN #4257 大幅延誤，改至 Park MGM 館內 100% 無菸 La La Noodle（(702) 730-7025）。訂位代號請見保險箱。',
+          en: '7377 S Jones Blvd, Suite 116 • (702) 776-7778 • Confirmed OpenTable for 7 (15-min grace; replaces cancelled Momofuku). Calm, 100% smoke-free off-Strip dinner finishing well before 8:00 PM PT (11:00 PM ET). Split transit: Shengfu brings family from LAS T1 → Park MGM (~5:05–5:15 PM) → ~14 min to Soho; Polin drives Avis CT5 from 5:00 PM pickup → ~12 min straight to Soho. Visited Dec 21 — not authentic Japanese (do not repeat; stick to authentic Asian restaurants only for the rest of the trip).',
+          'zh-TW': '地址 7377 S Jones Blvd, Suite 116 • (702) 776-7778 • 已確認 OpenTable 7 人訂位（保留 15 分鐘；取代已取消的 Momofuku）。安靜且 100% 無菸的 Off-Strip 日式晚餐，可於美西 20:00（Tampa 家人美東 23:00）前輕鬆完餐。分流接駁：Shengfu 自 LAS T1 接家人回 Park MGM（約 17:05–17:15）後開約 14 分鐘抵達；Polin 17:00 於 Avis 領取 Cadillac CT5 後開約 12 分鐘直達餐廳。12/21 實際用餐心得：非道地日本料理，未來不再二訪，剩餘行程改以道地亞洲餐廳為主。訂位代號請見保險箱。',
         },
         placeId: 'soho-japanese-restaurant',
-        relatedPlaceIds: ['la-la-noodle-park-mgm', 'mccarran-rent-a-car-center-avis'],
+        relatedPlaceIds: ['mccarran-rent-a-car-center-avis'],
         travelerGroups: ['all', 'couples-dec19-21'],
         participantIds: FULL_FAMILY_IDS,
         bookingStatus: 'confirmed',

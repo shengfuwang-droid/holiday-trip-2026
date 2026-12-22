@@ -702,8 +702,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 296 · Synced 2026-12-20) · 134/134 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 296 · 同步日 2026-12-20）· 全部 134 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 302 · Synced 2026-12-22) · 134/134 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 302 · 同步日 2026-12-22）· 全部 134 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',
