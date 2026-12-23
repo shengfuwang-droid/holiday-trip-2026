@@ -54,8 +54,6 @@ export type GuideTagFilter =
   | 'all'
   | 'open-on-holiday'
   | 'smoke-free'
-  | 'stroller-friendly'
-  | 'senior-friendly'
   | 'closures-only';
 
 export type KoreanSubFilter = 'all' | 'smoke-free-soup' | 'smokeless-kbbq';

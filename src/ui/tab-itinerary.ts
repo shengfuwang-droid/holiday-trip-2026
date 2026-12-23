@@ -152,7 +152,7 @@ function renderTimelineItemCard(
     placeDetailRows.push(
       el('p', {
         className: 'secondary-copy',
-        text: `♿ ${t(UI_LABELS.accessNoteLabel, locale)}: ${t(primaryPlace.accessAndStrollerNote, locale)}`,
+        text: `📍 ${t(UI_LABELS.locationLogisticsLabel, locale)}: ${t(primaryPlace.locationAndLogisticsNote, locale)}`,
       }),
     );
     if (primaryPlace.petPolicyNote) {

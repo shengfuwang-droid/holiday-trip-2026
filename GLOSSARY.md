@@ -23,7 +23,7 @@ _Avoid_: Role, persona, user profile, team, household filter
 ## Venues, Curated Guides & Readiness
 
 **Place**:
-A verified physical venue, trailhead, shuttle stop, transit station, winery, hotel, or restaurant with bilingual names, address, Google Maps navigation link, indoor/smoke-free or stroller/senior access notes, and verified seasonal operating status.
+A verified physical venue, trailhead, shuttle stop, transit station, winery, hotel, or restaurant with bilingual names, address, Google Maps navigation link, indoor/smoke-free route and location/logistics notes (`locationAndLogisticsNote`), and verified seasonal operating status.
 _Avoid_: Location, POI, pin, venue stub
 
 **GuideEntry**:

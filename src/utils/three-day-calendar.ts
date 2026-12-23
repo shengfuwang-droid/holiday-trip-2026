@@ -405,7 +405,7 @@ function cleanCompactEventTitleEn(raw: string): string {
 
   const cleaned = body
     .replace(
-      /^(?:Extended Return Flight|Return Flight|Flight Arrival|Flight|Welcome Family Dinner|Reunited Family Dinner|Christmas Eve Dinner|Christmas Day Dinner|Christmas Day Breakfast|New Year's Eve Dinner|New Year's Day Dinner|Optional Kid\/Senior Sightseeing|Optional Christmas Eve BBQ Lunch|Early Airport Transfer|2nd Rental Car Pick-Up|Rental Car Pick-Up|Early Check-Out|Hotel Check-In|Hotel Check-Out|Check-Out|Dinner|Breakfast|Movie|Show):\s*/iu,
+      /^(?:Extended Return Flight|Return Flight|Flight Arrival|Flight|Welcome Family Dinner|Reunited Family Dinner|Christmas Eve Dinner|Christmas Day Dinner|Christmas Day Breakfast|New Year's Eve Dinner|New Year's Day Dinner|Optional Family Sightseeing|Optional Christmas Eve BBQ Lunch|Early Airport Transfer|2nd Rental Car Pick-Up|Rental Car Pick-Up|Early Check-Out|Hotel Check-In|Hotel Check-Out|Check-Out|Dinner|Breakfast|Movie|Show):\s*/iu,
       '',
     )
     .replace(/\s*\((?:On-Site(?:\s+at\s+Hotel)?\s*·\s*)?7 Guests\)/giu, '')

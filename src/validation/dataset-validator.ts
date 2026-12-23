@@ -56,8 +56,6 @@ const BANNED_ZH_TW_PHRASES: readonly { readonly phrase: string; readonly replace
   { phrase: '全館禁煙', replacement: '全館禁菸' },
   { phrase: '全棟禁煙', replacement: '全館禁菸 / 全棟禁菸' },
   { phrase: '全面禁煙', replacement: '全面禁菸' },
-  { phrase: '推車友好', replacement: '嬰兒推車友善' },
-  { phrase: '老人友好', replacement: '長輩友善' },
   { phrase: '寵物友好', replacement: '寵物友善' },
   { phrase: '家庭友好', replacement: '親子友善' },
   { phrase: '退改截止', replacement: '免費取消期限' },
@@ -180,8 +178,6 @@ const REQUIRED_CANONICAL_ZH_TW_TERMS: readonly string[] = [
   '導航',
   '無菸路線',
   '全館禁菸',
-  '嬰兒推車友善',
-  '長輩友善',
   '免費取消期限',
 ];
 
@@ -844,8 +840,8 @@ export function validateDataset(
       errors.push('Required venue "lower-emerald-pool-trailhead" is missing.');
     } else {
       if (
-        !emerald.accessAndStrollerNote.en.toLowerCase().includes('reopened') ||
-        !emerald.accessAndStrollerNote['zh-TW'].includes('重新開放')
+        !emerald.locationAndLogisticsNote.en.toLowerCase().includes('reopened') ||
+        !emerald.locationAndLogisticsNote['zh-TW'].includes('重新開放')
       ) {
         errors.push(
           'lower-emerald-pool-trailhead must note the Stop 5 pedestrian bridge reopening in both en and zh-TW.',

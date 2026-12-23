@@ -93,18 +93,6 @@ export const UI_LABELS = {
     en: '100% Smoke-Free Resort',
     'zh-TW': '全館禁菸渡假飯店',
   },
-  strollerFriendly: {
-    en: 'Stroller-Friendly',
-    'zh-TW': '嬰兒推車友善',
-  },
-  notStrollerFriendly: {
-    en: 'No Strollers',
-    'zh-TW': '不適合推車',
-  },
-  seniorFriendly: {
-    en: 'Senior-Friendly',
-    'zh-TW': '長輩友善',
-  },
   kidFriendly: {
     en: 'Kid-Friendly',
     'zh-TW': '親子友善',
@@ -339,7 +327,7 @@ export const UI_LABELS = {
   },
   smokeFreeExpandSummary: {
     en: 'View Step-by-Step Smoke-Free Tram Directions & Arrival Tips',
-    'zh-TW': '展開完整無菸路線步驟、推車動線與候位如廁提醒',
+    'zh-TW': '展開完整無菸路線步驟與候位如廁提醒',
   },
   shuttleCardKicker: {
     en: 'SAT DEC 26 · CAR-FREE ZION HOLIDAY SHUTTLE PLAN',
@@ -365,9 +353,9 @@ export const UI_LABELS = {
     en: 'Nearby / Backup Venues & Stops',
     'zh-TW': '順遊站點與備選餐廳導航',
   },
-  accessNoteLabel: {
-    en: 'Stroller & Senior Access',
-    'zh-TW': '嬰兒推車與長輩無障礙動線',
+  locationLogisticsLabel: {
+    en: 'Location & Logistics',
+    'zh-TW': '位置與停車資訊',
   },
   petNoteLabel: {
     en: 'Pet Policy',
@@ -530,8 +518,8 @@ export const UI_LABELS = {
     'zh-TW': '依類別篩選指南',
   },
   guideTagFilterAria: {
-    en: 'Filter guides by suitability and holiday hours',
-    'zh-TW': '依友善動線與節慶營業篩選',
+    en: 'Filter guides by smoke-free and holiday hours',
+    'zh-TW': '依無菸與節慶營業條件篩選',
   },
   koreanAll: {
     en: 'All Korean Picks',
@@ -539,7 +527,7 @@ export const UI_LABELS = {
   },
   koreanSoupHouse: {
     en: 'Calm Soup & Hansang (Zero Grill Smoke)',
-    'zh-TW': '清爽湯飯／韓定食（無油煙最推長輩幼童）',
+    'zh-TW': '清爽湯飯／韓定食（無油煙最舒適）',
   },
   koreanSmokelessBbq: {
     en: 'Smokeless Tableside KBBQ',

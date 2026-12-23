@@ -70,12 +70,6 @@ function matchesGuideTagFilter(
   if (tagFilter === 'smoke-free') {
     return place.tags.includes('smoke-free') || Boolean(place.smokeFreeRouteNote);
   }
-  if (tagFilter === 'stroller-friendly') {
-    return place.tags.includes('stroller-friendly');
-  }
-  if (tagFilter === 'senior-friendly') {
-    return place.tags.includes('senior-friendly');
-  }
   if (tagFilter === 'closures-only') {
     return place.operationalStatus !== 'open' || Boolean(entry.dateSuitabilityNote);
   }
@@ -211,7 +205,7 @@ function renderGuideEntryCard(
       place
         ? el('p', {
             className: 'secondary-copy',
-            text: `♿ ${t(UI_LABELS.accessNoteLabel, locale)}: ${t(place.accessAndStrollerNote, locale)}`,
+            text: `📍 ${t(UI_LABELS.locationLogisticsLabel, locale)}: ${t(place.locationAndLogisticsNote, locale)}`,
           })
         : null,
       unresolvedComment
@@ -422,13 +416,11 @@ export function renderGuidesTab(props: GuidesTabProps): HTMLElement {
         ])
       : null;
 
-  // Quick Suitability / Holiday Tag Filters
+  // Quick Smoke-Free / Holiday Tag Filters
   const tagSpecs: readonly { id: GuideTagFilter; text: string }[] = [
     { id: 'all', text: t(UI_LABELS.tagFilterAll, locale) },
     { id: 'open-on-holiday', text: `✓ ${t(UI_LABELS.tagFilterOpenOnHoliday, locale)}` },
     { id: 'smoke-free', text: `🌿 ${t(UI_LABELS.smokeFreeRoute, locale)}` },
-    { id: 'stroller-friendly', text: `👶 ${t(UI_LABELS.strollerFriendly, locale)}` },
-    { id: 'senior-friendly', text: `🦯 ${t(UI_LABELS.seniorFriendly, locale)}` },
     { id: 'closures-only', text: `⚠ ${t(UI_LABELS.tagFilterClosures, locale)}` },
   ];
 

@@ -25,9 +25,9 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Wynn Resort Tower main registration off Las Vegas Blvd (3131 S Las Vegas Blvd); connected indoors via Encore Esplanade to Encore Tower (3121 S Las Vegas Blvd). Self-park garages off Las Vegas Blvd and Sands Ave; step-free elevator access throughout.',
-      'zh-TW': 'Wynn Resort Tower 報到大廳位於 Las Vegas Blvd（3131 S Las Vegas Blvd），室內可經 Encore Esplanade 購物長廊連通 Encore Tower（3121 S Las Vegas Blvd）；附設自助停車塔與無障礙電梯，長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Wynn Resort Tower main registration off Las Vegas Blvd (3131 S Las Vegas Blvd); connected indoors via Encore Esplanade to Encore Tower (3121 S Las Vegas Blvd). Self-park garages off Las Vegas Blvd and Sands Ave.',
+      'zh-TW': 'Wynn Resort Tower 報到大廳位於 Las Vegas Blvd（3131 S Las Vegas Blvd），室內可經 Encore Esplanade 購物長廊連通 Encore Tower（3121 S Las Vegas Blvd）；附設自助停車塔。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Stay 1 (Dec 19–21)', 'zh-TW': '第一段住宿（12/19–21 已確認）' },
@@ -38,7 +38,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.wynnlasvegas.com/',
     phone: '(702) 770-7000',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['senior-friendly', 'indoor', 'reservation-required'],
+    tags: ['indoor', 'reservation-required'],
     vaultRefIds: ['vault-hotel-wynn-1'],
   },
   {
@@ -54,9 +54,9 @@ export const placesVegas: readonly Place[] = [
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=The+Reserve+at+Park+MGM+3772+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Boutique hotel occupying the top four floors of Park MGM (formerly NoMad Las Vegas); dedicated porte-cochère, lobby, and elevators on the west/south side of the complex. 100% smoke-free resort across casino, lobby, corridors, rooms, and restaurants.',
-      'zh-TW': '位於 Park MGM 頂層四樓的精品飯店（原 NoMad Las Vegas），於建築西南側設有專屬迎賓車道、大廳與電梯。全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳），嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 Park MGM 頂層四樓的精品飯店（原 NoMad Las Vegas），於建築西南側設有專屬迎賓車道、大廳與電梯。全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: '100% Smoke-Free · Stay 2', 'zh-TW': '全館禁菸 · 第二及第四段飯店' },
@@ -67,7 +67,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://thereserveatparkmgm.mgmresorts.com/en.html',
     phone: '(702) 730-7777',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'pet-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'pet-friendly', 'indoor'],
     vaultRefIds: [
       'vault-hotel-parkmgm-1',
       'vault-hotel-parkmgm-2',
@@ -90,9 +90,9 @@ export const placesVegas: readonly Place[] = [
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Vdara+Hotel+%26+Spa+2600+W+Harmon+Ave+Las+Vegas+NV+89158',
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
-    accessAndStrollerNote: {
-      en: 'All-suite 100% smoke-free, non-gaming hotel directly connected to the ARIA Express Tram Bellagio / Vdara terminus. Features a flat ~1–2 min outdoor sidewalk across the front drive to ARIA Main Lobby (for active dinners at Din Tai Fung & Blossom), plus an indoor enclosed Level 2 Skybridge into The Cosmopolitan Level 2 (Momofuku route kept for reference; cancelled Dec 20). Fully step-free, stroller- and senior-friendly.',
-      'zh-TW': '100% 全館禁菸且無賭場的全套房飯店，直接連通 ARIA Express Tram Bellagio / Vdara 終點站。出大廳正門沿平坦戶外人行道步行約 1–2 分鐘即可直達 ARIA Main Lobby（前往 Din Tai Fung 與 Blossom 訂位晚餐）；館內並設有室內封閉式 Level 2 Skybridge 連通 The Cosmopolitan 二樓（Momofuku 原訂位已於 12/20 取消，路線留存參考）。全程無階梯，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'All-suite 100% smoke-free, non-gaming hotel directly connected to the ARIA Express Tram Bellagio / Vdara terminus. Features a ~1–2 min outdoor sidewalk across the front drive to ARIA Main Lobby (for active dinners at Din Tai Fung & Blossom), plus an indoor enclosed Level 2 Skybridge into The Cosmopolitan Level 2 (Momofuku route kept for reference; cancelled Dec 20).',
+      'zh-TW': '100% 全館禁菸且無賭場的全套房飯店，直接連通 ARIA Express Tram Bellagio / Vdara 終點站。出大廳正門沿戶外人行道步行約 1–2 分鐘即可直達 ARIA Main Lobby（前往 Din Tai Fung 與 Blossom 訂位晚餐）；館內並設有室內封閉式 Level 2 Skybridge 連通 The Cosmopolitan 二樓（Momofuku 原訂位已於 12/20 取消，路線留存參考）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: '100% Smoke-Free · Transfer Hub', 'zh-TW': '全館禁菸無賭場 · 無菸轉乘樞紐' },
@@ -103,7 +103,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://vdara.mgmresorts.com/en.html',
     phone: '(702) 590-2111',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'harry-reid-international-airport-las',
@@ -117,9 +117,9 @@ export const placesVegas: readonly Place[] = [
     address: '5757 Wayne Newton Blvd, Las Vegas, NV 89119',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Harry+Reid+International+Airport+5757+Wayne+Newton+Blvd+Las+Vegas+NV+89119',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Two separate terminal buildings: Terminal 3 (Level 2 ticketing / Concourse E) serves Alaska Airlines (AS 718, AS 613) and United Airlines (UA 1924); Terminal 1 (Concourses B/C) serves Southwest Airlines (WN #4257). Free Rent-A-Car Center shuttles board at Terminal 1 Level 1 (Doors 10–11) and Terminal 3 Level 0 (Doors 51–58).',
-      'zh-TW': '分為兩座獨立航廈：Terminal 3 服務 Alaska Airlines（AS 718、AS 613）與 United Airlines（UA 1924）；Terminal 1 服務 Southwest Airlines（WN #4257）。免費租車中心接駁車於 Terminal 1 一樓（10–11 號門）及 Terminal 3 零樓（51–58 號門）搭乘，嬰兒推車友善且長輩友善。',
+      'zh-TW': '分為兩座獨立航廈：Terminal 3 服務 Alaska Airlines（AS 718、AS 613）與 United Airlines（UA 1924）；Terminal 1 服務 Southwest Airlines（WN #4257）。免費租車中心接駁車於 Terminal 1 一樓（10–11 號門）及 Terminal 3 零樓（51–58 號門）搭乘。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -129,7 +129,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.harryreidairport.com/',
     phone: '(702) 261-5211',
     sourceTabs: ['t.0'],
-    tags: ['stroller-friendly', 'senior-friendly', 'indoor'],
+    tags: ['indoor'],
     vaultRefIds: ['vault-flight-as718', 'vault-flight-wn4257', 'vault-flight-as613', 'vault-flight-ua1924'],
   },
   {
@@ -144,7 +144,7 @@ export const placesVegas: readonly Place[] = [
     address: '7135 Gilespie St, Las Vegas, NV 89119',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Avis+Car+Rental+McCarran+Rent+A+Car+Center+7135+Gilespie+St+Las+Vegas+NV+89119',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Consolidated Harry Reid Rent-A-Car Center (~3 mi south of terminals via Gilespie St); dedicated blue-and-white airport shuttle runs every 5–10 minutes to/from Terminal 1 and Terminal 3. Follow Car Rental Return signs off Gilespie St.',
       'zh-TW': 'LAS 機場集中式租車中心（位於航廈南方約 3 英里 Gilespie St），藍白塗裝免費機場接駁車每 5–10 分鐘往返 Terminal 1 與 Terminal 3；還車請依 Gilespie St「Car Rental Return」指標進場。',
     },
@@ -157,7 +157,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.avis.com/en/locations/nam/us/nv/las-vegas/las',
     phone: '(702) 531-1500',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'indoor'],
+    tags: ['smoke-free', 'indoor'],
     vaultRefIds: ['vault-car-avis-las', 'vault-car-avis-las-2'],
   },
   {
@@ -173,19 +173,19 @@ export const placesVegas: readonly Place[] = [
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Aria+Express+Park+MGM+Station+3770+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
-    accessAndStrollerNote: {
-      en: 'Southern terminus located via the indoor corridor between Park MGM / The Reserve elevators and ARIA Resort & Casino (Level 2 elevated platform with elevator and escalator access; 100% smoke-free path from Park MGM).',
-      'zh-TW': '南端起點站，由 Park MGM / The Reserve 電梯廳沿室內指標前往二樓高架月台（設有電梯與電扶梯，從客房至月台全程為全館禁菸無菸路線），嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Southern terminus located via the indoor corridor between Park MGM / The Reserve elevators and ARIA Resort & Casino (Level 2 elevated platform; 100% smoke-free path from Park MGM).',
+      'zh-TW': '南端起點站，由 Park MGM / The Reserve 電梯廳沿室內指標前往二樓高架月台（從客房至月台全程為全館禁菸無菸路線）。',
     },
     operationalStatus: 'open',
     statusSummary: {
-      en: 'Verified operating daily 8:00 AM – 12:00 AM (free, air-conditioned, stroller/wheelchair accessible; trains every ~4 minutes; ~2.5 min end-to-end straight to Bellagio / Vdara terminus — skip the middle stop).',
-      'zh-TW': '每日 08:00–00:00 免費營運（空調車廂、嬰兒推車與輪椅可直接搭乘，約每 4 分鐘一班，跳過中間站約 2.5 分鐘直達 Bellagio / Vdara 終點站）。',
+      en: 'Verified operating daily 8:00 AM – 12:00 AM (free, air-conditioned; trains every ~4 minutes; ~2.5 min end-to-end straight to Bellagio / Vdara terminus — skip the middle stop).',
+      'zh-TW': '每日 08:00–00:00 免費營運（空調車廂，約每 4 分鐘一班，跳過中間站約 2.5 分鐘直達 Bellagio / Vdara 終點站）。',
     },
     websiteUrl: 'https://aria.mgmresorts.com/en/amenities/transportation.html',
     phone: '(702) 730-7777',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'free-admission'],
+    tags: ['smoke-free', 'free-admission'],
   },
   {
     id: 'aria-express-tram-crystals',
@@ -203,9 +203,9 @@ export const placesVegas: readonly Place[] = [
       en: 'SKIP THIS MIDDLE STOP for booked ARIA Strip dinners! Ride straight to the Bellagio / Vdara terminus instead: exit Vdara Lobby for the ~1–2 min outdoor sidewalk straight into ARIA Main Lobby for active Din Tai Fung & Blossom dinners (do NOT exit into ARIA\'s smoky 2F casino level here). Vdara also connects indoors via Level 2 Skybridge to Cosmopolitan L2 / Momofuku (cancelled Dec 20; route kept for reference).',
       'zh-TW': '前往 ARIA 已訂位餐廳請直接【跳過此中間站】！建議一路坐到終點 Bellagio / Vdara 站：前往 ARIA Din Tai Fung 與 Blossom 切勿於此站下樓（出口直通二樓吸菸賭場），請經無菸 Vdara 步行 1–2 分鐘進 ARIA Main Lobby 正門；Vdara 亦經室內 Level 2 Skybridge 連通 The Cosmopolitan 二樓 Momofuku（12/20 取消，路線留存參考）。',
     },
-    accessAndStrollerNote: {
-      en: 'Middle tram station inside smoke-free The Shops at Crystals (Upper Level) with full elevator access; stay aboard one more stop to Bellagio / Vdara for the cleanest 0%-casino route to ARIA Din Tai Fung & Blossom (and Cosmopolitan L2 / Momofuku for reference).',
-      'zh-TW': '位於無菸精品商場 The Shops at Crystals 二樓的中間站，備有無障礙電梯；前往 ARIA Din Tai Fung 與 Blossom（以及參考路線 The Cosmopolitan 二樓 Momofuku）建議多搭一站至終點 Bellagio / Vdara 站，動線最順暢且零賭場菸味。',
+    locationAndLogisticsNote: {
+      en: 'Middle tram station inside smoke-free The Shops at Crystals (Upper Level); stay aboard one more stop to Bellagio / Vdara for the cleanest 0%-casino route to ARIA Din Tai Fung & Blossom (and Cosmopolitan L2 / Momofuku for reference).',
+      'zh-TW': '位於無菸精品商場 The Shops at Crystals 二樓的中間站；前往 ARIA Din Tai Fung 與 Blossom（以及參考路線 The Cosmopolitan 二樓 Momofuku）建議多搭一站至終點 Bellagio / Vdara 站，動線最順暢且零賭場菸味。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -215,7 +215,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://aria.mgmresorts.com/en/amenities/transportation.html',
     phone: '(702) 590-9299',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'indoor', 'free-admission'],
+    tags: ['indoor', 'free-admission'],
   },
   {
     id: 'aria-express-tram-bellagio',
@@ -230,19 +230,19 @@ export const placesVegas: readonly Place[] = [
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Bellagio+Spa+Tower+Tram+Station+3600+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Northern terminus at Bellagio Spa Tower with direct indoor connectors to 100% smoke-free, non-gaming Vdara Hotel & Spa (~1–2 min outdoor sidewalk to ARIA Main Lobby for active Din Tai Fung & Blossom dinners, plus enclosed Level 2 Skybridge to Cosmopolitan L2 / Momofuku kept for reference after Dec 20 cancellation) and Bellagio Conservatory & Botanical Gardens.',
       'zh-TW': '北端終點站（位於 Bellagio Spa Tower），直接連通 100% 全館禁菸無賭場的 Vdara Hotel & Spa（出 Vdara 大廳步行 1–2 分鐘直達 ARIA Main Lobby 前往 Din Tai Fung 與 Blossom 訂位晚餐，另設室內封閉式 Level 2 Skybridge 連通 The Cosmopolitan 二樓 Momofuku 供路線參考，原訂位已於 12/20 取消），另一側並連通 Bellagio Conservatory & Botanical Gardens。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified operating daily 8:00 AM – 12:00 AM (free). Best smoke-free terminus for active ARIA Din Tai Fung & Blossom dinners (via Vdara Lobby → ARIA Main Lobby), Bellagio Conservatory, and Cosmopolitan L2 (Momofuku reference route).',
-      'zh-TW': '每日 08:00–00:00 免費營運，嬰兒推車友善且長輩友善。為前往 ARIA Din Tai Fung 與 Blossom 訂位晚餐（經 Vdara 大廳進 ARIA Main Lobby）、Bellagio Conservatory 及 The Cosmopolitan 二樓（Momofuku 參考路線）的最佳無菸終點站。',
+      'zh-TW': '每日 08:00–00:00 免費營運。為前往 ARIA Din Tai Fung 與 Blossom 訂位晚餐（經 Vdara 大廳進 ARIA Main Lobby）、Bellagio Conservatory 及 The Cosmopolitan 二樓（Momofuku 參考路線）的最佳無菸終點站。',
     },
     websiteUrl: 'https://aria.mgmresorts.com/en/amenities/transportation.html',
     phone: '(702) 693-7111',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'indoor', 'free-admission'],
+    tags: ['smoke-free', 'indoor', 'free-admission'],
   },
   {
     id: 'excalibur-mandalay-bay-tram',
@@ -256,9 +256,9 @@ export const placesVegas: readonly Place[] = [
     address: '3850 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Excalibur+Tram+Station+3850+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Northern station at Excalibur North Tram Station (near Tropicana Ave pedestrian bridge across from New York-New York / Park MGM); runs nonstop southbound to Mandalay Bay (~3–5 min) and northbound stopping at Luxor and Excalibur. Elevator accessible.',
-      'zh-TW': '北站位於 Excalibur 飯店北側（近 Tropicana Ave 天橋、New York-New York 與 Park MGM 對面），南下直達 Mandalay Bay 約 3–5 分鐘，北上停靠 Luxor 與 Excalibur 站，設有電梯，嬰兒推車友善。',
+    locationAndLogisticsNote: {
+      en: 'Northern station at Excalibur North Tram Station (near Tropicana Ave pedestrian bridge across from New York-New York / Park MGM); runs nonstop southbound to Mandalay Bay (~3–5 min) and northbound stopping at Luxor and Excalibur.',
+      'zh-TW': '北站位於 Excalibur 飯店北側（近 Tropicana Ave 天橋、New York-New York 與 Park MGM 對面），南下直達 Mandalay Bay 約 3–5 分鐘，北上停靠 Luxor 與 Excalibur 站。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -268,7 +268,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://mandalaybay.mgmresorts.com/en/amenities/transportation.html',
     phone: '(702) 597-7777',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'free-admission'],
+    tags: ['free-admission'],
   },
   {
     id: 'container-park-parking-7th-st',
@@ -282,9 +282,9 @@ export const placesVegas: readonly Place[] = [
     address: '118 S 7th St, Las Vegas, NV 89101',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Container+Park+Parking+Lot+118+S+7th+St+Las+Vegas+NV+89101',
-    accessAndStrollerNote: {
-      en: 'Flat surface paid parking lot directly across S 7th St from Downtown Container Park west/south entrance; shortest walk for strollers and seniors.',
-      'zh-TW': '緊鄰 Downtown Container Park 西南入口對街（118 S 7th St）的平面付費停車場，下車過馬路即達，推嬰兒推車與長輩步行距離最短。',
+    locationAndLogisticsNote: {
+      en: 'Paid surface parking lot directly across S 7th St from Downtown Container Park west/south entrance.',
+      'zh-TW': '緊鄰 Downtown Container Park 西南入口對街（118 S 7th St）的平面付費停車場，下車過馬路即達。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -294,7 +294,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://downtowncontainerpark.com/visit-us',
     phone: null,
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'outdoor'],
+    tags: ['outdoor'],
   },
   {
     id: 'llama-lot-fremont-parking',
@@ -308,9 +308,9 @@ export const placesVegas: readonly Place[] = [
     address: '910 E Fremont St, Las Vegas, NV 89101',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Llama+Lot+910+E+Fremont+St+Las+Vegas+NV+89101',
-    accessAndStrollerNote: {
-      en: 'Large open surface parking lot at E Fremont St & 9th St (~1.5 flat blocks east of Downtown Container Park).',
-      'zh-TW': '位於 E Fremont St 與 9th St 路口的大型平面停車場，距 Downtown Container Park 約 1.5 個平坦街區。',
+    locationAndLogisticsNote: {
+      en: 'Large open surface parking lot at E Fremont St & 9th St (~1.5 blocks east of Downtown Container Park).',
+      'zh-TW': '位於 E Fremont St 與 9th St 路口的大型平面停車場，距 Downtown Container Park 約 1.5 個街區。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -320,7 +320,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://downtowncontainerpark.com/visit-us',
     phone: null,
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'outdoor'],
+    tags: ['outdoor'],
   },
   {
     id: 'sphere-las-vegas-wizard-of-oz',
@@ -334,9 +334,9 @@ export const placesVegas: readonly Place[] = [
     address: '255 Sands Ave, Las Vegas, NV 89169',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Sphere+255+Sands+Ave+Las+Vegas+NV+89169',
-    accessAndStrollerNote: {
-      en: 'East of the Strip behind The Venetian Expo. Enter via Plaza Entry (Sands Ave rideshare & paid lots) or the enclosed climate-controlled Venetian Expo Pedestrian Bridge from Venetian Level 2. Elevators serve upper seating levels; strollers must be checked at Guest Services; small clutches max 6"×6"×2" only.',
-      'zh-TW': '位於 The Venetian Expo 後方。可由 Sands Ave 東側廣場入口進場，或從 The Venetian 飯店二樓走室內恆溫連通天橋前往。場館設有電梯直達高樓層座位區；僅限攜帶 6"×6"×2" 以下隨身小包，嬰兒推車須於入口賓客服務台寄放。',
+    locationAndLogisticsNote: {
+      en: 'East of the Strip behind The Venetian Expo. Enter via Plaza Entry (Sands Ave rideshare & paid lots) or the enclosed climate-controlled Venetian Expo Pedestrian Bridge from Venetian Level 2. Small clutches/clear bags max 6"×6"×2" only.',
+      'zh-TW': '位於 The Venetian Expo 後方。可由 Sands Ave 東側廣場入口進場，或從 The Venetian 飯店二樓走室內恆溫連通天橋前往；僅限攜帶 6"×6"×2" 以下隨身小包。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Tue Dec 22 · 2:00 PM', 'zh-TW': '12/22（週二）14:00 場次已購票' },
@@ -347,7 +347,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.thesphere.com/',
     phone: '(725) 258-0001',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['indoor', 'senior-friendly', 'kid-friendly', 'reservation-required'],
+    tags: ['indoor', 'kid-friendly', 'reservation-required'],
     vaultRefIds: ['vault-show-sphere'],
   },
   {
@@ -362,7 +362,7 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Encore+Theater+at+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Formerly staged at Awakening Theater off the Wynn promenade near Caffè Al Teatro. Encore Theater remains active for touring comedy and concerts.',
       'zh-TW': '原演出場地鄰近 Wynn 館內 Caffè Al Teatro 長廊；目前 Encore Theater 仍持續舉辦巡迴演唱會與喜劇演出。',
     },
@@ -389,9 +389,9 @@ export const placesVegas: readonly Place[] = [
     address: '3950 S Las Vegas Blvd, Las Vegas, NV 89119',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Shark+Reef+Aquarium+at+Mandalay+Bay+3950+S+Las+Vegas+Blvd+Las+Vegas+NV+89119',
-    accessAndStrollerNote: {
-      en: 'Located at the south end of Mandalay Bay Resort near the Convention Center; 100% indoor, climate-controlled, flat stroller-friendly paths accessible via Mandalay Bay garage or free Excalibur–Luxor–Mandalay Bay Tram.',
-      'zh-TW': '位於 Mandalay Bay 渡假飯店南側會展中心旁，100% 室內恆溫平面動線，可開車停放飯店車庫或搭乘 Excalibur – Luxor – Mandalay Bay Tram 免費輕軌前往，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Located at the south end of Mandalay Bay Resort near the Convention Center; 100% indoor and climate-controlled, accessible via Mandalay Bay garage or free Excalibur–Luxor–Mandalay Bay Tram.',
+      'zh-TW': '位於 Mandalay Bay 渡假飯店南側會展中心旁，100% 室內恆溫空間，可開車停放飯店車庫或搭乘 Excalibur – Luxor – Mandalay Bay Tram 免費輕軌前往。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -401,7 +401,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://mandalaybay.mgmresorts.com/en/entertainment/shark-reef-aquarium.html',
     phone: '(702) 632-4555',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['kid-friendly', 'indoor'],
   },
   {
     id: 'bellagio-conservatory-and-fountains',
@@ -416,12 +416,12 @@ export const placesVegas: readonly Place[] = [
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Bellagio+Conservatory+%26+Botanical+Gardens+3600+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
     smokeFreeRouteNote: {
-      en: 'Smoke-free indoor route from Park MGM: ride free ARIA Express Tram to Bellagio Spa Tower terminus and follow the flat retail promenade straight into the Conservatory, bypassing the main casino floor.',
-      'zh-TW': '無菸路線：從 Park MGM 搭乘免費 ARIA Express Tram 直達終點 Bellagio Spa Tower 站，沿室內精品長廊即可平路直達 Bellagio Conservatory，完全避開主賭場吸菸區。',
+      en: 'Smoke-free indoor route from Park MGM: ride free ARIA Express Tram to Bellagio Spa Tower terminus and follow the indoor retail promenade straight into the Conservatory, bypassing the main casino floor.',
+      'zh-TW': '無菸路線：從 Park MGM 搭乘免費 ARIA Express Tram 直達終點 Bellagio Spa Tower 站，沿室內精品長廊即可直達 Bellagio Conservatory，完全避開主賭場吸菸區。',
     },
-    accessAndStrollerNote: {
-      en: 'Step-free conservatory paths immediately past Bellagio main lobby plus outdoor lakeside courtyard benches for seniors along the Fountains of Bellagio.',
-      'zh-TW': '溫室花園緊鄰 Bellagio 大廳，全程無階梯平坦步道，戶外 Fountains of Bellagio 湖畔亦設有長椅供長輩歇腳觀賞，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Conservatory located immediately past Bellagio main lobby, with the outdoor Fountains of Bellagio along the front lakefront.',
+      'zh-TW': '溫室花園緊鄰 Bellagio 主大廳，戶外 Fountains of Bellagio 音樂噴泉位於正門湖畔廣場。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Free · Open 24/7', 'zh-TW': '免費參觀 · 冬季聖誕花展' },
@@ -432,7 +432,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://bellagio.mgmresorts.com/en/entertainment/conservatory-botanical-garden.html',
     phone: '(702) 693-7111',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'free-admission'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor', 'free-admission'],
   },
   {
     id: 'discovery-childrens-museum',
@@ -446,9 +446,9 @@ export const placesVegas: readonly Place[] = [
     address: '360 Promenade Pl, Las Vegas, NV 89106',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=DISCOVERY+Children%27s+Museum+360+Promenade+Pl+Las+Vegas+NV+89106',
-    accessAndStrollerNote: {
-      en: 'Donald W. Reynolds Discovery Center at Symphony Park (3 indoor floors with elevators, 58,000 sq ft). Free dedicated parking garage entrance at 388 W Robin Leach Ln.',
-      'zh-TW': '位於 Symphony Park，三層樓共 58,000 平方英尺室內互動空間並設有無障礙電梯；專屬免費立體停車場入口位於 388 W Robin Leach Ln，嬰兒推車友善。',
+    locationAndLogisticsNote: {
+      en: 'Donald W. Reynolds Discovery Center at Symphony Park (3 indoor floors, 58,000 sq ft). Free dedicated parking garage entrance at 388 W Robin Leach Ln.',
+      'zh-TW': '位於 Symphony Park，三層樓共 58,000 平方英尺室內互動空間；專屬免費立體停車場入口位於 388 W Robin Leach Ln。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Closed Mondays (Dec 21 & 28)', 'zh-TW': '每週一休館（12/21、12/28 不開放）' },
@@ -459,7 +459,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://discoverykidslv.org/',
     phone: '(702) 382-3445',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'high-roller-and-the-linq',
@@ -473,9 +473,9 @@ export const placesVegas: readonly Place[] = [
     address: '3545 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=High+Roller+3545+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'East end of the flat pedestrian-only LINQ Promenade; enclosed climate-controlled 40-person glass cabins easily roll strollers and wheelchairs aboard with bench seating for seniors.',
-      'zh-TW': '位於平坦行人徒步區 The LINQ Promenade 東端；40 人座大型全封閉恆溫玻璃車廂可直接推入嬰兒推車並設有座位，長輩友善且視野開闊。',
+    locationAndLogisticsNote: {
+      en: 'East end of the pedestrian-only LINQ Promenade; enclosed climate-controlled 40-person glass cabins.',
+      'zh-TW': '位於行人徒步區 The LINQ Promenade 東端；設有 40 人座全封閉恆溫玻璃車廂，視野開闊。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -485,7 +485,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.caesars.com/linq/things-to-do/attractions/high-roller',
     phone: '(855) 234-7469',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly'],
+    tags: ['kid-friendly'],
   },
   {
     id: 'downtown-container-park',
@@ -499,9 +499,9 @@ export const placesVegas: readonly Place[] = [
     address: '707 E Fremont St, Las Vegas, NV 89101',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Downtown+Container+Park+707+E+Fremont+St+Las+Vegas+NV+89101',
-    accessAndStrollerNote: {
-      en: 'Open-air shipping-container plaza at E Fremont St & S 7th St with elevator access to upper decks. Note: strollers are not permitted inside the central Treehouse play structure (park strollers outside play zone).',
-      'zh-TW': '位於 E Fremont St 與 S 7th St 路口的露天貨櫃文創廣場，備有電梯通往上層平台；中央 Treehouse 溜滑梯遊戲區內不可推入嬰兒推車（可停放於遊戲區入口旁）。',
+    locationAndLogisticsNote: {
+      en: 'Open-air shipping-container plaza at E Fremont St & S 7th St with two levels of shops, dining, and the central Treehouse play zone.',
+      'zh-TW': '位於 E Fremont St 與 S 7th St 路口的兩層露天貨櫃文創廣場，內有商店、餐飲與中央 Treehouse 溜滑梯遊戲區。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -525,7 +525,7 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=The+Spa+at+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Two separate Forbes Five-Star spas accessed via Wynn Resort Tower elevators or Encore Resort Tower elevators (guests 18+ only).',
       'zh-TW': '由 Wynn Resort Tower 或 Encore Resort Tower 專屬電梯直達水療樓層，榮獲 Forbes 五星評鑑（限 18 歲以上成人入場）。',
     },
@@ -553,9 +553,9 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=SW+Steakhouse+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Inside Wynn Las Vegas off the main registration lobby / Parasol Down escalator on the Lake of Dreams lower terrace (elevator accessible; children under 5 not admitted).',
-      'zh-TW': '位於 Wynn Las Vegas 報到大廳旁下層 Lake of Dreams 湖畔露台（設有電梯；未滿 5 歲幼童謝絕入場，適合 12/19–20 雙人約會晚餐）。',
+    locationAndLogisticsNote: {
+      en: 'Inside Wynn Las Vegas off the main registration lobby / Parasol Down on the Lake of Dreams lower terrace (children under 5 not admitted).',
+      'zh-TW': '位於 Wynn Las Vegas 報到大廳旁下層 Lake of Dreams 湖畔露台（未滿 5 歲幼童謝絕入場，適合 12/19–20 雙人約會晚餐）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Sat Dec 19 · 6:00 PM', 'zh-TW': '12/19（週六）18:00 已訂位' },
@@ -581,7 +581,7 @@ export const placesVegas: readonly Place[] = [
     address: '5040 W Spring Mountain Rd #4, Las Vegas, NV 89146',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Kabuto+Edomae+Sushi+5040+W+Spring+Mountain+Rd+%234+Las+Vegas+NV+89146',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor suite (#4) in Golden Spring Plaza strip center on W Spring Mountain Rd just west of S Decatur Blvd (~12–15 min west of Wynn); free surface lot right outside.',
       'zh-TW': '位於 Chinatown 商圈 W Spring Mountain Rd 與 S Decatur Blvd 西側 Golden Spring Plaza 一樓（#4 號店面，距 Wynn 車程約 12–15 分鐘），門口附設免費平面停車場，全室禁菸。',
     },
@@ -613,9 +613,9 @@ export const placesVegas: readonly Place[] = [
       en: '100% smoke-free off-Strip neighborhood plaza (~12 min from Avis Rent-A-Car Center / ~14 min from Park MGM) with free surface parking right outside.',
       'zh-TW': '100% 室內無菸的 Off-Strip 社區商場（距 Avis 租車中心約 12 分鐘／距 Park MGM 約 14 分鐘），門口附設免費平面停車場。',
     },
-    accessAndStrollerNote: {
-      en: 'Ground-floor shopping plaza suite with step-free entry and ample free surface parking; calm, stroller- and senior-friendly dining room serving high-grade nigiri/sashimi alongside mild salmon/chicken teriyaki bentos, chicken katsu, Alaskan cod & miso soup.',
-      'zh-TW': '一樓平面商場空間、無階梯入口且附充足免費平面車位；用餐環境安靜舒適，嬰兒推車友善且長輩友善，供應頂級握壽司／生魚片及清淡鮭魚／雞肉照燒便當、炸雞排、阿拉斯加銀鱈與味噌湯。',
+    locationAndLogisticsNote: {
+      en: 'Ground-floor shopping plaza suite with ample free surface parking; calm dining room serving nigiri/sashimi alongside salmon/chicken teriyaki bentos, chicken katsu, Alaskan cod & miso soup.',
+      'zh-TW': '一樓商場空間且附充足免費平面車位；用餐環境安靜舒適，供應握壽司／生魚片及清淡鮭魚／雞肉照燒便當、炸雞排、阿拉斯加銀鱈與味噌湯。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Mon Dec 21 · 5:30 PM', 'zh-TW': '12/21（週一）17:30 全家迎賓晚餐' },
@@ -626,7 +626,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://soholasvegas.com/',
     phone: '(702) 776-7778',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor', 'reservation-required'],
     vaultRefIds: ['vault-meal-soho'],
   },
   {
@@ -645,9 +645,9 @@ export const placesVegas: readonly Place[] = [
       en: 'Located directly inside 100% smoke-free Park MGM — effortless indoor walk straight from The Reserve elevators with zero casino smoke exposure.',
       'zh-TW': '位於 100% 全館禁菸的 Park MGM 館內，從 The Reserve 電梯步行即可室內直達，完全無賭場二手菸。',
     },
-    accessAndStrollerNote: {
-      en: 'Main-level indoor noodle house inside 100% smoke-free Park MGM; completely step-free, stroller- and senior-friendly with warm broths, hand-pulled noodles, and comforting Asian dishes.',
-      'zh-TW': '位於全館禁菸 Park MGM 一樓的室內亞洲麵食餐廳，全程平坦無階梯，嬰兒推車友善且長輩友善，提供暖胃湯麵、手工拉麵與家常中式料理。',
+    locationAndLogisticsNote: {
+      en: 'Main-level indoor noodle house inside 100% smoke-free Park MGM serving warm broths, hand-pulled noodles, and comforting Asian dishes.',
+      'zh-TW': '位於全館禁菸 Park MGM 一樓的室內亞洲麵食餐廳，提供暖胃湯麵、手工拉麵與家常中式料理。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Park MGM · 100% Smoke-Free', 'zh-TW': 'Park MGM 館內 · 100% 無菸' },
@@ -658,7 +658,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://parkmgm.mgmresorts.com/en/restaurants/la-la-noodle.html',
     phone: '(702) 730-7025',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'walk-in-friendly'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor', 'walk-in-friendly'],
   },
   {
     id: 'momofuku-las-vegas',
@@ -676,9 +676,9 @@ export const placesVegas: readonly Place[] = [
       en: 'Reference 0% casino exposure route from Park MGM (Dec 21 reservation cancelled Dec 20): ride the free ARIA Express Tram (daily 8:00 AM–12:00 AM) from Park MGM Station straight to Bellagio / Vdara (skip the middle stop) → walk indoors through smoke-free Vdara → cross the enclosed Level 2 Skybridge directly into Cosmopolitan Level 2.',
       'zh-TW': '參考無菸路線（12/21 原訂位已於 12/20 取消，路線留存參考）：由全館禁菸的 Park MGM 搭乘免費 ARIA Express Tram（每日 08:00–00:00）直達終點 Bellagio / Vdara 站（跳過中間站）→ 走進無菸 Vdara → 穿越室內封閉式 Level 2 Skybridge 直達 The Cosmopolitan 二樓餐廳區（0% 賭場暴露）。',
     },
-    accessAndStrollerNote: {
-      en: 'Boulevard Tower Level 2 (The District) inside The Cosmopolitan of Las Vegas; elevator accessible via Vdara indoor Level 2 Skybridge (avoiding L1 casino) with spacious booth seating for 7.',
-      'zh-TW': '位於 The Cosmopolitan Boulevard Tower 二樓餐飲區，經 Vdara 室內 Level 2 Skybridge 直達免經過一樓賭場，設有電梯、寬敞卡座與兒童座椅，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Boulevard Tower Level 2 (The District) inside The Cosmopolitan of Las Vegas; reached via Vdara indoor Level 2 Skybridge (avoiding L1 casino) with spacious booth seating for 7.',
+      'zh-TW': '位於 The Cosmopolitan Boulevard Tower 二樓餐飲區，經 Vdara 室內 Level 2 Skybridge 直達免經過一樓賭場，備有寬敞卡座與兒童座椅。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Route Reference Only (Dec 21 Cancelled)', 'zh-TW': '僅供路線參考（12/21 原訂位已取消）' },
@@ -689,7 +689,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.momofuku.com/restaurants/las-vegas',
     phone: '(702) 698-2663',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: '1228-main',
@@ -707,9 +707,9 @@ export const placesVegas: readonly Place[] = [
       en: 'Drive Avis rental cars or Uber ~4 mi north (~12–15 min) from Park MGM to the Downtown Arts District; both Park MGM and 1228 Main are 100% smoke-free.',
       'zh-TW': '自 Park MGM 駕駛 Avis 租車或搭 Uber 向北約 4 英里（約 12–15 分鐘）直達 Downtown Arts District；Park MGM 與 1228 Main 兩端皆 100% 全館禁菸。',
     },
-    accessAndStrollerNote: {
-      en: 'Street-level corner artisan bakery and airy dining room at S Main St & E California Ave in the Downtown Arts District; step-free entry with street and nearby surface parking.',
-      'zh-TW': '位於 Downtown Arts District 內 S Main St 與 E California Ave 轉角一樓的明亮烘焙餐廳，平面無階梯入口，周邊設有路邊與平面停車位，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Street-level corner artisan bakery and airy dining room at S Main St & E California Ave in the Downtown Arts District with street and nearby surface parking.',
+      'zh-TW': '位於 Downtown Arts District 內 S Main St 與 E California Ave 轉角一樓的明亮烘焙餐廳，周邊設有路邊與平面停車位。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Tue Dec 22 · 9:00 AM', 'zh-TW': '12/22（週二）09:00 已訂位' },
@@ -720,7 +720,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.1228mainlv.com/',
     phone: '(702) 602-0531',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor', 'reservation-required'],
     vaultRefIds: ['vault-meal-1228-main'],
   },
   {
@@ -736,7 +736,7 @@ export const placesVegas: readonly Place[] = [
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Din+Tai+Fung+ARIA+Resort+%26+Casino+3730+S+Las+Vegas+Blvd+Las+Vegas+NV+89158',
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Inside ARIA Main Lobby, hug the right-hand walkway next to Lobby Bar — Din Tai Fung is immediately on the right. Glass Xiao Long Bao kitchen, roomy booths, and high chairs. Keep children toward the Main Lobby side while waiting and use Main Lobby restrooms, not casino restrooms.',
       'zh-TW': '進入 ARIA Main Lobby 後緊貼右側 Lobby Bar 旁走道，Din Tai Fung 就在右手邊。設有透明小籠包廚房、寬敞卡座與兒童餐椅；候位請待在 Main Lobby 一側，如廁務必使用 Main Lobby 洗手間而非賭場洗手間。',
     },
@@ -749,7 +749,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://aria.mgmresorts.com/en/restaurants/din-tai-fung.html',
     phone: '(702) 590-8650',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    tags: ['kid-friendly', 'indoor', 'reservation-required'],
     vaultRefIds: ['vault-meal-dtf-dec22'],
   },
   {
@@ -765,9 +765,9 @@ export const placesVegas: readonly Place[] = [
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Blossom+ARIA+Resort+%26+Casino+3730+S+Las+Vegas+Blvd+Las+Vegas+NV+89158',
     smokeFreeRouteNote: PARK_MGM_TO_ARIA_SMOKE_FREE_SUMMARY,
-    accessAndStrollerNote: {
-      en: 'Enter ARIA Main Lobby via the Vdara tram smoke-free transfer, hug the right-hand walkway next to Lobby Bar (past Din Tai Fung, Lift Bar & Cashier), and turn right at Radiance for Blossom; use Main Lobby restrooms, not casino restrooms. Step-free, welcoming to children and seniors.',
-      'zh-TW': '由 Vdara 轉乘無菸路線進 ARIA Main Lobby 正門後，貼右側 Lobby Bar 旁走道續行，經過 Din Tai Fung、Lift Bar 與 Cashier 後於 Radiance 右轉即達 Blossom；如廁請使用 Main Lobby 洗手間而非賭場洗手間，全程無階梯且嬰兒推車友善、長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Enter ARIA Main Lobby via the Vdara tram smoke-free transfer, hug the right-hand walkway next to Lobby Bar (past Din Tai Fung, Lift Bar & Cashier), and turn right at Radiance for Blossom; use Main Lobby restrooms, not casino restrooms.',
+      'zh-TW': '由 Vdara 轉乘無菸路線進 ARIA Main Lobby 正門後，貼右側 Lobby Bar 旁走道續行，經過 Din Tai Fung、Lift Bar 與 Cashier 後於 Radiance 右轉即達 Blossom；如廁請使用 Main Lobby 洗手間而非賭場洗手間。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Confirmed Sun Dec 27 · Peking Duck', 'zh-TW': '12/27 已確認 · 已預留北京烤鴨' },
@@ -778,7 +778,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://aria.mgmresorts.com/en/restaurants/blossom.html',
     phone: '(702) 590-8620',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    tags: ['kid-friendly', 'indoor', 'reservation-required'],
     vaultRefIds: ['vault-meal-blossom-dec27'],
   },
   {
@@ -793,9 +793,9 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Tableau+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Inside Wynn Tower Suites conservatory atrium overlooking the Tower Suites pool and gardens; flat indoor walk from Wynn Resort Tower elevators.',
-      'zh-TW': '位於 Wynn Tower Suites 貴賓大廳陽光溫室中庭，俯瞰花園泳池，由 Wynn Resort Tower 電梯可循室內平路抵達。',
+    locationAndLogisticsNote: {
+      en: 'Inside Wynn Tower Suites conservatory atrium overlooking the Tower Suites pool and gardens; indoor walk from Wynn Resort Tower elevators.',
+      'zh-TW': '位於 Wynn Tower Suites 貴賓大廳陽光溫室中庭，俯瞰花園泳池，由 Wynn Resort Tower 電梯可循室內連通步行抵達。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Mon Dec 21 · 8:30 AM', 'zh-TW': '12/21（週一）08:30 已訂位' },
@@ -806,7 +806,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.wynnlasvegas.com/dining/fine-dining/tableau',
     phone: '(702) 770-3330',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['bilt-credit-eligible', 'senior-friendly', 'indoor', 'reservation-required'],
+    tags: ['bilt-credit-eligible', 'indoor', 'reservation-required'],
     vaultRefIds: ['vault-meal-tableau'],
   },
   {
@@ -821,7 +821,7 @@ export const placesVegas: readonly Place[] = [
     address: '3121 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Encore+at+Wynn+Las+Vegas+3121+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Formerly located off the Encore esplanade overlooking the Encore pool; space closed for gut renovation.',
       'zh-TW': '原位於 Encore 購物長廊池畔，目前封閉進行全面改裝工程。',
     },
@@ -848,9 +848,9 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Terrace+Pointe+Cafe+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Lower promenade off Wynn Resort Tower elevators overlooking the main pools and manicured gardens; step-free elevator access.',
-      'zh-TW': '位於 Wynn Resort Tower 電梯下層長廊，坐擁花園泳池景觀，設有無障礙電梯與舒適室內外座位。',
+    locationAndLogisticsNote: {
+      en: 'Lower promenade off Wynn Resort Tower overlooking the main pools and manicured gardens with indoor and patio seating.',
+      'zh-TW': '位於 Wynn Resort Tower 下層長廊，坐擁花園泳池景觀，設有室內與戶外座位。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Confirmed Sun Dec 20 · 8:30 AM', 'zh-TW': '12/20（週日）08:30 已訂位' },
@@ -861,7 +861,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.wynnlasvegas.com/dining/casual-dining/terrace-pointe-cafe',
     phone: '(702) 770-3360',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['bilt-credit-eligible', 'senior-friendly', 'stroller-friendly', 'indoor', 'reservation-required'],
+    tags: ['bilt-credit-eligible', 'indoor', 'reservation-required'],
     vaultRefIds: ['vault-meal-terrace-pointe-cafe'],
   },
   {
@@ -876,9 +876,9 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Caffe+Al+Teatro+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Wynn main floor near the Wynn Resort Registration Lobby with express pastry/espresso counter and café tables.',
-      'zh-TW': '鄰近 Wynn 主報到大廳一樓，設有義式濃縮咖啡烘焙櫃檯與內用座位區，平面動線便利。',
+      'zh-TW': '鄰近 Wynn 主報到大廳一樓，設有義式濃縮咖啡烘焙櫃檯與內用座位區。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Open 24/7 · Bilt Eligible', 'zh-TW': '24 小時營業 · 適用 Bilt 早餐' },
@@ -903,7 +903,7 @@ export const placesVegas: readonly Place[] = [
     address: '3121 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Espresso+Encore+Las+Vegas+3121+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Inside Encore adjacent to Encore Hotel Registration on the main level.',
       'zh-TW': '位於 Encore 飯店報到大廳旁一樓，室內連通道可由 Wynn 輕鬆步行抵達。',
     },
@@ -930,7 +930,7 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Tower+Suites+Bar+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Calm lounge inside Wynn Tower Suites lobby immediately adjacent to Tableau, away from casino noise.',
       'zh-TW': '位於 Wynn Tower Suites 貴賓大廳內、緊鄰 Tableau 旁，遠離賭場喧囂，環境優雅安靜。',
     },
@@ -957,9 +957,9 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Urth+Caffe+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Level 2 of Wynn Plaza Shops at the NW Strip-front corner of Wynn Las Vegas (elevator accessible, smoke-free retail plaza).',
-      'zh-TW': '位於 Wynn Las Vegas 西北角 Wynn Plaza 精品商場二樓（設有電梯，商場區域無菸舒適），嬰兒推車友善。',
+    locationAndLogisticsNote: {
+      en: 'Level 2 of Wynn Plaza Shops at the NW Strip-front corner of Wynn Las Vegas (smoke-free retail plaza).',
+      'zh-TW': '位於 Wynn Las Vegas 西北角 Wynn Plaza 精品商場二樓（商場區域無菸舒適）。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Excluded from Bilt Credit', 'zh-TW': '不適用 Bilt 早餐折抵' },
@@ -970,7 +970,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.wynnlasvegas.com/dining/casual-dining/urth-caffe',
     phone: '(702) 659-7000',
     sourceTabs: ['t.0', 't.il0qhttz33gs'],
-    tags: ['bilt-credit-excluded', 'smoke-free', 'stroller-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['bilt-credit-excluded', 'smoke-free', 'walk-in-friendly', 'indoor'],
   },
   {
     id: 'old-taro-taiwanese',
@@ -984,19 +984,19 @@ export const placesVegas: readonly Place[] = [
     address: '5035 S Fort Apache Rd #106, Las Vegas, NV 89148',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Old+Taro+Taiwanese+Cuisine+5035+S+Fort+Apache+Rd+Unit+106+Las+Vegas+NV+89148',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor suite (#106) in suburban Spring Valley plaza (~15 min SW of Park MGM); free surface parking, high chairs, and changing tables.',
-      'zh-TW': '位於 Spring Valley 商場（距 Park MGM 西南約 15 分鐘車程）一樓店面，附免費平面停車場、兒童餐椅與尿布台，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 Spring Valley 商場（距 Park MGM 西南約 15 分鐘車程）一樓店面，附免費平面停車場、兒童餐椅與尿布台。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open daily 11:00 AM – 9:00 PM. Family-run Taiwanese comfort spot famed for braised beef noodle soup, popcorn chicken over rice, and pan-fried dumplings.',
-      'zh-TW': '每日 11:00–21:00 營業。溫馨道地的家庭式台式料理，招牌為紅燒牛肉麵、鹽酥雞滷肉飯與手工煎餃，適合長輩與幼童口味。',
+      'zh-TW': '每日 11:00–21:00 營業。溫馨道地的家庭式台式料理，招牌為紅燒牛肉麵、鹽酥雞滷肉飯與手工煎餃，適合全家口味。',
     },
     websiteUrl: 'https://www.facebook.com/100093309291004/',
     phone: '(702) 666-0986',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'walk-in-friendly', 'indoor'],
   },
   {
     id: 'pot-on-fire',
@@ -1010,9 +1010,9 @@ export const placesVegas: readonly Place[] = [
     address: '4355 W Spring Mountain Rd #106, Las Vegas, NV 89102',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Pot+On+Fire+4355+W+Spring+Mountain+Rd+%23106+Las+Vegas+NV+89102',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor suite (#106) at 4355 W Spring Mountain Rd in central Chinatown (1 block west of Chinatown Plaza); free plaza parking and individual induction burners.',
-      'zh-TW': '位於 Chinatown 核心路段 4355 W Spring Mountain Rd 一樓（附免費商場平面停車位），採用安全的個人電磁爐無明火設計，親子與長輩用餐安心。',
+      'zh-TW': '位於 Chinatown 核心路段 4355 W Spring Mountain Rd 一樓（附免費商場平面停車位），採用安全的個人電磁爐無明火設計，全家用餐安心。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1022,7 +1022,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://thepotonfire.com/',
     phone: '(702) 997-9628',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'carmines-las-vegas',
@@ -1036,9 +1036,9 @@ export const placesVegas: readonly Place[] = [
     address: '3500 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Carmine%27s+Italian+Restaurant+3500+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Inside smoke-free Forum Shops at Caesars Palace with Strip-front entrance near the north Caesars Palace plaza; elevator accessible.',
-      'zh-TW': '位於禁菸的 The Forum Shops at Caesars Palace 臨 Las Vegas Blvd 入口旁，設有電梯與大型圓桌，嬰兒推車友善且適合 7 人聚餐。',
+    locationAndLogisticsNote: {
+      en: 'Inside smoke-free Forum Shops at Caesars Palace with Strip-front entrance near the north Caesars Palace plaza; large round tables suited for 7.',
+      'zh-TW': '位於禁菸的 The Forum Shops at Caesars Palace 臨 Las Vegas Blvd 入口旁，備有大型圓桌，適合 7 人聚餐。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1048,7 +1048,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://carminesnyc.com/locations/las-vegas',
     phone: '(702) 473-9700',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'maggianos-little-italy',
@@ -1062,9 +1062,9 @@ export const placesVegas: readonly Place[] = [
     address: '3200 S Las Vegas Blvd Suite 2144, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Maggiano%27s+Little+Italy+3200+S+Las+Vegas+Blvd+Ste+2144+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Upper Level (Suite 2144) on the Strip-front plaza of smoke-free Fashion Show Mall, directly across Las Vegas Blvd from Wynn via pedestrian bridge with elevators.',
-      'zh-TW': '位於 Wynn 正對面 Fashion Show Mall 禁菸購物中心二樓臨街廣場（Suite 2144），可走設有電梯的行人天橋抵達，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Upper Level (Suite 2144) on the Strip-front plaza of smoke-free Fashion Show Mall, directly across Las Vegas Blvd from Wynn via pedestrian bridge.',
+      'zh-TW': '位於 Wynn 正對面 Fashion Show Mall 禁菸購物中心二樓臨街廣場（Suite 2144），可經行人天橋抵達。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1074,7 +1074,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.maggianos.com/locations/nevada/las-vegas/3200-las-vegas-blvd-south',
     phone: '(702) 732-2550',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'ferraros-ristorante',
@@ -1088,9 +1088,9 @@ export const placesVegas: readonly Place[] = [
     address: '4480 Paradise Rd Suite 200, Las Vegas, NV 89169',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Ferraro%27s+Ristorante+4480+Paradise+Rd+Ste+200+Las+Vegas+NV+89169',
-    accessAndStrollerNote: {
-      en: 'Standalone off-Strip plaza (~1.2 mi east of Strip across from Virgin Hotels); step-free ground-floor entry with complimentary self and valet parking.',
-      'zh-TW': '位於 Las Vegas Strip 東側約 1.2 英里的獨立商場（Virgin Hotels 對面），一樓平面無障礙入口並提供免費自助與代客停車，完全免走賭場，長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Standalone off-Strip plaza (~1.2 mi east of Strip across from Virgin Hotels); ground-floor entry with complimentary self and valet parking.',
+      'zh-TW': '位於 Las Vegas Strip 東側約 1.2 英里的獨立商場（Virgin Hotels 對面），一樓入口並提供免費自助與代客停車，完全免走賭場。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1100,7 +1100,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.ferraroslasvegas.com/',
     phone: '(702) 364-5300',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor', 'reservation-required'],
   },
   {
     id: 'sushisamba-las-vegas',
@@ -1114,9 +1114,9 @@ export const placesVegas: readonly Place[] = [
     address: '3327 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=SUSHISAMBA+Las+Vegas+3327+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Level 2 inside smoke-free Grand Canal Shoppes at The Palazzo / Venetian Resort (elevator & escalator access from the pedestrian bridge).',
-      'zh-TW': '位於 The Palazzo / The Venetian 二樓禁菸 Grand Canal Shoppes 內，由行人天橋搭乘電梯或電扶梯即可抵達，嬰兒推車友善。',
+    locationAndLogisticsNote: {
+      en: 'Level 2 inside smoke-free Grand Canal Shoppes at The Palazzo / Venetian Resort (accessible from the Strip pedestrian bridge).',
+      'zh-TW': '位於 The Palazzo / The Venetian 二樓禁菸 Grand Canal Shoppes 內，可由 Las Vegas Blvd 行人天橋進入。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1126,7 +1126,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.sushisamba.com/locations/las-vegas',
     phone: '(702) 607-0700',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'osaka-japanese-bistro',
@@ -1140,9 +1140,9 @@ export const placesVegas: readonly Place[] = [
     address: '4205 W Sahara Ave, Las Vegas, NV 89102',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Osaka+Japanese+Bistro+4205+W+Sahara+Ave+Las+Vegas+NV+89102',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Single-story retail plaza on W Sahara Ave (~10 min west of Wynn) with free surface lot directly outside.',
-      'zh-TW': '位於 W Sahara Ave 獨立一層樓商場（距 Wynn 向西約 10 分鐘車程），門口即有免費平面停車場，長輩上下車方便。',
+      'zh-TW': '位於 W Sahara Ave 獨立一層樓商場（距 Wynn 向西約 10 分鐘車程），門口即有免費平面停車場，停車便利。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1152,7 +1152,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://lasvegas-sushi.com/',
     phone: '(702) 876-4988',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'morimoto-las-vegas',
@@ -1166,9 +1166,9 @@ export const placesVegas: readonly Place[] = [
     address: '3799 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Morimoto+Las+Vegas+MGM+Grand+3799+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Inside MGM Grand along The District dining promenade (~10 min walk across Las Vegas Blvd pedestrian bridge from Park MGM).',
-      'zh-TW': '位於 MGM Grand 餐飲長廊（The District），從 Park MGM 經設有電梯的行人天橋步行約 10 分鐘可達。',
+      'zh-TW': '位於 MGM Grand 餐飲長廊（The District），從 Park MGM 經 Las Vegas Blvd 行人天橋步行約 10 分鐘可達。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1178,7 +1178,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://mgmgrand.mgmresorts.com/en/restaurants/morimoto.html',
     phone: '(702) 891-3001',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    tags: ['kid-friendly', 'indoor', 'reservation-required'],
   },
   {
     id: 'bavettes-steakhouse',
@@ -1196,9 +1196,9 @@ export const placesVegas: readonly Place[] = [
       en: 'Located directly downstairs inside 100% smoke-free Park MGM — zero outdoor walking or casino smoke from The Reserve elevators.',
       'zh-TW': '就在全館禁菸的 Park MGM 一樓，從 The Reserve 客房搭電梯下樓即達，全程零二手菸、免吹冷風。',
     },
-    accessAndStrollerNote: {
-      en: 'Ground floor inside 100% smoke-free Park MGM with plush red-velvet booths and step-free access.',
-      'zh-TW': '全館禁菸平面無障礙動線，紅絲絨復古卡座舒適寬敞，長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Ground floor inside 100% smoke-free Park MGM with plush red-velvet booths.',
+      'zh-TW': '位於全館禁菸 Park MGM 一樓，紅絲絨復古卡座舒適寬敞。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1208,7 +1208,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://parkmgm.mgmresorts.com/en/restaurants/bavettes.html',
     phone: '(702) 730-6700',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'indoor', 'reservation-required'],
+    tags: ['smoke-free', 'indoor', 'reservation-required'],
   },
   {
     id: 'flemings-prime-steakhouse-town-square',
@@ -1222,9 +1222,9 @@ export const placesVegas: readonly Place[] = [
     address: '6515 S Las Vegas Blvd, Las Vegas, NV 89119',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Fleming%27s+Prime+Steakhouse+%26+Wine+Bar+6515+S+Las+Vegas+Blvd+Las+Vegas+NV+89119',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Standalone ground-floor building at the north entrance of open-air Town Square (~3 mi south of Park MGM near Rent-A-Car Center); easy surface & garage parking, zero casino walk.',
-      'zh-TW': '位於 South Strip Town Square 露天購物村北入口獨立一樓建築（近機場租車中心），停車便利、免穿越賭場，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 South Strip Town Square 露天購物村北入口獨立一樓建築（近機場租車中心），停車便利、免穿越賭場。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1234,7 +1234,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.flemingssteakhouse.com/locations/nv/las-vegas-town-square',
     phone: '(702) 407-0019',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'the-steak-house-circus-circus',
@@ -1248,9 +1248,9 @@ export const placesVegas: readonly Place[] = [
     address: '2880 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=THE+Steak+House+Circus+Circus+2880+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Mezzanine / Promenade Level inside Circus Circus (~0.7 mi NW of Wynn); elevator accessible.',
-      'zh-TW': '位於 Circus Circus 渡假飯店二樓長廊層（距 Wynn 西北約 0.7 英里），設有電梯可達。',
+    locationAndLogisticsNote: {
+      en: 'Mezzanine / Promenade Level inside Circus Circus (~0.7 mi NW of Wynn).',
+      'zh-TW': '位於 Circus Circus 渡假飯店二樓長廊層（距 Wynn 西北約 0.7 英里）。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1260,7 +1260,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.circuscircus.com/restaurants-1/the-steak-house/',
     phone: '(702) 794-3767',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['senior-friendly', 'kid-friendly', 'indoor', 'reservation-required'],
+    tags: ['kid-friendly', 'indoor', 'reservation-required'],
   },
   {
     id: 'bouchon-venetian',
@@ -1278,9 +1278,9 @@ export const placesVegas: readonly Place[] = [
       en: 'Bypasses casino floor: enter The Venetian main lobby, walk through the Grand Colonnade, and take the Venezia Tower elevators near Bouchon Bakery straight to the 10th floor.',
       'zh-TW': '無菸路線：由 The Venetian 正門大廳進入 Grand Colonnade 長廊，於 Bouchon Bakery 旁搭乘 Venezia Tower 電梯直達 10 樓花園餐廳，全程避開賭場區。',
     },
-    accessAndStrollerNote: {
-      en: '10th Floor of Venezia Tower overlooking a tranquil courtyard pool terrace; quiet, bright, and stroller/senior friendly.',
-      'zh-TW': '位於 The Venetian Venezia Tower 10 樓靜謐空中花園旁，採光極佳、環境優雅安靜，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: '10th Floor of Venezia Tower overlooking a tranquil courtyard pool terrace; quiet, bright dining room.',
+      'zh-TW': '位於 The Venetian Venezia Tower 10 樓靜謐空中花園旁，採光極佳、環境優雅安靜。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Brunch Thu–Sun Only', 'zh-TW': '早午餐僅限週四至週日供應' },
@@ -1291,7 +1291,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.thomaskeller.com/bouchonlasvegas',
     phone: '(702) 414-6200',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'hash-house-a-go-go-linq',
@@ -1305,9 +1305,9 @@ export const placesVegas: readonly Place[] = [
     address: '3535 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Hash+House+A+Go+Go+at+The+LINQ+3535+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Level 2 inside The LINQ Hotel + Experience via elevator/escalator (located inside the hotel at 3535 S Las Vegas Blvd, not outdoors on the Promenade).',
-      'zh-TW': '位於 The LINQ 飯店室內二樓（非戶外步行街上），可搭乘電梯上樓，備有兒童餐椅與大型卡座。',
+    locationAndLogisticsNote: {
+      en: 'Level 2 inside The LINQ Hotel + Experience (located inside the hotel at 3535 S Las Vegas Blvd, not outdoors on the Promenade).',
+      'zh-TW': '位於 The LINQ 飯店室內二樓（非戶外步行街上），備有兒童餐椅與大型卡座。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1317,7 +1317,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://linq.hashhouseagogo.com/',
     phone: '(702) 254-4646',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'kid-friendly', 'indoor'],
+    tags: ['kid-friendly', 'indoor'],
   },
   {
     id: 'blueberry-hill-west-flamingo',
@@ -1331,9 +1331,9 @@ export const placesVegas: readonly Place[] = [
     address: '4875 W Flamingo Rd, Las Vegas, NV 89103',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Blueberry+Hill+Restaurant+%26+Bakery+4875+W+Flamingo+Rd+Las+Vegas+NV+89103',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Standalone single-story diner with large free surface parking lot at W Flamingo Rd & S Decatur Blvd (~8 min west of Park MGM); zero casino walk.',
-      'zh-TW': '位於 W Flamingo Rd 與 S Decatur Blvd 交口的獨立平房家庭餐廳（距 Park MGM 向西約 8 分鐘車程），附設大型免費平面停車場，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 W Flamingo Rd 與 S Decatur Blvd 交口的獨立平房家庭餐廳（距 Park MGM 向西約 8 分鐘車程），附設大型免費平面停車場。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1343,7 +1343,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.blueberryhillrestaurants.com/',
     phone: '(702) 380-8487',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'walk-in-friendly', 'indoor'],
   },
   {
     id: 'moobongri-soondae',
@@ -1357,9 +1357,9 @@ export const placesVegas: readonly Place[] = [
     address: '3385 S Decatur Blvd, Las Vegas, NV 89102',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Moobongri+Soondae+3385+S+Decatur+Blvd+Las+Vegas+NV+89102',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor corner unit in Korean plaza at S Decatur Blvd & W Desert Inn Rd; free surface parking, bright smoke-free dining room, zero tabletop grills.',
-      'zh-TW': '位於 S Decatur Blvd 與 W Desert Inn Rd 韓式商場一樓轉角，免費平面停車、室內明亮無菸且桌邊無烤爐明火，長輩與幼童用餐最安心。',
+      'zh-TW': '位於 S Decatur Blvd 與 W Desert Inn Rd 韓式商場一樓轉角，免費平面停車、室內明亮無菸且桌邊無烤爐明火，全家用餐最安心。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1369,7 +1369,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://moobongri.com/',
     phone: '(702) 331-6790',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'walk-in-friendly', 'indoor'],
   },
   {
     id: 'garionban',
@@ -1383,9 +1383,9 @@ export const placesVegas: readonly Place[] = [
     address: '4545 W Spring Mountain Rd #102, Las Vegas, NV 89102',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Garionban+4545+Spring+Mountain+Rd+Unit+102+Las+Vegas+NV+89102',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor Unit 102 in 4545 Spring Mountain plaza; minimalist wood-toned room, zero tabletop smoke, free surface parking.',
-      'zh-TW': '位於 4545 Spring Mountain 廣場一樓 102 室，木質調簡約空間、完全無油煙無明火，門口免費平面停車，長輩友善且嬰兒推車友善。',
+      'zh-TW': '位於 4545 Spring Mountain 廣場一樓 102 室，木質調簡約空間、完全無油煙無明火，門口免費平面停車。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1395,7 +1395,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://garionbanlasvegas.com/',
     phone: '(702) 909-7777',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'walk-in-friendly', 'indoor'],
   },
   {
     id: 'yis-traditional-korean-beef-soup',
@@ -1409,9 +1409,9 @@ export const placesVegas: readonly Place[] = [
     address: '3560 S Jones Blvd, Las Vegas, NV 89103',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Yi%27s+Traditional+Korean+Beef+Soup+3560+S+Jones+Blvd+Las+Vegas+NV+89103',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor storefront on S Jones Blvd just south of W Spring Mountain Rd; quiet, smoke-free dining room with free surface parking.',
-      'zh-TW': '位於 S Jones Blvd 一樓店面（近 W Spring Mountain Rd），附免費平面停車場，環境安靜無菸無烤爐，非常適合長輩與幼童。',
+      'zh-TW': '位於 S Jones Blvd 一樓店面（近 W Spring Mountain Rd），附免費平面停車場，環境安靜無菸無烤爐，非常適合全家用餐。',
     },
     operationalStatus: 'holiday-schedule-warning',
     statusBadge: { en: 'Closes Early Tue 4:00 PM', 'zh-TW': '每週二提早於 16:00 打烊' },
@@ -1422,7 +1422,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://yistraditionalbeefsoup.com/location/las_vegas/',
     phone: '(702) 762-9972',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'walk-in-friendly', 'indoor'],
   },
   {
     id: '777-korean-restaurant',
@@ -1436,19 +1436,19 @@ export const placesVegas: readonly Place[] = [
     address: '3401 S Jones Blvd, Las Vegas, NV 89146',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=777+Korean+Restaurant+3401+S+Jones+Blvd+Las+Vegas+NV+89146',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'West side of S Jones Blvd north of Spring Mountain Rd (near 168 Market plaza); calm ground-floor room with no open flame at table and free surface parking.',
-      'zh-TW': '位於 S Jones Blvd（近 168 Market 廣場）一樓，免費平面停車、桌邊無明火且氣氛溫和安靜，嬰兒推車友善且長輩友善。',
+      'zh-TW': '位於 S Jones Blvd（近 168 Market 廣場）一樓，免費平面停車、桌邊無明火且氣氛溫和安靜。',
     },
     operationalStatus: 'open',
     statusSummary: {
       en: 'Verified open daily 8:00 AM – 11:00 PM. Homestyle galbi-tang short rib soup, crispy seafood pancakes, and 10+ house-made banchan sides.',
-      'zh-TW': '每日 08:00–23:00 營業。主打溫潤韓式牛肋排湯、海鮮煎餅與十多道手工精緻小菜，老少咸宜。',
+      'zh-TW': '每日 08:00–23:00 營業。主打溫潤韓式牛肋排湯、海鮮煎餅與十多道手工精緻小菜，全家皆宜。',
     },
     websiteUrl: 'https://restaurantguru.com/777-Korean-Restaurant-Las-Vegas',
     phone: '(702) 538-7747',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'walk-in-friendly', 'indoor'],
   },
   {
     id: '1953-brother-kitchen',
@@ -1462,7 +1462,7 @@ export const placesVegas: readonly Place[] = [
     address: '4375 W Desert Inn Rd Suite A, Las Vegas, NV 89102',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=1953+Brother+Kitchen+4375+W+Desert+Inn+Rd+Ste+A+Las+Vegas+NV+89102',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor Suite A at W Desert Inn Rd & S Arville St on the northern edge of Chinatown; bright smoke-free dining room and free surface lot.',
       'zh-TW': '位於 Chinatown 北側 W Desert Inn Rd 與 S Arville St 路口一樓，室內明亮無菸並附免費平面停車場。',
     },
@@ -1475,7 +1475,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.1953bros.com/en',
     phone: '(702) 331-3400',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['smoke-free', 'kid-friendly', 'indoor'],
   },
   {
     id: 'meat-salon-korean-bbq',
@@ -1489,19 +1489,19 @@ export const placesVegas: readonly Place[] = [
     address: '9550 S Eastern Ave Suite 100, Las Vegas, NV 89123',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Meat+Salon+Korean+BBQ+9550+S+Eastern+Ave+Ste+100+Las+Vegas+NV+89123',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Suburban plaza at S Eastern Ave & E Richmar Ave (~15–18 min SE of Park MGM); under-grill downdraft smoke vacuums, wide plush booths, high chairs & ample free parking.',
       'zh-TW': '位於東南區 S Eastern Ave 商場（距 Park MGM 約 15–18 分鐘車程），採用爐下抽風排煙系統（無上方排煙管遮擋視線、衣物不沾油煙），卡座寬敞並附兒童椅與免費停車場。',
     },
     operationalStatus: 'open',
     statusSummary: {
-      en: 'Verified open daily 11:30 AM – 1:00 AM. Calmest à-la-carte KBBQ room for families with seniors and young children.',
-      'zh-TW': '每日 11:30–01:00 營業。單點制精緻韓式無煙燒肉，環境最為安靜清爽，適合帶長輩與幼童輕鬆享用烤肉與韓式鍋物。',
+      en: 'Verified open daily 11:30 AM – 1:00 AM. Calmest à-la-carte KBBQ room for families.',
+      'zh-TW': '每日 11:30–01:00 營業。單點制精緻韓式無煙燒肉，環境安靜清爽，適合全家享用烤肉與韓式鍋物。',
     },
     websiteUrl: 'https://meat-salon-korean-bbq.placejoys.com/',
     phone: '(702) 979-9719',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['kid-friendly', 'indoor'],
   },
   {
     id: '8oz-korean-steak-house',
@@ -1515,7 +1515,7 @@ export const placesVegas: readonly Place[] = [
     address: '4545 W Spring Mountain Rd #B105, Las Vegas, NV 89102',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=8oz+Korean+Steak+House+and+Bar+4545+Spring+Mountain+Rd+B105+Las+Vegas+NV+89102',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Building B, Suite B105 in 4545 Spring Mountain plaza (same complex as Garionban); staff grill tableside, free surface parking.',
       'zh-TW': '位於 4545 Spring Mountain 廣場 B 棟 B105 室（與 Garionban 同商場），由專人桌邊代烤頂級肉品，附免費平面停車位。',
     },
@@ -1527,7 +1527,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'http://www.8ozkbbq.com/',
     phone: '(702) 909-3121',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['senior-friendly', 'kid-friendly', 'indoor'],
+    tags: ['kid-friendly', 'indoor'],
   },
   {
     id: 'hobak-korean-bbq',
@@ -1541,7 +1541,7 @@ export const placesVegas: readonly Place[] = [
     address: '5808 W Spring Mountain Rd #101, Las Vegas, NV 89146',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Hobak+Korean+BBQ+5808+Spring+Mountain+Rd+101+Las+Vegas+NV+89146',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Corner Suite 101 in Spring Oaks Shopping Center on W Spring Mountain Rd; brick-and-wood booths with tableside staff grilling and free surface parking.',
       'zh-TW': '位於 W Spring Mountain Rd 商場一樓轉角 101 室，木磚卡座寬敞並提供專人桌邊代烤與免費平面停車。',
     },
@@ -1567,9 +1567,9 @@ export const placesVegas: readonly Place[] = [
     address: '4480 W Spring Mountain Rd #300, Las Vegas, NV 89102',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Nalsso+Korean+BBQ+and+Sushi+4480+Spring+Mountain+Rd+Las+Vegas+NV+89102',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Ground-floor Suites 300–400 at 4480 W Spring Mountain Rd; spacious well-ventilated aisles, high chairs, and free surface lot.',
-      'zh-TW': '位於 4480 W Spring Mountain Rd 一樓寬敞店面，走道寬裕、排風良好，備有兒童餐椅與免費平面停車位，嬰兒推車友善。',
+      'zh-TW': '位於 4480 W Spring Mountain Rd 一樓寬敞店面，走道寬裕、排風良好，備有兒童餐椅與免費平面停車位。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -1579,7 +1579,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'http://www.nalsso.com/',
     phone: '(702) 463-0859',
     sourceTabs: ['t.il0qhttz33gs'],
-    tags: ['stroller-friendly', 'kid-friendly', 'walk-in-friendly', 'indoor'],
+    tags: ['kid-friendly', 'walk-in-friendly', 'indoor'],
   },
   {
     id: 'cote-vegas',
@@ -1593,9 +1593,9 @@ export const placesVegas: readonly Place[] = [
     address: '3355 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=COTE+Vegas+The+Venetian+3355+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
-      en: 'Restaurant Row & Waterfall Atrium Level inside The Venetian Resort; smokeless gold downdraft grills and step-free access.',
-      'zh-TW': '位於 The Venetian 瀑布中庭餐廳街（Restaurant Row），配備金色無煙下吸式烤爐與無障礙動線。',
+    locationAndLogisticsNote: {
+      en: 'Restaurant Row & Waterfall Atrium Level inside The Venetian Resort with smokeless gold downdraft grills.',
+      'zh-TW': '位於 The Venetian 瀑布中庭餐廳街（Restaurant Row），配備金色無煙下吸式烤爐。',
     },
     operationalStatus: 'open',
     statusBadge: { en: 'Call for Party of 7', 'zh-TW': '7 人訂位需電話預約' },
@@ -1620,7 +1620,7 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mizumi+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Off Wynn Tower Suites fine-dining promenade overlooking Japanese gardens, koi pond, and 90-ft waterfall (children under 5 not admitted).',
       'zh-TW': '位於 Wynn Tower Suites 精品餐飲長廊，坐擁日式庭園錦鯉池與 90 英尺瀑布景致（未滿 5 歲幼童不入場，適合 12/19–20 雙人備選）。',
     },
@@ -1646,7 +1646,7 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=PISCES+Bar+%26+Seafare+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Lower level directly on the Lake of Dreams at Wynn Las Vegas adjacent to SW Steakhouse (children under 5 not admitted).',
       'zh-TW': '位於 Wynn Las Vegas 館內 Lake of Dreams 湖畔下層（緊鄰 SW Steakhouse），可欣賞每 30 分鐘一場的水舞秀（未滿 5 歲幼童不入場）。',
     },
@@ -1672,7 +1672,7 @@ export const placesVegas: readonly Place[] = [
     address: '3131 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Wing+Lei+Wynn+Las+Vegas+3131+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Along Wynn Tower Suites fine-dining corridor in an intimate gold-leaf dining room (children under 5 not admitted).',
       'zh-TW': '位於 Wynn Tower Suites 精緻餐飲長廊，金箔古典裝潢高雅私密（未滿 5 歲幼童不入場）。',
     },
@@ -1699,7 +1699,7 @@ export const placesVegas: readonly Place[] = [
     address: '3121 S Las Vegas Blvd, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Sinatra+Encore+Las+Vegas+3121+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Off the Encore Esplanade near Encore Hotel Registration (children under 5 not admitted).',
       'zh-TW': '位於 Encore 飯店報到大廳旁購物長廊（未滿 5 歲幼童不入場，適合 12/19–20 雙人晚餐備選）。',
     },
@@ -1725,7 +1725,7 @@ export const placesVegas: readonly Place[] = [
     address: '3325 S Las Vegas Blvd #1790, Las Vegas, NV 89109',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=WAKUDA+The+Palazzo+3325+S+Las+Vegas+Blvd+Las+Vegas+NV+89109',
-    accessAndStrollerNote: {
+    locationAndLogisticsNote: {
       en: 'Lobby Level (#1790) of The Palazzo at The Venetian Resort; ~5–8 min walk south from Wynn/Encore via the Las Vegas Blvd pedestrian bridge.',
       'zh-TW': '位於 The Palazzo 渡假飯店大廳層（#1790），由 Wynn / Encore 經 Las Vegas Blvd 行人天橋向南步行約 5–8 分鐘即達。',
     },
@@ -1751,9 +1751,9 @@ export const placesVegas: readonly Place[] = [
     address: '6587 Las Vegas Blvd South, Las Vegas, NV 89119',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=AMC+Town+Square+18+6587+Las+Vegas+Blvd+South+Las+Vegas+NV+89119',
-    accessAndStrollerNote: {
-      en: 'Located in open-air, non-casino, smoke-free Town Square Las Vegas (~15 min south of Wynn); free self-parking garages/lots and wheelchair-accessible auditoriums.',
-      'zh-TW': '位於無賭場、無菸的戶外購物廣場 Town Square Las Vegas（距 Wynn 向南約 15 分鐘車程）；提供免費自助停車與無障礙輪椅動線，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Located in open-air, non-casino, smoke-free Town Square Las Vegas (~15 min south of Wynn) with free self-parking garages and surface lots.',
+      'zh-TW': '位於無賭場、無菸的戶外購物廣場 Town Square Las Vegas（距 Wynn 向南約 15 分鐘車程），提供免費自助停車。',
     },
     operationalStatus: 'open',
     statusBadge: {
@@ -1767,7 +1767,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.amctheatres.com/movie-theatres/las-vegas/amc-town-square-18',
     phone: '(702) 362-7283',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly', 'indoor', 'reservation-required'],
+    tags: ['smoke-free', 'indoor', 'reservation-required'],
     vaultRefIds: ['vault-show-dune-part-three'],
   },
   {
@@ -1782,9 +1782,9 @@ export const placesVegas: readonly Place[] = [
     address: '4500 West Tropicana Avenue, Las Vegas, NV 89103',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Cinemark+Century+Orleans+18+and+XD+4500+West+Tropicana+Ave+Las+Vegas+NV+89103',
-    accessAndStrollerNote: {
-      en: 'Inside The Orleans Hotel & Casino (~15 min SW of Wynn); free self-parking, escalator/elevator access to the 2nd-floor theater concourse, and Luxury Lounger electric recliners. Note: ground-level casino floor permits smoking, while movie auditoriums are smoke-free.',
-      'zh-TW': '位於 The Orleans Hotel & Casino 內（距 Wynn 西南約 15 分鐘車程）；提供免費自助停車、電梯／手扶梯直達二樓影城，影廳配備 Luxury Lounger 電動躺椅。提醒：一樓賭場區允許吸菸，影廳內部為禁菸空間。',
+    locationAndLogisticsNote: {
+      en: 'Inside The Orleans Hotel & Casino (~15 min SW of Wynn); free self-parking and 2nd-floor theater concourse with Luxury Lounger electric recliners. Note: ground-level casino floor permits smoking, while movie auditoriums are smoke-free.',
+      'zh-TW': '位於 The Orleans Hotel & Casino 內（距 Wynn 西南約 15 分鐘車程）；提供免費自助停車，二樓影城配備 Luxury Lounger 電動躺椅。提醒：一樓賭場區允許吸菸，影廳內部為禁菸空間。',
     },
     operationalStatus: 'open',
     statusBadge: {
@@ -1798,7 +1798,7 @@ export const placesVegas: readonly Place[] = [
     websiteUrl: 'https://www.cinemark.com/theatres/nv-las-vegas/cinemark-century-orleans-18-and-xd',
     phone: '(702) 889-1220',
     sourceTabs: ['t.0'],
-    tags: ['senior-friendly', 'indoor', 'reservation-required'],
+    tags: ['indoor', 'reservation-required'],
     vaultRefIds: ['vault-show-avengers-doomsday'],
   },
 ];

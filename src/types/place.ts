@@ -26,9 +26,6 @@ export type VenueOperationalStatus =
 
 export type PlaceTag =
   | 'smoke-free'
-  | 'stroller-friendly'
-  | 'not-stroller-friendly'
-  | 'senior-friendly'
   | 'kid-friendly'
   | 'pet-friendly'
   | 'no-pets'
@@ -60,7 +57,7 @@ export interface Place {
   readonly googleMapsUrl: string;
   readonly appleMapsHazardWarning?: LocalizedText;
   readonly smokeFreeRouteNote?: LocalizedText;
-  readonly accessAndStrollerNote: LocalizedText;
+  readonly locationAndLogisticsNote: LocalizedText;
   readonly petPolicyNote?: LocalizedText;
   readonly operationalStatus: VenueOperationalStatus;
   readonly statusBadge?: LocalizedText;

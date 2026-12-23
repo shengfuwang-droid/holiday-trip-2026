@@ -16,9 +16,9 @@ function makeValidPlace(overrides?: Partial<Place>): Place {
       en: 'Indoor smoke-free route available.',
       'zh-TW': '全館禁菸並提供室內無菸路線，可搭配接駁車與 Google 地圖導航。',
     },
-    accessAndStrollerNote: {
-      en: 'Step-free and stroller-friendly.',
-      'zh-TW': '無障礙平面動線，嬰兒推車友善且長輩友善。',
+    locationAndLogisticsNote: {
+      en: 'Ground-level entrance with free parking.',
+      'zh-TW': '一樓入口並附設免費平面停車場。',
     },
     operationalStatus: 'open',
     statusSummary: {
@@ -28,7 +28,7 @@ function makeValidPlace(overrides?: Partial<Place>): Place {
     websiteUrl: 'https://example.com',
     phone: '(702) 555-0100',
     sourceTabs: ['t.0'],
-    tags: ['smoke-free', 'stroller-friendly', 'senior-friendly'],
+    tags: ['smoke-free'],
     vaultRefIds: ['vault-sample-1'],
     ...overrides,
   };
@@ -224,7 +224,7 @@ describe('validateDataset seam', () => {
     const badPlace = makeValidPlace({
       name: { en: 'Bad Zh', 'zh-TW': '拉斯维加斯宾馆' }, // Simplified + 宾馆 + mismatch
       smokeFreeRouteNote: { en: 'Smoke-free corridor', 'zh-TW': '請走無煙通道搭乘擺渡車並查確認號' },
-      accessAndStrollerNote: { en: 'Friendly', 'zh-TW': '推車友好與老人友好' },
+      locationAndLogisticsNote: { en: 'Friendly', 'zh-TW': '寵物友好與家庭友好' },
       statusSummary: { en: 'Open', 'zh-TW': '   ' }, // empty zh-TW
     });
     const dataset = makeMinimalDataset();
@@ -240,7 +240,7 @@ describe('validateDataset seam', () => {
     expect(result.errors.some((e) => e.includes('無煙通道'))).toBe(true);
     expect(result.errors.some((e) => e.includes('擺渡車'))).toBe(true);
     expect(result.errors.some((e) => e.includes('確認號'))).toBe(true);
-    expect(result.errors.some((e) => e.includes('推車友好'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('寵物友好'))).toBe(true);
     expect(result.errors.some((e) => e.includes('statusSummary'))).toBe(true);
   });
 
@@ -281,7 +281,7 @@ describe('validateDataset seam', () => {
           ageGroup: 'senior',
           age: null,
           activeDatesLabel: { en: 'Dec 21 – Feb 22', 'zh-TW': '12/21 – 2/22' },
-          accessibilityNotes: {
+          tripNotes: {
             en: 'Sample note',
             'zh-TW': `包含禁用翻譯專有名詞：${bannedTokensSample.join('、')}`,
           },

@@ -22,7 +22,7 @@ export interface TravelerMember {
   readonly ageGroup: 'adult' | 'senior' | 'child';
   readonly age: number | null;
   readonly activeDatesLabel: LocalizedText;
-  readonly accessibilityNotes: LocalizedText;
+  readonly tripNotes: LocalizedText;
 }
 
 export interface TravelerGroup {

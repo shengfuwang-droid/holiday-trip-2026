@@ -78,8 +78,8 @@ function matchesPlaceSearch(place: Place, query: string): boolean {
     place.plusCode ?? '',
     place.statusSummary.en,
     place.statusSummary['zh-TW'],
-    place.accessAndStrollerNote.en,
-    place.accessAndStrollerNote['zh-TW'],
+    place.locationAndLogisticsNote.en,
+    place.locationAndLogisticsNote['zh-TW'],
     place.smokeFreeRouteNote?.en ?? '',
     place.smokeFreeRouteNote?.['zh-TW'] ?? '',
   ]
@@ -158,7 +158,7 @@ function renderPlaceDirectoryCard(
         : null,
       el('p', {
         className: 'secondary-copy',
-        text: `♿ ${t(UI_LABELS.accessNoteLabel, locale)}: ${t(place.accessAndStrollerNote, locale)}`,
+        text: `📍 ${t(UI_LABELS.locationLogisticsLabel, locale)}: ${t(place.locationAndLogisticsNote, locale)}`,
       }),
       place.petPolicyNote
         ? el('p', {

@@ -358,4 +358,60 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(scanResult.findings).toEqual([]);
     expect(scanResult.clean).toBe(true);
   });
+
+  it('contains zero stroller or senior-movement/mobility/accessibility terms in public dataset prose, place tags, or UI_LABELS', async () => {
+    const { UI_LABELS } = await import('../src/utils/i18n.ts');
+    const FORBIDDEN_PATTERNS: readonly { readonly label: string; readonly regex: RegExp }[] = [
+      { label: 'stroller', regex: /\bstroller/iu },
+      { label: 'wheelchair', regex: /\bwheelchair/iu },
+      { label: 'step-free', regex: /\bstep-free\b/iu },
+      { label: 'senior-friendly', regex: /\bsenior-friendly\b/iu },
+      { label: 'stroller-friendly', regex: /\bstroller-friendly\b/iu },
+      { label: 'not-stroller-friendly', regex: /\bnot-stroller-friendly\b/iu },
+      { label: 'senior (prose)', regex: /\bseniors?\b/iu },
+      { label: '嬰兒推車', regex: /嬰兒推車/u },
+      { label: '推車', regex: /推車/u },
+      { label: '嬰兒車', regex: /嬰兒車/u },
+      { label: '輪椅', regex: /輪椅/u },
+      { label: '無障礙', regex: /無障礙/u },
+      { label: '長輩友善', regex: /長輩友善/u },
+      { label: '長輩動線', regex: /長輩動線/u },
+      { label: '長輩', regex: /長輩/u },
+      { label: '免爬坡', regex: /免爬坡/u },
+      { label: '♿', regex: /♿/u },
+      { label: '🦯', regex: /🦯/u },
+    ];
+
+    const violations: string[] = [];
+
+    const walkStrings = (node: unknown, path: string): void => {
+      if (typeof node === 'string') {
+        // Internal unrendered TravelerMember.ageGroup metadata ('adult' | 'senior' | 'child') is explicitly retained
+        if (path.endsWith('.ageGroup')) {
+          return;
+        }
+        for (const { label, regex } of FORBIDDEN_PATTERNS) {
+          if (regex.test(node)) {
+            violations.push(`${path} matched "${label}": ${node}`);
+          }
+        }
+        return;
+      }
+      if (Array.isArray(node)) {
+        node.forEach((item, idx) => walkStrings(item, `${path}[${idx}]`));
+        return;
+      }
+      if (node !== null && typeof node === 'object') {
+        for (const [key, value] of Object.entries(node)) {
+          walkStrings(value, `${path}.${key}`);
+        }
+      }
+    };
+
+    walkStrings(tripDataset, 'tripDataset');
+    walkStrings(places, 'places');
+    walkStrings(UI_LABELS, 'UI_LABELS');
+
+    expect(violations).toEqual([]);
+  });
 });

@@ -11,12 +11,12 @@ export const guideSections: readonly GuideSectionMeta[] = [
     id: 'vegasActivities',
     tabSectionCode: 'Tab 2 · Sec 1',
     title: {
-      en: 'Las Vegas Kids & Group Activities',
-      'zh-TW': 'Las Vegas 親子與長輩同遊景點',
+      en: 'Las Vegas Family & Group Activities',
+      'zh-TW': 'Las Vegas 親子與家庭同遊景點',
     },
     intro: {
-      en: 'Climate-controlled, stroller-friendly Strip and Downtown attractions suited to all 7 family members alongside Tuesday\'s confirmed Sphere show.',
-      'zh-TW': '適合全家 7 人（含長輩及 4 歲、6 歲幼童）的室內恆溫與嬰兒推車友善景點精選。',
+      en: "Climate-controlled Strip and Downtown attractions suited to all 7 family members alongside Tuesday's confirmed Sphere show.",
+      'zh-TW': '適合全家 7 人同遊的室內恆溫與精選 Las Vegas 景點指南。',
     },
     regionFilter: 'las-vegas',
   },
@@ -25,11 +25,11 @@ export const guideSections: readonly GuideSectionMeta[] = [
     tabSectionCode: 'Tab 2 · Sec 2',
     title: {
       en: 'Zion National Park & Area Sights',
-      'zh-TW': 'Zion National Park 平坦步道與周邊景點',
+      'zh-TW': 'Zion National Park 步道與周邊景點',
     },
     intro: {
-      en: 'Gentle paved canyon trails, Junior Ranger badges, Christmas Day scenic drive, confirmed Antelope Canyon X tour, and nearby indoor/hot-spring excursions from Red Cliffs Lodge Zion.',
-      'zh-TW': '從 Red Cliffs Lodge Zion 出發的平緩柏油步道、Junior Ranger 體驗、聖誕節景觀公路、Antelope Canyon X 導覽與溫泉／恐龍博物館指南。',
+      en: 'Paved canyon trails, Junior Ranger badges, Christmas Day scenic drive, confirmed Antelope Canyon X tour, and nearby indoor/hot-spring excursions from Red Cliffs Lodge Zion.',
+      'zh-TW': '從 Red Cliffs Lodge Zion 出發的柏油步道、Junior Ranger 體驗、聖誕節景觀公路、Antelope Canyon X 導覽與溫泉／恐龍博物館指南。',
     },
     regionFilter: 'zion-utah',
   },
@@ -80,8 +80,8 @@ export const guideSections: readonly GuideSectionMeta[] = [
       'zh-TW': 'Las Vegas 韓式料理指南（無油煙湯飯 vs. 無煙桌邊燒肉）',
     },
     intro: {
-      en: 'Split into calm, zero-smoke soup/hansang houses (easiest with seniors & young kids) and downdraft/tableside KBBQ rooms (aim for 5:00 PM opening).',
-      'zh-TW': '貼心區分為「零油煙無明火清爽湯飯館」（最安靜、最適合長輩與幼童）與「下吸排煙／專人代烤韓式燒肉」（建議預約 17:00 開店時段最舒適）。',
+      en: 'Split into calm, zero-smoke soup/hansang houses and downdraft/tableside KBBQ rooms (aim for 5:00 PM opening).',
+      'zh-TW': '區分為「零油煙無明火清爽湯飯館」（最安靜舒適）與「下吸排煙／專人代烤韓式燒肉」（建議預約 17:00 開店時段最舒適）。',
     },
     regionFilter: 'las-vegas',
   },
@@ -102,12 +102,12 @@ export const guideSections: readonly GuideSectionMeta[] = [
     id: 'sonomaActivitiesWineries',
     tabSectionCode: 'Tab 2 · Sec 5.1',
     title: {
-      en: 'Sonoma Daytime Family Activities & Kid-/Senior-Friendly Wineries (Wed, Dec 30 – Fri, Jan 1)',
-      'zh-TW': 'Sonoma 親子跨年活動、長輩友善酒莊與返程紅木公園指南（12/30–1/1）',
+      en: 'Sonoma Daytime Family Activities & Wineries (Wed, Dec 30 – Fri, Jan 1)',
+      'zh-TW': 'Sonoma 親子跨年活動、精選酒莊與返程紅木公園指南（12/30–1/1）',
     },
     intro: {
       en: 'Midweek-verified family outings, wineries & Fri Jan 1 Muir Woods return stop (noting Sonoma TrainTown midweek winter closure and Larson Wednesday closure).',
-      'zh-TW': '精選週三至週五開放之親子活動、平坦酒莊與 1/1 返程 Muir Woods National Monument 紅木漫步（標註 Sonoma TrainTown Railroad 冬季平日休園與 Larson Family Winery 週三公休）。',
+      'zh-TW': '精選週三至週五開放之親子活動、精選酒莊與 1/1 返程 Muir Woods National Monument 紅木漫步（標註 Sonoma TrainTown Railroad 冬季平日休園與 Larson Family Winery 週三公休）。',
     },
     regionFilter: 'sonoma-ca',
   },
@@ -142,9 +142,9 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '距 Park MGM 向北約 10 分鐘（Wynn 向東約 5 分鐘）· 13:15 開放入場',
     },
     highlights: {
-      en: 'Immersive 16K wraparound screen with 4D seat haptics, wind, mist & scent. STRICT NO LATE SEATING; small clutches/clear bags only (max 6"×6"×2"); strollers checked at Guest Services (unlock BookingVault for seats & order details).',
+      en: 'Immersive 16K wraparound screen with 4D seat haptics, wind, mist & scent. STRICT NO LATE SEATING; small clutches/clear bags only (max 6"×6"×2") (unlock BookingVault for seats & order details).',
       'zh-TW':
-        '16K 球幕搭配 4D 震動座椅、微風、水霧與氣味特效。【嚴格禁止遲到入場】，僅限 6"×6"×2" 隨身小包，嬰兒推車可寄放於 Guest Services（座位與訂位代號請解鎖預訂保險箱）。',
+        '16K 球幕搭配 4D 震動座椅、微風、水霧與氣味特效。【嚴格禁止遲到入場】，僅限 6"×6"×2" 隨身小包（座位與訂位代號請解鎖預訂保險箱）。',
     },
   },
   {
@@ -159,8 +159,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '距 Park MGM 向南 1 英里（車程 4 分鐘或搭免費 Excalibur–Mandalay Bay Tram）· 每日 10:00–20:00',
     },
     highlights: {
-      en: 'Walk-through acrylic shark, sea-turtle & giant ray tunnels plus shallow stingray touch pool; flat stroller-friendly walkways.',
-      'zh-TW': '海底透明鯊魚與海龜隧道、淺水魟魚觸摸池，全程恆溫平坦，嬰兒推車友善且長輩友善。',
+      en: 'Walk-through acrylic shark, sea-turtle & giant ray tunnels plus shallow stingray touch pool; fully climate-controlled indoors.',
+      'zh-TW': '海底透明鯊魚與海龜隧道、淺水魟魚觸摸池，全程室內恆溫參觀。',
     },
   },
   {
@@ -175,8 +175,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '自 Park MGM 搭免費 ARIA Express Tram 約 5 分鐘無菸直達 · 24 小時開放',
     },
     highlights: {
-      en: '14,000-sq-ft winter wonderland holiday display (animatronic polar bears, holiday trees, miniature trains) + lakeside fountain benches for seniors.',
-      'zh-TW': '14,000 平方英尺冬季聖誕奇幻花展（北極熊、聖誕樹與小火車）＋戶外音樂噴泉湖畔長椅，長輩友善。',
+      en: '14,000-sq-ft winter wonderland holiday display (animatronic polar bears, holiday trees, miniature trains) + outdoor lakeside fountain show.',
+      'zh-TW': '14,000 平方英尺冬季聖誕奇幻花展（北極熊、聖誕樹與小火車）＋戶外湖畔音樂噴泉秀。',
     },
   },
   {
@@ -191,7 +191,7 @@ export const guideEntries: readonly GuideEntry[] = [
     },
     highlights: {
       en: '58,000 sq ft featuring 70-ft Summit climbing/slide tower, Water World, and kid-sized EcoCity.',
-      'zh-TW': '擁有 70 英尺攀爬滑梯塔、Water World 與迷你 EcoCity 角色扮演區，室內設有電梯。',
+      'zh-TW': '58,000 平方英尺互動空間，擁有 70 英尺攀爬滑梯塔、Water World 與迷你 EcoCity 角色扮演區。',
     },
     dateSuitabilityNote: {
       en: 'CLOSED MONDAYS (closed Mon Dec 21 & Mon Dec 28; open Tue Dec 22 & Sun Dec 27).',
@@ -210,7 +210,7 @@ export const guideEntries: readonly GuideEntry[] = [
     },
     highlights: {
       en: 'Slow 30-min rotation in spacious climate-controlled 40-person glass cabin with 360° views; kids under 4 free.',
-      'zh-TW': '30 分鐘平穩繞行一圈，寬敞恆溫玻璃車廂可直接推入嬰兒推車並附長輩座位；未滿 4 歲免費。',
+      'zh-TW': '30 分鐘平穩繞行一圈，寬敞恆溫 40 人玻璃車廂坐擁 360 度景觀；未滿 4 歲免費。',
     },
   },
   {
@@ -225,8 +225,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '距 Park MGM 北上約 12–15 分鐘 · 聖誕節休園',
     },
     highlights: {
-      en: 'Central Treehouse slide & play zone, evening fire-breathing Mantis sculpture, Mob Pie, Waffelato & Sugar Shop. No strollers inside Treehouse; no pets.',
-      'zh-TW': '中央 Treehouse 大型溜滑梯、夜間噴火 Mantis 雕塑與 Mob Pie／Waffelato／The Sugar Shop；樹屋內禁推推車、全園禁帶寵物。',
+      en: 'Central Treehouse slide & play zone, evening fire-breathing Mantis sculpture, Mob Pie, Waffelato & Sugar Shop. Strictly no pets.',
+      'zh-TW': '中央 Treehouse 大型溜滑梯、夜間噴火 Mantis 雕塑與 Mob Pie／Waffelato／The Sugar Shop；全園禁帶寵物。',
     },
   },
 
@@ -277,30 +277,30 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'zionSights',
     placeId: 'riverside-walk-temple-of-sinawava',
     secondaryPlaceIds: ['temple-of-sinawava-shuttle-stop-9'],
-    categoryLabel: { en: 'Paved Canyon Trail', 'zh-TW': '平坦峽谷溪畔步道' },
-    bestForLabel: { en: 'All Ages & Strollers (No Pets)', 'zh-TW': '全齡與嬰兒推車友善（禁寵物）' },
+    categoryLabel: { en: 'Paved Canyon Trail', 'zh-TW': '峽谷溪畔柏油步道' },
+    bestForLabel: { en: 'All Ages (No Pets)', 'zh-TW': '全家適合（禁寵物）' },
     distanceOrHoursLabel: {
       en: 'Stop 9 (~8 mi up canyon · Car Dec 23–25, Shuttle Dec 26+) · 2.2 mi RT',
       'zh-TW': 'Stop 9 終點（12/23–25 可自駕；12/26 起搭接駁車）· 來回 2.2 英里',
     },
     highlights: {
-      en: 'Flat paved path beside the Virgin River beneath soaring 1,000-ft walls; mule deer & shallow pebble riverbanks.',
-      'zh-TW': '沿 Virgin River 蜿蜒於千呎赤壁下的平坦柏油路，常可見鹿群，長輩與推車皆輕鬆好走。',
+      en: 'Paved path beside the Virgin River beneath soaring 1,000-ft walls; mule deer & shallow pebble riverbanks.',
+      'zh-TW': '沿 Virgin River 蜿蜒於千呎赤壁下的柏油步道，常可見鹿群與清淺卵石溪岸。',
     },
   },
   {
     id: 'guide-zion-parus-trail',
     sectionId: 'zionSights',
     placeId: 'parus-trail-south-entrance',
-    categoryLabel: { en: 'Sunny Paved Multi-Use Trail', 'zh-TW': '向陽平坦河谷景觀步道' },
-    bestForLabel: { en: 'Seniors & Strollers', 'zh-TW': '長輩友善與嬰兒推車友善' },
+    categoryLabel: { en: 'Sunny Paved Multi-Use Trail', 'zh-TW': '向陽河谷柏油景觀步道' },
+    bestForLabel: { en: 'All Ages & Leashed Pets', 'zh-TW': '全齡適合 · 唯一寵物友善步道' },
     distanceOrHoursLabel: {
       en: 'Starts at Visitor Center (1.3 mi N of hotel) · 3.5 mi RT · Open 24/7',
       'zh-TW': 'Zion Canyon Visitor Center 旁起點（免搭接駁車）· 來回 3.5 英里 · 全天候開放',
     },
     highlights: {
-      en: 'Wide sunny paved multi-use trail with Virgin River bridges and open Watchman views; wheelchair- and stroller-friendly.',
-      'zh-TW': '日照充足、橫跨多座 Virgin River 溪橋並仰望 The Watchman 岩峰的平坦柏油步道，輪椅與嬰兒推車友善。',
+      en: 'Wide sunny paved multi-use trail with Virgin River bridges and open Watchman views; only pet-friendly trail in Zion NP.',
+      'zh-TW': '日照充足、橫跨多座 Virgin River 溪橋並仰望 The Watchman 岩峰的寬敞柏油步道，為 Zion National Park 唯一允許寵物進入之步道。',
     },
   },
   {
@@ -314,8 +314,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '距飯店西南約 18 分鐘車程 · 破曉至黃昏免費開放',
     },
     highlights: {
-      en: 'Peaceful flat 1886 adobe schoolhouse/church, log cabins & orchards (no on-site restrooms; avoid unpaved road if wet mud/snow).',
-      'zh-TW': '幽靜平坦的百年土坯教堂校舍與木屋群（現場無廁所請先於飯店如廁；晴天休旅車好開）。',
+      en: 'Peaceful 1886 adobe schoolhouse/church, log cabins & orchards (no on-site restrooms; avoid unpaved road if wet mud/snow).',
+      'zh-TW': '幽靜的百年土坯教堂校舍與木屋群（現場無廁所請先於飯店如廁；晴天休旅車好開）。',
     },
   },
   {
@@ -323,14 +323,14 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'zionSights',
     placeId: 'zion-mt-carmel-highway-checkerboard-mesa',
     categoryLabel: { en: 'Historic Tunnel Scenic Drive', 'zh-TW': '百年隧道與砂岩景觀公路' },
-    bestForLabel: { en: 'Seniors & Kids · Christmas Pick', 'zh-TW': '長輩幼童免健行 · 聖誕節自駕首選' },
+    bestForLabel: { en: 'Scenic Drive · Christmas Pick', 'zh-TW': '聖誕節自駕景觀公路首選' },
     distanceOrHoursLabel: {
       en: '~30 min each way on UT-9 E · Open to cars year-round',
       'zh-TW': 'UT-9 E 單程約 30 分鐘 · 全年開放私家車通行',
     },
     highlights: {
       en: 'Red-rock switchbacks, 1.1-mi 1930 tunnel (Equinox needs no escort), bighorn sheep & Checkerboard Mesa pullout (skip unfenced Canyon Overlook Trail with young kids).',
-      'zh-TW': '穿越赤色砂岩髮夾彎與 1.1 英里歷史山洞直達 Checkerboard Mesa 觀景台，幾乎免步行（請避開無護欄懸崖步道）。',
+      'zh-TW': '穿越赤色砂岩髮夾彎與 1.1 英里歷史山洞直達 Checkerboard Mesa 觀景台，沿途可賞大角羊（請避開無護欄懸崖步道）。',
     },
   },
   {
@@ -364,10 +364,10 @@ export const guideEntries: readonly GuideEntry[] = [
     },
     highlights: {
       en: 'Thousands of real Jurassic dinosaur tracks in situ, life-sized animatronics & kid track-making stations.',
-      'zh-TW': '原地保存數千枚真實侏羅紀恐龍腳印化石與恐龍模型，全室內恆溫無障礙。',
+      'zh-TW': '原地保存數千枚真實侏羅紀恐龍腳印化石、等比恐龍模型與互動拓印體驗，全室內恆溫參觀。',
     },
     dateSuitabilityNote: {
-      en: 'CLOSED Christmas Day (Dec 25) & New Year\'s Day — ideal on Wed Dec 23 or Sun Dec 27 drive.',
+      en: "CLOSED Christmas Day (Dec 25) & New Year's Day — ideal on Wed Dec 23 or Sun Dec 27 drive.",
       'zh-TW': '12/25 聖誕節休館——最適合於 12/23 去程或 12/27 回程途中順道參觀。',
     },
   },
@@ -606,9 +606,9 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '峽谷線 08:00–16:30 上山（末班下山 17:45）· 鎮內線 08:00–18:00',
     },
     highlights: {
-      en: "Both shuttles resume Sat Dec 26 – Jan 2 and Scenic Drive closes to private cars all day. Visitor Center parking fills by ~8:30–9:00 AM and Springdale street parking is paid — leave Polin's car parked at Red Cliffs Lodge and walk 3–5 min to Springdale Stop 4 (Desert Pearl Inn) or Stop 5 (Bumbleberry Inn). Both are flag-stops (tell driver your return stop; strollers fold onto exterior rack). Board the down-canyon bus by 4:30–4:45 PM to clear the 5:45 PM hard cutoff.",
+      en: "Both shuttles resume Sat Dec 26 – Jan 2 and Scenic Drive closes to private cars all day. Visitor Center parking fills by ~8:30–9:00 AM and Springdale street parking is paid — leave Polin's car parked at Red Cliffs Lodge and walk 3–5 min to Springdale Stop 4 (Desert Pearl Inn) or Stop 5 (Bumbleberry Inn). Both are flag-stops (wave to board and tell the driver your return stop). Board the down-canyon bus by 4:30–4:45 PM to clear the 5:45 PM hard cutoff.",
       'zh-TW':
-        '12/26 起鎮內線與峽谷線免費接駁車同步恢復行駛，Scenic Drive 全天禁止私家車。遊客中心停車場約 08:30–09:00 即滿且鎮上路邊為付費停車區——請將 Polin 的車留停飯店，步行 3–5 分鐘至 Springdale Stop 4（Desert Pearl Inn）或 Stop 5（Bumbleberry Inn）招呼站上車（回程告知司機下車站名；推車摺疊放車外架），並於 16:30–16:45 前搭車下山以避開 17:45 末班接駁車大限。',
+        '12/26 起鎮內線與峽谷線免費接駁車同步恢復行駛，Scenic Drive 全天禁止私家車。遊客中心停車場約 08:30–09:00 即滿且鎮上路邊為付費停車區——請將 Polin 的車留停飯店，步行 3–5 分鐘至 Springdale Stop 4（Desert Pearl Inn）或 Stop 5（Bumbleberry Inn）招呼站上車（上車揮手並告知司機回程下車站名），並於 16:30–16:45 前搭車下山以避開 17:45 末班接駁車大限。',
     },
   },
   {
@@ -629,9 +629,9 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': "Scout 飯店內 · Oscar's 步行約 6 分鐘 · Spotted Dog 步行約 10 分鐘",
     },
     highlights: {
-      en: "Skip tiny restaurant lots and paid Springdale street parking zones — from Red Cliffs Lodge (792 Zion Park Blvd), Scout Bar & Grill is right on-site in the lobby, Oscar's Cafe is 0.3 mi south (~6-min flat walk), and Spotted Dog Cafe is 0.5 mi north (~10-min flat walk, or a quick 2-min car drop-off if chilly for seniors & kids).",
+      en: "Skip tiny restaurant lots and paid Springdale street parking zones — from Red Cliffs Lodge (792 Zion Park Blvd), Scout Bar & Grill is right on-site in the lobby, Oscar's Cafe is 0.3 mi south (~6-min walk), and Spotted Dog Cafe is 0.5 mi north (~10-min walk, or a quick 2-min drive if chilly).",
       'zh-TW':
-        "無須煩惱餐廳車位不足或鎮上路邊付費停車——自 Red Cliffs Lodge Zion（792 Zion Park Blvd）出發，Scout Bar & Grill 就在一樓大廳，Oscar's Cafe 往南僅 0.3 英里（平坦步行約 6 分鐘），Spotted Dog Cafe 往北約 0.5 英里（步行約 10 分鐘；若夜晚較冷亦可先開車 2 分鐘載長輩與幼童至門口下車）。",
+        "無須煩惱餐廳車位不足或鎮上路邊付費停車——自 Red Cliffs Lodge Zion（792 Zion Park Blvd）出發，Scout Bar & Grill 就在一樓大廳，Oscar's Cafe 往南僅 0.3 英里（步行約 6 分鐘），Spotted Dog Cafe 往北約 0.5 英里（步行約 10 分鐘；若夜晚較冷亦可開車 2 分鐘抵達）。",
     },
   },
   {
@@ -667,7 +667,7 @@ export const guideEntries: readonly GuideEntry[] = [
       en: '✓ Booked: Tue, Dec 22 • 6:00 PM',
       'zh-TW': '✓ 已訂位：12/22（二）18:00',
     },
-    bestForLabel: { en: 'ARIA Main Lobby · Kids & Seniors', 'zh-TW': 'ARIA Main Lobby 旁 · 老少咸宜' },
+    bestForLabel: { en: 'ARIA Main Lobby · Full Family (7)', 'zh-TW': 'ARIA Main Lobby 旁 · 全家 7 位' },
     distanceOrHoursLabel: { en: 'ARIA Central Strip · Mon–Sun', 'zh-TW': 'ARIA Resort · 走 Vdara 無菸路線' },
     ratingLabel: '4.3★ Google / 4.0★ Yelp',
     priceTier: '$$$',
@@ -760,7 +760,7 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'vegasStripValleyDining',
     placeId: 'ferraros-ristorante',
     categoryLabel: { en: 'Italian · Classic Off-Strip', 'zh-TW': '大道外圍老牌手工義式料理' },
-    bestForLabel: { en: 'Off-Strip · Free Valet/Self Park', 'zh-TW': '免進賭場 · 免費停車長輩友善' },
+    bestForLabel: { en: 'Off-Strip · Free Valet/Self Park', 'zh-TW': '免進賭場 · 免費停車' },
     distanceOrHoursLabel: { en: '4480 Paradise Rd · Lunch Weekdays / Dinner Nightly', 'zh-TW': '距 Strip 1.2 英里 · 慢燉牛膝名店' },
     ratingLabel: '4.7★ Google',
     priceTier: '$$$',
@@ -808,7 +808,7 @@ export const guideEntries: readonly GuideEntry[] = [
     priceTier: '$$$',
     highlights: {
       en: "Prime steaks with dedicated children's menu, high chairs & easy open-air village parking.",
-      'zh-TW': '免進賭場、停車超方便，提供完善兒童牛排套餐與兒童座椅，長輩友善。',
+      'zh-TW': '免進賭場、停車超方便，提供完善兒童牛排套餐與兒童座椅。',
     },
   },
   {
@@ -856,8 +856,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': 'Arts District · 全家 7 人早餐',
     },
     distanceOrHoursLabel: {
-      en: '1228 S Main St (~10–12 min N of Park MGM) · Step-Free Bakery',
-      'zh-TW': '1228 S Main St（距 Park MGM 北上約 10–12 分鐘）· 無障礙平面',
+      en: '1228 S Main St (~10–12 min N of Park MGM) · Ground-Level Bakery',
+      'zh-TW': '1228 S Main St（距 Park MGM 北上約 10–12 分鐘）· 一樓烘焙餐廳',
     },
     ratingLabel: '4.7★ Google',
     priceTier: '$$',
@@ -892,7 +892,7 @@ export const guideEntries: readonly GuideEntry[] = [
     priceTier: '$$',
     highlights: {
       en: 'Coloring placemats, scratch buttermilk pancakes, omelets & fresh bakery pies in a standalone smoke-free diner.',
-      'zh-TW': '提供兒童塗鴉紙、現煎鬆餅、歐姆蛋與手工派，獨立平房免走賭場，早起長輩與小孩最自在。',
+      'zh-TW': '提供兒童塗鴉紙、現煎鬆餅、歐姆蛋與手工派，獨立平房免走賭場，早起全家用餐最自在。',
     },
   },
 
@@ -903,7 +903,7 @@ export const guideEntries: readonly GuideEntry[] = [
     placeId: 'moobongri-soondae',
     categoryLabel: { en: 'Smoke-Free Soup House', 'zh-TW': '零油煙清爽湯飯館' },
     koreanSubcategory: 'smoke-free-soup',
-    bestForLabel: { en: 'Bright & Quiet · Seniors & Kids', 'zh-TW': '明亮無明火 · 長輩幼童首選' },
+    bestForLabel: { en: 'Bright & Quiet · Full Family', 'zh-TW': '明亮無明火 · 適合全家同行' },
     distanceOrHoursLabel: { en: '3385 S Decatur · Daily 10 AM–11 PM', 'zh-TW': '每日 10:00–23:00（12/21、12/27 皆營業）' },
     ratingLabel: '4.6★ Google',
     priceTier: '$$',
@@ -933,13 +933,13 @@ export const guideEntries: readonly GuideEntry[] = [
     placeId: 'yis-traditional-korean-beef-soup',
     categoryLabel: { en: 'Smoke-Free Ox-Bone Soup House', 'zh-TW': '零油煙 24 小時慢熬雪濃湯' },
     koreanSubcategory: 'smoke-free-soup',
-    bestForLabel: { en: 'Gentle Milky Broth · Walk-In', 'zh-TW': '溫潤乳白牛骨湯 · 幼童長輩最愛' },
+    bestForLabel: { en: 'Mild Milky Broth · Walk-In', 'zh-TW': '溫潤乳白牛骨湯 · 全家皆宜' },
     distanceOrHoursLabel: { en: '3560 S Jones · Mon & Wed–Sun 8:30 AM–10 PM', 'zh-TW': '12/21(一)及12/27(日) 08:30–22:00' },
     ratingLabel: '4.8★ Google',
     priceTier: '$$',
     highlights: {
       en: '2025 LVRJ Top 100 & Infatuation pick. Pure unseasoned milky seolleongtang (season to taste at table) & galbitang.',
-      'zh-TW': '純天然慢熬無添加牛骨雪濃湯（上桌自行加鹽與蔥花調味），清淡營養極適合小朋友與長輩。',
+      'zh-TW': '純天然慢熬無添加牛骨雪濃湯（上桌自行加鹽與蔥花調味），清淡營養極適合全家享用。',
     },
     dateSuitabilityNote: {
       en: 'Closes early Tuesdays at 4:00 PM (Tue Dec 22); full evening hours Mon Dec 21 & Sun Dec 27.',
@@ -992,7 +992,7 @@ export const guideEntries: readonly GuideEntry[] = [
     priceTier: '$$$',
     highlights: {
       en: 'Under-grill downdraft smoke vacuums (zero overhead pipes or smoke odor on clothes), wide booths, high chairs & stews.',
-      'zh-TW': '爐下強力抽風系統讓衣物完全不殘留烤肉味，座位寬敞並附兒童餐椅，長輩與小孩最舒適的燒肉選擇。',
+      'zh-TW': '爐下強力抽風系統讓衣物完全不殘留烤肉味，座位寬敞並附兒童餐椅，全家聚餐最舒適的燒肉選擇。',
     },
   },
   {
@@ -1224,7 +1224,7 @@ export const guideEntries: readonly GuideEntry[] = [
       'sweet-scoops-homemade-ice-cream',
     ],
     categoryLabel: { en: 'Historic Plaza Lights & Adobe Mission', 'zh-TW': '歷史廣場節慶燈海與百年傳道院' },
-    bestForLabel: { en: '4 Min N of Hotel · Flat & Stroller-Friendly', 'zh-TW': '距飯店 4 分鐘 · 平坦推車與長輩友善' },
+    bestForLabel: { en: '4 Min N of Hotel · 8-Acre Town Square', 'zh-TW': '距飯店 4 分鐘 · 8 英畝歷史廣場' },
     distanceOrHoursLabel: {
       en: 'Plaza open 24/7 (Lights nightly) · State Park 10 AM–5 PM Dec 30–31 (Closed Jan 1)',
       'zh-TW': '廣場全天免費開放 · Sonoma State Historic Park 12/30–31 開放（1/1 休館）',
@@ -1239,14 +1239,14 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'sonomaActivitiesWineries',
     placeId: 'benziger-family-winery',
     categoryLabel: { en: 'Seated Biodynamic Tractor-Tram Winery', 'zh-TW': '葡萄園曳引觀光車導覽酒莊' },
-    bestForLabel: { en: 'Zero Uphill Walking for Seniors · Fun for Kids', 'zh-TW': '長輩免爬坡、孩童愛搭車首選酒莊' },
+    bestForLabel: { en: 'Guided Tram Tour · Family Favorite', 'zh-TW': '葡萄園觀光車導覽 · 親子人氣酒莊' },
     distanceOrHoursLabel: {
       en: '15 min N in Glen Ellen · Open Dec 30–31 10 AM–5 PM (Closed Jan 1)',
       'zh-TW': 'Glen Ellen（向北 15 分鐘）· 12/30–31 10:00–17:00（請先預約觀光車；1/1 休莊）',
     },
     highlights: {
       en: '45-min seated Tractor-Tram Tour through hillside vineyards, gardens & wine caves ending with a seated tasting.',
-      'zh-TW': '45 分鐘入座式 Biodynamic Tractor-Tram Tour 遊覽山坡葡萄園與酒窖並含品酒席，三代同堂皆輕鬆盡興。',
+      'zh-TW': '45 分鐘入座式 Biodynamic Tractor-Tram Tour 遊覽山坡葡萄園與酒窖並含品酒席，適合全家同遊。',
     },
   },
   {
@@ -1261,7 +1261,7 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '距飯店僅 8 分鐘車程 · 1/1 元旦休莊',
     },
     highlights: {
-      en: 'Buena Vista (animated Wine Tool light/sound show), Cline (flat lawns, fish/turtle ponds & Missions museum), and Jacuzzi (Italian stone villa & olive-oil tasting).',
+      en: 'Buena Vista (animated Wine Tool light/sound show), Cline (lawns, fish/turtle ponds & Missions museum), and Jacuzzi (Italian stone villa & olive-oil tasting).',
       'zh-TW': 'Buena Vista Winery 釀酒工具聲光秀、Cline Family Cellars 大草坪烏龜錦鯉池，以及對街 Jacuzzi Family Vineyards 義式石莊與初榨橄欖油品嚐吧。',
     },
   },
@@ -1307,8 +1307,8 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': 'Glen Ellen（向北約 15 分鐘）· 每日 09:00–17:00（博物館 10:00–17:00；Cottage 12:00–16:00）',
     },
     highlights: {
-      en: '1,400+ acres of redwood & oak groves: easy 0.5-mi walk to the stone ruins of Wolf House, Beauty Ranch (historic Pig Palace & orchards kids love), and House of Happy Walls Museum (ADA restrooms, Cottage & lift; call ext. 1 for weekday senior drop-off).',
-      'zh-TW': '超過 1,400 英畝紅木與橡樹園區：平緩 0.5 英里步道通往 Wolf House 石造遺址、孩子最愛的 Beauty Ranch（Pig Palace 與果園）以及 House of Happy Walls Museum（設 ADA 洗手間與升降梯；平日長輩接送可電洽轉分機 1）。',
+      en: '1,400+ acres of redwood & oak groves: 0.5-mi trail to the stone ruins of Wolf House, Beauty Ranch (historic Pig Palace & orchards kids love), and House of Happy Walls Museum (restrooms on-site).',
+      'zh-TW': '超過 1,400 英畝紅木與橡樹園區：0.5 英里步道通往 Wolf House 石造遺址、孩子最愛的 Beauty Ranch（Pig Palace 與果園）以及 House of Happy Walls Museum（園區設有洗手間）。',
     },
   },
   {
@@ -1320,16 +1320,16 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '✓ 已預約：1/1（五）13:00–13:30 · 海岸紅木森林漫步',
     },
     bestForLabel: {
-      en: 'Fri Jan 1 Return Stop · Flat Boardwalk (All 7)',
-      'zh-TW': '1/1 返程停靠站 · 平坦木棧道（全家 7 位）',
+      en: 'Fri Jan 1 Return Stop · Redwood Boardwalk (All 7)',
+      'zh-TW': '1/1 返程停靠站 · 紅木木棧道（全家 7 位）',
     },
     distanceOrHoursLabel: {
       en: '~1 hr S of Sonoma; ~25–30 min to Sausalito · Open Jan 1 8 AM–5 PM',
       'zh-TW': '距 Sonoma 向南約 1 小時；往 Sausalito 約 25–30 分鐘 · 1/1 08:00–17:00 開放',
     },
     highlights: {
-      en: 'Confirmed 2 standard parking spots (<=17 ft; winter shuttle Route 66 not running). Flat paved/boardwalk redwood loops (0.5–2 mi) are stroller- & senior-friendly (winter coho salmon run). ZERO cell service: download/print 2 offline copies of the 1D barcode voucher; entry covered by your America the Beautiful park passes + photo ID (each pass covers passholder + 3 adults; <=15 free).',
-      'zh-TW': '已確認 2 個標準車位（≤17 ft；冬季 Route 66 接駁車停駛）。0.5–2 英里平坦柏油與木棧道環線嬰兒推車友善且長輩友善（冬季可賞鮭魚洄游）。園區完全無訊號：務必預先下載／列印 2 份離線 1D 條碼憑證；入園門票已由全家的 America the Beautiful 國家公園年票＋附照片證件涵蓋（每張涵蓋持卡人＋3 名成人，15 歲以下免費）。',
+      en: 'Confirmed 2 standard parking spots (<=17 ft; winter shuttle Route 66 not running). Paved and boardwalk redwood loops (0.5–2 mi; winter coho salmon run). ZERO cell service: download/print 2 offline copies of the 1D barcode voucher; entry covered by your America the Beautiful park passes + photo ID (each pass covers passholder + 3 adults; <=15 free).',
+      'zh-TW': '已確認 2 個標準車位（≤17 ft；冬季 Route 66 接駁車停駛）。0.5–2 英里柏油與木棧道環線（冬季可賞鮭魚洄游）。園區完全無訊號：務必預先下載／列印 2 份離線 1D 條碼憑證；入園門票已由全家的 America the Beautiful 國家公園年票＋附照片證件涵蓋（每張涵蓋持卡人＋3 名成人，15 歲以下免費）。',
     },
     dateSuitabilityNote: {
       en: '72-hr 100% refund cutoff Tue Dec 29 at 1:00 PM; arrive back-to-back or call Ace Parking (1-800-410-2419) to add 2nd driver as Backup Holder.',
@@ -1411,9 +1411,9 @@ export const guideEntries: readonly GuideEntry[] = [
     },
     priceTier: '$$$',
     highlights: {
-      en: "Confirmed Yelp Reservations dinner for 7 on New Year's Day (100% smoke-free indoor & covered waterfront patio, ground-level wheelchair/stroller access). Email manager@legaragesausalito.com ahead for optional Raclette; Bridgeway backups: Scoma's of Sausalito, Poggio Trattoria & Barrel House Tavern.",
+      en: "Confirmed Yelp Reservations dinner for 7 on New Year's Day (100% smoke-free indoor & covered waterfront patio, ample free Marinship parking). Email manager@legaragesausalito.com ahead for optional Raclette; Bridgeway backups: Scoma's of Sausalito, Poggio Trattoria & Barrel House Tavern.",
       'zh-TW':
-        "已透過 Yelp 確認 1/1 元旦 7 人晚餐訂位（100% 禁菸水岸餐廳、一樓無階梯動線且免費停車充足）。若想點 Raclette 烤起司請先寄信至 manager@legaragesausalito.com；Bridgeway 備選：Scoma's of Sausalito、Poggio Trattoria 與 Barrel House Tavern。",
+        "已透過 Yelp 確認 1/1 元旦 7 人晚餐訂位（100% 禁菸水岸餐廳、免費停車充足）。若想點 Raclette 烤起司請先寄信至 manager@legaragesausalito.com；Bridgeway 備選：Scoma's of Sausalito、Poggio Trattoria 與 Barrel House Tavern。",
     },
     dateSuitabilityNote: {
       en: 'Early 4:30 PM seating keeps evening smooth ahead of Sat Jan 2 7:15 AM SFO flight (~5:00 AM departure).',

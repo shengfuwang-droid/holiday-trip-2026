@@ -84,18 +84,6 @@ export function renderPlaceTagBadges(place: Place, locale: Locale): HTMLElement[
   const badges: HTMLElement[] = [];
   const tagMap: Partial<Record<PlaceTag, { text: string; cls: string }>> = {
     'smoke-free': { text: `🌿 ${t(UI_LABELS.smokeFreeRoute, locale)}`, cls: 'badge badge-sage' },
-    'stroller-friendly': {
-      text: `👶 ${t(UI_LABELS.strollerFriendly, locale)}`,
-      cls: 'badge badge-sage',
-    },
-    'not-stroller-friendly': {
-      text: `⚠ ${t(UI_LABELS.notStrollerFriendly, locale)}`,
-      cls: 'badge badge-warning',
-    },
-    'senior-friendly': {
-      text: `🦯 ${t(UI_LABELS.seniorFriendly, locale)}`,
-      cls: 'badge badge-sage',
-    },
     'kid-friendly': { text: t(UI_LABELS.kidFriendly, locale), cls: 'badge' },
     'pet-friendly': { text: `🐾 ${t(UI_LABELS.petFriendly, locale)}`, cls: 'badge badge-sage' },
     'no-pets': { text: t(UI_LABELS.noPets, locale), cls: 'badge' },

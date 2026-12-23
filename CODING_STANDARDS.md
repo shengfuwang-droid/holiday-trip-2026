@@ -32,7 +32,7 @@ Every pull request, ticket implementation, and `code-review` pass in `holiday-tr
 
 - **Every physical venue resolves to Google Maps.** Every `Place` record — and every `TimelineItem` or `GuideEntry` referencing a physical venue — must expose a verified `https://www.google.com/maps/...` or `https://maps.google.com/...` URL.
 - **Never generate Apple Maps links.** Antelope Canyon X (`antelope-canyon-x-taadidiin-tours`) must route via its verified Google Maps query / Plus Code (`RM9R+XH Page, Arizona`, `36.819938, -111.308563`) and surface a prominent warning against typing `MP 308 Hwy 98` into Apple Maps or in-car GPS.
-- **Smoke-free & stroller/senior access notes.** Preserve indoor smoke-free wayfinding (such as Park MGM ↔ ARIA Express Tram ↔ Crystals ↔ ARIA / Cosmopolitan / Bellagio) and trail/venue accessibility notes (`floorOrAccessNote`) directly on `Place` cards.
+- **Smoke-free & location/logistics notes (`2026-12-23` update).** Preserve indoor smoke-free wayfinding (such as Park MGM ↔ ARIA Express Tram ↔ Vdara ↔ ARIA / Cosmopolitan / Bellagio) and core location/logistics notes (`locationAndLogisticsNote`: parking, airport terminals, resort wings/floors, shuttle flag-stops, bag limits, hours, and trail conditions) directly on `Place` cards. Do **not** include stroller or senior movement/mobility/accessibility notes, tags, or filter chips in app copy or UI.
 - **Automated validation gate.** `npm run validate` must fail with a non-zero exit code if any `Place` lacks a valid HTTPS Google Maps URL or if any `TimelineItem` / `GuideEntry` references an unknown `placeId`.
 
 ## 5. Zero Plaintext Secrets in `dist/` (and Tracked Public Assets)
@@ -56,7 +56,6 @@ Every pull request, ticket implementation, and `code-review` pass in `holiday-tr
 | Shuttle | `接駁車` | `班車`, `擺渡車` |
 | Google Maps action | `導航` / `Google 地圖導航` | `去這裡`, `路線規劃` |
 | Smoke-free route / resort | `無菸路線` / `全館禁菸` | `無煙通道` (use `菸` for tobacco smoke in app copy) |
-| Stroller / senior friendly | `嬰兒推車友善` / `長輩友善` | `推車友好` / `老人友好` |
 | Cancellation deadline | `免費取消期限` | `退改截止` |
 
 ## 7. Read-Only Automated Sync & Owner-Authorized Surgical Master Doc Edits (`2026-12-12` Policy Refinement)

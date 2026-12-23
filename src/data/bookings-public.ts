@@ -688,8 +688,8 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
       'zh-TW': '全體成員皆持有 America the Beautiful 國家公園年票——請隨身攜帶年票＋附照片證件於 Stop 1 行人閘門驗票入園（Nature Center Junior Ranger 站冬季休館，請於 Visitor Center 辦理）。',
     },
     {
-      en: 'Fold strollers before boarding to load onto the exterior shuttle rack (Springdale stops are flag-stops — wave to board & tell driver your return stop).',
-      'zh-TW': '上車前請先將嬰兒推車摺疊固定於車外專用架（Springdale 鎮內站為招呼站，上車揮手示意並於回程告知司機下車站名）。',
+      en: 'Springdale shuttle stops are flag-stops — wave to board and let the driver know your return stop.',
+      'zh-TW': 'Springdale 鎮內站為招呼站，上車請揮手示意，並於回程告知司機下車站名。',
     },
     {
       en: 'Castle Dome Café is CLOSED for winter — eat lunch upstairs at Red Rock Grill inside Zion Lodge (Stop 5) or pack picnic sandwiches.',
@@ -705,8 +705,8 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
         'zh-TW': '由飯店步行 3–5 分鐘至 Springdale Stop 4 或 Stop 5 (Bumbleberry Inn) → 搭至 Zion Visitor Center (Stop 1)',
       },
       description: {
-        en: 'Leave Polin\'s car parked at Red Cliffs Lodge and walk 3–5 min along the flat sidewalk north to Stop 4 (Desert Pearl Inn) or south to Stop 5 (Bumbleberry Inn, near Bonrue Bakery & Deep Creek Coffee Co.; buses every 10–15 min, 8:00 AM–6:00 PM). Cross the pedestrian bridge into Zion Visitor Center (opens 8:00 AM; Junior Ranger booklets).',
-        'zh-TW': '將 Polin 的車停在 Red Cliffs Lodge Zion，沿平坦人行道往北走 3–4 分鐘至 Stop 4（Desert Pearl Inn 前）或往南走 3–5 分鐘至 Stop 5（Bumbleberry Inn 前，鄰近 Bonrue Bakery 與 Deep Creek Coffee Co.；08:00–18:00 每 10–15 分鐘一班免費鎮內線），搭至 Stop 1 過行人橋進入 Zion Canyon Visitor Center。',
+        en: "Leave Polin's car parked at Red Cliffs Lodge and walk 3–5 min north to Stop 4 (Desert Pearl Inn) or south to Stop 5 (Bumbleberry Inn, near Bonrue Bakery & Deep Creek Coffee Co.; buses every 10–15 min, 8:00 AM–6:00 PM). Cross the pedestrian bridge into Zion Visitor Center (opens 8:00 AM; Junior Ranger booklets).",
+        'zh-TW': '將 Polin 的車停在 Red Cliffs Lodge Zion，往北步行 3–4 分鐘至 Stop 4（Desert Pearl Inn 前）或往南步行 3–5 分鐘至 Stop 5（Bumbleberry Inn 前，鄰近 Bonrue Bakery 與 Deep Creek Coffee Co.；08:00–18:00 每 10–15 分鐘一班免費鎮內線），搭至 Stop 1 過行人橋進入 Zion Canyon Visitor Center。',
       },
       placeIds: [
         'red-cliffs-lodge-zion',
@@ -720,12 +720,12 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
       stepNumber: 2,
       timeWindow: { en: '~9:45 AM – 12:00 PM', 'zh-TW': '上午約 09:45 – 12:00' },
       title: {
-        en: 'Zion Canyon Line to Stop 9 (Temple of Sinawava) → Paved Riverside Walk',
-        'zh-TW': '轉乘峽谷接駁線直達 Stop 9 (Temple of Sinawava) → 漫步平坦 The Riverside Walk',
+        en: 'Zion Canyon Line to Stop 9 (Temple of Sinawava) → Riverside Walk',
+        'zh-TW': '轉乘峽谷接駁線直達 Stop 9 (Temple of Sinawava) → The Riverside Walk',
       },
       description: {
-        en: 'Board the free Zion Canyon Shuttle (runs every 5–10 min, 8:00 AM–4:30 PM up canyon) all the way up to Stop 9 for the flat, stroller- and senior-friendly 2.2-mi RT Riverside Walk along the Virgin River.',
-        'zh-TW': '於遊客中心轉搭園區峽谷線（08:00–16:30 上山，每 5–10 分鐘一班）直達最深處 Stop 9，悠閒漫步沿 Virgin River 來回 2.2 英里的平坦柏油步道 The Riverside Walk，嬰兒推車友善且長輩友善。',
+        en: 'Board the free Zion Canyon Shuttle (runs every 5–10 min, 8:00 AM–4:30 PM up canyon) all the way up to Stop 9 for the paved 2.2-mi RT Riverside Walk along the Virgin River.',
+        'zh-TW': '於遊客中心轉搭園區峽谷線（08:00–16:30 上山，每 5–10 分鐘一班）直達最深處 Stop 9，漫步沿 Virgin River 來回 2.2 英里的柏油步道 The Riverside Walk。',
       },
       placeIds: ['temple-of-sinawava-shuttle-stop-9', 'riverside-walk-temple-of-sinawava'],
     },
@@ -734,11 +734,11 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
       timeWindow: { en: '12:15 PM – 2:30 PM', 'zh-TW': '中午 12:15 – 下午 14:30' },
       title: {
         en: 'Ride Down to Stop 5 (Zion Lodge) → Lunch at Red Rock Grill & Reopened Footbridge',
-        'zh-TW': '下山至 Stop 5 (Zion Lodge) → Red Rock Grill 午餐與新建行人吊橋體驗',
+        'zh-TW': '下山至 Stop 5 (Zion Lodge) → Red Rock Grill 午餐與重新開放的行人吊橋',
       },
       description: {
-        en: 'Dine upstairs at Red Rock Grill (sole open winter restaurant in Zion NP since Castle Dome Café is closed for winter) or picnic at Stop 6 Grotto. Steady walkers can optionally cross the newly reopened Stop 5 footbridge to Lower Emerald Pool (1.2 mi RT, steep/icy — not stroller-friendly).',
-        'zh-TW': '於 Zion Lodge 二樓 Red Rock Grill 享用熱食午餐（一樓 Castle Dome Café 冬季歇業），或於大草坪與 Stop 6 Grotto Picnic Area 野餐。體力充沛者可跨過重新開放的 Stop 5 行人橋走訪 Lower Emerald Pool（坡陡不適合推車，留意薄冰）。',
+        en: 'Dine upstairs at Red Rock Grill (sole open winter restaurant in Zion NP since Castle Dome Café is closed for winter) or picnic at Stop 6 Grotto. Optional side hike across the newly reopened Stop 5 footbridge to Lower Emerald Pool (1.2 mi RT; watch for steep grades and winter ice).',
+        'zh-TW': '於 Zion Lodge 二樓 Red Rock Grill 享用熱食午餐（一樓 Castle Dome Café 冬季歇業），或於大草坪與 Stop 6 Grotto Picnic Area 野餐。可選跨過重新開放的 Stop 5 行人橋走訪 Lower Emerald Pool（來回 1.2 英里，坡陡並留意冬季薄冰）。',
       },
       placeIds: [
         'zion-lodge-shuttle-stop-5',
@@ -751,14 +751,14 @@ export const dec26ZionShuttlePlan: CarFreeShuttlePlan = {
     },
     {
       stepNumber: 4,
-      timeWindow: { en: 'Afternoon & ~6:00 PM Regroup', 'zh-TW': '午後散步與傍晚 18:00 全家團圓晚餐' },
+      timeWindow: { en: 'Afternoon & ~6:00 PM Regroup', 'zh-TW': '午後行程與傍晚 18:00 全家團圓晚餐' },
       title: {
-        en: "Sunny Pa'rus Trail Stroll → Board Down-Canyon by 4:30–4:45 PM → ~6:00 PM Dinner at Oscar's Cafe",
-        'zh-TW': "午後溫暖 Pa'rus Trail 散步 → 16:30–16:45 前搭車出谷 → 18:00 Oscar's Cafe 團圓晚餐",
+        en: "Pa'rus Trail → Board Down-Canyon by 4:30–4:45 PM → ~6:00 PM Dinner at Oscar's Cafe",
+        'zh-TW': "Pa'rus Trail → 16:30–16:45 前搭車出谷 → 18:00 Oscar's Cafe 團圓晚餐",
       },
       description: {
-        en: "Board down-canyon bus by 4:30–4:45 PM (clearing the 5:45 PM hard cutoff), enjoy an easy sunny stroll on flat Pa'rus Trail near Stop 1, ride Springdale Shuttle back to Stop 4/5, reunite with Shengfu & Wanning (returning ~3:30 PM from Page), and walk ~3–6 min south to Oscar's Cafe (skipping paid town street parking).",
-        'zh-TW': "請於 16:30–16:45 前搭車下山至 Stop 1 於向陽 Pa'rus Trail 輕鬆散步，再搭鎮內接駁車回 Stop 4／Stop 5 飯店休息，與下午約 15:30 自 Page 返抵的 Shengfu & Wanning 會合，傍晚約 18:00 一同步行約 3–6 分鐘前往 Oscar's Cafe（免找路邊付費車位）享用晚餐。",
+        en: "Board down-canyon bus by 4:30–4:45 PM (clearing the 5:45 PM hard cutoff), visit sunny Pa'rus Trail near Stop 1, ride Springdale Shuttle back to Stop 4/5, reunite with Shengfu & Wanning (returning ~3:30 PM from Page), and walk ~3–6 min south to Oscar's Cafe (skipping paid town street parking).",
+        'zh-TW': "請於 16:30–16:45 前搭車下山至 Stop 1 造訪向陽 Pa'rus Trail，再搭鎮內接駁車回 Stop 4／Stop 5 飯店休息，與下午約 15:30 自 Page 返抵的 Shengfu & Wanning 會合，傍晚約 18:00 一同步行約 3–6 分鐘前往 Oscar's Cafe（免找路邊付費車位）享用晚餐。",
       },
       placeIds: [
         'parus-trail-south-entrance',
@@ -793,7 +793,7 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
     'vdara-hotel-and-spa',
   ],
   originAdvantage: {
-    en: 'Origin Advantage — The Reserve at Park MGM is one of the very few 100% smoke-free resorts on the Strip (including casino, lobby, hallways, rooms & restaurants), giving kids and seniors completely clean air from room door to tram platform.',
+    en: 'Origin Advantage — The Reserve at Park MGM is one of the very few 100% smoke-free resorts on the Strip (including casino, lobby, hallways, rooms & restaurants), providing completely clean air from room door to tram platform.',
     'zh-TW': '起點優勢——The Reserve at Park MGM 是 Las Vegas Strip 極少數全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳）的渡假飯店，從房門出發即享有完全清新的無菸空氣。',
   },
   cosmopolitanMomofukuNote: {
@@ -821,12 +821,12 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
     {
       id: 'route-1-tram-via-vdara',
       title: {
-        en: 'Route 1 · Free ARIA Express Tram via Vdara (8:00 AM–12:00 AM · Best for Kids & Seniors)',
-        'zh-TW': '路線一 · 免費 ARIA Express Tram 經 Vdara 轉乘（每日 08:00–00:00 · 親子長輩首選）',
+        en: 'Route 1 · Free ARIA Express Tram via Vdara (8:00 AM–12:00 AM · Recommended)',
+        'zh-TW': '路線一 · 免費 ARIA Express Tram 經 Vdara 轉乘（每日 08:00–00:00 · 最推薦）',
       },
       recommendedFor: {
-        en: 'Cold winter evenings, strollers, seniors & zero casino smoke exposure to active ARIA dinners (Din Tai Fung & Blossom) plus Cosmopolitan L2 (Momofuku reference route)',
-        'zh-TW': '冬季夜晚保暖、推嬰兒推車、長輩同行，前往 ARIA 已訂位餐廳（Din Tai Fung、Blossom）及 The Cosmopolitan 二樓（Momofuku 參考路線）徹底避開賭場二手菸首選',
+        en: 'Cold winter evenings & zero casino smoke exposure to active ARIA dinners (Din Tai Fung & Blossom) plus Cosmopolitan L2 (Momofuku reference route)',
+        'zh-TW': '冬季夜晚保暖，前往 ARIA 已訂位餐廳（Din Tai Fung、Blossom）及 The Cosmopolitan 二樓（Momofuku 參考路線）徹底避開賭場二手菸首選',
       },
       summary: {
         en: 'Uses 100% smoke-free, non-gaming Vdara Hotel & Spa at the northern tram terminus to reach ARIA Main Lobby via a ~1–2 min outdoor sidewalk (Din Tai Fung & Blossom) and Cosmopolitan L2 indoors via Level 2 Skybridge (Momofuku reference route, cancelled Dec 20).',
@@ -838,8 +838,8 @@ export const parkMgmAriaSmokeFreeRoute: SmokeFreeRouteGuide = {
           'zh-TW': '1. 前往電車站：從 The Reserve 出發，在全館禁菸的 Park MGM 室內順著「Tram」（電車）指標步行至月台。',
         },
         {
-          en: '2. Board Free Tram (Daily 8:00 AM–12:00 AM): Step onto the free, climate-controlled ARIA Express Tram (strollers roll straight aboard).',
-          'zh-TW': '2. 搭乘免費電車（每日 08:00–00:00）：登上免費恆溫的 ARIA Express Tram 輕軌電車（嬰兒推車免摺疊可直接推入）。',
+          en: '2. Board Free Tram (Daily 8:00 AM–12:00 AM): Step onto the free, climate-controlled ARIA Express Tram.',
+          'zh-TW': '2. 搭乘免費電車（每日 08:00–00:00）：登上免費恆溫的 ARIA Express Tram 輕軌電車。',
         },
         {
           en: '3. CRITICAL — DO NOT Exit at the Middle "ARIA / Crystals" Stop: Stay aboard past the middle stop (the ARIA exit leads onto ARIA\'s smoky 2nd-floor casino level).',
@@ -1294,7 +1294,7 @@ export const diningPlan: readonly DiningReservation[] = [
     bookedUnderLabel: { en: 'Shengfu Wang', 'zh-TW': 'Shengfu Wang' },
     publicNotes: {
       en: '500 Lawrence Expy Ste 100a, Sunnyvale, CA • 100% smoke-free ground-level izakaya with free parking lot. Strict 5-min table hold — arrive on time or call (669) 249-7021 if delayed (cozy dim lighting / dark menus).',
-      'zh-TW': '位於 Sunnyvale 一樓平面商場（附免費平面停車場、100% 室內禁菸）。訂位僅保留 5 分鐘，請準時入座或提早致電 (669) 249-7021（室內燈光柔和且為深色菜單，長輩建議攜帶老花眼鏡）。詳情請見預訂保險箱。',
+      'zh-TW': '位於 Sunnyvale 一樓商場（附免費平面停車場、100% 室內禁菸）。訂位僅保留 5 分鐘，請準時入座或提早致電 (669) 249-7021（室內燈光較柔和昏暗，菜單為深色設計）。詳情請見預訂保險箱。',
     },
     vaultItemId: 'vault-meal-enka-izakaya',
   },
@@ -1406,8 +1406,8 @@ export const ticketedAttractions: readonly TicketedAttraction[] = [
     },
     rulesAndTips: [
       {
-        en: 'Smoke-free, non-casino open-air Town Square shopping center with free self-parking and wheelchair-accessible seating.',
-        'zh-TW': '位於無賭場、無菸的戶外商場 Town Square Las Vegas，附免費自助停車與無障礙座位動線。',
+        en: 'Smoke-free, non-casino open-air Town Square shopping center with free self-parking.',
+        'zh-TW': '位於無賭場、無菸的戶外商場 Town Square Las Vegas，附免費自助停車。',
       },
       {
         en: 'Unlock BookingVault for AMC order number, ticket confirmation code, and receipt.',
@@ -1474,8 +1474,8 @@ export const ticketedAttractions: readonly TicketedAttraction[] = [
       'zh-TW': '12/22（週二）13:15 開放入場 · 14:00 準時開演（距 Park MGM 向北約 10 分鐘車程）',
     },
     criticalCutoffWarning: {
-      en: 'STRICT NO LATE SEATING — arrive by 1:15–1:30 PM to clear bag check, stroller check, and upper-level elevators.',
-      'zh-TW': '【嚴格禁止遲到入場】請務必於 13:15–13:30 抵達場館，預留安檢、寄放嬰兒推車與搭乘電梯時間。',
+      en: 'STRICT NO LATE SEATING — arrive by 1:15–1:30 PM to clear security and bag check.',
+      'zh-TW': '【嚴格禁止遲到入場】請務必於 13:15–13:30 抵達場館，預留安檢與驗票入場時間。',
     },
     rulesAndTips: [
       {
@@ -1483,8 +1483,8 @@ export const ticketedAttractions: readonly TicketedAttraction[] = [
         'zh-TW': '僅限使用 Ticketmaster App 手機電子票入場；場內全面無現金消費。',
       },
       {
-        en: 'Small clutches/clear bags max 6"×6"×2" only — strollers checked at Guest Services.',
-        'zh-TW': '僅可攜帶 6"×6"×2" 以下隨身小包或透明袋——嬰兒推車須於賓客服務台寄放。',
+        en: 'Small clutches/clear bags max 6"×6"×2" only (no backpacks or large bags).',
+        'zh-TW': '僅可攜帶 6"×6"×2" 以下隨身小包或透明袋（禁止攜帶後背包或大型提袋）。',
       },
       {
         en: '4D sensory effects include seat haptics, wind, mist, scent & loud audio (consider kid ear protection).',

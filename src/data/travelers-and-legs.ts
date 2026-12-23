@@ -16,7 +16,7 @@ export const travelers: readonly TravelerMember[] = [
       en: 'Dec 19, 2026 – Jan 2, 2027',
       'zh-TW': '2026年12月19日 – 2027年1月2日',
     },
-    accessibilityNotes: {
+    tripNotes: {
       en: 'Trip organizer & primary Avis SUV driver; joins Dec 19–21 Wynn couples stay and Dec 26 Antelope Canyon X tour.',
       'zh-TW': '行程總籌與主要 Avis 租車駕駛；參與 12/19–21 Wynn 雙人前導行程及 12/26 Antelope Canyon X 導覽（入住專案證件提醒請解鎖預訂保險箱）。',
     },
@@ -31,7 +31,7 @@ export const travelers: readonly TravelerMember[] = [
       en: 'Dec 19, 2026 – Jan 2, 2027',
       'zh-TW': '2026年12月19日 – 2027年1月2日',
     },
-    accessibilityNotes: {
+    tripNotes: {
       en: 'Bay Area couple; joins Shengfu on Dec 19–21 Wynn Las Vegas pre-trip and Dec 26 Page AZ Antelope Canyon X tour.',
       'zh-TW': 'Bay Area 雙人組成員；參與 12/19–21 Wynn Las Vegas 雙人前導行程及 12/26 Page, AZ Antelope Canyon X 徒步導覽。',
     },
@@ -46,7 +46,7 @@ export const travelers: readonly TravelerMember[] = [
       en: 'Dec 21, 2026 – Jan 2, 2027',
       'zh-TW': '2026年12月21日 – 2027年1月2日',
     },
-    accessibilityNotes: {
+    tripNotes: {
       en: 'Flies TPA → LAS Mon Dec 21 (WN #4257), drives 2nd family rental car (Avis Cadillac CT5, Dec 21 5:00 PM – Dec 28 9:00 AM), flies LAS → SFO Mon Dec 28 (UA 1924) and SFO → TPA Sat Jan 2 (UA 742); leads Dec 26 Zion shuttle day.',
       'zh-TW': '搭乘 12/21 WN #4257（TPA → LAS），駕駛第 2 輛家庭租車 Avis Cadillac CT5（12/21 17:00 – 12/28 09:00），續搭 12/28 UA 1924（LAS → SFO）及 1/2 UA 742（SFO → TPA）；12/26 帶領五人組搭乘 Zion 免費接駁車遊園。',
     },
@@ -61,7 +61,7 @@ export const travelers: readonly TravelerMember[] = [
       en: 'Dec 21, 2026 – Jan 2, 2027',
       'zh-TW': '2026年12月21日 – 2027年1月2日',
     },
-    accessibilityNotes: {
+    tripNotes: {
       en: 'Holds Tue Dec 22 ARIA Din Tai Fung booking; travels with Polin, Likuan Chen, Enyu & PJ on WN #4257, UA 1924, and Dec 26 Zion shuttle day.',
       'zh-TW': '12/22（週二）ARIA Din Tai Fung 訂位人；與 Polin、Likuan Chen、Enyu 及 PJ 同行搭乘 WN #4257、UA 1924 與 12/26 Zion 免費接駁車日。',
     },
@@ -76,9 +76,9 @@ export const travelers: readonly TravelerMember[] = [
       en: 'Dec 21, 2026 – Jan 2, 2027 (Return SFO → TPE Feb 22, 2027)',
       'zh-TW': '2026年12月21日 – 2027年1月2日（2027年2月22日 SFO → TPE）',
     },
-    accessibilityNotes: {
-      en: 'Senior family member: flies TPA → LAS Dec 21 (Extra Legroom 03C), LAS → SFO Dec 28, and STARLUX JX 011 Business Class SFO → TPE Mon Feb 22, 2027. Flat, step-free, senior-friendly routes prioritized.',
-      'zh-TW': '長輩成員：12/21 搭 Southwest Airlines WN #4257（03C 加大腿部空間座位）抵達 Las Vegas、12/28 飛往 San Francisco，並於 2027/2/22 搭 STARLUX Airlines JX 011 商務艙飛往 Taipei (TPE)。全程優先安排平坦無階梯之長輩友善動線。',
+    tripNotes: {
+      en: 'Flies TPA → LAS Dec 21 (Extra Legroom 03C), LAS → SFO Dec 28, and STARLUX JX 011 Business Class SFO → TPE Mon Feb 22, 2027.',
+      'zh-TW': '12/21 搭 Southwest Airlines WN #4257（03C 加大腿部空間座位）抵達 Las Vegas、12/28 飛往 San Francisco，並於 2027/2/22 搭 STARLUX Airlines JX 011 商務艙飛往 Taipei (TPE)。',
     },
   },
   {
@@ -91,7 +91,7 @@ export const travelers: readonly TravelerMember[] = [
       en: 'Dec 21, 2026 – Jan 2, 2027',
       'zh-TW': '2026年12月21日 – 2027年1月2日',
     },
-    accessibilityNotes: {
+    tripNotes: {
       en: 'Age 6; eligible for Zion Junior Ranger wooden badge program and Schulz Museum NYE balloon drops.',
       'zh-TW': '6 歲孩童；可參加 Zion National Park Junior Ranger 木質徽章認證與 Charles M. Schulz Museum 跨年氣球瀑布活動。',
     },
@@ -106,9 +106,9 @@ export const travelers: readonly TravelerMember[] = [
       en: 'Dec 21, 2026 – Jan 2, 2027',
       'zh-TW': '2026年12月21日 – 2027年1月2日',
     },
-    accessibilityNotes: {
-      en: 'Age 4; stroller-friendly paths, indoor smoke-free routes, and Family Access (3+) hot springs prioritized.',
-      'zh-TW': '4 歲幼童；全程優先規劃嬰兒推車友善步道、室內無菸路線及滿 3 歲可入場之親子溫泉區。',
+    tripNotes: {
+      en: 'Age 4; indoor smoke-free routes and Family Access (3+) hot springs prioritized.',
+      'zh-TW': '4 歲孩童；優先規劃室內無菸路線及滿 3 歲可入場之親子溫泉區。',
     },
   },
 ];

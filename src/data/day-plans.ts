@@ -472,8 +472,8 @@ export const dayPlans: readonly DayPlan[] = [
     ],
     callouts: [
       {
-        en: 'STRICT NO LATE SEATING for 2:00 PM Sphere show — doors open 1:15 PM; small clutches max 6"×6"×2"; strollers checked at Guest Services.',
-        'zh-TW': '14:00 The Wizard of Oz at Sphere 演出【嚴格禁止遲到入場】——13:15 開放入場，僅限 6"×6"×2" 小包，嬰兒推車於服務台寄放。',
+        en: 'STRICT NO LATE SEATING for 2:00 PM Sphere show — doors open 1:15 PM; small clutches max 6"×6"×2" only.',
+        'zh-TW': '14:00 The Wizard of Oz at Sphere 演出【嚴格禁止遲到入場】——13:15 開放入場，僅限 6"×6"×2" 以下隨身小包。',
       },
       {
         en: 'ARIA Smoke-Free Route for 6:00 PM Din Tai Fung: Ride ARIA Express Tram (8:00 AM–12:00 AM) to Bellagio / Vdara (DO NOT exit at middle ARIA stop) → walk through Vdara Lobby → ~1–2 min sidewalk into ARIA Main Lobby → hug right-hand walkway next to Lobby Bar (Din Tai Fung is immediately on the right); use Main Lobby restrooms.',
@@ -493,8 +493,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '早餐：1228 Main（Arts District · 7 位）',
         },
         summary: {
-          en: '1228 S Main St in Downtown Arts District: drive Avis rental cars or Uber ~4 mi north (~12–15 min); both Park MGM and 1228 Main are 100% smoke-free with step-free entry.',
-          'zh-TW': '位於 Downtown Arts District S Main St 轉角一樓烘焙餐廳：自駕 Avis 租車或搭 Uber 向北約 4 英里（約 12–15 分鐘），Park MGM 與 1228 Main 皆 100% 全館禁菸且平面無障礙。訂位代號請見保險箱。',
+          en: '1228 S Main St in Downtown Arts District: drive Avis rental cars or Uber ~4 mi north (~12–15 min); both Park MGM and 1228 Main are 100% smoke-free.',
+          'zh-TW': '位於 Downtown Arts District S Main St 轉角一樓烘焙餐廳：自駕 Avis 租車或搭 Uber 向北約 4 英里（約 12–15 分鐘），Park MGM 與 1228 Main 皆 100% 全館禁菸。訂位代號請見保險箱。',
         },
         placeId: '1228-main',
         travelerGroups: FULL_FAMILY_GROUPS,
@@ -510,8 +510,8 @@ export const dayPlans: readonly DayPlan[] = [
         startTime24h: '11:00',
         kind: 'activity',
         title: {
-          en: 'Optional Kid/Senior Sightseeing: Bellagio Conservatory or Shark Reef',
-          'zh-TW': '彈性親子長輩景點：Bellagio Conservatory 或 Shark Reef Aquarium',
+          en: 'Optional Family Sightseeing: Bellagio Conservatory or Shark Reef',
+          'zh-TW': '彈性家庭景點：Bellagio Conservatory 或 Shark Reef Aquarium',
         },
         summary: {
           en: 'Free winter floral wonderland at Bellagio Conservatory (via tram) or indoor Shark Reef Aquarium (DISCOVERY Museum is also open Tuesday 10 AM–5 PM).',
@@ -535,8 +535,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '沉浸式演出：The Wizard of Oz at Sphere（7 位）',
         },
         summary: {
-          en: '255 Sands Ave. STRICT NO LATE SEATING; Ticketmaster mobile tickets; clutches max 6"×6"×2"; strollers checked at Guest Services; 4D haptics/wind/mist.',
-          'zh-TW': '嚴禁遲到入場；請備妥 Ticketmaster 電子票，隨身小包限 6"×6"×2" 內，嬰兒推車寄放服務台。座位與訂單代號請見保險箱。',
+          en: '255 Sands Ave. STRICT NO LATE SEATING; Ticketmaster mobile tickets; clutches max 6"×6"×2" only; 4D haptics/wind/mist.',
+          'zh-TW': '嚴禁遲到入場；請備妥 Ticketmaster 電子票，隨身小包限 6"×6"×2" 內。座位與訂單代號請見保險箱。',
         },
         placeId: 'sphere-las-vegas-wizard-of-oz',
         travelerGroups: FULL_FAMILY_GROUPS,
@@ -775,19 +775,19 @@ export const dayPlans: readonly DayPlan[] = [
         startTime24h: '14:00',
         kind: 'activity',
         title: {
-          en: "Paved Pa'rus Trail Stroll (or Optional Zion Canyon Hot Springs)",
-          'zh-TW': "平坦 Pa'rus Trail 散步（或選遊 Zion Canyon Hot Springs）",
+          en: "Pa'rus Trail (or Optional Zion Canyon Hot Springs)",
+          'zh-TW': "Pa'rus Trail（或選遊 Zion Canyon Hot Springs）",
         },
         summary: {
-          en: "3.5-mi RT flat paved trail open to strollers, seniors & leashed pets — the ONLY pet-friendly trail in Zion NP (Watchman & Weeping Rock trails remain closed).",
-          'zh-TW': '來回 3.5 英里平坦向陽柏油步道，嬰兒推車友善、長輩友善且為 Zion National Park 園內唯一可帶寵物散步之步道（Watchman 與 Weeping Rock 步道目前封閉）。',
+          en: "3.5-mi RT paved trail open to leashed pets — the ONLY pet-friendly trail in Zion NP (Watchman & Weeping Rock trails remain closed).",
+          'zh-TW': '來回 3.5 英里向陽柏油步道，為 Zion National Park 園內唯一可帶寵物散步之步道（Watchman 與 Weeping Rock 步道目前封閉）。',
         },
         placeId: 'parus-trail-south-entrance',
         relatedPlaceIds: ['zion-canyon-hot-springs'],
         travelerGroups: FULL_FAMILY_GROUPS,
         participantIds: FULL_FAMILY_IDS,
         bookingStatus: 'optional',
-        badges: [{ en: 'Pet & Stroller Friendly', 'zh-TW': '寵物與嬰兒推車友善' }],
+        badges: [{ en: 'Pet-Friendly Trail', 'zh-TW': '寵物友善步道' }],
       },
       {
         id: 'ti-2026-12-24-spotted-dog',
@@ -801,8 +801,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '平安夜晚餐：Spotted Dog Cafe（7 位）',
         },
         summary: {
-          en: "Confirmed OpenTable dinner at Flanigan's Resort (~0.5 mi / 10-min flat walk north of Red Cliffs Lodge, or quick 2-min drop-off if chilly).",
-          'zh-TW': "已確認 Flanigan's Resort & Spa 溫馨平安夜美式餐廳訂位（距飯店步行約 10 分鐘，夜晚較涼亦可開車 2 分鐘接送長輩幼童）。詳情請解鎖保險箱。",
+          en: "Confirmed OpenTable dinner at Flanigan's Resort (~0.5 mi / 10-min walk north of Red Cliffs Lodge, or quick 2-min drive if chilly).",
+          'zh-TW': "已確認 Flanigan's Resort & Spa 溫馨平安夜美式餐廳訂位（距飯店約 0.5 英里／步行約 10 分鐘，夜晚較涼亦可開車 2 分鐘抵達）。詳情請解鎖保險箱。",
         },
         placeId: 'spotted-dog-cafe',
         travelerGroups: FULL_FAMILY_GROUPS,
@@ -998,8 +998,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': '[Zion Shuttle 組] Stop 4／Stop 5 上車 → Stop 1 Visitor Center → Stop 9 The Riverside Walk',
         },
         summary: {
-          en: "Leave Polin's car parked at Red Cliffs Lodge and walk 3–5 min to Springdale Stop 4 (Desert Pearl Inn) or Stop 5 (Bumbleberry Inn, near Bonrue Bakery) → show America the Beautiful passes + photo IDs at Pedestrian Gate → Visitor Center (Junior Ranger swear-in) → Zion Canyon Line to Stop 9 for flat 2.2-mi Riverside Walk (strollers on exterior rack).",
-          'zh-TW': '將 Polin 的車留停飯店，步行 3–5 分鐘至 Stop 4 或 Stop 5 (Bumbleberry Inn，可先買 Bonrue Bakery 早餐) 搭免費接駁車 → 行人入口出示年票＋證件 → Stop 1 Visitor Center → 轉乘峽谷線直達 Stop 9 走平坦 The Riverside Walk（推車摺疊放車外架）。',
+          en: "Leave Polin's car parked at Red Cliffs Lodge and walk 3–5 min to Springdale Stop 4 (Desert Pearl Inn) or Stop 5 (Bumbleberry Inn, near Bonrue Bakery) → show America the Beautiful passes + photo IDs at Pedestrian Gate → Visitor Center (Junior Ranger swear-in) → Zion Canyon Line to Stop 9 for 2.2-mi paved Riverside Walk.",
+          'zh-TW': '將 Polin 的車留停飯店，步行 3–5 分鐘至 Stop 4 或 Stop 5 (Bumbleberry Inn，可先買 Bonrue Bakery 早餐) 搭免費接駁車 → 行人入口出示年票＋證件 → Stop 1 Visitor Center → 轉乘峽谷線直達 Stop 9 漫步 2.2 英里柏油步道 The Riverside Walk。',
         },
         placeId: 'springdale-shuttle-stop-4',
         relatedPlaceIds: [
@@ -1048,8 +1048,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': "[Zion Shuttle 組] Stop 5 Red Rock Grill 午餐、Lower Emerald Pool 與 Pa'rus Trail",
         },
         summary: {
-          en: 'Ride shuttle to Stop 5 for lunch upstairs at Red Rock Grill (Castle Dome Café closed for winter), optional walk across reopened Stop 5 footbridge to Lower Emerald Pool (not stroller-friendly), then board down-canyon bus by 4:30–4:45 PM for sunny Pa\'rus Trail before 5:45 PM last bus cutoff.',
-          'zh-TW': "搭接駁車下至 Stop 5 Zion Lodge 二樓 Red Rock Grill 午餐（一樓 Castle Dome Café 冬季歇業），可選走重新開放的 Stop 5 行人橋前往 Lower Emerald Pool（不適合推車），並於 16:30–16:45 前搭車下山漫步溫暖 Pa'rus Trail（避開 17:45 末班接駁車大限）。",
+          en: "Ride shuttle to Stop 5 for lunch upstairs at Red Rock Grill (Castle Dome Café closed for winter), optional hike across reopened Stop 5 footbridge to Lower Emerald Pool (watch for winter ice), then board down-canyon bus by 4:30–4:45 PM for sunny Pa'rus Trail before 5:45 PM last bus cutoff.",
+          'zh-TW': "搭接駁車下至 Stop 5 Zion Lodge 二樓 Red Rock Grill 午餐（一樓 Castle Dome Café 冬季歇業），可選走重新開放的 Stop 5 行人橋前往 Lower Emerald Pool（留意冬季薄冰），並於 16:30–16:45 前搭車下山造訪溫暖 Pa'rus Trail（避開 17:45 末班接駁車大限）。",
         },
         placeId: 'zion-lodge-shuttle-stop-5',
         relatedPlaceIds: [
@@ -1493,8 +1493,8 @@ export const dayPlans: readonly DayPlan[] = [
         startTime24h: '13:30',
         kind: 'activity',
         title: {
-          en: 'Sonoma Plaza Stroll or Kid-/Senior-Friendly Winery',
-          'zh-TW': 'Historic Sonoma Plaza 散步或親子長輩友善酒莊體驗',
+          en: 'Sonoma Plaza Stroll or Family-Friendly Winery',
+          'zh-TW': 'Historic Sonoma Plaza 散步或精選酒莊體驗',
         },
         summary: {
           en: 'Open Wednesday picks: Historic Sonoma Plaza (playgrounds, duck pond, Basque Boulangerie, Sweet Scoops), Benziger Tractor-Tram Tour, Buena Vista (1857 Wine Tool Museum), Cline (ponds/turtles), or Jacuzzi.',
@@ -1608,8 +1608,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': "日間跨年派對：Charles M. Schulz Museum 氣球雨（12:00 & 15:00）、Jack London State Historic Park 或酒莊巡禮",
         },
         summary: {
-          en: 'Santa Rosa (~30–35 min N): 12:00 PM & 3:00 PM balloon drops, Snoopy meet-and-greets, Snoopy\'s Home Ice skating (12:30–3:30 PM) & hot cocoa at Warm Puppy Café — or stay local in Glen Ellen / Sonoma at Jack London State Historic Park (easy 0.5-mi Wolf House walk, 5 min from Benziger), Larson Family Winery (open Thu!), Benziger, or Buena Vista.',
-          'zh-TW': "前往 Santa Rosa（約 30–35 分鐘）體驗 12:00 或 15:00 跨年氣球雨、12:30–15:30 Snoopy's Home Ice 溜冰與 The Warm Puppy Café 熱可可；或就近造訪 Glen Ellen 的 Jack London State Historic Park（0.5 英里平緩 Wolf House 步道，距 Benziger 僅 5 分鐘）、今日開放的 Larson Family Winery、Benziger Family Winery 或 Buena Vista Winery。",
+          en: "Santa Rosa (~30–35 min N): 12:00 PM & 3:00 PM balloon drops, Snoopy meet-and-greets, Snoopy's Home Ice skating (12:30–3:30 PM) & hot cocoa at Warm Puppy Café — or stay local in Glen Ellen / Sonoma at Jack London State Historic Park (0.5-mi Wolf House trail, 5 min from Benziger), Larson Family Winery (open Thu!), Benziger, or Buena Vista.",
+          'zh-TW': "前往 Santa Rosa（約 30–35 分鐘）體驗 12:00 或 15:00 跨年氣球雨、12:30–15:30 Snoopy's Home Ice 溜冰與 The Warm Puppy Café 熱可可；或就近造訪 Glen Ellen 的 Jack London State Historic Park（0.5 英里 Wolf House 步道，距 Benziger 僅 5 分鐘）、今日開放的 Larson Family Winery、Benziger Family Winery 或 Buena Vista Winery。",
         },
         placeId: 'charles-m-schulz-museum',
         relatedPlaceIds: [
@@ -1633,12 +1633,12 @@ export const dayPlans: readonly DayPlan[] = [
         startTime24h: '16:45',
         kind: 'activity',
         title: {
-          en: 'Historic Sonoma Plaza Holiday Lights Stroll',
-          'zh-TW': 'Historic Sonoma Plaza 跨年燈海散步',
+          en: 'Historic Sonoma Plaza Holiday Lights',
+          'zh-TW': 'Historic Sonoma Plaza 跨年燈海',
         },
         summary: {
-          en: 'Flat stroller-friendly 8-acre town square glowing with holiday lights right outside El Dorado Kitchen.',
-          'zh-TW': '晚餐前於 8 英畝平坦廣場欣賞璀璨節慶燈飾，步行即可進入 El Dorado Kitchen。',
+          en: '8-acre town square glowing with holiday lights right outside El Dorado Kitchen.',
+          'zh-TW': '晚餐前於 8 英畝廣場欣賞璀璨節慶燈飾，步行即可進入 El Dorado Kitchen。',
         },
         placeId: 'historic-sonoma-plaza',
         travelerGroups: FULL_FAMILY_GROUPS,
@@ -1658,7 +1658,7 @@ export const dayPlans: readonly DayPlan[] = [
         },
         summary: {
           en: '405 1st St W • Confirmed OpenTable NYE 4-Course Prix-Fixe (15-min hold) — early seating wraps up comfortably before kids\' bedtime.',
-          'zh-TW': '已確認跨年夜四道式套餐訂位（保留 15 分鐘），早場時段讓幼童與長輩輕鬆慶祝跨年不熬夜。訂位代號與套餐明細請見保險箱。',
+          'zh-TW': '已確認跨年夜四道式套餐訂位（保留 15 分鐘），早場時段可於幼童睡前悠閒慶祝跨年。訂位代號與套餐明細請見保險箱。',
         },
         placeId: 'el-dorado-kitchen',
         travelerGroups: FULL_FAMILY_GROUPS,
@@ -1737,8 +1737,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': 'Muir Woods National Monument 海岸紅木漫步（2 車位已確認 · 全家 7 位）',
         },
         summary: {
-          en: "Leave Sonoma ~11:45 AM (~1 hr S). Confirmed 2 standard spots (<=17 ft); stay until 5:00 PM close. Download/print 2 offline copies of the 1D barcode voucher (zero cell service/Wi-Fi). Flat paved/boardwalk loops (0.5–2 mi, stroller- & senior-friendly); entry covered by the family's America the Beautiful passes + photo ID (each pass covers passholder + 3 adults; <=15 free).",
-          'zh-TW': '建議約 11:45 自 Sonoma 出發（約 1 小時車程）。已確認 2 個標準車位（≤17 ft），入場後可停留至 17:00 閉園。請務必攜帶 2 份離線 1D 條碼憑證（園內無訊號）。平坦木棧道環線（0.5–2 英里，嬰兒推車友善、長輩友善）；入園門票已由全家的 America the Beautiful 國家公園年票＋證件涵蓋（每張涵蓋持卡人＋3 名成人，15 歲以下免費）。條碼與憑證請見保險箱。',
+          en: "Leave Sonoma ~11:45 AM (~1 hr S). Confirmed 2 standard spots (<=17 ft); stay until 5:00 PM close. Download/print 2 offline copies of the 1D barcode voucher (zero cell service/Wi-Fi). Paved and boardwalk canyon loops (0.5–2 mi); entry covered by the family's America the Beautiful passes + photo ID (each pass covers passholder + 3 adults; <=15 free).",
+          'zh-TW': '建議約 11:45 自 Sonoma 出發（約 1 小時車程）。已確認 2 個標準車位（≤17 ft），入場後可停留至 17:00 閉園。請務必攜帶 2 份離線 1D 條碼憑證（園內無訊號）。園區設有 0.5–2 英里柏油與木棧道環線；入園門票已由全家的 America the Beautiful 國家公園年票＋證件涵蓋（每張涵蓋持卡人＋3 名成人，15 歲以下免費）。條碼與憑證請見保險箱。',
         },
         placeId: 'muir-woods-national-monument',
         travelerGroups: FULL_FAMILY_GROUPS,
