@@ -6,3 +6,4 @@ export * from './guides-and-alerts.ts';
 export * from './itinerary.ts';
 export * from './sync-state.ts';
 export * from './vault-envelope.ts';
+export * from './zion-trail-map.ts';

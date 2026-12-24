@@ -575,9 +575,9 @@ export const guideEntries: readonly GuideEntry[] = [
       'zh-TW': '建議 08:00–08:30 前或 15:00 後入谷（12/25 晚餐請於 17:00–17:15 抵達停車）',
     },
     highlights: {
-      en: 'Everyone in the group has an America the Beautiful National Park Pass — carry passes + photo ID in both rental cars and at the Pedestrian Entrance (covers entry & waives 2026 non-US resident surcharges). Shuttles do NOT run Dec 23–25, and NPS temporarily closes Scenic Drive when lots fill (~9:30 AM–2:30 PM on Dec 24–25): enter by 8:00–8:30 AM or after ~3:00 PM, and arrive ~5:00–5:15 PM on Fri Dec 25 to park both cars at Zion Lodge. Midday closure pivots: UT-9 Scenic Drive, Pa\'rus Trail, Grafton Ghost Town, or Zion Canyon Hot Springs (Watchman & Weeping Rock trails closed as of Dec 2026).',
+      en: 'Everyone in the group has an America the Beautiful National Park Pass — carry passes + photo ID in both rental cars and at the Pedestrian Entrance (covers entry & waives 2026 non-US resident surcharges). Shuttles do NOT run Dec 23–25, and NPS temporarily closes Scenic Drive when lots fill (~9:30 AM–2:30 PM on Dec 24–25): enter by 8:00–8:30 AM or after ~3:00 PM, and arrive ~5:00–5:15 PM on Fri Dec 25 to park both cars at Zion Lodge. Midday closure pivots: UT-9 Scenic Drive, Pa\'rus Trail, Grafton Ghost Town, or Zion Canyon Hot Springs (Watchman Trail & Hidden Canyon remain closed as of Dec 2026).',
       'zh-TW':
-        '全體成員皆持有 America the Beautiful 國家公園年票——請於兩輛車與行人入口隨身攜帶年票＋附照片證件（免門票並免除 2026 非美籍附加費）。12/23–25 無接駁車，且 NPS 常於 09:30–14:30 車位客滿時暫時封閉 Scenic Drive：建議 08:00–08:30 前或 15:00 後進谷；12/25 聖誕晚餐請提早於約 17:00–17:15 抵達 Zion Lodge 停妥兩輛車。午間滿位替代方案：UT-9 東側景觀公路、Pa\'rus Trail、Grafton Ghost Town 或 Zion Canyon Hot Springs（Watchman 與 Weeping Rock 步道目前封閉）。',
+        '全體成員皆持有 America the Beautiful 國家公園年票——請於兩輛車與行人入口隨身攜帶年票＋附照片證件（免門票並免除 2026 非美籍附加費）。12/23–25 無接駁車，且 NPS 常於 09:30–14:30 車位客滿時暫時封閉 Scenic Drive：建議 08:00–08:30 前或 15:00 後進谷；12/25 聖誕晚餐請提早於約 17:00–17:15 抵達 Zion Lodge 停妥兩輛車。午間滿位替代方案：UT-9 東側景觀公路、Pa\'rus Trail、Grafton Ghost Town 或 Zion Canyon Hot Springs（Watchman Trail 與 Hidden Canyon 目前封閉）。',
     },
     dateSuitabilityNote: {
       en: 'Check NPS Current Conditions each morning; Fri Dec 25 Red Rock Grill dinner reservation does NOT grant gate entry if Scenic Drive is closed.',

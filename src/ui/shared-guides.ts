@@ -53,6 +53,7 @@ export function renderZionShuttleCard(
   placesById: ReadonlyMap<string, Place>,
   locale: Locale,
   defaultOpen = true,
+  onOpenZionMap?: () => void,
 ): HTMLElement {
   const rulesList = el(
     'ul',
@@ -110,6 +111,21 @@ export function renderZionShuttleCard(
     ],
   );
 
+  const zionMapLauncherRow = onOpenZionMap
+    ? el('div', { className: 'card-actions' }, [
+        (() => {
+          const btn = el('button', {
+            id: 'btn-shuttle-zion-map',
+            className: 'btn btn-primary',
+            text: t(UI_LABELS.zionMapOpenFull, locale),
+            attrs: { type: 'button' },
+          });
+          btn.addEventListener('click', onOpenZionMap);
+          return btn;
+        })(),
+      ])
+    : null;
+
   return el('section', { className: 'callout-banner warning' }, [
     el('p', {
       className: 'callout-kicker',
@@ -123,6 +139,7 @@ export function renderZionShuttleCard(
         text: `⏰ ${t(shuttlePlan.criticalLastBusWarning, locale)}`,
       }),
     ]),
+    zionMapLauncherRow,
     detailsEl,
   ]);
 }

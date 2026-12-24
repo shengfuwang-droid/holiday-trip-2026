@@ -779,8 +779,8 @@ export const dayPlans: readonly DayPlan[] = [
           'zh-TW': "Pa'rus Trail（或選遊 Zion Canyon Hot Springs）",
         },
         summary: {
-          en: "3.5-mi RT paved trail open to leashed pets — the ONLY pet-friendly trail in Zion NP (Watchman & Weeping Rock trails remain closed).",
-          'zh-TW': '來回 3.5 英里向陽柏油步道，為 Zion National Park 園內唯一可帶寵物散步之步道（Watchman 與 Weeping Rock 步道目前封閉）。',
+          en: "3.5-mi RT paved trail open to leashed pets — the ONLY pet-friendly trail in Zion NP (Watchman Trail & Hidden Canyon remain closed).",
+          'zh-TW': '來回 3.5 英里向陽柏油步道，為 Zion National Park 園內唯一可帶寵物散步之步道（Watchman Trail 與 Hidden Canyon 目前封閉）。',
         },
         placeId: 'parus-trail-south-entrance',
         relatedPlaceIds: ['zion-canyon-hot-springs'],

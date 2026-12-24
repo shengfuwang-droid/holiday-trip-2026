@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ZION_TRAIL_MAP_DATA,
   encryptedVaultEnvelope,
   places,
   placesById,
@@ -41,11 +42,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
   it('validates all 134 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
-    let additionalLocalizedDictionaries: readonly Record<string, unknown>[] | undefined;
+    const zionDict: Record<string, unknown> = { zionTrailMap: ZION_TRAIL_MAP_DATA };
+    let additionalLocalizedDictionaries: readonly Record<string, unknown>[] = [zionDict];
     if (pin) {
       const unlocked = await unlockVault(encryptedVaultEnvelope, pin);
       knownVaultItemIds = new Set(Object.keys(unlocked.records));
-      additionalLocalizedDictionaries = [unlocked.records];
+      additionalLocalizedDictionaries = [zionDict, unlocked.records];
       expect(knownVaultItemIds.size).toBe(43);
       expect(knownVaultItemIds.has('vault-car-avis-las-2')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-terrace-pointe-cafe')).toBe(true);
@@ -411,6 +413,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     walkStrings(tripDataset, 'tripDataset');
     walkStrings(places, 'places');
     walkStrings(UI_LABELS, 'UI_LABELS');
+    walkStrings(ZION_TRAIL_MAP_DATA, 'ZION_TRAIL_MAP_DATA');
 
     expect(violations).toEqual([]);
   });

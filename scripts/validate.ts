@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+  ZION_TRAIL_MAP_DATA,
   encryptedVaultEnvelope,
   places,
   syncStateBaseline,
@@ -95,17 +96,48 @@ export async function runValidation(cliOptions?: ValidateCliOptions): Promise<vo
   }
 
   // 2. Validate dataset, 100% HTTPS Google Maps coverage, referential integrity & zh-TW standards
+  const zionDict: Record<string, unknown> = { zionTrailMap: ZION_TRAIL_MAP_DATA };
   const datasetResult = validateDataset(tripDataset, places, {
     expectedPlaceCount: 134,
     knownVaultItemIds,
     enforceFullTripInvariants: true,
     additionalLocalizedDictionaries: vaultRecordsForLocaleAudit
-      ? [UI_LABELS, vaultRecordsForLocaleAudit]
-      : [UI_LABELS],
+      ? [UI_LABELS, zionDict, vaultRecordsForLocaleAudit]
+      : [UI_LABELS, zionDict],
   });
 
   if (!datasetResult.valid) {
     failures.push(...datasetResult.errors);
+  }
+
+  // 2a. Verify 100% HTTPS Google Maps coverage across Zion Trail Map trails, shuttle stops & clinics
+  for (const trail of ZION_TRAIL_MAP_DATA.trails) {
+    if (!trail.googleMapsUrl.startsWith('https://www.google.com/maps/')) {
+      failures.push(
+        `ZionTrail("${trail.id}") lacks a verified HTTPS Google Maps URL: "${trail.googleMapsUrl}".`,
+      );
+    }
+  }
+  for (const stop of [
+    ...ZION_TRAIL_MAP_DATA.canyonStops,
+    ...ZION_TRAIL_MAP_DATA.springdaleStops,
+    ZION_TRAIL_MAP_DATA.familyHotelsMarker,
+  ]) {
+    if (!stop.googleMapsUrl.startsWith('https://www.google.com/maps/')) {
+      failures.push(
+        `ZionShuttleStop("${stop.id}") lacks a verified HTTPS Google Maps URL: "${stop.googleMapsUrl}".`,
+      );
+    }
+  }
+  for (const contact of ZION_TRAIL_MAP_DATA.emergencyContacts) {
+    if (
+      contact.googleMapsUrl !== undefined &&
+      !contact.googleMapsUrl.startsWith('https://www.google.com/maps/')
+    ) {
+      failures.push(
+        `ZionEmergencyContact("${contact.id}") lacks a verified HTTPS Google Maps URL: "${contact.googleMapsUrl}".`,
+      );
+    }
   }
 
   // 2b. Validate static PWA files (index.html + public/manifest.webmanifest) for Simplified Hanzi, banned zh-TW terms & Apple Maps

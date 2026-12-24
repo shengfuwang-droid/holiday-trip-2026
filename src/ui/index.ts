@@ -40,11 +40,20 @@ import {
 } from './ui-mode.ts';
 import { createVaultModalDialog } from './vault-modal.ts';
 import type { VaultReadContext } from './vault-panel.ts';
+import {
+  ZION_TRAIL_MAP_DATA,
+} from '../data/index.ts';
+import {
+  type ZionTrailMapState,
+  createInitialZionTrailMapState,
+} from './zion-trail-map.ts';
 
 export type { ItineraryViewMode } from '../utils/index.ts';
 
 export type { MainTabId } from './primary-nav.ts';
 export type { UiMode } from './ui-mode.ts';
+
+export type GuidesSubView = 'directory' | 'zion-map';
 
 export type GuideRegionFilter = 'all' | 'las-vegas' | 'wynn' | 'zion-utah' | 'sonoma-ca';
 
@@ -76,7 +85,9 @@ export interface MountAppOptions {
 export interface HolidayTripAppController {
   readonly getLocale: () => Locale;
   readonly getItineraryViewMode: () => ItineraryViewMode;
+  readonly getGuidesSubView: () => GuidesSubView;
   readonly getUiMode: () => UiMode;
+  readonly openZionTrailMap: (options?: { readonly trailId?: string }) => void;
   readonly isVaultUnlocked: () => boolean;
   readonly lockVault: () => void;
   readonly getPwaState: () => PwaConnectivityState;
@@ -158,6 +169,10 @@ export function mountHolidayTripApp(
 
   let headerMenuOpen = false;
   let activeHeaderMenu: HeaderMenuHandle | null = null;
+
+  let guidesSubView: GuidesSubView = 'directory';
+  let zionMapReturnTab: MainTabId | null = null;
+  const zionMapState: ZionTrailMapState = createInitialZionTrailMapState();
 
   const guideState: GuideFilterState = {
     search: '',
@@ -344,7 +359,63 @@ export function mountHolidayTripApp(
   function setTab(tab: MainTabId): void {
     closeHeaderMenu();
     activeTab = tab;
+    if (tab !== 'guides') {
+      zionMapReturnTab = null;
+    }
     render();
+  }
+
+  function setGuidesSubView(nextSubView: GuidesSubView): void {
+    closeHeaderMenu();
+    guidesSubView = nextSubView;
+    if (nextSubView === 'directory') {
+      zionMapReturnTab = null;
+    }
+    render();
+    scrollWindowTopSafe();
+  }
+
+  function openZionTrailMap(opts?: {
+    readonly trailId?: string;
+    readonly fromTab?: MainTabId;
+    readonly alwaysShowBack?: boolean;
+  }): void {
+    closeHeaderMenu();
+    const originTab = opts?.fromTab ?? activeTab;
+    if (originTab !== 'guides' || opts?.alwaysShowBack) {
+      zionMapReturnTab = originTab;
+    } else {
+      zionMapReturnTab = null;
+    }
+    if (opts?.trailId) {
+      const matched = ZION_TRAIL_MAP_DATA.trails.find((tr) => tr.id === opts.trailId);
+      if (matched) {
+        zionMapState.selectedKind = 'trail';
+        zionMapState.selectedTrailId = matched.id;
+        zionMapState.activeZone = matched.defaultZone;
+        zionMapState.zoomIndex = 0;
+        zionMapState.panCenterX = null;
+        zionMapState.panCenterY = null;
+        if (matched.status === 'closed') {
+          zionMapState.showClosed = true;
+        }
+      }
+    }
+    activeTab = 'guides';
+    guidesSubView = 'zion-map';
+    render();
+    scrollWindowTopSafe();
+  }
+
+  function handleBackFromZionMap(): void {
+    const returnTo = zionMapReturnTab;
+    zionMapReturnTab = null;
+    guidesSubView = 'directory';
+    if (returnTo && returnTo !== 'guides') {
+      activeTab = returnTo;
+    }
+    render();
+    scrollWindowTopSafe();
   }
 
   function render(): void {
@@ -356,6 +427,7 @@ export function mountHolidayTripApp(
     root.dataset['daysReady'] = String(dataset.dayPlans.length);
     root.dataset['locale'] = locale;
     root.dataset['itineraryView'] = itineraryViewMode;
+    root.dataset['guidesSubView'] = guidesSubView;
     root.dataset['uiMode'] = uiMode;
 
     // Header Dropdown Utility Items
@@ -371,6 +443,18 @@ export function mountHolidayTripApp(
     langBtn.addEventListener('click', toggleLocale);
 
     const uiModeToggle = renderUiModeToggle({ uiMode, locale, onToggle: toggleUiMode });
+
+    const menuZionMapBtn = el('button', {
+      id: 'btn-menu-zion-map',
+      className: 'btn btn-sage',
+      text: t(UI_LABELS.zionMapOpenCompact, locale),
+      attrs: {
+        type: 'button',
+      },
+    });
+    menuZionMapBtn.addEventListener('click', () =>
+      openZionTrailMap({ fromTab: activeTab, alwaysShowBack: true }),
+    );
 
     const alertsBtn = el(
       'button',
@@ -472,7 +556,7 @@ export function mountHolidayTripApp(
       locale,
       alertCount: openAlertsCount,
       isOpen: headerMenuOpen,
-      items: [langBtn, uiModeToggle, alertsBtn, vaultBtn, headerPwaSlot],
+      items: [langBtn, uiModeToggle, menuZionMapBtn, alertsBtn, vaultBtn, headerPwaSlot],
       onOpenChange(nextOpen) {
         headerMenuOpen = nextOpen;
       },
@@ -526,6 +610,8 @@ export function mountHolidayTripApp(
         onShiftThreeDayWindow: shiftThreeDay,
         onJumpThreeDayToday: jumpThreeDayToday,
         onOpenDayFromCalendar: openDayFromCalendar,
+        onOpenZionMap: (opts) =>
+          openZionTrailMap({ trailId: opts?.trailId, fromTab: 'itinerary' }),
       });
     } else if (activeTab === 'bookings') {
       activeViewNode = renderBookingsTab({
@@ -534,6 +620,8 @@ export function mountHolidayTripApp(
         placesById,
         locale,
         vaultCtx,
+        onOpenZionMap: () =>
+          openZionTrailMap({ trailId: 'riverside-walk', fromTab: 'bookings' }),
       });
     } else if (activeTab === 'guides') {
       activeViewNode = renderGuidesTab({
@@ -541,7 +629,12 @@ export function mountHolidayTripApp(
         placesById,
         locale,
         state: guideState,
+        subView: guidesSubView,
+        zionMapState,
+        showZionMapBackButton: zionMapReturnTab !== null,
         vaultCtx,
+        onSelectSubView: setGuidesSubView,
+        onBackFromZionMap: handleBackFromZionMap,
         onStateChange: render,
       });
     } else {
@@ -563,6 +656,8 @@ export function mountHolidayTripApp(
           role: 'tabpanel',
           'aria-labelledby': `tab-btn-${activeTab}`,
           'data-itinerary-view': activeTab === 'itinerary' ? itineraryViewMode : undefined,
+          'data-zion-map':
+            activeTab === 'guides' && guidesSubView === 'zion-map' ? 'true' : undefined,
         },
       },
       [activeViewNode],
@@ -637,7 +732,9 @@ export function mountHolidayTripApp(
   return {
     getLocale: () => locale,
     getItineraryViewMode: () => itineraryViewMode,
+    getGuidesSubView: () => guidesSubView,
     getUiMode: () => uiMode,
+    openZionTrailMap: (opts) => openZionTrailMap({ trailId: opts?.trailId }),
     isVaultUnlocked: () => unlockedRecords !== null,
     lockVault,
     getPwaState: () => pwaStore.getState(),

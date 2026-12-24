@@ -1,0 +1,371 @@
+/*
+ * Interactive Zion National Park Trail & Shuttle Map Sub-Page (Issue 11)
+ * Pure Vanilla CSS backed by tokens.css; zero colored card border stripes; >= 48px touch targets.
+ */
+
+.itinerary-top-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gap-touch);
+}
+
+@media (min-width: 640px) {
+  .itinerary-top-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.guides-subview-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-touch);
+}
+
+.guides-subview-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--gap-touch);
+}
+
+.guides-subview-switcher .view-switch-btn {
+  white-space: normal;
+  line-height: 1.25;
+  padding-inline: 0.55rem;
+}
+
+@media (min-width: 640px) {
+  .guides-subview-switcher {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .guides-subview-switcher .view-switch-btn {
+    padding-inline: 1.25rem;
+  }
+}
+
+#panel-guides,
+#panel-zion-trail-map,
+#panel-zion-trail-map > *,
+.zion-map-workspace > *,
+.zion-trail-picker-box,
+.zion-brochure-quick-block {
+  min-width: 0;
+}
+
+#panel-zion-trail-map .wrap-rail > .chip {
+  max-width: 100%;
+  flex-shrink: 1;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.zion-trail-picker-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.15rem;
+}
+
+.zion-picker-label {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.zion-trail-select {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--touch-min);
+  font-size: 1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.zion-brochure-quick-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.zion-map-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .zion-map-workspace {
+    grid-template-columns: minmax(0, 1.32fr) minmax(21.5rem, 0.92fr);
+  }
+
+  .zion-map-inspector {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.zion-zone-switcher {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-touch);
+}
+
+.zion-zone-switcher .view-switch-btn {
+  white-space: normal;
+  line-height: 1.25;
+  padding-inline: 0.75rem;
+}
+
+@media (min-width: 580px) {
+  .zion-zone-switcher {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.zion-map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-touch);
+}
+
+.zion-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-touch);
+}
+
+.zion-zoom-group .btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zion-svg-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: #f6efe2;
+}
+
+.zion-svg-viewport[data-zoomed='true'] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.zion-svg-viewport[data-zoomed='true']:active {
+  cursor: grabbing;
+}
+
+.zion-svg-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zion-svg-trail,
+.zion-svg-stop {
+  cursor: pointer;
+}
+
+.zion-svg-trail:hover .zion-svg-pill rect,
+.zion-svg-stop:hover .zion-svg-pill rect {
+  stroke: #1f1d1a;
+  stroke-width: 2;
+}
+
+.zion-svg-pill-text {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.zion-svg-stop-num {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.zion-svg-peak {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+  fill: #5e5041;
+}
+
+.zion-svg-region-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  fill: #3d362e;
+}
+
+.zion-svg-caption-strong {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  fill: #2c2722;
+}
+
+.zion-svg-caption {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: #484139;
+}
+
+.zion-svg-micro-strong {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  fill: #2c2722;
+}
+
+.zion-svg-micro {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #564d42;
+}
+
+.zion-svg-canvas text[fill='#faf7f2'] {
+  fill: #faf7f2;
+}
+
+.zion-svg-canvas text[fill='#7f1b1d'] {
+  fill: #7f1b1d;
+}
+
+.zion-svg-canvas text[fill='#204938'] {
+  fill: #204938;
+}
+
+.zion-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.5rem 0.85rem;
+}
+
+.zion-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.zion-swatch {
+  display: inline-block;
+  width: 1.45rem;
+  height: 0.32rem;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.swatch-canyon-shuttle {
+  background-color: #2f5b48;
+  height: 0.42rem;
+}
+
+.swatch-springdale-shuttle {
+  background-color: #b85423;
+  height: 0.42rem;
+}
+
+.swatch-easy {
+  background-color: #2f5b48;
+}
+
+.swatch-moderate {
+  background-color: #a86214;
+}
+
+.swatch-strenuous {
+  background-color: #9d351e;
+}
+
+.swatch-closed {
+  background: repeating-linear-gradient(
+    90deg,
+    #8d6262 0,
+    #8d6262 5px,
+    transparent 5px,
+    transparent 9px
+  );
+}
+
+.swatch-tunnel {
+  background: repeating-linear-gradient(
+    90deg,
+    #1f1d1a 0,
+    #1f1d1a 5px,
+    transparent 5px,
+    transparent 9px
+  );
+}
+
+.zion-stats-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+@media (min-width: 420px) {
+  .zion-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.zion-stat-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.zion-stat-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.zion-stat-value {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.zion-inspector-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+article[data-zion-trail-card][data-selected='true'] {
+  border-color: var(--border-strong);
+}

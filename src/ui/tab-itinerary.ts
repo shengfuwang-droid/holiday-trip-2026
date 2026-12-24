@@ -56,6 +56,7 @@ export interface ItineraryTabProps {
   readonly onShiftThreeDayWindow: (delta: number) => void;
   readonly onJumpThreeDayToday: () => void;
   readonly onOpenDayFromCalendar: (date: string, focusItemId?: string) => void;
+  readonly onOpenZionMap: (options?: { readonly trailId?: string }) => void;
 }
 
 function renderBookingStatusBadge(status: BookingStatus, locale: Locale): HTMLElement {
@@ -246,14 +247,28 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     onShiftThreeDayWindow,
     onJumpThreeDayToday,
     onOpenDayFromCalendar,
+    onOpenZionMap,
   } = props;
 
-  // 0. View Mode Switcher (3-Day Calendar vs. Week Summary vs. Day Details)
+  // 0. View Mode Switcher (3-Day Calendar vs. Week Summary vs. Day Details) + 1-Tap Zion Trail Map Launcher
   const viewSwitcher = renderItineraryViewSwitcher({
     viewMode,
     locale,
     onSelectViewMode,
   });
+
+  const openZionMapBtn = el('button', {
+    id: 'btn-open-zion-map',
+    className: 'btn btn-sage',
+    text: t(UI_LABELS.zionMapOpenCompact, locale),
+    attrs: { type: 'button' },
+  });
+  openZionMapBtn.addEventListener('click', () => onOpenZionMap());
+
+  const topToolbar = el('div', { className: 'itinerary-top-bar' }, [
+    viewSwitcher,
+    openZionMapBtn,
+  ]);
 
   const backLabel =
     lastCalendarMode === 'week' ? UI_LABELS.backToCalendar : UI_LABELS.backToThreeDay;
@@ -276,7 +291,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
         id: 'panel-itinerary',
         attrs: { 'data-itinerary-view': viewMode },
       },
-      [viewSwitcher, viewMode === 'day' ? backToCalendarRow : null],
+      [topToolbar, viewMode === 'day' ? backToCalendarRow : null],
     );
   }
 
@@ -300,7 +315,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
         id: 'panel-itinerary',
         attrs: { 'data-itinerary-view': '3day' },
       },
-      [viewSwitcher, threeDayNode],
+      [topToolbar, threeDayNode],
     );
   }
 
@@ -325,7 +340,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
         id: 'panel-itinerary',
         attrs: { 'data-itinerary-view': 'week' },
       },
-      [viewSwitcher, calendarSummaryNode],
+      [topToolbar, calendarSummaryNode],
     );
   }
 
@@ -478,6 +493,24 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     );
   }
 
+  const isZionStayDay =
+    activeDay.date >= '2026-12-23' && activeDay.date <= '2026-12-27';
+
+  const zionDayMapBtn = isZionStayDay
+    ? (() => {
+        const defaultTrailForDay =
+          activeDay.date === '2026-12-26' ? 'riverside-walk' : 'parus-trail';
+        const btn = el('button', {
+          id: 'btn-day-zion-map',
+          className: 'btn btn-sage',
+          text: t(UI_LABELS.zionMapOpenFull, locale),
+          attrs: { type: 'button' },
+        });
+        btn.addEventListener('click', () => onOpenZionMap({ trailId: defaultTrailForDay }));
+        return el('div', { className: 'card-actions' }, [btn]);
+      })()
+    : null;
+
   const lodgingQuickBlock = el('div', { className: 'sub-panel' }, [
     el('p', {
       className: 'section-kicker',
@@ -513,6 +546,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
     activeDay.splitSummary
       ? el('p', { className: 'body-copy', text: t(activeDay.splitSummary, locale) })
       : null,
+    zionDayMapBtn,
     lodgingQuickBlock,
   ]);
 
@@ -525,7 +559,9 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
       specialCallouts.push(renderAntelopeHazardBanner(antelopePlace, locale));
     }
     specialCallouts.push(
-      renderZionShuttleCard(dataset.dec26ZionShuttlePlan, placesById, locale, true),
+      renderZionShuttleCard(dataset.dec26ZionShuttlePlan, placesById, locale, true, () =>
+        onOpenZionMap({ trailId: 'riverside-walk' }),
+      ),
     );
   }
 
@@ -632,7 +668,7 @@ export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {
       attrs: { 'data-itinerary-view': 'day' },
     },
     [
-      viewSwitcher,
+      topToolbar,
       backToCalendarRow,
       navStrip,
       legBanner,

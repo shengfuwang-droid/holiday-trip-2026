@@ -34,6 +34,7 @@ export interface BookingsTabProps {
   readonly placesById: ReadonlyMap<string, Place>;
   readonly locale: Locale;
   readonly vaultCtx: VaultReadContext;
+  readonly onOpenZionMap?: () => void;
 }
 
 function renderFlightCard(
@@ -442,7 +443,7 @@ function renderRentalCarCard(
 }
 
 export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
-  const { dataset, filtered, placesById, locale, vaultCtx } = props;
+  const { dataset, filtered, placesById, locale, vaultCtx, onOpenZionMap } = props;
 
   // Section 1: Flights
   const flightsSection = el('section', { className: 'card-stack', id: 'sec-flights' }, [
@@ -478,7 +479,7 @@ export function renderBookingsTab(props: BookingsTabProps): HTMLElement {
     el('h2', { className: 'section-heading', text: t(UI_LABELS.transitSectionTitle, locale) }),
     ...carCards,
     renderSmokeFreeRouteCard(dataset.parkMgmAriaSmokeFreeRoute, placesById, locale, false),
-    renderZionShuttleCard(dataset.dec26ZionShuttlePlan, placesById, locale, false),
+    renderZionShuttleCard(dataset.dec26ZionShuttlePlan, placesById, locale, false, onOpenZionMap),
     petCard,
   ]);
 

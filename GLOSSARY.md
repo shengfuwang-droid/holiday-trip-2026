@@ -62,3 +62,8 @@ _Avoid_: Mobile mode, compact view, mini app, responsive view
 The session-only itinerary presentation mode (`'3day' | 'week' | 'day'`, never persisted to `localStorage`) controlled by the 3-option `role="group"` view switcher (`#itinerary-view-3day`, `#itinerary-view-week`, `#itinerary-view-day`). Fresh mounts default to **`'3day'`** (the Google Calendar–style **3-Day Calendar** time-grid anchored to today's Pacific date when within `2026-12-19` – `2027-01-02`, or `Dec 19–21` outside the trip window), with side-by-side hourly overlap packing, overnight All-Day strip + verified Google Maps links, and direct event drill-down to `#item-<id>` in **Day Details** (`'day'`).
 _Avoid_: Schedule tab, timeline mode, calendar filter
 
+**GuidesSubView**:
+The session-only sub-page mode (`'directory' | 'zion-map'`) inside the `Dining & Sights` primary tab (`#panel-guides`), keeping `PRIMARY_TAB_SPECS` strictly at four `[role="tab"]` tabs while hosting the offline-ready interactive 3-zone SVG **Zion Trail Map** (`#panel-zion-trail-map`) covering all 28 official NPS trails, 9 Zion Canyon Shuttle stops, and 9 Springdale Town Shuttle stops.
+_Avoid_: Fifth tab, external map modal, Zion tab
+
+

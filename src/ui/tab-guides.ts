@@ -11,6 +11,7 @@ import type {
   GuideCategoryFilter,
   GuideRegionFilter,
   GuideTagFilter,
+  GuidesSubView,
   KoreanSubFilter,
 } from './index.ts';
 import {
@@ -21,6 +22,10 @@ import {
   renderRegionBadge,
 } from './place-badges.ts';
 import { type VaultReadContext, renderInlineVaultSection } from './vault-panel.ts';
+import {
+  type ZionTrailMapState,
+  renderZionTrailMapSubPage,
+} from './zion-trail-map.ts';
 
 export interface GuideFilterState {
   search: string;
@@ -36,7 +41,12 @@ export interface GuidesTabProps {
   readonly placesById: ReadonlyMap<string, Place>;
   readonly locale: Locale;
   readonly state: GuideFilterState;
+  readonly subView: GuidesSubView;
+  readonly zionMapState: ZionTrailMapState;
+  readonly showZionMapBackButton: boolean;
   readonly vaultCtx: VaultReadContext;
+  readonly onSelectSubView: (subView: GuidesSubView) => void;
+  readonly onBackFromZionMap: () => void;
   readonly onStateChange: () => void;
 }
 
@@ -230,7 +240,74 @@ function renderGuideEntryCard(
 }
 
 export function renderGuidesTab(props: GuidesTabProps): HTMLElement {
-  const { dataset, placesById, locale, state, vaultCtx, onStateChange } = props;
+  const {
+    dataset,
+    placesById,
+    locale,
+    state,
+    subView,
+    zionMapState,
+    showZionMapBackButton,
+    vaultCtx,
+    onSelectSubView,
+    onBackFromZionMap,
+    onStateChange,
+  } = props;
+
+  const directorySwitchBtn = el('button', {
+    id: 'guides-view-directory',
+    className: 'btn view-switch-btn',
+    text: t(UI_LABELS.guidesSubViewDirectory, locale),
+    attrs: {
+      type: 'button',
+      'aria-pressed': String(subView === 'directory'),
+    },
+  });
+  directorySwitchBtn.addEventListener('click', () => onSelectSubView('directory'));
+
+  const zionMapSwitchBtn = el('button', {
+    id: 'guides-view-zion-map',
+    className: 'btn view-switch-btn',
+    text: t(UI_LABELS.guidesSubViewZionMap, locale),
+    attrs: {
+      type: 'button',
+      'aria-pressed': String(subView === 'zion-map'),
+    },
+  });
+  zionMapSwitchBtn.addEventListener('click', () => onSelectSubView('zion-map'));
+
+  const subViewSwitcher = el(
+    'div',
+    {
+      className: 'guides-subview-switcher',
+      attrs: {
+        role: 'group',
+        'aria-label': t(UI_LABELS.guidesSubViewAria, locale),
+      },
+    },
+    [directorySwitchBtn, zionMapSwitchBtn],
+  );
+
+  if (subView === 'zion-map') {
+    return el(
+      'div',
+      {
+        className: 'view-stack',
+        id: 'panel-guides',
+        attrs: { 'data-guides-subview': 'zion-map' },
+      },
+      [
+        subViewSwitcher,
+        renderZionTrailMapSubPage({
+          locale,
+          state: zionMapState,
+          showBackButton: showZionMapBackButton,
+          onBack: onBackFromZionMap,
+          onStateChange,
+        }),
+      ],
+    );
+  }
 
   const searchInput = el('input', {
     id: 'guides-search-input',
@@ -441,6 +518,36 @@ export function renderGuidesTab(props: GuidesTabProps): HTMLElement {
     return chip;
   });
 
+  const showZionBanner = state.regionFilter === 'all' || state.regionFilter === 'zion-utah';
+  const zionFeaturedBanner = showZionBanner
+    ? el('section', { className: 'callout-banner sage' }, [
+        el('p', {
+          className: 'callout-kicker',
+          text: `🗺️ ${t(UI_LABELS.zionMapBannerKicker, locale)}`,
+        }),
+        el('h3', {
+          className: 'card-title',
+          text: t(UI_LABELS.zionMapBannerTitle, locale),
+        }),
+        el('p', {
+          className: 'body-copy',
+          text: t(UI_LABELS.zionMapBannerBody, locale),
+        }),
+        el('div', { className: 'card-actions' }, [
+          (() => {
+            const btn = el('button', {
+              id: 'btn-guides-banner-zion-map',
+              className: 'btn btn-primary',
+              text: t(UI_LABELS.zionMapOpenFull, locale),
+              attrs: { type: 'button' },
+            });
+            btn.addEventListener('click', () => onSelectSubView('zion-map'));
+            return btn;
+          })(),
+        ]),
+      ])
+    : null;
+
   const resultsContainer = el('div', { className: 'view-stack', id: 'guides-results' });
 
   const renderResults = (): void => {
@@ -522,37 +629,47 @@ export function renderGuidesTab(props: GuidesTabProps): HTMLElement {
 
   renderResults();
 
-  return el('div', { className: 'view-stack', id: 'panel-guides' }, [
-    el('section', { className: 'editorial-card sandstone' }, [
-      el('h2', { className: 'section-heading', text: t(UI_LABELS.guidesHeroTitle, locale) }),
-      el('div', { className: 'search-bar' }, [searchInput, clearBtn]),
-      el(
-        'div',
-        {
-          className: 'wrap-rail',
-          attrs: { role: 'group', 'aria-label': t(UI_LABELS.guideRegionFilterAria, locale) },
-        },
-        regionChips,
-      ),
-      el(
-        'div',
-        {
-          className: 'wrap-rail',
-          attrs: { role: 'group', 'aria-label': t(UI_LABELS.guideCategoryFilterAria, locale) },
-        },
-        categoryChips,
-      ),
-      el('div', { className: 'scroll-rail' }, [allSecChip, ...sectionChips]),
-      koreanSubRail,
-      el(
-        'div',
-        {
-          className: 'wrap-rail',
-          attrs: { role: 'group', 'aria-label': t(UI_LABELS.guideTagFilterAria, locale) },
-        },
-        tagChips,
-      ),
-    ]),
-    resultsContainer,
-  ]);
+  return el(
+    'div',
+    {
+      className: 'view-stack',
+      id: 'panel-guides',
+      attrs: { 'data-guides-subview': 'directory' },
+    },
+    [
+      subViewSwitcher,
+      zionFeaturedBanner,
+      el('section', { className: 'editorial-card sandstone' }, [
+        el('h2', { className: 'section-heading', text: t(UI_LABELS.guidesHeroTitle, locale) }),
+        el('div', { className: 'search-bar' }, [searchInput, clearBtn]),
+        el(
+          'div',
+          {
+            className: 'wrap-rail',
+            attrs: { role: 'group', 'aria-label': t(UI_LABELS.guideRegionFilterAria, locale) },
+          },
+          regionChips,
+        ),
+        el(
+          'div',
+          {
+            className: 'wrap-rail',
+            attrs: { role: 'group', 'aria-label': t(UI_LABELS.guideCategoryFilterAria, locale) },
+          },
+          categoryChips,
+        ),
+        el('div', { className: 'scroll-rail' }, [allSecChip, ...sectionChips]),
+        koreanSubRail,
+        el(
+          'div',
+          {
+            className: 'wrap-rail',
+            attrs: { role: 'group', 'aria-label': t(UI_LABELS.guideTagFilterAria, locale) },
+          },
+          tagChips,
+        ),
+      ]),
+      resultsContainer,
+    ],
+  );
 }

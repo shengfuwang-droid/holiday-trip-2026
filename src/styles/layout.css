@@ -116,7 +116,8 @@
 
 @media (min-width: 1024px) {
   .app-main[data-itinerary-view='week'],
-  .app-main[data-itinerary-view='3day'] {
+  .app-main[data-itinerary-view='3day'],
+  .app-main[data-zion-map='true'] {
     max-width: var(--container-calendar-max);
   }
 }

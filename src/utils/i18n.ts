@@ -845,6 +845,350 @@ export const UI_LABELS = {
     en: 'Sat',
     'zh-TW': '六',
   },
+  guidesSubViewAria: {
+    en: 'Dining & Sights sub-pages',
+    'zh-TW': '美食與景點子頁面切換',
+  },
+  guidesSubViewDirectory: {
+    en: '🧭 Dining & Sights',
+    'zh-TW': '🧭 美食與景點',
+  },
+  guidesSubViewZionMap: {
+    en: '🗺️ Zion Trail Map',
+    'zh-TW': '🗺️ Zion 步道地圖',
+  },
+  zionMapOpenCompact: {
+    en: '🗺️ Zion Trail Map',
+    'zh-TW': '🗺️ Zion 步道地圖',
+  },
+  zionMapOpenFull: {
+    en: '🗺️ Open Interactive Zion Trail & Shuttle Map',
+    'zh-TW': '🗺️ 開啟 Zion 互動步道與接駁地圖',
+  },
+  zionMapBackBtn: {
+    en: '← Back',
+    'zh-TW': '← 返回',
+  },
+  zionMapBannerKicker: {
+    en: 'NEW · OFFLINE INTERACTIVE CARTOGRAPHY · NPS BROCHURE + 5 REGIONS',
+    'zh-TW': '全新離線互動地圖 · 官方導覽摺頁＋全園 5 大區域完整收錄',
+  },
+  zionMapBannerTitle: {
+    en: 'Zion National Park Interactive Trail & Shuttle Map',
+    'zh-TW': 'Zion National Park 互動步道與免費接駁車地圖',
+  },
+  zionMapBannerBody: {
+    en: 'Tap any trail on the printed NPS Zion Information Guide, inspect all 9 Canyon Shuttle stops & 9 Springdale stops (including S4/S5 beside Red Cliffs Lodge), check Dec 2026 closures & permits, and launch 1-tap Google Maps offline-ready.',
+    'zh-TW': '點選官方導覽摺頁任一條步道或峽谷第 1–9 站／Springdale S1–S9 接駁車站（含飯店旁 S4/S5），即時查看里程、爬升、2026 年 12 月最新路況與一鍵 Google 地圖導航。',
+  },
+  zionMapHeroKicker: {
+    en: 'NATIONAL PARK SERVICE FIELD REFERENCE · 100% OFFLINE VECTOR MAP',
+    'zh-TW': 'NPS 官方摺頁與全區路網整合 · 100% 離線向量互動地圖',
+  },
+  zionMapHeroTitle: {
+    en: 'Zion National Park Interactive Trail & Shuttle Map',
+    'zh-TW': 'Zion National Park 互動步道與接駁地圖',
+  },
+  zionMapHeroSubtitle: {
+    en: 'Select any trail from the NPS Zion Information Guide or tap paths and shuttle stops directly on the map. Works 100% offline inside Zion Canyon.',
+    'zh-TW': '可直接由下方選單點選官方導覽摺頁上任一條步道，或直接點擊地圖路線與接駁車站；於峽谷無訊號區亦可 100% 離線操作。',
+  },
+  zionMapStatusPillCars: {
+    en: '🚗 Dec 23–25: Private Cars on Scenic Dr',
+    'zh-TW': '🚗 12/23–25：開放自駕進峽谷',
+  },
+  zionMapStatusPillShuttle: {
+    en: '🚌 Dec 26–Jan 2: Free Shuttle 8 AM–5:45 PM',
+    'zh-TW': '🚌 12/26–1/2：免費接駁車 08:00–17:45',
+  },
+  zionMapStatusPillBridge: {
+    en: '✓ Stop 5 Emerald Bridge Open',
+    'zh-TW': '✓ Stop 5 行人吊橋已開放',
+  },
+  zionMapStatusPillWatchman: {
+    en: '⛔ Watchman & Hidden Canyon Closed',
+    'zh-TW': '⛔ Watchman 與 Hidden Canyon 封閉',
+  },
+  zionMapTrailSelectLabel: {
+    en: 'Select Any Trail (All 16 Brochure Hikes + 12 Regional Trails)',
+    'zh-TW': '快速選擇步道（完整收錄官方摺頁 16 條＋全區共 28 條步道）',
+  },
+  zionMapBrochureQuickLabel: {
+    en: 'Printed NPS Guide Quick-Pick (1-Tap)',
+    'zh-TW': '官方導覽摺頁步道一鍵快選',
+  },
+  zionMapZoneSwitcherAria: {
+    en: 'Zion map view zones',
+    'zh-TW': '切換 Zion 地圖檢視區域',
+  },
+  zionMapZoomInAria: {
+    en: 'Zoom in map',
+    'zh-TW': '放大地圖',
+  },
+  zionMapZoomOutAria: {
+    en: 'Zoom out map',
+    'zh-TW': '縮小地圖',
+  },
+  zionMapZoomResetAria: {
+    en: 'Reset map zoom to 100%',
+    'zh-TW': '重設地圖縮放至 100%',
+  },
+  zionMapLayersAria: {
+    en: 'Toggle map layers',
+    'zh-TW': '地圖圖層開關',
+  },
+  zionLayerShuttle: {
+    en: '🚌 Canyon Shuttle',
+    'zh-TW': '🚌 峽谷接駁車',
+  },
+  zionLayerSpringdale: {
+    en: '🏘️ Springdale Stops',
+    'zh-TW': '🏘️ Springdale 站點',
+  },
+  zionLayerClosed: {
+    en: '⚠ Closed Routes',
+    'zh-TW': '⚠ 封閉路線',
+  },
+  zionLayerScale: {
+    en: '📏 Distance Scale',
+    'zh-TW': '📏 里程標尺',
+  },
+  zionMapPanHint: {
+    en: 'Tip: Tap any trail path or numbered shuttle stop to inspect. Zoom in (+) and drag to pan.',
+    'zh-TW': '操作提示：點擊地圖上任一步道線段或接駁車站號即可查看詳情；放大 (+) 後可拖曳平移地圖。',
+  },
+  zionLegendTitle: {
+    en: 'Map Legend',
+    'zh-TW': '地圖圖例',
+  },
+  zionLegendCanyonShuttle: {
+    en: 'Canyon Shuttle (1–9)',
+    'zh-TW': '峽谷接駁車 (1–9)',
+  },
+  zionLegendSpringdaleShuttle: {
+    en: 'Springdale Line (S1–S9)',
+    'zh-TW': '鎮內接駁車 (S1–S9)',
+  },
+  zionLegendEasy: {
+    en: 'Easy Trail',
+    'zh-TW': '輕鬆步道 (Easy)',
+  },
+  zionLegendModerate: {
+    en: 'Moderate Trail',
+    'zh-TW': '中等步道 (Moderate)',
+  },
+  zionLegendStrenuous: {
+    en: 'Strenuous Trail',
+    'zh-TW': '高難度步道 (Strenuous)',
+  },
+  zionLegendClosed: {
+    en: 'Closed / Winter Gate',
+    'zh-TW': '封閉／冬季管制',
+  },
+  zionLegendTripPick: {
+    en: '★ Our Trip Pick',
+    'zh-TW': '★ 本趟行程精選',
+  },
+  zionLegendPets: {
+    en: '🐾 Pets OK (Pa’rus Only)',
+    'zh-TW': '🐾 可帶寵物（僅 Pa’rus）',
+  },
+  zionLegendTunnel: {
+    en: 'Tunnel / Scenic Hwy',
+    'zh-TW': '隧道／景觀公路',
+  },
+  zionInspectorTrailKicker: {
+    en: 'SELECTED TRAIL INSPECTOR',
+    'zh-TW': '目前選取步道詳情',
+  },
+  zionInspectorStopKicker: {
+    en: 'SELECTED SHUTTLE STOP INSPECTOR',
+    'zh-TW': '目前選取接駁車站詳情',
+  },
+  zionInspectorHotelKicker: {
+    en: 'FAMILY LODGING ANCHOR',
+    'zh-TW': '本趟家庭下榻飯店定位',
+  },
+  zionDifficultyEasy: {
+    en: 'Easy',
+    'zh-TW': '輕鬆 Easy',
+  },
+  zionDifficultyModerate: {
+    en: 'Moderate',
+    'zh-TW': '中等 Moderate',
+  },
+  zionDifficultyStrenuous: {
+    en: 'Strenuous',
+    'zh-TW': '高難度 Strenuous',
+  },
+  zionStatusOpen: {
+    en: '✓ Open',
+    'zh-TW': '✓ 正常開放',
+  },
+  zionStatusCaution: {
+    en: '❄ Winter Caution',
+    'zh-TW': '❄ 冬季路況提醒',
+  },
+  zionStatusClosed: {
+    en: '⛔ Closed',
+    'zh-TW': '⛔ 目前封閉',
+  },
+  zionPermitRequiredBadge: {
+    en: '🎫 Permit + ID Required',
+    'zh-TW': '🎫 須抽籤／荒野許可證＋證件',
+  },
+  zionPrintedGuideBadge: {
+    en: '📖 NPS Info Guide',
+    'zh-TW': '📖 官方導覽摺頁收錄',
+  },
+  zionBikesOkBadge: {
+    en: '🚲 Bikes OK',
+    'zh-TW': '🚲 可騎自行車',
+  },
+  zionDownCanyonOnlyBadge: {
+    en: '↓ Down-Canyon Shuttle ONLY',
+    'zh-TW': '↓ 僅下山南向接駁車停靠',
+  },
+  zionFlagStopBadge: {
+    en: '👋 Flag-Stop (Wave to Board)',
+    'zh-TW': '👋 招呼站（揮手上車）',
+  },
+  zionStatTrailhead: {
+    en: 'Shuttle Stop / Trailhead',
+    'zh-TW': '接駁車站／登山口',
+  },
+  zionStatDistance: {
+    en: 'Round-Trip Distance',
+    'zh-TW': '來回總里程',
+  },
+  zionStatTime: {
+    en: 'Average Time',
+    'zh-TW': '預估往返時間',
+  },
+  zionStatElevation: {
+    en: 'Elevation Change',
+    'zh-TW': '海拔落差',
+  },
+  zionWinterSafetyHeading: {
+    en: 'Dec 2026 Conditions & Safety',
+    'zh-TW': '2026 年 12 月冬季路況與安全須知',
+  },
+  zionStopDistanceLabel: {
+    en: 'Distance from Visitor Center',
+    'zh-TW': '距 Visitor Center 里程',
+  },
+  zionStopTrailsHeading: {
+    en: 'Trails Served by This Stop (Tap to Inspect)',
+    'zh-TW': '本站可前往之步道（點擊切換詳情）',
+  },
+  zionStopNoTrails: {
+    en: 'Scenic viewpoint / town transit stop (no park trailhead directly at this stop).',
+    'zh-TW': '景觀觀景點／鎮內交通站（本站無直接連通之園區登山口）。',
+  },
+  zionTrailStopsHeading: {
+    en: 'Connected Shuttle Stops (Tap to Inspect)',
+    'zh-TW': '連通之接駁車站（點擊查看站點）',
+  },
+  zionDirectoryKicker: {
+    en: 'COMPLETE NPS ZION HIKING DIRECTORY · ALL 5 REGIONS',
+    'zh-TW': 'Zion National Park 全園步道完整名錄 · 涵蓋 5 大區域',
+  },
+  zionDirectoryTitle: {
+    en: 'Explore & Filter All 28 Official Zion Trails',
+    'zh-TW': '搜尋與篩選全園 28 條官方步道',
+  },
+  zionSearchPlaceholder: {
+    en: 'Search Pa’rus, Emerald Pools, Canyon Overlook, Narrows, Taylor Creek, Kolob Arch...',
+    'zh-TW': '搜尋 Pa’rus、Emerald Pools、Canyon Overlook、Narrows、Taylor Creek、Kolob Arch...',
+  },
+  zionFilterRegionAll: {
+    en: 'All 5 Regions',
+    'zh-TW': '全部 5 大區域',
+  },
+  zionFilterDiffAll: {
+    en: 'All Difficulties',
+    'zh-TW': '全部難度',
+  },
+  zionFilterQuickAll: {
+    en: 'All Trails (28)',
+    'zh-TW': '全部步道 (28)',
+  },
+  zionFilterQuickBrochure: {
+    en: '📖 Printed NPS Guide (18)',
+    'zh-TW': '📖 官方導覽摺頁步道 (18)',
+  },
+  zionFilterQuickTrip: {
+    en: '★ Our Trip Picks (5)',
+    'zh-TW': '★ 本趟行程精選 (5)',
+  },
+  zionFilterQuickOpen: {
+    en: '✓ Open / Hikeable Now',
+    'zh-TW': '✓ 目前開放可走',
+  },
+  zionFilterQuickPets: {
+    en: '🐾 Pet-Friendly (1)',
+    'zh-TW': '🐾 寵物友善 (1)',
+  },
+  zionFilterQuickAlerts: {
+    en: '⚠ Closures & Permits',
+    'zh-TW': '⚠ 封閉與須許可證',
+  },
+  zionShowOnMapBtn: {
+    en: '🗺️ Show on Map',
+    'zh-TW': '🗺️ 在地圖顯示',
+  },
+  zionSelectedOnMapBtn: {
+    en: '✓ Selected on Map',
+    'zh-TW': '✓ 已於地圖標示',
+  },
+  zionNoMatchingTrails: {
+    en: 'No Zion trails match your current filter. Tap Clear to view all 28 trails.',
+    'zh-TW': '找不到符合目前篩選條件的步道，請點擊「清除」檢視全部 28 條步道。',
+  },
+  zionShuttleRefKicker: {
+    en: 'DEC 2026 – JAN 2027 ZION SHUTTLE SCHEDULE & RULES',
+    'zh-TW': '2026 年 12 月 – 2027 年 1 月接駁車時刻與行車管制',
+  },
+  zionShuttleRefTitle: {
+    en: 'Zion Canyon & Springdale Shuttle Operations',
+    'zh-TW': 'Zion Canyon 峽谷線與 Springdale 鎮內線營運須知',
+  },
+  zionEmergencyKicker: {
+    en: 'PERMITS, FLASH-FLOOD SAFETY & 24-HOUR EMERGENCY RESPONSE',
+    'zh-TW': '許可證規範、暴洪涉水安全與 24 小時緊急醫療救援',
+  },
+  zionEmergencyTitle: {
+    en: 'Permits & 24-Hour Emergency Contacts (Call 911)',
+    'zh-TW': '抽籤／荒野許可證與 24 小時緊急醫療聯絡資訊',
+  },
+  zionEmergencyCalloutKicker: {
+    en: '🚨 24-HOUR EMERGENCY RESPONSE: CALL 911',
+    'zh-TW': '🚨 24 小時緊急醫療與搜救專線：立即撥打 911',
+  },
+  zionStay3HotelBadge: {
+    en: '★ Stay 3 Hotel',
+    'zh-TW': '★ 第 3 段下榻飯店',
+  },
+  zionSelectTrailFromStopPrompt: {
+    en: 'Select any trail to inspect…',
+    'zh-TW': '點選任一步道以切換詳情…',
+  },
+  zionMapZoomControlsAria: {
+    en: 'Map zoom controls',
+    'zh-TW': '地圖縮放控制',
+  },
+  zionFilterRegionAria: {
+    en: 'Filter trails by region',
+    'zh-TW': '依區域篩選步道',
+  },
+  zionFilterDiffAria: {
+    en: 'Filter trails by difficulty',
+    'zh-TW': '依難度篩選步道',
+  },
+  zionFilterQuickAria: {
+    en: 'Quick trail filters',
+    'zh-TW': '步道快速篩選條件',
+  },
 } as const satisfies Record<string, LocalizedText>;
 
 export const CALENDAR_WEEKDAY_LABELS: readonly LocalizedText[] = [
