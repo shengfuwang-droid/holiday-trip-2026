@@ -226,7 +226,7 @@ function shouldShowSmokeFreeGuideOnDay(day: DayPlan): boolean {
 }
 
 function isDec26SplitDay(day: DayPlan): boolean {
-  return day.date === '2026-12-26';
+  return day.date === '2026-12-26' && day.isSplitDay;
 }
 
 export function renderItineraryTab(props: ItineraryTabProps): HTMLElement {

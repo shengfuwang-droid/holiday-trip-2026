@@ -241,15 +241,14 @@ describe('Issue 11: Interactive Zion National Park Trail & Shuttle Map Sub-Page'
     expect(root.querySelector('#panel-itinerary')).not.toBeNull();
     expect(app.getGuidesSubView()).toBe('directory');
 
-    // 2. Drill into Sat Dec 26 Day Details -> Launch from #btn-shuttle-zion-map (pre-selects Riverside Walk!)
+    // 2. Drill into Thu Dec 24 Zion Day Details -> Launch from #btn-day-zion-map (pre-selects Pa'rus Trail!)
     root.querySelector<HTMLButtonElement>('#itinerary-view-week')?.click();
-    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-26')?.click();
-    expect(root.querySelector('#btn-day-zion-map')).not.toBeNull();
-    const shuttleBtn = root.querySelector<HTMLButtonElement>('#btn-shuttle-zion-map');
-    expect(shuttleBtn).not.toBeNull();
-    shuttleBtn?.click();
+    root.querySelector<HTMLButtonElement>('#calendar-day-2026-12-24')?.click();
+    const dayMapBtn = root.querySelector<HTMLButtonElement>('#btn-day-zion-map');
+    expect(dayMapBtn).not.toBeNull();
+    dayMapBtn?.click();
     expect(root.querySelector('#zion-map-inspector')?.getAttribute('data-inspected-id')).toBe(
-      'riverside-walk',
+      'parus-trail',
     );
     root.querySelector<HTMLButtonElement>('#btn-zion-map-back')?.click();
     expect(root.querySelector('#panel-itinerary')).not.toBeNull();

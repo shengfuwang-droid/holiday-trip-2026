@@ -39,7 +39,7 @@ function loadLocalVaultPin(): string | null {
 }
 
 describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Integration', () => {
-  it('validates all 134 places, 7 legs, 16 dayPlans, 6 flights, 13 hotel rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
+  it('validates all 135 places, 7 legs, 16 dayPlans, 6 flights, 5 hotel stays / 16 rooms, 2 rental cars, 18 dining slots, 5 ticketed attractions, 9 guide sections, and zh-TW standards with 0 errors', async () => {
     const pin = loadLocalVaultPin();
     let knownVaultItemIds: ReadonlySet<string> | undefined;
     const zionDict: Record<string, unknown> = { zionTrailMap: ZION_TRAIL_MAP_DATA };
@@ -48,7 +48,10 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
       const unlocked = await unlockVault(encryptedVaultEnvelope, pin);
       knownVaultItemIds = new Set(Object.keys(unlocked.records));
       additionalLocalizedDictionaries = [zionDict, unlocked.records];
-      expect(knownVaultItemIds.size).toBe(43);
+      expect(knownVaultItemIds.size).toBe(46);
+      expect(knownVaultItemIds.has('vault-hotel-jw-polin')).toBe(true);
+      expect(knownVaultItemIds.has('vault-hotel-jw-shengfu')).toBe(true);
+      expect(knownVaultItemIds.has('vault-hotel-jw-likuan')).toBe(true);
       expect(knownVaultItemIds.has('vault-car-avis-las-2')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-terrace-pointe-cafe')).toBe(true);
       expect(knownVaultItemIds.has('vault-meal-tableau')).toBe(true);
@@ -70,7 +73,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     ).rejects.toBeInstanceOf(VaultAuthError);
 
     const validation = validateDataset(tripDataset, places, {
-      expectedPlaceCount: 134,
+      expectedPlaceCount: 135,
       knownVaultItemIds,
       enforceFullTripInvariants: true,
       additionalLocalizedDictionaries,
@@ -78,8 +81,17 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
 
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(places.length).toBe(134);
-    expect(placesById.size).toBe(134);
+    expect(places.length).toBe(135);
+    expect(placesById.size).toBe(135);
+    const jwMarriott = placesById.get('jw-marriott-las-vegas-resort-and-spa');
+    expect(jwMarriott?.name.en).toBe('JW Marriott Las Vegas Resort & Spa');
+    expect(jwMarriott?.name['zh-TW']).toBe('JW Marriott Las Vegas Resort & Spa');
+    expect(jwMarriott?.googleMapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
+    expect(jwMarriott?.vaultRefIds).toEqual([
+      'vault-hotel-jw-polin',
+      'vault-hotel-jw-shengfu',
+      'vault-hotel-jw-likuan',
+    ]);
     const vdara = placesById.get('vdara-hotel-and-spa');
     expect(vdara?.name.en).toBe('Vdara Hotel & Spa');
     expect(vdara?.name['zh-TW']).toBe('Vdara Hotel & Spa');
@@ -94,16 +106,20 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(laLaNoodle?.name['zh-TW']).toBe('La La Noodle');
     expect(laLaNoodle?.googleMapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
     expect(placesById.get('momofuku-las-vegas')?.vaultRefIds).toBeUndefined();
+    expect(tripDataset.hotelStays.length).toBe(5);
+    expect(tripDataset.hotelStays.reduce((sum, s) => sum + s.rooms.length, 0)).toBe(16);
     expect(tripDataset.rentalCars.length).toBe(2);
     expect(tripDataset.diningPlan.length).toBe(18);
     expect(tripDataset.ticketedAttractions.length).toBe(5);
     expect(tripDataset.guideSections.length).toBe(9);
     expect(tripDataset.guideEntries.length).toBe(74);
-    expect(tripDataset.actionAlerts.length).toBe(4);
+    expect(tripDataset.actionAlerts.length).toBe(5);
+    expect(tripDataset.actionAlerts.filter((a) => a.status === 'open').length).toBe(4);
     expect(tripDataset.actionAlerts.map((a) => a.id)).toEqual([
       'alert-02-second-vehicle-flights-nua-id',
       'alert-03-kabuto-allergy-and-wynn-credits',
       'alert-04-antelope-waivers-and-navigation',
+      'alert-09-park-mgm-dec27-waiver-and-jw-extension',
       'alert-08-muir-woods-voucher-and-driver',
     ]);
     expect(tripDataset.chronologicalCutoffs.length).toBe(12);
@@ -152,6 +168,7 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
 
     const shuttle = tripDataset.dec26ZionShuttlePlan;
     expect(shuttle.date).toBe('2026-12-26');
+    expect(shuttle.title.en).toContain('Superseded');
     expect(shuttle.criticalLastBusWarning.en).toContain('5:45 PM');
     expect(shuttle.criticalLastBusWarning['zh-TW']).toContain('5:45');
     expect(shuttle.steps.length).toBeGreaterThanOrEqual(4);
@@ -181,18 +198,16 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     expect(allSlice.dayPlans.some((d) => d.date === '2027-02-22')).toBe(true);
     expect(allSlice.flights.length).toBe(6);
 
+    // After rev 326 early Zion checkout Dec 25, Sat Dec 26 is a unified rest day at JW Marriott Las Vegas
+    const dec26Plan = allSlice.dayPlans.find((d) => d.date === '2026-12-26');
+    expect(dec26Plan?.isSplitDay).toBe(false);
+    expect(dec26Plan?.lodgingPlaceId).toBe('jw-marriott-las-vegas-resort-and-spa');
+
     const zionDec26 = filterItineraryByGroup(tripDataset, 'dec26-zion');
-    expect(zionDec26.dayPlans.map((d) => d.date)).toEqual(['2026-12-26']);
-    const zionTitles = zionDec26.dayPlans[0]?.items.map((i) => i.title.en).join(' ') ?? '';
-    expect(zionTitles).toContain('Shuttle');
-    expect(zionTitles).not.toContain('Antelope Canyon X Hiking Tour');
+    expect(zionDec26.hotelStays.some((s) => s.id === 'stay-3-red-cliffs-zion')).toBe(true);
 
     const antelopeDec26 = filterItineraryByGroup(tripDataset, 'dec26-antelope');
-    expect(antelopeDec26.dayPlans.map((d) => d.date)).toEqual(['2026-12-26']);
-    const antelopeTitles =
-      antelopeDec26.dayPlans[0]?.items.map((i) => i.title.en).join(' ') ?? '';
-    expect(antelopeTitles).toContain('Antelope Canyon X');
-    expect(antelopeTitles).not.toContain('[Zion Shuttle Group]');
+    expect(antelopeDec26.ticketedAttractions.map((t) => t.id)).toEqual(['tour-antelope-canyon-x']);
 
     const couples = filterItineraryByGroup(tripDataset, 'couples-dec19-21');
     expect(couples.dayPlans.map((d) => d.date)).toEqual([
@@ -215,12 +230,12 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     }
   });
 
-  it('records SyncState baseline at headRevisionId 302 (2026-12-22T05:37:28.711Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Soho Japanese Restaurant Dec 21 visited review note, 5 non-authentic Asian guides removed (74 guides), updated Smoke-Free Dining Route Map, confirmed Wynn breakfasts, Red Cliffs Room 2 confirmed 1 Bedroom Suite NUA upgrade, Scout Dec 25 7:30 AM breakfast, Zion Sec 2.2 transit guide, and Le Garage Fri Jan 1 4:30 PM seating', () => {
+  it('records SyncState baseline at headRevisionId 326 (2026-12-25T20:08:31.236Z) with SHA-256 Doc ID, 0 unresolved comments, real 64-hex SHA-256 digests, Stay 4 JW Marriott Las Vegas Resort & Spa (Dec 25–27), early Zion checkout, Red Rock Grill cancelled Dec 25, Dec 26 Summerlin Rest Day, Park MGM Dec 27–28 waiver pending alert, Soho Japanese Restaurant Dec 21 review note, 74 guides, and Le Garage Fri Jan 1 4:30 PM seating', () => {
     expect(syncStateBaseline.docId).toBe(
       'sha256:3455733282c960b5d298a894947bbd5e3b4d63e804abf49ed7181a2181681dd2',
     );
-    expect(syncStateBaseline.headRevisionId).toBe('302');
-    expect(syncStateBaseline.modifiedTime).toBe('2026-12-22T05:37:28.711Z');
+    expect(syncStateBaseline.headRevisionId).toBe('326');
+    expect(syncStateBaseline.modifiedTime).toBe('2026-12-25T20:08:31.236Z');
     expect(syncStateBaseline.unresolvedComments).toEqual([]);
     expect(syncStateBaseline.syncActiveUntil).toBe('2027-01-03T23:59:59-08:00');
     expect(syncStateBaseline.contentSha256).toMatch(/^[a-f0-9]{64}$/);
@@ -229,6 +244,30 @@ describe('Full Holiday Trip Dataset, Filtering, SyncState & Encrypted Vault Inte
     for (const tab of syncStateBaseline.tabs) {
       expect(tab.contentSha256).toMatch(/^[a-f0-9]{64}$/);
     }
+
+    const jwStay = tripDataset.hotelStays.find((s) => s.id === 'stay-4-jw-marriott-las-vegas');
+    expect(jwStay?.stayNumber).toBe(4);
+    expect(jwStay?.placeId).toBe('jw-marriott-las-vegas-resort-and-spa');
+    expect(jwStay?.rooms.length).toBe(3);
+    expect(jwStay?.rooms.map((r) => r.vaultItemId)).toEqual([
+      'vault-hotel-jw-polin',
+      'vault-hotel-jw-shengfu',
+      'vault-hotel-jw-likuan',
+    ]);
+    const redRockBooking = tripDataset.diningPlan.find((m) => m.id === 'meal-09-red-rock-grill');
+    expect(redRockBooking?.statusBadge.en).toContain('Cancelled (Dec 25)');
+    const dec26Dinner = tripDataset.diningPlan.find((m) => m.id === 'meal-10-oscars-cafe');
+    expect(dec26Dinner?.placeId).toBe('jw-marriott-las-vegas-resort-and-spa');
+    expect(dec26Dinner?.publicNotes.en).toContain('TBD — Summerlin / Las Vegas');
+    const antelopeTour = tripDataset.ticketedAttractions.find(
+      (t) => t.id === 'tour-antelope-canyon-x',
+    );
+    expect(antelopeTour?.timingSummary.en).toContain('IMPACT (Dec 25)');
+    const parkMgmWaiverAlert = tripDataset.actionAlerts.find(
+      (a) => a.id === 'alert-09-park-mgm-dec27-waiver-and-jw-extension',
+    );
+    expect(parkMgmWaiverAlert?.status).toBe('open');
+    expect(parkMgmWaiverAlert?.priority).toBe('critical');
 
     const sohoBooking = tripDataset.diningPlan.find((m) => m.id === 'meal-05-soho-japanese');
     expect(sohoBooking?.chronologicalOrder).toBe(5);

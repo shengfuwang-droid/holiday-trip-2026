@@ -194,32 +194,17 @@ describe('3-Day Google Calendar Layout Engine (src/utils/three-day-calendar.ts)'
     expect(soho.columnCount).toBe(2);
     expect(avisCt5.columnIndex).not.toBe(soho.columnIndex);
 
-    // Dec 26: Antelope group vs Zion Shuttle group pack into 2 clean parallel columns, Oscar's dinner full-width
+    // Dec 26: Rest Day at JW Marriott Las Vegas packs cleanly full-width (non-overlapping rest + flexible dinner)
     const dec26 = tripDataset.dayPlans.find((d) => d.date === '2026-12-26')!;
     const packed26 = packDayTimelineEvents(dec26.items);
-    const driveOut = packed26.positionedEvents.find(
-      (e) => e.item.id === 'ti-2026-12-26-antelope-drive-out',
-    )!;
-    const zionMorning = packed26.positionedEvents.find(
-      (e) => e.item.id === 'ti-2026-12-26-zion-shuttle-morning',
-    )!;
-    const antelopeTour = packed26.positionedEvents.find(
-      (e) => e.item.id === 'ti-2026-12-26-antelope-tour',
-    )!;
-    const zionMidday = packed26.positionedEvents.find(
-      (e) => e.item.id === 'ti-2026-12-26-zion-lodge-midday',
-    )!;
-    const oscars = packed26.positionedEvents.find(
+    const jwRest = packed26.positionedEvents.find((e) => e.item.id === 'ti-2026-12-26-jw-rest-day')!;
+    const dec26Dinner = packed26.positionedEvents.find(
       (e) => e.item.id === 'ti-2026-12-26-oscars-dinner',
     )!;
-    expect(driveOut.columnCount).toBe(2);
-    expect(zionMorning.columnCount).toBe(2);
-    expect(driveOut.columnIndex).not.toBe(zionMorning.columnIndex);
-    expect(antelopeTour.columnCount).toBe(2);
-    expect(zionMidday.columnCount).toBe(2);
-    expect(antelopeTour.columnIndex).not.toBe(zionMidday.columnIndex);
-    expect(oscars.columnCount).toBe(1);
-    expect(oscars.columnIndex).toBe(0);
+    expect(jwRest.columnCount).toBe(1);
+    expect(jwRest.columnIndex).toBe(0);
+    expect(dec26Dinner.columnCount).toBe(1);
+    expect(dec26Dinner.columnIndex).toBe(0);
 
     // Dec 28: AS 613 (10:16–12:02) overlaps UA 1924 (11:00–12:47) side-by-side
     const dec28 = tripDataset.dayPlans.find((d) => d.date === '2026-12-28')!;
@@ -348,15 +333,15 @@ describe('3-Day Google Calendar View UI Interactions (src/ui/itinerary-three-day
     expect(root.querySelector('#cal3-range-heading')?.textContent).toBe('Dec 24 – Dec 26');
     expect(root.querySelector('#cal3-day-2026-12-26')).not.toBeNull();
 
-    // Tapping an event block on Dec 26 opens Day Details AND focuses #item-ti-2026-12-26-antelope-tour
-    const antelopeEventBtn = root.querySelector<HTMLButtonElement>(
-      '.cal3-event[data-item-id="ti-2026-12-26-antelope-tour"]',
+    // Tapping an event block on Dec 26 opens Day Details AND focuses #item-ti-2026-12-26-jw-rest-day
+    const jwRestEventBtn = root.querySelector<HTMLButtonElement>(
+      '.cal3-event[data-item-id="ti-2026-12-26-jw-rest-day"]',
     );
-    expect(antelopeEventBtn).not.toBeNull();
-    antelopeEventBtn?.click();
+    expect(jwRestEventBtn).not.toBeNull();
+    jwRestEventBtn?.click();
     expect(app.getItineraryViewMode()).toBe('day');
     expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
-    expect(document.activeElement?.id).toBe('item-ti-2026-12-26-antelope-tour');
+    expect(document.activeElement?.id).toBe('item-ti-2026-12-26-jw-rest-day');
     expect(root.querySelector('#back-to-calendar')?.textContent).toBe('← 3-Day Calendar');
 
     // Back-to-calendar returns straight to 3-Day Calendar and restores focus to #cal3-day-2026-12-26

@@ -306,7 +306,7 @@ export function validateDataset(
   options?: ValidateDatasetOptions,
 ): ValidationResult {
   const errors: string[] = [];
-  const expectedPlaceCount = options?.expectedPlaceCount ?? 134;
+  const expectedPlaceCount = options?.expectedPlaceCount ?? 135;
   const enforceFullTrip = options?.enforceFullTripInvariants ?? true;
   const knownVaultItemIds = options?.knownVaultItemIds;
 
@@ -711,13 +711,13 @@ export function validateDataset(
       errors.push(`Expected 6 FlightSegments, found ${dataset.flights.length}.`);
     }
 
-    // 4 Hotel Stays / 13 Rooms
-    if (dataset.hotelStays.length !== 4) {
-      errors.push(`Expected 4 HotelStays, found ${dataset.hotelStays.length}.`);
+    // 5 Hotel Stays / 16 Rooms
+    if (dataset.hotelStays.length !== 5) {
+      errors.push(`Expected 5 HotelStays, found ${dataset.hotelStays.length}.`);
     }
     const totalRooms = dataset.hotelStays.reduce((sum, s) => sum + s.rooms.length, 0);
-    if (totalRooms !== 13) {
-      errors.push(`Expected 13 total HotelRoomAssignments across 4 stays, found ${totalRooms}.`);
+    if (totalRooms !== 16) {
+      errors.push(`Expected 16 total HotelRoomAssignments across 5 stays, found ${totalRooms}.`);
     }
 
     // 2 Confirmed Family Rental Cars

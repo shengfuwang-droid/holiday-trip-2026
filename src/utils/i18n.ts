@@ -162,8 +162,8 @@ export const UI_LABELS = {
     'zh-TW': '美食與景點指南',
   },
   placesTab: {
-    en: 'All 134 Places',
-    'zh-TW': '全部 134 個地點',
+    en: 'All 135 Places',
+    'zh-TW': '全部 135 個地點',
   },
   primaryNavAria: {
     en: 'Primary companion views',
@@ -394,8 +394,8 @@ export const UI_LABELS = {
     'zh-TW': '航班總覽（共 6 段航程）',
   },
   hotelsSectionTitle: {
-    en: 'Hotel Stays & Room Assignments (4 Stays · 13 Rooms)',
-    'zh-TW': '下榻飯店與分房明細（4 段住宿 · 共 13 間房）',
+    en: 'Hotel Stays & Room Assignments (5 Stays · 16 Rooms)',
+    'zh-TW': '下榻飯店與分房明細（5 段住宿 · 共 16 間房）',
   },
   transitSectionTitle: {
     en: 'Rental Cars (2), Smoke-Free Tram & Zion Shuttle',
@@ -551,15 +551,15 @@ export const UI_LABELS = {
   },
   placesHeroTitle: {
     en: '100% Verified Google Maps Venue Directory',
-    'zh-TW': '全部 134 個已驗證地點一鍵導航名錄',
+    'zh-TW': '全部 135 個已驗證地點一鍵導航名錄',
   },
   placesSearchPlaceholder: {
-    en: 'Search all 134 hotels, restaurants, shuttle stops, trails, wineries...',
-    'zh-TW': '搜尋全部 134 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
+    en: 'Search all 135 hotels, restaurants, shuttle stops, trails, wineries...',
+    'zh-TW': '搜尋全部 135 個飯店、餐廳、接駁車站、步道、酒莊或機場...',
   },
   allRegions: {
-    en: 'All Regions (134)',
-    'zh-TW': '全部地區 (134)',
+    en: 'All Regions (135)',
+    'zh-TW': '全部地區 (135)',
   },
   allCategories: {
     en: 'All Categories',
@@ -598,8 +598,8 @@ export const UI_LABELS = {
     'zh-TW': '個已驗證地點（均支援一鍵開啟 Google 地圖導航）',
   },
   noMatchingPlaces: {
-    en: 'No places match your search. Reset filters to browse all 134 verified places.',
-    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 134 個地點。',
+    en: 'No places match your search. Reset filters to browse all 135 verified places.',
+    'zh-TW': '找不到符合條件的地點，請重設篩選以瀏覽全部 135 個地點。',
   },
   resetFilters: {
     en: 'Reset Filters',
@@ -690,8 +690,8 @@ export const UI_LABELS = {
     'zh-TW': '全部已解密家庭預訂紀錄',
   },
   syncFooterNote: {
-    en: 'Verified against Master Google Doc (Read-Only rev 302 · Synced 2026-12-22) · 134/134 Google Maps Ready',
-    'zh-TW': '依據唯讀主文件驗證（版本 rev 302 · 同步日 2026-12-22）· 全部 134 處地點皆附 Google 地圖導航',
+    en: 'Verified against Master Google Doc (Read-Only rev 326 · Synced 2026-12-25) · 135/135 Google Maps Ready',
+    'zh-TW': '依據唯讀主文件驗證（版本 rev 326 · 同步日 2026-12-25）· 全部 135 處地點皆附 Google 地圖導航',
   },
   pwaOfflineReady: {
     en: 'Offline Ready',

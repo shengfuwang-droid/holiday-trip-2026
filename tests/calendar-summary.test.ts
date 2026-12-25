@@ -232,11 +232,11 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
     );
     expect(dec22?.highlights.map((h) => h.label.en).join(' | ')).toContain('Din Tai Fung');
 
-    // Verify Dec 26 tour highlight preserves AZ/MST timezone suffix
+    // Verify Dec 26 is now a unified Rest Day at JW Marriott Las Vegas Resort & Spa (Summerlin)
     const dec26All = allDays.find((d) => d.date === '2026-12-26');
-    const antelopeTour = dec26All?.highlights.find((h) => h.kind === 'tour');
-    expect(antelopeTour?.timeBadge.en).toBe('11:40 AM AZ/MST');
-    expect(antelopeTour?.timeBadge['zh-TW']).toBe('11:40 AZ/MST');
+    expect(dec26All?.regionTone).toBe('vegas');
+    expect(dec26All?.anchorPlace.id).toBe('jw-marriott-las-vegas-resort-and-spa');
+    expect(dec26All?.routeLabel.en).toBe('Summerlin / Las Vegas, NV (Rest Day)');
 
     // Verify Dec 29 rest day falls back cleanly to recovery activity and resolves a verified Bay Area anchor Place
     const dec29 = allDays.find((d) => d.date === '2026-12-29');
@@ -246,9 +246,48 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
     expect(dec29?.anchorPlace.id).toBe('sfo-airport');
   });
 
-  it('adapts weeks, tones, highlights, and anchor Places across all 4 TravelerGroup filters', () => {
-    // 1. Dec 26 Zion (5)
-    const zionFiltered = filterItineraryByGroup(tripDataset, 'dec26-zion');
+  it('adapts weeks, tones, highlights, and anchor Places across TravelerGroup filters (including synthetic competing split-day)', () => {
+    // 1. Synthetic competing split day verifies Zion vs Page tones & anchor Places
+    const baseDay = tripDataset.dayPlans.find((d) => d.date === '2026-12-26')!;
+    const syntheticSplitDay: DayPlan = {
+      ...baseDay,
+      isSplitDay: true,
+      travelerGroups: ['all', 'dec26-zion', 'dec26-antelope'],
+      lodgingPlaceId: 'red-cliffs-lodge-zion',
+      items: [
+        {
+          id: 'synth-shuttle',
+          date: '2026-12-26',
+          period: 'morning',
+          timeLabel: { en: '9:00 AM', 'zh-TW': '09:00' },
+          startTime24h: '09:00',
+          kind: 'shuttle',
+          title: { en: 'Riverside Walk Shuttle', 'zh-TW': 'The Riverside Walk 接駁車' },
+          summary: { en: 'Shuttle', 'zh-TW': '接駁車' },
+          placeId: 'springdale-shuttle-stop-4',
+          travelerGroups: ['all', 'dec26-zion'],
+          participantIds: ['polin', 'meiyin', 'likuan', 'enyu', 'pj'],
+          bookingStatus: 'confirmed',
+        },
+        {
+          id: 'synth-antelope',
+          date: '2026-12-26',
+          period: 'morning',
+          timeLabel: { en: '11:40 AM AZ/MST', 'zh-TW': '11:40 AZ/MST' },
+          startTime24h: '11:40',
+          kind: 'tour',
+          title: { en: 'Antelope Canyon X Tour', 'zh-TW': 'Antelope Canyon X 導覽' },
+          summary: { en: 'Tour', 'zh-TW': '導覽' },
+          placeId: 'antelope-canyon-x-taadidiin-tours',
+          travelerGroups: ['all', 'dec26-antelope'],
+          participantIds: ['shengfu', 'wanning'],
+          bookingStatus: 'confirmed',
+        },
+      ],
+    };
+
+    const synthDataset = { ...tripDataset, dayPlans: [syntheticSplitDay] };
+    const zionFiltered = filterItineraryByGroup(synthDataset, 'dec26-zion');
     const zionSummary = buildCalendarSummary({
       dayPlans: zionFiltered.dayPlans,
       legs: tripDataset.legs,
@@ -257,17 +296,12 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
       coreStartDate: tripDataset.coreStartDate,
     });
     expect(zionSummary.weeks.length).toBe(1);
-    expect(zionSummary.extendedReturnDays.length).toBe(0);
     const zionDay = zionSummary.weeks[0]?.activeDays[0];
-    expect(zionDay?.date).toBe('2026-12-26');
     expect(zionDay?.regionTone).toBe('zion');
     expect(zionDay?.highlights.map((h) => h.label.en).join(' | ')).toContain('Riverside Walk');
-    expect(zionDay?.highlights.map((h) => h.label.en).join(' | ')).not.toContain(
-      'Antelope Canyon X',
-    );
+    expect(zionDay?.highlights.map((h) => h.label.en).join(' | ')).not.toContain('Antelope Canyon X');
 
-    // 2. Dec 26 Antelope (2) -> 'page' tone + Antelope anchor Place (verified Plus Code RM9R+XH Page, Arizona)
-    const antelopeFiltered = filterItineraryByGroup(tripDataset, 'dec26-antelope');
+    const antelopeFiltered = filterItineraryByGroup(synthDataset, 'dec26-antelope');
     const antelopeSummary = buildCalendarSummary({
       dayPlans: antelopeFiltered.dayPlans,
       legs: tripDataset.legs,
@@ -275,21 +309,12 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
       groupId: antelopeFiltered.groupId,
       coreStartDate: tripDataset.coreStartDate,
     });
-    expect(antelopeSummary.weeks.length).toBe(1);
-    expect(antelopeSummary.extendedReturnDays.length).toBe(0);
     const antelopeDay = antelopeSummary.weeks[0]?.activeDays[0];
-    expect(antelopeDay?.date).toBe('2026-12-26');
     expect(antelopeDay?.regionTone).toBe('page');
     expect(antelopeDay?.anchorPlace.id).toBe('antelope-canyon-x-taadidiin-tours');
     expect(antelopeDay?.anchorPlace.plusCode).toBe('RM9R+XH Page, Arizona');
-    expect(antelopeDay?.highlights.map((h) => h.label.en).join(' | ')).toContain(
-      'Antelope Canyon X',
-    );
-    expect(antelopeDay?.highlights.map((h) => h.label.en).join(' | ')).not.toContain(
-      'Riverside Walk',
-    );
 
-    // 3. SF & Amber 12/19-21 (2) -> 2 weeks (Dec 19; Dec 20–21), 0 extended return, excludes WN #4257
+    // 2. SF & Amber 12/19-21 (2) -> 2 weeks (Dec 19; Dec 20–21), 0 extended return, excludes WN #4257
     const couplesFiltered = filterItineraryByGroup(tripDataset, 'couples-dec19-21');
     const couplesSummary = buildCalendarSummary({
       dayPlans: couplesFiltered.dayPlans,
@@ -309,7 +334,7 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
     );
   });
 
-  it('uses day.regionLabel for every DayPlan across every TravelerGroupId except Zion/Antelope split days (Dec 19 displays "Bay Area → Las Vegas, NV")', () => {
+  it('uses day.regionLabel for every DayPlan across every TravelerGroupId except active Zion/Antelope split days (Dec 19 displays "Bay Area → Las Vegas, NV")', () => {
     const dayPlanByDate = new Map(tripDataset.dayPlans.map((d) => [d.date, d]));
 
     for (const group of tripDataset.travelerGroups) {
@@ -333,8 +358,9 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
           continue;
         }
         const isZionAntelopeSplit =
-          sourceDay.travelerGroups.includes('dec26-zion') ||
-          sourceDay.travelerGroups.includes('dec26-antelope');
+          sourceDay.isSplitDay &&
+          (sourceDay.travelerGroups.includes('dec26-zion') ||
+            sourceDay.travelerGroups.includes('dec26-antelope'));
 
         if (isZionAntelopeSplit) {
           const expected =
@@ -406,7 +432,7 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
     expect(anchor.id).toBe('wynn-encore-las-vegas');
   });
 
-  it('derives isCouplesPreTripDay and dayBadgeKind cleanly across all 16 DayPlans (couples-only for Dec 19-21, split for Dec 26/28/Jan 2/Feb 22, null otherwise)', () => {
+  it('derives isCouplesPreTripDay and dayBadgeKind cleanly across all 16 DayPlans (couples-only for Dec 19-21, split for Dec 28/Jan 2/Feb 22, null otherwise)', () => {
     const filtered = filterItineraryByGroup(tripDataset, 'all');
     const summary = buildCalendarSummary({
       dayPlans: filtered.dayPlans,
@@ -428,13 +454,12 @@ describe('Calendar Summary Pure Helper Module (src/utils/calendar-summary.ts)', 
     ).toEqual(['2026-12-19', '2026-12-20', '2026-12-21']);
 
     expect(allDays.filter((d) => d.dayBadgeKind === 'split').map((d) => d.date)).toEqual([
-      '2026-12-26',
       '2026-12-28',
       '2027-01-02',
       '2027-02-22',
     ]);
 
-    expect(allDays.filter((d) => d.dayBadgeKind === null).length).toBe(9);
+    expect(allDays.filter((d) => d.dayBadgeKind === null).length).toBe(10);
 
     for (const day of tripDataset.dayPlans) {
       const summaryDay = allDays.find((d) => d.date === day.date);

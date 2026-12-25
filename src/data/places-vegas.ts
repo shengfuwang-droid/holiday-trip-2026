@@ -59,10 +59,10 @@ export const placesVegas: readonly Place[] = [
       'zh-TW': '位於 Park MGM 頂層四樓的精品飯店（原 NoMad Las Vegas），於建築西南側設有專屬迎賓車道、大廳與電梯。全館禁菸（包含賭場、大廳、走廊、客房與所有餐廳）。',
     },
     operationalStatus: 'open',
-    statusBadge: { en: '100% Smoke-Free · Stay 2', 'zh-TW': '全館禁菸 · 第二及第四段飯店' },
+    statusBadge: { en: '100% Smoke-Free · Stay 2', 'zh-TW': '全館禁菸 · 第二段飯店' },
     statusSummary: {
-      en: 'Verified open (rebranded from NoMad Las Vegas to Marriott Autograph Collection). Confirmed family home base for Dec 21–23 (3 rooms) and Dec 27–28 (3 rooms); check-in 3:00 PM, check-out 11:00 AM, paid self & valet parking.',
-      'zh-TW': '已確認正常營業（已由 NoMad Las Vegas 更名為 Marriott Autograph Collection 旗下精品飯店）。全家人於 12/21–23（3 間房）及 12/27–28（3 間房）入住（15:00 入住、11:00 退房，提供付費自助與代客停車）。訂房代號請見預訂保險箱。',
+      en: 'Verified open (rebranded from NoMad Las Vegas to Marriott Autograph Collection). Confirmed family home base for Dec 21–23 (3 rooms) and Dec 27–28 (3 rooms; Dec 27–28 illness fee waiver pending with Marriott Customer Care — do not cancel in app until Marriott responds); check-in 3:00 PM, check-out 11:00 AM, paid self & valet parking.',
+      'zh-TW': '已確認正常營業（已由 NoMad Las Vegas 更名為 Marriott Autograph Collection 旗下精品飯店）。全家人於 12/21–23（3 間房）及 12/27–28（3 間房；12/25 已向 Marriott Customer Care 申請 12/27–28 醫療免手續費豁免，回覆前請勿於 App 自行取消）預訂入住（15:00 入住、11:00 退房，提供付費自助與代客停車）。訂房代號請見預訂保險箱。',
     },
     websiteUrl: 'https://thereserveatparkmgm.mgmresorts.com/en.html',
     phone: '(702) 730-7777',
@@ -104,6 +104,37 @@ export const placesVegas: readonly Place[] = [
     phone: '(702) 590-2111',
     sourceTabs: ['t.0'],
     tags: ['smoke-free', 'kid-friendly', 'indoor'],
+  },
+  {
+    id: 'jw-marriott-las-vegas-resort-and-spa',
+    name: {
+      en: 'JW Marriott Las Vegas Resort & Spa',
+      'zh-TW': 'JW Marriott Las Vegas Resort & Spa',
+    },
+    category: 'hotel',
+    region: 'las-vegas',
+    subArea: {
+      en: 'Summerlin (221 N Rampart Blvd)',
+      'zh-TW': 'Summerlin（221 N Rampart Blvd）',
+    },
+    address: '221 N Rampart Blvd, Las Vegas, NV 89145',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=JW+Marriott+Las+Vegas+Resort+%26+Spa+221+N+Rampart+Blvd+Las+Vegas+NV+89145',
+    locationAndLogisticsNote: {
+      en: 'Resort in Summerlin (~20 min west of the Strip) at 221 N Rampart Blvd. Check-in Fri Dec 25 at 4:00 PM, Check-out Sun Dec 27 at 12:00 PM (may extend 1 night to Dec 28 pending Park MGM waiver). Free self-parking (Rampart Casino garage/lot) & complimentary valet included in resort fee.',
+      'zh-TW': '位於 Summerlin 渡假飯店（距 Las Vegas Strip 向西約 20 分鐘，地址 221 N Rampart Blvd）。12/25（週五）16:00 入住、12/27（週日）12:00 退房（視 The Reserve at Park MGM 豁免結果可能續住 1 晚至 12/28）。提供 Rampart Casino 停車塔／平面免費自助停車，渡假村費已含免費代客停車。',
+    },
+    operationalStatus: 'open',
+    statusBadge: { en: 'Confirmed Stay 4 (Dec 25–27)', 'zh-TW': '第四段住宿（12/25–27 已確認）' },
+    statusSummary: {
+      en: 'Verified open. Confirmed family Stay 4 (3 rooms booked Dec 25 after cutting Zion stay short for family illness; check-in Fri Dec 25 at 4:00 PM, check-out Sun Dec 27 at 12:00 PM; may extend 1 night to Dec 28 pending Park MGM waiver). Free self-parking (Rampart Casino garage/lot) & complimentary valet included in resort fee. Unlock BookingVault for confirmation codes and rate details.',
+      'zh-TW': '已確認正常營業。因家人身體不適提前離開 Zion 於 12/25 加訂 3 間房（12/25 週五 16:00 入住、12/27 週日 12:00 退房，視 The Reserve at Park MGM 豁免結果可能續住 1 晚至 12/28）。含 Rampart Casino 免費自助停車與免費代客停車。訂房代號與房價明細請解鎖預訂保險箱。',
+    },
+    websiteUrl: 'https://www.marriott.com/en-us/hotels/lasjw-jw-marriott-las-vegas-resort-and-spa/overview/',
+    phone: '(702) 869-7777',
+    sourceTabs: ['t.0'],
+    tags: ['kid-friendly', 'indoor'],
+    vaultRefIds: ['vault-hotel-jw-polin', 'vault-hotel-jw-shengfu', 'vault-hotel-jw-likuan'],
   },
   {
     id: 'harry-reid-international-airport-las',

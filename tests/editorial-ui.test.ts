@@ -48,7 +48,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       'Itinerary',
       'Bookings & Transit',
       'Dining & Sights',
-      'All 134 Places',
+      'All 135 Places',
     ]);
 
     // Compact collapsible header menu starts closed with alert count badge
@@ -112,7 +112,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       '每日行程',
       '機票住宿與交通',
       '美食與景點指南',
-      '全部 134 個地點',
+      '全部 135 個地點',
     ]);
 
     // Verify authentic Taiwanese terminology + English proper names appear in rendered Week view
@@ -141,7 +141,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector<HTMLElement>('#header-menu-panel')?.hidden).toBe(true);
   });
 
-  it('Slice 2 (Issue 08): removes TravelerGroup filter UI, always renders unified All (7) across all 16 days, marks Dec 19–21 as SF & Amber only (僅 SF & Amber), and preserves Split Schedule & both Dec 26 split guides', () => {
+  it('Slice 2 (Issue 08): removes TravelerGroup filter UI, always renders unified All (7) across all 16 days, marks Dec 19–21 as SF & Amber only (僅 SF & Amber), and reflects rev 326 Dec 26 Rest Day at JW Marriott Las Vegas', () => {
     // Even if a browser still holds a stale legacy group key, UI always renders unified All (7) with zero filter controls
     localStorage.setItem('holiday-trip-group', 'couples-dec19-21');
 
@@ -170,15 +170,15 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(tile?.textContent).not.toContain('Split Schedule');
     }
 
-    // Dec 26, Dec 28, Jan 2, Feb 22 Calendar Summary tiles preserve "⇄ Split Schedule" and do NOT show "SF & Amber only"
-    for (const splitDate of ['2026-12-26', '2026-12-28', '2027-01-02', '2027-02-22']) {
+    // Dec 28, Jan 2, Feb 22 Calendar Summary tiles preserve "⇄ Split Schedule" and do NOT show "SF & Amber only"
+    for (const splitDate of ['2026-12-28', '2027-01-02', '2027-02-22']) {
       const tile = root.querySelector<HTMLElement>(`[data-day-plan="${splitDate}"]`);
       expect(tile).not.toBeNull();
       expect(tile?.textContent).toContain('⇄ Split Schedule');
       expect(tile?.textContent).not.toContain('SF & Amber only');
     }
 
-    // Toggle to zh-TW -> verifies "僅 SF & Amber" on Dec 19–21 and "⇄ 分組行程" on Dec 26
+    // Toggle to zh-TW -> verifies "僅 SF & Amber" on Dec 19–21 and "⇄ 分組行程" on Dec 28
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
     for (const couplesDate of ['2026-12-19', '2026-12-20', '2026-12-21']) {
@@ -186,7 +186,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(tile?.textContent).toContain('僅 SF & Amber');
       expect(tile?.textContent).not.toContain('分組行程');
     }
-    expect(root.querySelector('[data-day-plan="2026-12-26"]')?.textContent).toContain('⇄ 分組行程');
+    expect(root.querySelector('[data-day-plan="2026-12-28"]')?.textContent).toContain('⇄ 分組行程');
     root.querySelector<HTMLButtonElement>('#btn-header-menu')?.click();
     root.querySelector<HTMLButtonElement>('#btn-lang-toggle')?.click();
 
@@ -231,17 +231,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain("Return Shengfu Wang's Avis Chevrolet Equinox (LAS)");
     expect(root.textContent).toContain("Return Polin Wang's Avis Cadillac CT5 (LAS)");
 
-    // Dec 26 Day Details -> preserves Split-Group Day badge + BOTH Zion Shuttle card AND Antelope Canyon X hazard banner under unified All (7)
+    // Dec 26 Day Details -> rev 326 Rest & Recovery Day at JW Marriott Las Vegas (Summerlin)
     root.querySelector<HTMLButtonElement>('#day-pill-2026-12-26')?.click();
     expect(root.querySelector('#day-pill-2026-12-26')?.getAttribute('aria-pressed')).toBe('true');
     expect(root.querySelector('#header-active-leg')?.textContent).toContain('Leg 3');
-    expect(root.textContent).toContain('⇄ Split-Group Day');
+    expect(root.textContent).not.toContain('⇄ Split-Group Day');
     expect(root.textContent).not.toContain('SF & Amber only');
-    expect(root.textContent).toContain('5:45 PM');
-    expect(root.textContent).toContain('4-Step Route & Stop Maps');
-    expect(root.textContent).toContain('Springdale Shuttle Stop 4');
-    expect(root.textContent).toContain('AVOID APPLE MAPS');
-    expect(root.textContent).toContain('RM9R+XH Page, Arizona');
+    expect(root.textContent).toContain('JW Marriott Las Vegas Resort & Spa');
+    expect(root.textContent).toContain('Rest & Recovery Day at JW Marriott Las Vegas');
 
     const mapLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('a.btn-maps'));
     expect(mapLinks.length).toBeGreaterThan(0);
@@ -257,7 +254,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelector('#calendar-day-2027-02-22')).not.toBeNull();
   });
 
-  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 4 Hotels / 13 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies and Terrace Pointe Café & Tableau breakfasts, 18 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 134 Places with HTTPS Google Maps links)', () => {
+  it('Slice 3: renders Tab 2 (0 group filter panels, 6 Flights, 5 Hotels / 16 Rooms, 2 confirmed Avis Rental Cars without hazard shortfall banner, SF & Amber only badges strictly on Dec 19–21 couples bookings including Dune & Avengers movies and Terrace Pointe Café & Tableau breakfasts, 18 Confirmed Dining Reservations & 5 Ticketed Attractions), Tab 3 (Region, Category, Open on Holiday, Korean sub-filter & zh-TW section codes), and Tab 4 (all 135 Places with HTTPS Google Maps links)', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -270,8 +267,8 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.querySelectorAll('.group-filter-panel').length).toBe(0);
     expect(root.querySelectorAll('[id^="bookings-group-"]').length).toBe(0);
     expect(root.querySelectorAll('[data-flight-card]').length).toBe(6);
-    expect(root.querySelectorAll('[data-hotel-stay]').length).toBe(4);
-    expect(root.querySelectorAll('[data-hotel-room]').length).toBe(13);
+    expect(root.querySelectorAll('[data-hotel-stay]').length).toBe(5);
+    expect(root.querySelectorAll('[data-hotel-room]').length).toBe(16);
     expect(root.querySelectorAll('[data-rental-car]').length).toBe(2);
     expect(root.querySelector('[data-rental-car="rental-avis-las"]')?.textContent).toContain(
       'Shengfu Wang',
@@ -448,15 +445,15 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(filteredKoreanCards.length).toBeGreaterThan(0);
     expect(filteredKoreanCards.length).toBeLessThan(15);
 
-    // Switch to Tab 4: All 134 Places Directory
+    // Switch to Tab 4: All 135 Places Directory
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
     const placeCards = root.querySelectorAll('[data-place-card]');
-    expect(placeCards.length).toBe(134);
+    expect(placeCards.length).toBe(135);
 
     const allPlaceMapButtons = Array.from(
       root.querySelectorAll<HTMLAnchorElement>('[data-place-card] a.btn-maps'),
     );
-    expect(allPlaceMapButtons.length).toBe(134);
+    expect(allPlaceMapButtons.length).toBe(135);
     for (const a of allPlaceMapButtons) {
       expect(a.href.startsWith('https://www.google.com/maps/')).toBe(true);
     }
@@ -472,7 +469,7 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(root.textContent).toContain('RM9R+XH Page, Arizona');
   });
 
-  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 4 high-consequence open alerts, 12 chronological cutoffs (omitting alert-07, cutoff-03 & cancelled cutoff-05-momofuku), and 2026 closures without Google Maps buttons on permanently-closed venues', () => {
+  it('Slice 4: opens focus-trapped ActionAlert <dialog> drawer surfacing the 5 chronological alerts (4 open incl. Park MGM Dec 27–28 waiver + resolved Antelope), 12 chronological cutoffs, and 2026 closures without Google Maps buttons on permanently-closed venues', () => {
     mountHolidayTripApp(root, {
       dataset: tripDataset,
       places,
@@ -486,12 +483,13 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
     expect(dialog).not.toBeNull();
     expect(dialog?.open).toBe(true);
 
-    // Strictly 4 high-consequence open ActionAlerts (alert-07 removed; alert-08 Muir Woods added)
+    // 5 chronological ActionAlerts (4 open incl. alert-09 Park MGM Dec 27-28 waiver, plus impacted/resolved alert-04 Antelope)
     const alertCards = Array.from(dialog?.querySelectorAll<HTMLElement>('article.editorial-card') ?? []);
     expect(alertCards.map((card) => card.id)).toEqual([
       'alert-02-second-vehicle-flights-nua-id',
       'alert-03-kabuto-allergy-and-wynn-credits',
       'alert-04-antelope-waivers-and-navigation',
+      'alert-09-park-mgm-dec27-waiver-and-jw-extension',
       'alert-08-muir-woods-voucher-and-driver',
     ]);
     expect(dialog?.querySelector('#alert-07-sonoma-cutoffs-and-jan1-brunch')).toBeNull();
@@ -823,14 +821,14 @@ describe('Editorial Mobile Web App — Vertical Behavioral Slices', () => {
       expect(root.textContent).not.toContain(banned);
     }
 
-    // Tab 3 (Dining & Sights) & Tab 4 (All 134 Places): all 134 place cards render exact English names in zh-TW
+    // Tab 3 (Dining & Sights) & Tab 4 (All 135 Places): all 135 place cards render exact English names in zh-TW
     root.querySelector<HTMLButtonElement>('#tab-btn-guides')?.click();
     for (const banned of bannedProperNames) {
       expect(root.textContent).not.toContain(banned);
     }
 
     root.querySelector<HTMLButtonElement>('#tab-btn-places')?.click();
-    expect(root.querySelectorAll('[data-place-card]').length).toBe(134);
+    expect(root.querySelectorAll('[data-place-card]').length).toBe(135);
     expect(root.textContent).toContain('Garionban');
     expect(root.textContent).not.toContain('가리온반');
     for (const banned of bannedProperNames) {

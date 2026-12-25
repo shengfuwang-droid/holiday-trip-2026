@@ -223,8 +223,9 @@ export function isCouplesOnlyBooking(
 
 function isZionAntelopeSplitDay(day: DayPlan): boolean {
   return (
-    day.travelerGroups.includes('dec26-zion') ||
-    day.travelerGroups.includes('dec26-antelope')
+    day.isSplitDay &&
+    (day.travelerGroups.includes('dec26-zion') ||
+      day.travelerGroups.includes('dec26-antelope'))
   );
 }
 

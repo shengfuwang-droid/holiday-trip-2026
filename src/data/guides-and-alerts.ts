@@ -425,8 +425,8 @@ export const guideEntries: readonly GuideEntry[] = [
     sectionId: 'zionDining',
     placeId: 'red-rock-grill-zion-lodge',
     categoryLabel: {
-      en: '✓ Booked: Fri, Dec 25 • 6:00 PM · Arrive ~5:00–5:15 PM for 2-Car Parking',
-      'zh-TW': '✓ 已訂位：12/25（五）18:00 · 請於 17:00–17:15 提早抵達停兩輛車',
+      en: '✗ Cancelled Dec 25 (Left Zion early for JW Marriott Las Vegas)',
+      'zh-TW': '✗ 已於 12/25 取消（提前離開 Zion 改住 JW Marriott Las Vegas）',
     },
     bestForLabel: {
       en: 'Inside Zion National Park (Zion Lodge) · 7 Guests',
@@ -438,9 +438,9 @@ export const guideEntries: readonly GuideEntry[] = [
     },
     priceTier: '$$$',
     highlights: {
-      en: 'Confirmed Christmas Day canyon dinner for 7 — ARRIVE EARLY (~5:00–5:15 PM) to secure 2 parking spots in the limited Zion Lodge lot (no shuttles Dec 25; dining reservation does not grant gate access if Scenic Drive closes). Also the ONLY open lunch spot inside Zion Canyon (11:30 AM–4:00 PM) since Castle Dome Café is closed for winter.',
+      en: 'CANCELLED Dec 25 — family left Zion early for JW Marriott Las Vegas Resort & Spa due to family illness (Christmas Day dinner now open/flexible in Summerlin / Las Vegas). Original note: only open lunch spot inside Zion Canyon (11:30 AM–4:00 PM) since Castle Dome Café is closed for winter.',
       'zh-TW':
-        '已確認 7 人聖誕節峽谷晚餐——因 12/25 無接駁車且山莊車位有限，請提早於約 17:00–17:15 抵達停妥兩輛車（若 Scenic Drive 暫時封閉，餐廳訂位無法換取私家車通行）。同時為冬季園內唯一供應午餐（11:30–16:00）之餐廳（一樓 Castle Dome Café 冬季歇業）。',
+        '已於 12/25 取消訂位——因家人身體不適提前離開 Zion 改下榻 JW Marriott Las Vegas Resort & Spa（聖誕晚餐改於 Summerlin / Las Vegas 彈性安排）。原始資訊：為冬季 Zion Canyon 園內唯一營業之餐廳（午餐 11:30–16:00；一樓 Castle Dome Café 冬季歇業）。',
     },
   },
   {
@@ -454,12 +454,12 @@ export const guideEntries: readonly GuideEntry[] = [
       'camp-outpost',
     ],
     categoryLabel: {
-      en: 'Planned Walk-In: Sat, Dec 26 ~6:00 PM (+ Daily 8 AM–8 PM Breakfast/Lunch)',
-      'zh-TW': '預計現場候位：12/26（六）約 18:00（每日 08:00–20:00 亦供早午餐）',
+      en: 'Skipped (Left Zion Dec 25 for JW Marriott Las Vegas)',
+      'zh-TW': '取消不前往（12/25 提前離開 Zion 改住 JW Marriott Las Vegas）',
     },
     bestForLabel: {
-      en: '0.3 mi / ~6-Min Walk from Lodge · Full Group of 7',
-      'zh-TW': '距飯店步行約 6 分鐘（免找車位）· 全家 7 人會合',
+      en: '0.3 mi / ~6-Min Walk from Red Cliffs Lodge · Reference Only',
+      'zh-TW': '距 Red Cliffs Lodge 步行約 6 分鐘 · 保留參考',
     },
     distanceOrHoursLabel: {
       en: '948 Zion Park Blvd, Springdale · Daily 8:00 AM–8:00 PM · Walk-In / Takeout',
@@ -467,9 +467,9 @@ export const guideEntries: readonly GuideEntry[] = [
     },
     priceTier: '$$',
     highlights: {
-      en: 'Walkable Springdale favorite for hearty breakfast pancakes/omelets, trail lunches, and our Sat Dec 26 ~6:00 PM reunion dinner (skip tiny lots & paid street parking by walking from Red Cliffs Lodge). Backups: Wild Thyme Bistro (11 AM–8 PM, online waitlist), Zion Canyon Brew Pub (11:30 AM–9 PM, takes phone reservations), Whiptail Grill & Camp Outpost.',
+      en: 'Skipped for Sat Dec 26 dinner after leaving Zion early Dec 25 for JW Marriott Las Vegas Resort & Spa (dinner now open/flexible in Summerlin or authentic Asian off-Strip / Chinatown). Reference: walkable Springdale favorite for hearty breakfasts/lunches; backups Wild Thyme Bistro, Zion Canyon Brew Pub, Whiptail Grill & Camp Outpost.',
       'zh-TW':
-        '步行約 6 分鐘即達（免找餐廳小車位與路邊付費停車），全天供應豐盛早餐鬆餅歐姆蛋、午餐與 12/26 傍晚全家團聚晚餐。鄰近備選：Wild Thyme Bistro（可線上候位）、Zion Canyon Brew Pub（可電話訂位）、Whiptail Grill 與 Camp Outpost Co.。',
+        '12/25 因家人身體不適提前離開 Zion 返回 JW Marriott Las Vegas Resort & Spa，原訂 12/26 晚餐取消不前往（改於 Summerlin 或 Off-Strip / Chinatown 道地亞洲餐廳彈性用餐）。保留參考：Springdale 人氣早午餐與簡餐；鄰近備選 Wild Thyme Bistro、Zion Canyon Brew Pub、Whiptail Grill 與 Camp Outpost Co.。',
     },
   },
   {
@@ -1543,23 +1543,53 @@ export const actionAlerts: readonly ActionAlert[] = [
     id: 'alert-04-antelope-waivers-and-navigation',
     sortDeadlineIso: '2026-12-23T11:40:00-07:00',
     deadlineLabel: {
-      en: 'Before Wed, Dec 23 at 11:40 AM MT',
-      'zh-TW': '免費取消期限：12/23（週三）11:40 山區時間前',
+      en: 'Impacted Dec 25 · Likely Skipped (<24 Hr Non-Refundable)',
+      'zh-TW': '12/25 行程異動 · 預計取消不前往（<24 小時不可退款）',
     },
     category: 'waiver',
-    priority: 'critical',
-    status: 'open',
+    priority: 'medium',
+    status: 'resolved',
     title: {
-      en: 'Antelope Canyon X FareHarbor Digital Waivers & Apple Maps Hazard',
-      'zh-TW': 'Antelope Canyon X 數位切結書簽署 & 嚴禁使用 Apple Maps 警示',
+      en: 'Antelope Canyon X — Impacted by Early Return to Las Vegas (Apple Maps Warning Kept for Reference)',
+      'zh-TW': 'Antelope Canyon X — 因提前返回 Las Vegas 預計取消（保留 Apple Maps 警示參考）',
     },
     summary: {
-      en: 'Shengfu & Wanning must sign FareHarbor digital waivers (private link inside BookingVault; 100% refund cutoff Wed Dec 23 at 11:40 AM MT). On Sat Dec 26, NEVER use Apple Maps — navigate exclusively via Google Maps Plus Code "RM9R+XH Page, Arizona" and check in by 11:20 AM.',
-      'zh-TW': '請 Shengfu 與 Wanning 解鎖預訂保險箱點擊專屬連結簽署 FareHarbor 數位切結書（100% 全額免費取消期限為 12/23 11:40 MT）。12/26 當日嚴禁使用 Apple Maps，請務必點擊本應用程式 Google Maps 導航至「RM9R+XH Page, Arizona」並於 11:20 前報到。',
+      en: 'IMPACT (Dec 25): Family left Zion early for JW Marriott Las Vegas Resort & Spa due to family illness (<24 hr non-refundable; likely skipped). Reference details preserved in BookingVault: if ever attending, FareHarbor digital waivers are required, NEVER use Apple Maps (navigate exclusively via Google Maps Plus Code "RM9R+XH Page, Arizona"), and check in by 11:20 AM.',
+      'zh-TW': '【12/25 行程異動】因家人身體不適提前離開 Zion 返回 JW Marriott Las Vegas Resort & Spa（距活動已不足 24 小時不可退款，預計取消不前往）。原始細節保留於預訂保險箱參考：如前往須簽署 FareHarbor 數位切結書、嚴禁使用 Apple Maps（務必以 Google Maps 導航 Plus Code「RM9R+XH Page, Arizona」）並於 11:20 前報到。',
     },
     placeIds: ['antelope-canyon-x-taadidiin-tours'],
     travelerGroups: ['all', 'dec26-antelope'],
     vaultItemIds: ['vault-tour-antelope-x'],
+  },
+  {
+    id: 'alert-09-park-mgm-dec27-waiver-and-jw-extension',
+    sortDeadlineIso: '2026-12-25T16:00:00-08:00',
+    deadlineLabel: {
+      en: 'Pending (Dec 25) · Before Sun, Dec 27 Check-Out',
+      'zh-TW': '待回覆（12/25 起）· 12/27（週日）退房前',
+    },
+    category: 'logistics',
+    priority: 'critical',
+    status: 'open',
+    title: {
+      en: 'Pending (Dec 25) — Park MGM Dec 27–28 Illness Waiver & JW Marriott Extension',
+      'zh-TW': '待回覆（12/25）— Park MGM 12/27–28 醫療免手續費申請與 JW Marriott 續住 1 晚',
+    },
+    summary: {
+      en: 'Awaiting reply from Marriott Customer Care on goodwill illness fee waiver across all 3 Dec 27–28 rooms at The Reserve at Park MGM — do NOT cancel in the Marriott app until Marriott responds (unlock BookingVault for confirmation codes & total fee details). If granted, extend JW Marriott Las Vegas Resort & Spa by 1 night (Sun, Dec 27 – Mon, Dec 28).',
+      'zh-TW':
+        '正等候 Marriott Customer Care 回覆 The Reserve at Park MGM 12/27–28 三間房之因病善意取消費豁免申請——請在 Marriott 回覆前切勿於 App 自行取消（訂房代號與費用明細請解鎖預訂保險箱）。若獲准免除，將續住 JW Marriott Las Vegas Resort & Spa 一晚（12/27 週日 – 12/28 週一）。',
+    },
+    placeIds: ['the-reserve-at-park-mgm', 'jw-marriott-las-vegas-resort-and-spa'],
+    travelerGroups: ['all'],
+    vaultItemIds: [
+      'vault-hotel-parkmgm-4',
+      'vault-hotel-parkmgm-5',
+      'vault-hotel-parkmgm-6',
+      'vault-hotel-jw-polin',
+      'vault-hotel-jw-shengfu',
+      'vault-hotel-jw-likuan',
+    ],
   },
   {
     id: 'alert-08-muir-woods-voucher-and-driver',
